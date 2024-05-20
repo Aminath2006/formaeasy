@@ -10,14 +10,14 @@ Sommaire
     8. Maintenance et évolutivité
 
 Document Technique pour le Projet de Gestion de Formation
-1. Introduction
-Ce document technique décrit les spécifications et les détails de la mise en œuvre d'un système de gestion de formation. Ce projet a pour but de faciliter l'administration des formations, la gestion des participants, et le suivi des progrès.
-2. Objectifs du projet
-    • Automatiser la gestion des inscriptions aux formations.
-    • Suivre les progrès des participants.
-    • Générer des rapports sur l’efficacité des formations.
-    • Fournir une plateforme de gestion centralisée pour les formateurs et les participants.
-3. Description fonctionnelle
+1. Introduction<br>
+Ce document technique décrit les spécifications et les détails de la mise en œuvre d'un système de gestion de formation. Ce projet a pour but de faciliter l'administration des formations, la gestion des participants, et le suivi des progrès.<br>
+2. Objectifs du projet<br>
+    • Automatiser la gestion des inscriptions aux formations.<br>
+    • Suivre les progrès des participants.<br>
+    • Générer des rapports sur l’efficacité des formations.<br>
+    • Fournir une plateforme de gestion centralisée pour les formateurs et les participants.<br>
+3. Description fonctionnelle<br>
 3.1 Utilisateurs du système
     • Administrateurs : Gèrent l'ensemble du système, y compris les utilisateurs, les formations, et la comptabilité.
     • Formateurs : Créent et gèrent leurs formations, évaluent les étudiants, et enregistrent les présences.
