@@ -67,7 +67,7 @@ Adoption de la méthodologie Agile avec des sprints de deux semaines.<br>
     • Création d’une formation par un formateur<br>
     • Inscription à une formation par un participant<br>
     • Suivi des progrès des participants<br>
-    • Opération de compatibilité<br>
+    • Opération de compatibilité<br><br>
 8. Maintenance <br><br>
     • Corrective : Correction des bugs détectés après la mise en production.<br>
     • Préventive : Mise à jour des composants pour éviter des problèmes futurs.<br>
