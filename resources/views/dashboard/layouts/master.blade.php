@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
-    <base href="{{ asset('assets') . '/' }}">
+    <base href="{{ asset('dashboard') . '/' }}">
     <meta charset="utf-8" />
     <title>Dashboard | HougniLab | @yield('title') </title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,9 +45,9 @@
     <!-- Begin page -->
     <div id="layout-wrapper">
 
-        @include('layouts.header')
+        @include('dashboard.layouts.header')
 
-        @include('layouts.left-sidebar')
+        @include('dashboard.layouts.left-sidebar')
 
 
         <!-- ============================================================== -->
@@ -58,7 +58,7 @@
             @yield('content')
 
 
-            @include('layouts.footer')
+            @include('dashboard.layouts.footer')
 
         </div>
         <!-- end main content-->
@@ -66,7 +66,7 @@
     </div>
     <!-- END layout-wrapper -->
 
-    @include('layouts.right-sidebar')
+    @include('dashboard.layouts.right-sidebar')
 
 
     <!-- Right bar overlay-->

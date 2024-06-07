@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->string('description');
+            $table->foreignId('categories_id')->constrained()->onDelete('cascade');
             $table->decimal('prix', 8, 2);
             $table->timestamps();
         });
