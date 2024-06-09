@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
+<head>
+    <base href="{{ asset('dashboard') . '/' }}">
+    <meta charset="utf-8" />
+    <title>Dashboard | HougniLab | @yield('title') </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="Themesbrand" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="images/favicon.ico">
+
+    <!-- plugin css -->
+    <link href="libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css" rel="stylesheet" type="text/css" />
+    <!-- DataTables -->
+    <link href="libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Responsive datatable examples -->
+    <link href="libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet"
+        type="text/css" />
+
+    <!-- preloader css -->
+    <link rel="stylesheet" href="css/preloader.min.css" type="text/css" />
+    <!-- DataTables -->
+    <link href="libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Bootstrap Css -->
+    <link href="css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <!-- twitter-bootstrap-wizard css -->
+    <link rel="stylesheet" href="libs/twitter-bootstrap-wizard/prettify.css">
+
+</head>
+
+<body>
+
+    <!-- <body data-layout="horizontal"> -->
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        @include('dashboard.layouts.header')
+
+        @include('dashboard.layouts.left-sidebar')
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+
+            @yield('content')
+
+
+            @include('dashboard.layouts.footer')
+
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+    @include('dashboard.layouts.right-sidebar')
+
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="libs/jquery/jquery.min.js"></script>
+    <script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="libs/metismenu/metisMenu.min.js"></script>
+    <script src="libs/simplebar/simplebar.min.js"></script>
+    <script src="libs/node-waves/waves.min.js"></script>
+    <script src="libs/feather-icons/feather.min.js"></script>
+    <!-- pace js -->
+    <script src="libs/pace-js/pace.min.js"></script>
+
+    <!-- apexcharts -->
+    <script src="libs/apexcharts/apexcharts.min.js"></script>
+
+    <!-- Plugins js-->
+    <script src="libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.min.js"></script>
+    <script src="libs/admin-resources/jquery.vectormap/maps/jquery-jvectormap-world-mill-en.js"></script>
+    <!-- dashboard init -->
+    <script src="js/pages/dashboard.init.js"></script>
+    <script src="js/app.js"></script>
+    <!-- twitter-bootstrap-wizard js -->
+    <script src="libs/twitter-bootstrap-wizard/jquery.bootstrap.wizard.min.js"></script>
+    <script src="libs/twitter-bootstrap-wizard/prettify.js"></script>
+    <!-- Required datatable js -->
+    <script src="libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <!-- Buttons examples -->
+    <script src="libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="libs/datatables.net-buttons-bs4/js/buttons.bootstrap4.min.js"></script>
+    <script src="libs/jszip/jszip.min.js"></script>
+    <script src="libs/pdfmake/build/pdfmake.min.js"></script>
+    <script src="libs/pdfmake/build/vfs_fonts.js"></script>
+    <script src="libs/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="libs/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="libs/datatables.net-buttons/js/buttons.colVis.min.js"></script>
+
+    <!-- Responsive examples -->
+    <script src="libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+    <!-- Datatable init js -->
+    <script src="js/pages/datatables.init.js"></script>
+    <!-- form wizard init -->
+    <script src="js/pages/form-wizard.init.js"></script>
+
+</body>
+
+</html>
