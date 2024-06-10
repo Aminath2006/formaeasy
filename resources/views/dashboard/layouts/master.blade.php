@@ -38,7 +38,7 @@
 
 </head>
 
-<body>
+<body data-layout-mode="dark">
 
     <!-- <body data-layout="horizontal"> -->
 
