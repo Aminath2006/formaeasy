@@ -31,21 +31,13 @@ Route::resource('modules', moduleController::class);
 // CRUD formation
 Route::resource('formations', formationController::class);
 
-
-
-
-
-
-
-
-
-
+// CRUD Cours
+Route::resource('cours', CoursController::class);
 
 // CRUD Categorie
 Route::get('/categories', [Controller::class, 'categories'])->name('categories');
 
-// CRUD Cours
-Route::get('/cours', [coursController::class, 'index'])->name('cours');
+
 
 
 

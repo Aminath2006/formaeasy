@@ -20,14 +20,14 @@
 
                  <li>
                      <a href="/modules" class="">
-                         <i data-feather="gift"></i>
+                         <i data-feather="file-text"></i>
                          <span data-key="t-ui-elements">Modules</span>
                      </a>
                  </li>
 
                  <li>
                      <a href="/formations">
-                         <i data-feather="briefcase"></i>
+                         <i data-feather="book"></i>
                          <span data-key="t-components">Formations</span>
                      </a>
                  </li>
@@ -36,14 +36,14 @@
 
                  <li>
                      <a href="/cours" class="">
-                         <i data-feather="gift"></i>
+                         <i data-feather="file"></i>
                          <span data-key="t-ui-elements">Cours</span>
                      </a>
                  </li>
 
                  <li>
                      <a href="/inscrits">
-                         <i data-feather="box"></i>
+                         <i data-feather="users"></i>
                          <span class="badge rounded-pill bg-soft-danger text-danger float-end">7</span>
                          <span data-key="t-forms">Inscrits</span>
                      </a>
@@ -51,7 +51,7 @@
 
                  <li>
                      <a href="/enseignants" class=" ">
-                         <i data-feather="sliders"></i>
+                         <i data-feather="user"></i>
                          <span data-key="t-tables">Enseignants</span>
                      </a>
                  </li>

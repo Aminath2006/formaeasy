@@ -2,25 +2,19 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
+use App\Models\Cours;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
-class coursController extends Controller
+class CoursController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        return view('dashboard.cours');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        $cours = Cours::all();
+        return view('dashboard.cours.index', compact('cours'));
     }
 
     /**
@@ -28,38 +22,54 @@ class coursController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'nom' => 'required|string|max:255',
+            'description' => 'nullable|string'
+        ]);
+
+        Cours::create($validatedData);
+
+        return redirect()->route('cours.index')->with('success', 'Cours ajouté avec succès.');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Cours $cour)
     {
-        //
+        return view('dashboard.cours.show', compact('cour'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Cours $cour)
     {
-        //
+        return view('dashboard.cours.edit', compact('cour'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Cours $cour)
     {
-        //
+        $validatedData = $request->validate([
+            'nom' => 'required|string|max:255',
+            'description' => 'nullable|string'
+        ]);
+
+        $cour->update($validatedData);
+
+        return redirect()->route('cours.index')->with('success', 'Cours mis à jour avec succès.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Cours $cour)
     {
-        //
+        $cour->delete();
+
+        return redirect()->route('cours.index')->with('success', 'Cours supprimé avec succès.');
     }
 }
