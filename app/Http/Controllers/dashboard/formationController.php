@@ -2,22 +2,21 @@
 
 namespace App\Http\Controllers\dashboard;
 
-
+use App\Models\Module;
 use App\Models\Formation;
 use Illuminate\Http\Request;
-use App\Models\Categorie;
 use App\Http\Controllers\Controller;
 
-class formationController extends Controller
+class FormationController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $categories = Categorie::all();
-        $formations = Formation::with('categories')->get();
-        return view('dashboard.formations', compact('categories', 'formations'));
+        $formations = Formation::with('modules')->get();
+        $modules = Module::all();
+        return view('dashboard.formation.index', compact('formations', 'modules'));
     }
 
     /**
@@ -28,38 +27,65 @@ class formationController extends Controller
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'formation_category_id' => 'required|exists:formation_categories,id',
-            'prix' => 'nullable|numeric',
+            'prix' => 'required|numeric',
+            'modules' => 'nullable|array'
         ]);
 
-        Formation::create($validatedData);
+        $formation = Formation::create([
+            'nom' => $validatedData['nom'],
+            'description' => $validatedData['description'],
+            'prix' => $validatedData['prix'],
+        ]);
+        $formation->modules()->attach($request->input('modules'));
 
         return redirect()->route('formations.index')->with('success', 'Formation ajoutée avec succès.');
     }
 
     /**
+     * Display the specified resource.
+     */
+    public function show(Formation $formation)
+    {
+        $formation->load('modules');
+        return view('dashboard.formation.show', compact('formation'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Formation $formation)
+    {
+        $modules = Module::all();
+        return view('dashboard.formation.edit', compact('formation', 'modules'));
+    }
+
+    /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Formation $formation)
     {
-        $formation = Formation::findOrFail($id);
-
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'formation_category_id' => 'required|exists:formation_categories,id',
             'prix' => 'nullable|numeric',
+            'modules' => 'nullable|array'
         ]);
 
-        $formation->update($validatedData);
+        $formation->update([
+            'nom' => $validatedData['nom'],
+            'description' => $validatedData['description'],
+            'prix' => $validatedData['prix'],
+        ]);
+        $formation->modules()->sync($request->input('modules'));
 
         return redirect()->route('formations.index')->with('success', 'Formation mise à jour avec succès.');
     }
 
+
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
         $formation = Formation::findOrFail($id);
         $formation->delete();

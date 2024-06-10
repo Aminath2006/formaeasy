@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
+use App\Models\Module;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class moduleController extends Controller
 {
@@ -12,7 +13,8 @@ class moduleController extends Controller
      */
     public function index()
     {
-        return view('dashboard.modules');
+        $modules = Module::all();
+        return view('dashboard.module.index', compact('modules'));
     }
 
     /**
@@ -23,43 +25,58 @@ class moduleController extends Controller
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nom' => 'required',
+            'description' => 'required',
+        ]);
+
+        Module::create($request->all());
+
+        return redirect()->route('modules.index')
+                        ->with('success', 'Module created successfully.');
     }
 
-    /**
+     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Module $module)
     {
-        //
+        return view('dashboard.module.show', compact('module'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Module $module)
     {
-        //
+        return view('dashboard.module.edit', compact('module'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Module $module)
     {
-        //
+        $request->validate([
+            'nom' => 'required|string|max:255',
+            'description' => 'required|string',
+        ]);
+
+        $module->update($request->all());
+
+        return redirect()->route('modules.index')->with('success', 'Module updated successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Module $module)
     {
-        //
+        $module->delete();
+
+        return redirect()->route('modules.index')->with('success', 'Module deleted successfully.');
     }
+
 }
