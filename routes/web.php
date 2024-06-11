@@ -34,19 +34,18 @@ Route::resource('formations', formationController::class);
 // CRUD Cours
 Route::resource('cours', CoursController::class);
 
+// CRUD Enseignant
+Route::resource('enseignants', EnseignantController::class);
+
+
+
 // CRUD Categorie
 Route::get('/categories', [Controller::class, 'categories'])->name('categories');
-
-
-
-
-
-
+ 
 // CRUD Inscription
 Route::get('/inscrits', [inscritController::class, 'index'])->name('inscrit');
 
-// CRUD Enseignant
-Route::get('/enseignants', [enseignantController::class, 'index'])->name('enseignant');
+
 
 
 Route::prefix('')->name('auth')->group(function () {

@@ -30,9 +30,9 @@
                         <div class="card-body">
                             <div class="row align-items-center">
                                 <div class="col-6">
-                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">My Wallet</span>
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Formations</span>
                                     <h4 class="mb-3">
-                                        $<span class="counter-value" data-target="865.2">0</span>k
+                                        <span class="counter-value" data-target="{{ $formationCount > 0 ? $formationCount : 0 }}">0</span>
                                     </h4>
                                 </div>
 
@@ -56,10 +56,9 @@
                         <div class="card-body">
                             <div class="row align-items-center">
                                 <div class="col-6">
-                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Number of
-                                        Trades</span>
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Modules</span>
                                     <h4 class="mb-3">
-                                        <span class="counter-value" data-target="6258">0</span>
+                                        <span class="counter-value" data-target="{{ $moduleCount > 0 ? $moduleCount : 0 }}">0</span>
                                     </h4>
                                 </div>
                                 <div class="col-6">
@@ -82,10 +81,9 @@
                         <div class="card-body">
                             <div class="row align-items-center">
                                 <div class="col-6">
-                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Invested
-                                        Amount</span>
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Cours</span>
                                     <h4 class="mb-3">
-                                        $<span class="counter-value" data-target="4.32">0</span>M
+                                        <span class="counter-value" data-target="{{ $coursCount > 0 ? $coursCount : 0 }}">0</span>
                                     </h4>
                                 </div>
                                 <div class="col-6">
@@ -108,10 +106,9 @@
                         <div class="card-body">
                             <div class="row align-items-center">
                                 <div class="col-6">
-                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Profit
-                                        Ration</span>
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Inscrits</span>
                                     <h4 class="mb-3">
-                                        <span class="counter-value" data-target="12.57">0</span>%
+                                        <span class="counter-value" data-target="{{ $inscritCount > 0 ? $inscritCount : 0 }}">0</span>
                                     </h4>
                                 </div>
                                 <div class="col-6">

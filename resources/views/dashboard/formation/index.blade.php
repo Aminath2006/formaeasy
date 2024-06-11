@@ -7,6 +7,15 @@
 <div class="page-content">
     <div class="container-fluid">
 
+        @if (session('success') || session('error'))
+            <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                role="alert">
+                <i class="mdi mdi-check-all me-2"></i>
+                {{ session('success') ?? session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
         <!-- start page title -->
         <div class="row">
             <div class="col-12">
@@ -122,8 +131,8 @@
                                         <tr>
                                             <td>{{ $formation->id }}</td>
                                             <td>{{ $formation->nom }}</td>
-                                            <td>{{ mb_substr($formation->description, 0, 30) . '...' }}</td>
-                                            <td>{{ $formation->prix }}</td>
+                                            <td>{{ mb_substr($formation->description, 0, 25) . '...' }}</td>
+                                            <td>{{ intval($formation->prix) }} f</td>
                                             <td class=" w-25">
                                                 @foreach ($formation->modules as $module)
                                                     <span class="badge bg-info">{{ $module->nom }}</span>
