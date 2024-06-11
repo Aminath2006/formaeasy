@@ -51,7 +51,8 @@ class moduleController extends Controller
      */
     public function edit(Module $module)
     {
-        return view('dashboard.module.edit', compact('module'));
+        $modules = Module::All();
+        return view('dashboard.module.edit', compact('module', 'modules'));
     }
 
     /**

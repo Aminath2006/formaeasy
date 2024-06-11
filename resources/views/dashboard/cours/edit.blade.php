@@ -26,7 +26,7 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-12">
+            <div class="col-4">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Modifier le Cours</h4>
@@ -64,7 +64,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="d-flex justify-content-center">
+                                <div class="d-flex ">
                                     <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
                                         <i class="fa fa-save"></i> Mettre à jour
                                     </button>
@@ -75,10 +75,13 @@
 
                 </div>
                 <!-- end card -->
-            </div> <!-- end col -->
+            </div>
+
         </div> <!-- end row -->
     </div> <!-- container-fluid -->
 </div>
 <!-- End Page-content -->
 
-@endsection
+@endsectio
+
+

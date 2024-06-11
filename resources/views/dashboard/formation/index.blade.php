@@ -35,8 +35,7 @@
                         @csrf
                         <div class="card-body">
                             <div class="container">
-                                <div class="row">
-                                    <div class="col-md-6 mb-2">
+                                    <div class="mb-2">
                                         <label for="nom" class="form-label">Nom</label>
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                             value="{{ old('nom') }}" name="nom" id="nom"
@@ -47,36 +46,20 @@
                                             </div>
                                         @enderror
                                     </div>
-                                    <div class="col-md-6 mb-2">
+                                    <div class="mb-2">
                                         <label for="description" class="form-label">Description</label>
-                                        <input type="text" class="form-control @error('description') is-invalid @enderror"
+                                        <textarea type="text" class="form-control @error('description') is-invalid @enderror"
                                             value="{{ old('description') }}" name="description" id="description"
                                             placeholder="Description de la formation">
+                                        </textarea>
                                         @error('description')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
                                             </div>
                                         @enderror
                                     </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-6 mb-2">
-                                        <label for="modules" class="form-label">Modules</label>
-                                        <select class="form-select @error('modules') is-invalid @enderror"
-                                            aria-label="Select modules" name="modules[]" id="modules" multiple>
-                                            @foreach ($modules as $module)
-                                                <option class="form-control" value="{{ $module->id }}">
-                                                    {{ $module->nom }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                        @error('modules')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
-                                        @enderror
-                                    </div>
-                                    <div class="col-md-6 mb-2">
+
+                                    <div class="mb-2">
                                         <label for="prix" class="form-label">Prix</label>
                                         <input type="text" class="form-control @error('prix') is-invalid @enderror"
                                             value="{{ old('prix') }}" name="prix" id="prix"
@@ -87,8 +70,8 @@
                                             </div>
                                         @enderror
                                     </div>
-                                </div>
-                                <div class="d-flex flex-row align-items-center justify-content-center">
+
+                                <div class="d-flex flex-row  ">
                                     <button class="btn btn-primary waves-effect waves-light" type="submit">
                                         <i class="fa fa-plus-circle"></i> Ajouter
                                     </button>
@@ -113,7 +96,6 @@
                                         <th>Nom</th>
                                         <th>Description</th>
                                         <th>Prix</th>
-                                        <th>Modules</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>

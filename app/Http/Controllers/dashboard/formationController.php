@@ -46,8 +46,14 @@ class FormationController extends Controller
      */
     public function show(Formation $formation)
     {
+        $modules = Module::all();
         $formation->load('modules');
-        return view('dashboard.formation.show', compact('formation'));
+        foreach ($modules as $module) {
+            $module->existe = $formation->modules->contains('id', $module->id);
+        }
+        $listemodulesFormation = $formation->modules;
+
+        return view('dashboard.formation.show', compact('formation','modules','listemodulesFormation'));
     }
 
     /**
