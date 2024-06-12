@@ -38,19 +38,153 @@
                         <b class="text-decoration-underline fs-5">Prix:</b>
                         <p>{{ $formation->prix }}</p>
 
-                        <p><b class="text-decoration-underline fs-5">Modules:</b></p>
-                        <ul>
-                            @foreach ($formation->modules as $module)
-                                <li>{{ $module->nom }}</li>
-                            @endforeach
-                        </ul>
                         <a href="{{ route('formations.index') }}" class="btn btn-primary">Retour à la liste</a>
                     </div>
                 </div>
             </div>
         </div> <!-- end row -->
+        <div class="row" >
+            <div class="col-6" >
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Liste des modules</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+
+                                <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Nom</th>
+                                    <th>Détails</th>
+                                    <th>Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($modules as $key => $module)
+                                    <tr>
+                                        <td>{{ ++$key }}</td>
+                                        <td>{{ $module->nom }}</td>
+                                        <td>{{ mb_substr($module->description, 0, 30) . '...' }}</td>
+                                        <td>
+                                            <button id="ligne1{{$module->id}}" data-module="{{$module->id}}" data-formation="{{$formation->id}}" class="btn btn-primary btn-sm selectedModule @if($module->existe) hiddenElement  @endif " title="Ajouter module">
+                                                    <i class="fa fa-plus"></i>
+                                            </button>
+                                            <button id="ligne{{$module->id}}" data-module="{{$module->id}}" data-formation="{{$formation->id}}" class="btn btn-danger btn-sm selectedModule @if($module->existe === false) hiddenElement  @endif  " title="Retirer module">
+                                                <i class="fa fa-minus"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div> <!-- end table-responsive-->
+                    </div>
+                </div>
+            </div>
+            <div class="col-6" >
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Module ajouter</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Nom</th>
+
+                                </tr>
+                                </thead>
+                                <tbody id="body-module">
+                                     @foreach( $listemodulesFormation as $key => $module )
+                                         <tr>
+                                             <td>  {{++$key}} </td>
+                                             <td> {{$module->nom}} </td>
+                                         </tr>
+
+                                     @endforeach
+
+                                </tbody>
+                            </table>
+                        </div> <!-- end table-responsive-->
+                    </div>
+                </div>
+            </div>
+        </div>
     </div> <!-- container-fluid -->
 </div>
 <!-- End Page-content -->
-
 @endsection
+
+@section('scripts')
+<script>
+
+    function getModules(formationId) {
+        $.ajax({
+            type: 'GET',
+            url: '{{ route("get-modules", ":id") }}'.replace(':id', formationId),
+            success: function(response) {
+                // Effacer le contenu actuel du tableau
+                $('#body-module').empty();
+
+                // Parcourir les modules et les ajouter au tableau
+                $.each(response, function(index, module) {
+                    $('#body-module').append('<tr><td>' + index + '</td><td>' + module.nom + '</td></tr>');
+                });
+            },
+            error: function(xhr, status, error) {
+                console.error(error); // Afficher l'erreur dans la console
+            }
+        });
+    }
+
+    $('.selectedModule').on('click', function(){
+        let module = $(this).attr('data-module');
+        let formation = $(this).attr('data-formation')
+        $.ajax({
+            type: 'POST',
+            url: '{{ route("associer-module") }}', // Utilisation de la route Laravel nommée
+            data: {
+                formation_id: formation,
+                module_id: module,
+                _token: '{{ csrf_token() }}' // Ajouter le jeton CSRF pour la protection
+            },
+            success: function(response) {
+                // Afficher un message de succès
+                if(response.attacher)
+                {
+                    $('#ligne1' + module).addClass('hiddenElement');
+                    $('#ligne' + module).removeClass('hiddenElement');
+                }else{
+                    $('#ligne' + module).addClass('hiddenElement');
+                    $('#ligne1' + module).removeClass('hiddenElement');
+                }
+
+                getModules(formation);
+                Toastify({
+                    text: response.message,
+                    duration: 3000,
+                    close: true,
+                    backgroundColor: "green",
+                }).showToast();
+            },
+            error: function(xhr, status, error) {
+                // Afficher un message d'erreur
+                Toastify({
+                    text: "Une erreur s'est produite. Veuillez réessayer.",
+                    duration: 3000,
+                    close: true,
+                    backgroundColor: "red",
+                }).showToast();
+            }
+        })
+    })
+
+
+
+</script>
+@endsection
+

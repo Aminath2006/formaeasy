@@ -35,8 +35,10 @@
     <link href="css/icons.min.css" rel="stylesheet" type="text/css" />
     <!-- App Css-->
     <link href="css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <link href="css/style.css" id="app-style" rel="stylesheet" type="text/css" />
     <!-- twitter-bootstrap-wizard css -->
     <link rel="stylesheet" href="libs/twitter-bootstrap-wizard/prettify.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.6.1/toastify.css" integrity="sha512-VSD3lcSci0foeRFRHWdYX4FaLvec89irh5+QAGc00j5AOdow2r5MFPhoPEYBUQdyarXwbzyJEO7Iko7+PnPuBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 </head>
 
@@ -70,7 +72,7 @@
 
     @include('dashboard.layouts.right-sidebar')
 
-
+    @yield('js')
     <!-- Right bar overlay-->
     <div class="rightbar-overlay"></div>
 
@@ -119,6 +121,10 @@
     <script src="js/pages/datatables.init.js"></script>
     <!-- form wizard init -->
     <script src="js/pages/form-wizard.init.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.6.1/toastify.js" integrity="sha512-MnKz2SbnWiXJ/e0lSfSzjaz9JjJXQNb2iykcZkEY2WOzgJIWVqJBFIIPidlCjak0iTH2bt2u1fHQ4pvKvBYy6Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
+    @yield('scripts')
 
 </body>
 
