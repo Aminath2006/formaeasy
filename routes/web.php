@@ -20,7 +20,7 @@ use App\Http\Controllers\FormationModuleController;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-
+// Route index dashboard
 Route::get('/', [dashboardController::class, 'index'])->name('dash');
 
 // CRUD Module
@@ -32,19 +32,17 @@ Route::resource('formations', formationController::class);
 // CRUD Cours
 Route::resource('cours', CoursController::class);
 
+//modules -formation
+Route::post('/associer-module',[FormationModuleController::class,'associerModule'])->name('associer-module');
+Route::post('/dissocier-module',[FormationModuleController::class,'dissocierModule'])->name('dissocier-module');
+Route::get('/formation/{id}/modules',[FormationModuleController::class,'getModules'])->name('get-modules');
+
+
 // CRUD Etudiant
 Route::resource('etudiants', etudiantController::class);
 
 // CRUD Enseignant
-Route::get('/enseignants', [enseignantController::class, 'index'])->name('enseignant');
-
-//modules -formation-cours
-Route::resource('modules', moduleController::class);
-Route::resource('formations', formationController::class);
-Route::resource('cours', CoursController::class);
-Route::post('/associer-module',[FormationModuleController::class,'associerModule'])->name('associer-module');
-Route::post('/dissocier-module',[FormationModuleController::class,'dissocierModule'])->name('dissocier-module');
-Route::get('/formation/{id}/modules',[FormationModuleController::class,'getModules'])->name('get-modules');
+Route::resource('enseignants', enseignantController::class);
 
 Route::prefix('')->name('auth')->group(function () {
     Route::get('/login', [loginController::class, 'login'])->name('login');
