@@ -42,19 +42,19 @@
                  </li>
 
                  <li>
-                     <a href="/inscrits">
+                     <a href="{{route('etudiant.index')}}">
                          <i data-feather="users"></i>
                          <span class="badge rounded-pill bg-soft-danger text-danger float-end">7</span>
-                         <span data-key="t-forms">Inscrits</span>
+                         <span data-key="t-forms">Etudiant</span>
                      </a>
                  </li>
 
-                 <li>
-                     <a href="/enseignants" class=" ">
-                         <i data-feather="user"></i>
-                         <span data-key="t-tables">Enseignants</span>
-                     </a>
-                 </li>
+{{--                 <li>--}}
+{{--                     <a href="{{route('enseignants')}}" class=" ">--}}
+{{--                         <i data-feather="user"></i>--}}
+{{--                         <span data-key="t-tables">Enseignants</span>--}}
+{{--                     </a>--}}
+{{--                 </li>--}}
 
                  <li>
                      <a href="javascript: void(0);" class=" ">

@@ -42,16 +42,18 @@ class FormationModuleController extends Controller
         $moduleId = $request->input('module_id');
         $formation = Formation::findOrFail($formationId);
         $module = Module::findOrFail($moduleId);
+        $message='Module associé avec succès à la formation.';
         $attacher=false;
         if ($formation->modules()->where('module_id', $moduleId)->exists())
         {
             $formation->modules()->detach($moduleId);
+            $message='Module retiré avec succès.';
         }else{
             $formation->modules()->attach($moduleId);
             $attacher=true;
         }
 
-        return response()->json(['message' => 'Module associé avec succès à la formation.','attacher' => $attacher]);
+        return response()->json(['message' => $message,'attacher' => $attacher]);
 
         // Retourner une réponse
 

@@ -3,22 +3,23 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\Etudiant;
 use Illuminate\Http\Request;
 
-class inscritController extends Controller
+class EtudiantController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
-        return view('dashboard.inscrits');
+        $etudiants = Etudiant::all();
+
+        return view('dashboard.etudiant.index',compact('etudiants'));
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Request $request)
     {
         //
     }
@@ -28,7 +29,9 @@ class inscritController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+        return redirect()->route('etudiant.index')
+            ->with('success', 'étudiant créer avec  success.');
     }
 
     /**
