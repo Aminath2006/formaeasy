@@ -48,4 +48,3 @@ Route::prefix('')->name('auth')->group(function () {
     Route::get('/login', [loginController::class, 'login'])->name('login');
     Route::post('/login', [loginController::class, 'store'])->name('login.store');
 });
-

@@ -132,7 +132,7 @@
 
                 // Parcourir les modules et les ajouter au tableau
                 $.each(response, function(index, module) {
-                    $('#body-module').append('<tr><td>' + index + '</td><td>' + module.nom + '</td></tr>');
+                    $('#body-module').append('<tr><td>' + (parseInt(index)+1) + '</td><td>' + module.nom + '</td></tr>');
                 });
             },
             error: function(xhr, status, error) {
