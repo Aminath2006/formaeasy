@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\auth\loginController;
 use App\Http\Controllers\dashboard\coursController;
 use App\Http\Controllers\dashboard\moduleController;
-use App\Http\Controllers\dashboard\inscritController;
+use App\Http\Controllers\dashboard\etudiantController;
 use App\Http\Controllers\dashboard\dashboardController;
 use App\Http\Controllers\dashboard\formationController;
 use App\Http\Controllers\dashboard\enseignantController;
@@ -37,13 +37,13 @@ Route::resource('cours', CoursController::class);
 // CRUD Enseignant
 Route::resource('enseignants', EnseignantController::class);
 
+// CRUD Etudiant
+Route::resource('etudiants', etudiantController::class);
 
 
 // CRUD Categorie
 Route::get('/categories', [Controller::class, 'categories'])->name('categories');
  
-// CRUD Inscription
-Route::get('/inscrits', [inscritController::class, 'index'])->name('inscrit');
 
 
 

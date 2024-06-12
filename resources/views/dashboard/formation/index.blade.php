@@ -40,7 +40,8 @@
                     <div class="card-header">
                         <h4 class="card-title">Ajouter une formation</h4>
                     </div>
-                    <form id="formationForm" class="needs-validation" novalidate action="{{ route('formations.store') }}" method="post">
+                    <form id="formationForm" class="needs-validation" novalidate
+                        action="{{ route('formations.store') }}" method="post">
                         @csrf
                         <div class="card-body">
                             <div class="container">
@@ -58,7 +59,8 @@
                                     </div>
                                     <div class="col-md-6 mb-2">
                                         <label for="description" class="form-label">Description</label>
-                                        <input type="text" class="form-control @error('description') is-invalid @enderror"
+                                        <input type="text"
+                                            class="form-control @error('description') is-invalid @enderror"
                                             value="{{ old('description') }}" name="description" id="description"
                                             placeholder="Description de la formation">
                                         @error('description')
@@ -127,36 +129,48 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($formations as $formation)
+                                    @if ($formations->isEmpty())
                                         <tr>
-                                            <td>{{ $formation->id }}</td>
-                                            <td>{{ $formation->nom }}</td>
-                                            <td>{{ mb_substr($formation->description, 0, 25) . '...' }}</td>
-                                            <td>{{ intval($formation->prix) }} f</td>
-                                            <td class=" w-25">
-                                                @foreach ($formation->modules as $module)
-                                                    <span class="badge bg-info">{{ $module->nom }}</span>
-                                                @endforeach
-                                            </td>
-                                            <td>
-                                                <span class="d-flex justify-content-between">
-                                                    <a href="{{ route('formations.show', $formation->id) }}" class="btn btn-info btn-sm" title="Voir plus">
-                                                        <i class="fa fa-eye"></i>
-                                                    </a>
-                                                    <a href="{{ route('formations.edit', $formation->id) }}" class="btn btn-primary btn-sm" title="Modifier la formation">
-                                                        <i class="fa fa-edit"></i>
-                                                    </a>
-                                                    <form action="{{ route('formations.destroy', $formation->id) }}" method="post">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="btn btn-danger btn-sm" title="Supprimer la formation">
-                                                            <i class="fa fa-trash"></i>
-                                                        </button>
-                                                    </form>
-                                                </span>
-                                            </td>
+                                            <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
                                         </tr>
-                                    @endforeach
+                                    @else
+                                        @foreach ($formations as $formation)
+                                            <tr>
+                                                <td>{{ $formation->id }}</td>
+                                                <td>{{ $formation->nom }}</td>
+                                                <td>{{ mb_substr($formation->description, 0, 25) . '...' }}</td>
+                                                <td>{{ intval($formation->prix) }} f</td>
+                                                <td class="w-25">
+                                                    @foreach ($formation->modules as $module)
+                                                        <span class="badge bg-info">{{ $module->nom }}</span>
+                                                    @endforeach
+                                                </td>
+                                                <td>
+                                                    <span class="d-flex justify-content-between">
+                                                        <a href="{{ route('formations.show', $formation->id) }}"
+                                                            class="btn btn-info btn-sm" title="Voir plus">
+                                                            <i class="fa fa-eye"></i>
+                                                        </a>
+                                                        <a href="{{ route('formations.edit', $formation->id) }}"
+                                                            class="btn btn-primary btn-sm"
+                                                            title="Modifier la formation">
+                                                            <i class="fa fa-edit"></i>
+                                                        </a>
+                                                        <form
+                                                            action="{{ route('formations.destroy', $formation->id) }}"
+                                                            method="post">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                                title="Supprimer la formation">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    @endif
                                 </tbody>
                             </table>
                         </div> <!-- end table-responsive-->

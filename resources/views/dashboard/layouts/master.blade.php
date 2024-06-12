@@ -11,6 +11,8 @@
     <!-- App favicon -->
     <link rel="shortcut icon" href="images/favicon.ico">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css" />
+
     <!-- plugin css -->
     <link href="libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css" rel="stylesheet" type="text/css" />
     <!-- DataTables -->
@@ -81,6 +83,8 @@
     <script src="libs/feather-icons/feather.min.js"></script>
     <!-- pace js -->
     <script src="libs/pace-js/pace.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
 
     <!-- apexcharts -->
     <script src="libs/apexcharts/apexcharts.min.js"></script>

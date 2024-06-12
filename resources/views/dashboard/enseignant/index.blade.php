@@ -40,7 +40,8 @@
                     <div class="card-header">
                         <h4 class="card-title">Ajouter un enseignant</h4>
                     </div>
-                    <form id="enseignantForm" class="needs-validation" novalidate action="{{ route('enseignants.store') }}" method="post">
+                    <form id="enseignantForm" class="needs-validation" novalidate
+                        action="{{ route('enseignants.store') }}" method="post">
                         @csrf
                         <div class="card-body">
                             <div class="container">
@@ -96,12 +97,12 @@
                                         @enderror
                                     </div>
                                 </div>
-                                 <div class="row mb-1">
+                                <div class="row mb-1">
                                     <div class="col-md-12">
                                         <label for="adresse" class="form-label">Adresse</label>
                                         <input class="form-control @error('adresse') is-invalid @enderror"
-                                            name="adresse" id="adresse"
-                                            placeholder="Adresse de l'enseignant" value="{{ old('adresse') }}">
+                                            name="adresse" id="adresse" placeholder="Adresse de l'enseignant"
+                                            value="{{ old('adresse') }}">
                                         @error('adresse')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
@@ -144,39 +145,43 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach($enseignants as $enseignant)
-                                    <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $enseignant->nom }} {{ $enseignant->prenom }}</td>
-                                        <td>{{ $enseignant->email }}</td>
-                                        <td>{{ $enseignant->phone }}</td>
-                                        <td>{{ $enseignant->adresse }}</td>
-                                        <td></td>
-                                        <td>
-                                            <span class="d-flex justify-content-between">
-                                                <a href="{{ route('enseignants.show', $enseignant->id) }}"
-                                                    class="btn btn-info btn-sm" title="Voir plus">
-                                                    <i class="fa fa-eye"></i>
-                                                </a>
-                                                <a href="{{ route('enseignants.edit', $enseignant->id) }}"
-                                                    class="btn btn-primary btn-sm" title="Modifier info. enseignant">
-                                                    <i class="fa fa-edit"></i>
-                                                </a>
-                                                <form action="{{ route('enseignants.destroy', $enseignant->id) }}" method="POST" class="d-inline">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm"><i
-                                                    class="fa fa-trash"></i> </button>
-                                            </form>
-                                            </span>
-                                        </td>
-                                        <td>
-
-
-
-                                        </td>
-                                    </tr>
-                                    @endforeach
+                                    @if ($enseignants->isEmpty())
+                                        <tr>
+                                            <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
+                                        </tr>
+                                    @else
+                                        @foreach ($enseignants as $enseignant)
+                                            <tr>
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td>{{ $enseignant->nom }} {{ $enseignant->prenom }}</td>
+                                                <td>{{ $enseignant->email }}</td>
+                                                <td>{{ $enseignant->phone }}</td>
+                                                <td>{{ $enseignant->adresse }}</td>
+                                                <td></td>
+                                                <td>
+                                                    <span class="d-flex justify-content-between">
+                                                        <a href="{{ route('enseignants.show', $enseignant->id) }}"
+                                                            class="btn btn-info btn-sm" title="Voir plus">
+                                                            <i class="fa fa-eye"></i>
+                                                        </a>
+                                                        <a href="{{ route('enseignants.edit', $enseignant->id) }}"
+                                                            class="btn btn-primary btn-sm"
+                                                            title="Modifier info. enseignant">
+                                                            <i class="fa fa-edit"></i>
+                                                        </a>
+                                                        <form
+                                                            action="{{ route('enseignants.destroy', $enseignant->id) }}"
+                                                            method="POST" class="d-inline">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" class="btn btn-danger btn-sm"><i
+                                                                    class="fa fa-trash"></i> </button>
+                                                        </form>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    @endif
                                 </tbody>
                             </table>
                         </div> <!-- end table-responsive-->

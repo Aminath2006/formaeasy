@@ -61,8 +61,7 @@
                                 <div class="row mb-1">
                                     <div class="col-md-12">
                                         <label for="description" class="form-label">Description</label>
-                                        <textarea class="form-control @error('description') is-invalid @enderror"
-                                            name="description" id="description"
+                                        <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description"
                                             placeholder="Description du module">{{ old('description') }}</textarea>
 
                                         @error('description')
@@ -102,28 +101,36 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach($modules as $key => $module)
-                                    <tr>
-                                        <td>{{ ++$key }}</td>
-                                        <td>{{ $module->nom }}</td>
-                                        <td>{{ mb_substr($module->description, 0, 30) . '...' }}</td>
-                                        <td>
-                                            <span class="d-flex justify-content-between">
-                                                <a href="{{ route('modules.show', $module->id) }}" class="btn btn-info btn-sm" title="Voir plus">
-                                                    <i class="fa fa-eye"></i>
-                                                </a>
-                                                <a href="{{ route('modules.edit', $module->id) }}" class="btn btn-primary btn-sm" title="Modifier le module">
-                                                    <i class="fa fa-edit"></i>
-                                                </a>
-                                                <form action="{{ route('modules.destroy', $module->id) }}" method="post">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>
-                                                </form>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                    @endforeach
+                                    @forelse($modules as $key => $module)
+                                        <tr>
+                                            <td>{{ ++$key }}</td>
+                                            <td>{{ $module->nom }}</td>
+                                            <td>{{ mb_substr($module->description, 0, 30) . '...' }}</td>
+                                            <td>
+                                                <span class="d-flex justify-content-between">
+                                                    <a href="{{ route('modules.show', $module->id) }}"
+                                                        class="btn btn-info btn-sm" title="Voir plus">
+                                                        <i class="fa fa-eye"></i>
+                                                    </a>
+                                                    <a href="{{ route('modules.edit', $module->id) }}"
+                                                        class="btn btn-primary btn-sm" title="Modifier le module">
+                                                        <i class="fa fa-edit"></i>
+                                                    </a>
+                                                    <form action="{{ route('modules.destroy', $module->id) }}"
+                                                        method="post">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn btn-danger btn-sm"><i
+                                                                class="fa fa-trash"></i></button>
+                                                    </form>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="4" class="text-center">Aucune donnée dans le tableau</td>
+                                        </tr>
+                                    @endforelse
                                 </tbody>
                             </table>
                         </div> <!-- end table-responsive-->
