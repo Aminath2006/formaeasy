@@ -32,16 +32,8 @@ Route::resource('formations', formationController::class);
 // CRUD Cours
 Route::resource('cours', CoursController::class);
 
-// CRUD Categorie
-Route::get('/categories', [Controller::class, 'categories'])->name('categories');
-
-
-
-
-
-
-// CRUD Inscription
-Route::get('/inscrits', [inscritController::class, 'index'])->name('inscrit');
+// CRUD Etudiant
+Route::resource('etudiants', etudiantController::class);
 
 // CRUD Enseignant
 Route::get('/enseignants', [enseignantController::class, 'index'])->name('enseignant');
