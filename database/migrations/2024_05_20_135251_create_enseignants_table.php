@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('enseignants', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
+            $table->string('prenom');
             $table->string('email')->unique();
-            $table->foreignId('cours')->constrained()->onDelete('cascade');
+            $table->string('phone');
+            $table->string('adresse');
             $table->timestamps();
         });
     }

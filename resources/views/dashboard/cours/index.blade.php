@@ -8,14 +8,13 @@
     <div class="container-fluid">
 
         @if (session('success') || session('error'))
-        <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show" role="alert">
-            <i class="mdi mdi-check-all me-2"></i>
-            {{ session('success') ?? session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    @endif
-
-
+            <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                role="alert">
+                <i class="mdi mdi-check-all me-2"></i>
+                {{ session('success') ?? session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
         <!-- start page title -->
         <div class="row">
@@ -80,9 +79,7 @@
                             </div> <!-- end container -->
                         </div>
                     </form> <!-- end form -->
-
                 </div>
-
             </div>
             <div class="col-7">
                 <div class="card">
@@ -92,7 +89,6 @@
                     <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-bordered align-middle mb-0">
-
                                 <thead>
                                     <tr>
                                         <th>N°</th>
@@ -102,7 +98,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($cours as $key => $cours)
+                                    @forelse ($cours as $key => $cours)
                                         <tr>
                                             <td>{{ ++$key }}</td>
                                             <td>{{ $cours->nom }}</td>
@@ -127,15 +123,18 @@
                                                 </span>
                                             </td>
                                         </tr>
-                                    @endforeach
+                                    @empty
+                                        <tr>
+                                            <td colspan="4" class="text-center">Aucune donnée dans le tableau</td>
+                                        </tr>
+                                    @endforelse
                                 </tbody>
                             </table>
                         </div> <!-- end table-responsive-->
                     </div>
                 </div>
-                <!-- end cardaa -->
+                <!-- end card -->
             </div> <!-- end col -->
-
         </div> <!-- end row -->
     </div> <!-- container-fluid -->
 </div>

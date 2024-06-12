@@ -8,8 +8,4 @@ use Illuminate\Database\Eloquent\Model;
 class Module_cours extends Model
 {
     use HasFactory;
-
-    protected $guarded = [
-
-    ];
 }
