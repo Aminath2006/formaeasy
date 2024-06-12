@@ -1,66 +1,74 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+Sommaire
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+    1. Introduction
+    2. Objectifs du projet
+    3. Description fonctionnelle
+    4. Architecture du système
+    5. Technologies utilisées
+    6. Plan de développement
+    7. Plan de test
+    8. Maintenance et évolutivité
 
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+<b style= "text-align: center;">Document Technique pour le Projet de Gestion de Formation</b>
+1. Introduction<br><br>
+Ce document technique décrit les spécifications et les détails de la mise en œuvre d'un système de gestion de formation. Ce projet a pour but de faciliter l'administration des formations, la gestion des participants, et le suivi des progrès.<br><br>
+2. Objectifs du projet<br><br>
+    • Automatiser la gestion des inscriptions aux formations.<br>
+    • Suivre les progrès des participants.<br>
+    • Générer des rapports sur l’efficacité des formations.<br>
+    • Fournir une plateforme de gestion centralisée pour les formateurs et les participants.<br><br>
+3. Description fonctionnelle<br><br>
+3.1 Utilisateurs du système<br>
+    • Administrateurs : Gèrent l'ensemble du système, y compris les utilisateurs, les formations, et la comptabilité.<br>
+    • Formateurs : Créent et gèrent leurs formations, évaluent les étudiants, et enregistrent les présences.<br>
+    • Étudiants : S'inscrivent aux formations, suivent les cours, et consultent leurs notes et présences.<br>
+    • Comptables : Gèrent les aspects financiers, y compris les paiements des étudiants et des formateurs.<br><br>
+3.2 Fonctionnalités principales<br><br>
+    • Gestion des Utilisateurs : Création, mise à jour, et suppression des utilisateurs (administrateurs, formateurs, étudiants, comptables).<br>
+    • Gestion des Formations : Création, mise à jour, et suppression des formations.<br>
+    • Inscription aux Formations : Les étudiants peuvent s’inscrire aux formations disponibles.<br>
+    • Gestion des Notes : Les formateurs peuvent entrer et mettre à jour les notes des étudiants.<br>
+    • Gestion des Présences : Les formateurs peuvent enregistrer les présences des étudiants.<br>
+    • Gestion Comptable : Suivi des paiements des étudiants, des salaires des formateurs, et des autres dépenses et revenus.<br>
+Rapports et Statistiques : Génération de rapports sur les performances académiques et financières.<br><br>
+4. Architecture du système<br><br>
+4.1 Schéma général de l’architecture<br>
+L'architecture du système est basée sur un modèle client-serveur. Le système se compose des composants suivants :<br>
+    • Frontend : Interface utilisateur web développée en Html/Css/Bootstrap et JavaScript.<br>
+    • Backend : Serveur d’application gérant la logique métier et les opérations de base de données (Framework : Laravel).<br>
+    • Base de données : Système de gestion de base de données pour stocker les informations des utilisateurs et des formations (SGBD : MySQL).<br>
+4.2 Diagramme de l’architecture<br>
+(Fournir un diagramme visuel de l’architecture du système)<br><br>
+5. Technologies utilisées<br><br>
+    • Frontend : HTML5, CSS3,Bootstrap, JavaScript<br>
+    • Backend : Laravel<br>
+    • Base de données : MySQL<br>
+    • Serveur : Hébergement sur un serveur cloud<br> 
+    • Outils de développement : Git<br><br>
+6. Plan de développement<br><br>
+6.1 Méthodologie<br>
+Adoption de la méthodologie Agile avec des sprints de deux semaines.<br>
+6.2 Phases du projet<br>
+    • Phase 1 : Analyse des besoins et conception<br>
+    • Phase 2 : Développement de l’interface utilisateur<br>
+    • Phase 3 : Développement du backend<br>
+    • Phase 4 : Intégration de la base de données<br>
+    • Phase 5 : Tests et débogage<br>
+    • Phase 6 : Déploiement et formation des utilisateurs<br>
+    • Phase 7 : Maintenance et améliorations<br><br>
+7. Plan de test<br><br>
+7.1 Types de tests<br>
+    • Tests unitaires : Vérifier chaque composant individuellement.<br>
+    • Tests d'intégration : Vérifier l’interaction entre différents composants.<br>
+    • Tests fonctionnels : Vérifier que chaque fonctionnalité répond aux spécifications.<br>
+    • Tests de performance : Assurer que le système supporte la charge d’utilisateurs attendue.<br>
+7.2 Scénarios de test<br>
+    • Inscription d’un utilisateur<br>
+    • Création d’une formation par un formateur<br>
+    • Inscription à une formation par un participant<br>
+    • Suivi des progrès des participants<br>
+    • Opération de compatibilité<br><br>
+8. Maintenance <br><br>
+    • Corrective : Correction des bugs détectés après la mise en production.<br>
+    • Préventive : Mise à jour des composants pour éviter des problèmes futurs.<br>
+    • Évolutive : Ajout de nouvelles fonctionnalités en fonction des besoins des utilisateurs.<br>
