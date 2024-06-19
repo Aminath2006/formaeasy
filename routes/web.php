@@ -5,11 +5,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\auth\loginController;
 use App\Http\Controllers\dashboard\coursController;
 use App\Http\Controllers\dashboard\moduleController;
-use App\Http\Controllers\dashboard\etudiantController;
+use App\Http\Controllers\dashboard\EtudiantController;
 use App\Http\Controllers\dashboard\dashboardController;
 use App\Http\Controllers\dashboard\formationController;
 use App\Http\Controllers\dashboard\enseignantController;
 use App\Http\Controllers\FormationModuleController;
+use App\Http\Controllers\AjaxController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -39,7 +40,10 @@ Route::get('/formation/{id}/modules',[FormationModuleController::class,'getModul
 
 
 // CRUD Etudiant
-Route::resource('etudiants', etudiantController::class);
+Route::resource('etudiants', EtudiantController::class);
+Route::post('/add/module/etudiant', [AjaxController::class,'addEtudiantModule'])->name('add-etudiant-module');
+Route::post('/modules/formation',[AjaxController::class,'listeModule'])->name('get-modules-formation');
+Route::get('/etudiant/modules/formation/{id}',[AjaxController::class,'getEtudiantModule'])->name('get-etudiant-modules-formation');
 
 // CRUD Enseignant
 Route::resource('enseignants', enseignantController::class);
