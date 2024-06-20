@@ -42,26 +42,10 @@
                 </li>
 
                 <li>
-                    <a href="javascript: void(0);" class="has-arrow">
+                    <a href="/etudiants" >
                         <i data-feather="user"></i>
                         <span data-key="t-authentication">Etudiants</span>
                     </a>
-                    <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li>
-                            <a href="/etudiants">
-                                <i data-feather="users"></i>
-                                <span class="badge rounded-pill bg-soft-danger text-danger float-end">7</span>
-                                <span data-key="t-forms">Validés</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/etudiants">
-                                <i data-feather="users"></i>
-                                <span class="badge rounded-pill bg-soft-danger text-danger float-end">7</span>
-                                <span data-key="t-forms">Non-validés</span>
-                            </a>
-                        </li>
-                    </ul>
                 </li>
 
 

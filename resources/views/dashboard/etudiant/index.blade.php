@@ -35,13 +35,13 @@
             <!-- end page title -->
 
             <div class="row">
-                <div class="col-4">
+                <div class="col-5">
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Ajouter un étudiant</h4>
                         </div>
                         <form id="etudiantForm" class="needs-validation" novalidate
-                              action="{{ route('etudiants.store') }}" method="post">
+                              action="{{ route('etudiants.store') }}" enctype="multipart/form-data" method="post">
                             @csrf
                             <div class="card-body">
                                 <div class="container">
@@ -67,6 +67,17 @@
                                             @error('prenom')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
+                                            </div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                    <div class="row mb-1">
+                                        <div class="col-md-12">
+                                            <label for="image" class="form-label">Photo d'identité</label>
+                                            <input type="file" name="photo"  @error('photo')is-invalid @enderror required class="form-control" >
+                                            @error('photo')
+                                            <div class=" my-4 ">
+                                                <span class="alert alert-danger" >{{ $message }}</span>
                                             </div>
                                             @enderror
                                         </div>
@@ -139,7 +150,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="d-flex justify-content-center">
+                                    <div class="d-flex ">
                                         <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
                                             <i class="fa fa-plus-circle"></i> Ajouter
                                         </button>
@@ -152,7 +163,7 @@
                     </div>
 
                 </div>
-                <div class="col-8">
+                <div class="col-7">
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Liste des étudiants</h4>
@@ -168,7 +179,6 @@
                                         <th>Sexe</th>
                                         <th>Email</th>
                                         <th>Téléphone</th>
-                                        <th>Niveau d'étude</th>
                                         <th>Actions</th>
                                     </tr>
                                     </thead>
@@ -185,7 +195,6 @@
                                                 <td>{{ $etudiant->sexe }}</td>
                                                 <td>{{ $etudiant->email }}</td>
                                                 <td>{{ $etudiant->phone }}</td>
-                                                <td>{{ $etudiant->niveau_etude }}</td>
                                                 <td>
                                                     <span class="d-flex justify-content-between">
                                                         <a href="{{ route('etudiants.show', $etudiant->id) }}"

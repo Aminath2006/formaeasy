@@ -47,6 +47,9 @@ Route::get('/formations/{formation_id}/modules/{module_id}/cours', [FormationMod
 
 // CRUD Enseignant
 Route::resource('enseignants', enseignantController::class);
+Route::post('/dissocierCours', [FormationModuleCoursController::class, 'dissocierCours']);
+Route::post('/associerCours', [FormationModuleCoursController::class, 'associerCours']);
+Route::get('/formations/{formation_id}/modules/{module_id}/cours', [FormationModuleCoursController::class, 'getCours']);
 
 Route::prefix('')->name('auth')->group(function () {
     Route::get('/login', [loginController::class, 'login'])->name('login');

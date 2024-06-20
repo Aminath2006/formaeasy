@@ -20,4 +20,9 @@ class Souscription extends Model
     {
         return $this->belongsTo(Etudiant::class);
     }
+
+    public function modules()
+    {
+        return $this->belongsTo(Module::class);
+    }
 }
