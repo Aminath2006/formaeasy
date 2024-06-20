@@ -33,13 +33,15 @@
                         <p> {{ $modules->nom }}</p>
                         <b class="text-decoration-underline fs-5">Description</b>
                         <p> {{ $modules->description }}</p>
+                        <b class="text-decoration-underline fs-5">Prix</b>
+                        <p> {{ $modules->prix }}</p>
                         <a href="{{ route('modules.index') }}" class="btn btn-primary">Retour à la liste</a>
                     </div>
                 </div>
             </div>
         </div> <!-- end row -->
 
-        <div class="row">
+        {{-- <div class="row">
             <div class="col-6">
                 <div class="card">
                     <div class="card-header">
@@ -68,6 +70,7 @@
                                                         <th>N°</th>
                                                         <th>Nom</th>
                                                         <th>Détails</th>
+                                                        <th>Prix</th>
                                                         <th>Actions</th>
                                                     </tr>
                                                 </thead>
@@ -105,7 +108,7 @@
                     </div> <!-- container-fluid -->
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 </div>
 <!-- End Page-content -->
@@ -113,7 +116,7 @@
 @endsection
 
 
-@section('scripts')
+{{-- @section('scripts')
 <script>
     $(document).ready(function() {
         $('#formationSelect').change(function() {
@@ -240,4 +243,4 @@
         }
     });
 </script>
-@endsection
+@endsection --}}

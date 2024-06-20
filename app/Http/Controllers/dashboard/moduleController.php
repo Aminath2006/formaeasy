@@ -32,6 +32,7 @@ class moduleController extends Controller
         $request->validate([
             'nom' => 'required',
             'description' => 'required',
+            'prix' => 'required|numeric',
         ]);
 
         Module::create($request->all());
@@ -45,8 +46,7 @@ class moduleController extends Controller
      */
     public function show(Module $modules)
     {
-        $formations = Formation::find($modules->formation_id);
-        return view('dashboard.module.show', compact('modules', 'formations'));
+        return view('dashboard.module.show', compact('modules'));
     }
 
     /**
@@ -66,6 +66,7 @@ class moduleController extends Controller
         $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'required|string',
+            'prix' => 'required|numeric',
         ]);
 
         $module->update($request->all());

@@ -57,6 +57,20 @@
                                 </div>
                                 @enderror
                             </div>
+                            <div class="row mb-1">
+                                <div class="col-md-12">
+                                    <label for="prix" class="form-label">Prix</label>
+                                    <input type="text" class="form-control @error('prix') is-invalid @enderror"
+                                        value="{{ old('prix') }}" name="prix" id="prix"
+                                        placeholder="Prix du module">
+
+                                    @error('prix')
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
                         </div> <!-- end container -->
                     </div>
                     <div class="card-footer d-flex flex-row ">
@@ -87,6 +101,7 @@
                                 <th>N°</th>
                                 <th>Nom</th>
                                 <th>Détails</th>
+                                <th>Prix</th>
                                 <th>Actions</th>
                             </tr>
                             </thead>
@@ -96,6 +111,7 @@
                                     <td>{{ ++$key }}</td>
                                     <td>{{ $module->nom }}</td>
                                     <td>{{ mb_substr($module->description, 0, 30) . '...' }}</td>
+                                    <td>{{ $module->prix }}</td>
                                     <td>
                                             <span class="d-flex justify-content-between">
                                                 <a href="{{ route('modules.show', $module->id) }}"
