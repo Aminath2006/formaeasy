@@ -4,9 +4,11 @@
         <td>{{$formationId}}</td>
         <td> {{ $donneesFormation[0]->formation->nom }}</td>
         <td>
+            <ul>
             @foreach ($donneesFormation as $donnee)
-            <span class="badge bg-info">{{ $donnee->modules->nom }}</span>
+                <li>{{ $donnee->modules->nom }}</li>
             @endforeach
+            </ul>
         </td>
     </tr>
 @endforeach

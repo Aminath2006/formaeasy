@@ -88,7 +88,7 @@
             <div class="col-4">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste des formations en cours </h4>
+                        <h4 class="card-title">Liste des formations </h4>
                     </div>
                     <div class="card-body">
                         <div class=" " >
@@ -123,7 +123,7 @@
                 </div>
             </div>
         <div class="row" >
-            <div class="col-6" >
+            <div class="col-4" >
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste des modules</h4>
@@ -136,7 +136,6 @@
                                 <tr>
                                     <th>N°</th>
                                     <th>Nom</th>
-                                    <th>Détails</th>
                                     <th>Actions</th>
                                 </tr>
                                 </thead>
@@ -148,10 +147,10 @@
                     </div>
                 </div>
             </div>
-            <div class="col-6" >
+            <div class="col-8" >
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Module ajouter</h4>
+                        <h4 class="card-title">formation en cours </h4>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
