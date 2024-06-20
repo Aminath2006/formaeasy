@@ -42,7 +42,7 @@
                 </li>
 
                 <li>
-                    <a href="/etudiants" >
+                    <a href="{{ Route('etudiants.index') }}" >
                         <i data-feather="user"></i>
                         <span data-key="t-authentication">Etudiants</span>
                     </a>
