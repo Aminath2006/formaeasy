@@ -14,13 +14,14 @@ class Module extends Model implements AuditableContract
 
     ];
 
+    public function cours()
+    {
+        return $this->belongsToMany(Cours::class, 'module_cours');
+    }
+
     public function formations()
     {
         return $this->belongsToMany(Formation::class);
     }
 
-    public function cours()
-    {
-        return $this->hasManyThrough(Cours::class, Module_cours::class);
-    }
 }

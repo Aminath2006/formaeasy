@@ -26,7 +26,7 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-4">
+            <div class="col-5">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Modifier le Cours</h4>
@@ -76,12 +76,65 @@
                 </div>
                 <!-- end card -->
             </div>
-
+            <div class="col-7">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Liste des cours</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Nom</th>
+                                        <th>Détails</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse ($cours as $key => $cours)
+                                        <tr>
+                                            <td>{{ ++$key }}</td>
+                                            <td>{{ $cours->nom }}</td>
+                                            <td>{{ mb_substr($cours->description, 0, 30) . '...' }}</td>
+                                            <td>
+                                                <span class="d-flex justify-content-between">
+                                                    <a href="{{ route('cours.show', $cours->id) }}"
+                                                        class="btn btn-info btn-sm" title="Voir plus">
+                                                        <i class="fa fa-eye"></i>
+                                                    </a>
+                                                    <a href="{{ route('cours.edit', $cours->id) }}"
+                                                        class="btn btn-primary btn-sm" title="Modifier le cours">
+                                                        <i class="fa fa-edit"></i>
+                                                    </a>
+                                                    <form action="{{ route('cours.destroy', $cours->id) }}"
+                                                        method="post">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn btn-danger btn-sm"><i
+                                                                class="fa fa-trash"></i></button>
+                                                    </form>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="4" class="text-center">Aucune donnée dans le tableau</td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div> <!-- end table-responsive-->
+                    </div>
+                </div>
+                <!-- end card -->
+            </div> <!-- end col -->
         </div> <!-- end row -->
     </div> <!-- container-fluid -->
 </div>
 <!-- End Page-content -->
 
-@endsectio
+@endsection
 
 

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\dashboard;
 
+use App\Models\Cours;
 use App\Models\Module;
+use App\Models\Formation;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -41,9 +43,10 @@ class moduleController extends Controller
      /**
      * Display the specified resource.
      */
-    public function show(Module $module)
+    public function show(Module $modules)
     {
-        return view('dashboard.module.show', compact('module'));
+        $formations = Formation::find($modules->formation_id);
+        return view('dashboard.module.show', compact('modules', 'formations'));
     }
 
     /**

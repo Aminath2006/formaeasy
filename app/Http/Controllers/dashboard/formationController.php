@@ -62,7 +62,8 @@ class FormationController extends Controller
     public function edit(Formation $formation)
     {
         $modules = Module::all();
-        return view('dashboard.formation.edit', compact('formation', 'modules'));
+        $formations = Formation::all();
+        return view('dashboard.formation.edit', compact('formation','formations', 'modules'));
     }
 
     /**

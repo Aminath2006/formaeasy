@@ -45,7 +45,8 @@ class CoursController extends Controller
      */
     public function edit(Cours $cour)
     {
-        return view('dashboard.cours.edit', compact('cour'));
+        $cours = Cours::all();
+        return view('dashboard.cours.edit', compact('cour', 'cours'));
     }
 
     /**
