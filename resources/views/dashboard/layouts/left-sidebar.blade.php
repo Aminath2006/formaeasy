@@ -48,6 +48,13 @@
                     </a>
                 </li>
 
+                <li>
+                    <a href="{{ Route('classe.index') }}" >
+                        <i data-feather="book"></i>
+                        <span data-key="">Classes</span>
+                    </a>
+                </li>
+
 
                 <li>
                     <a href="/enseignants" class=" ">
@@ -67,6 +74,13 @@
                     <a href="javascript: void(0);" class="">
                         <i data-feather="pie-chart"></i>
                         <span data-key="t-charts">Comptabilité</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ Route('ressources.index') }}" class="">
+                        <i data-feather="file"></i>
+                        <span data-key="t-tables">Ressources</span>
                     </a>
                 </li>
 

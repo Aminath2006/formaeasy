@@ -194,7 +194,7 @@
                                                 <td>{{ $etudiant->nom }} {{ $etudiant->prenom }}</td>
                                                 <td>{{ $etudiant->sexe }}</td>
                                                 <td>{{ $etudiant->email }}</td>
-                                                <td>{{ $etudiant->phone }}</td>
+                                                <td>{{ $etudiant->telephone }}</td>
                                                 <td>
                                                     <span class="d-flex justify-content-between">
                                                         <a href="{{ route('etudiants.show', $etudiant->id) }}"

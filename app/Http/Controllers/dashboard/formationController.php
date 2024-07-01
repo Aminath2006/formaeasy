@@ -48,12 +48,13 @@ class FormationController extends Controller
     {
         $modules = Module::all();
         $formation->load('modules');
+        $formationRessources = Formation::with('ressources')->findOrFail($formation->id);
         foreach ($modules as $module) {
             $module->existe = $formation->modules->contains('id', $module->id);
         }
         $listemodulesFormation = $formation->modules;
 
-        return view('dashboard.formation.show', compact('formation','modules','listemodulesFormation'));
+        return view('dashboard.formation.show', compact('formation','modules','listemodulesFormation', 'formationRessources'));
     }
 
     /**

@@ -1,7 +1,6 @@
 @extends('dashboard.layouts.master')
 
 @section('content')
-
 @section('title', 'Détails du module')
 
 <div class="page-content">
@@ -26,221 +25,235 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Module: {{ $modules->nom }}</h4>
+                        <h4 class="card-title">Module: {{ $module->nom }}</h4>
                     </div>
                     <div class="card-body">
                         <b class="text-decoration-underline fs-5">Nom</b>
-                        <p> {{ $modules->nom }}</p>
+                        <p>{{ $module->nom }}</p>
                         <b class="text-decoration-underline fs-5">Description</b>
-                        <p> {{ $modules->description }}</p>
+                        <p>{{ $module->description }}</p>
                         <b class="text-decoration-underline fs-5">Prix</b>
-                        <p> {{ $modules->prix }}</p>
+                        <p>{{ $module->prix }}</p>
                         <a href="{{ route('modules.index') }}" class="btn btn-primary">Retour à la liste</a>
                     </div>
                 </div>
             </div>
         </div> <!-- end row -->
 
-        {{-- <div class="row">
-            <div class="col-6">
+        <div class="col-6 mb-3 ">
+            <div class="row">
+                <div class="col-5">
+                    <select name="" class="form-control" id="formation">
+                        <option value="">Choisir une formation</option>
+
+                    </select>
+                </div>
+                <div class="col-5">
+                    <input type="text" class="form-control" value="{{ $module->nom }}" readonly>
+                    <input type="hidden" id="module" value="{{ $module->id }}">
+                </div>
+            </div>
+        </div>
+        <div class="row d-flex justify-content-between">
+            <div class="col-5">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste des cours</h4>
                     </div>
-                    <div class="row mb-4">
-                        <div class="col-md-5">
-                            <label for="formationSelect" class="form-label">Formation</label>
-                            <input type="text" class="form-control" hidden id="formationSelect" value="{{ $formations }}">
-                        </div>
-                        <div class="col-md-5">
-                            <label for="moduleSelect" class="form-label">Module</label>
-                            <input type="text" class="form-control" hidden id="moduleSelect" value="{{ $modules }}">
-                        </div>
-                        <div class="row">
-                            <div class="col-6">
-                                <div class="card">
-                                    <div class="card-header">
-                                        <h4 class="card-title">Liste des cours</h4>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-bordered align-middle mb-0">
-                                                <thead>
-                                                    <tr>
-                                                        <th>N°</th>
-                                                        <th>Nom</th>
-                                                        <th>Détails</th>
-                                                        <th>Prix</th>
-                                                        <th>Actions</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="courseTableBody">
-                                                    <!-- Les cours seront chargés ici via AJAX -->
-                                                </tbody>
-                                            </table>
-                                        </div> <!-- end table-responsive-->
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="card">
-                                    <div class="card-header">
-                                        <h4 class="card-title">Cours ajoutés</h4>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="table-responsive">
-                                            <table class="table table-bordered align-middle mb-0">
-                                                <thead>
-                                                    <tr>
-                                                        <th>N°</th>
-                                                        <th>Nom</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="body-course">
-                                                    <!-- Les cours ajoutés seront chargés ici via AJAX -->
-                                                </tbody>
-                                            </table>
-                                        </div> <!-- end table-responsive-->
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> <!-- container-fluid -->
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Nom</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="moduleTableBody">
+
+                                </tbody>
+                            </table>
+                        </div> <!-- end table-responsive -->
+                    </div>
                 </div>
             </div>
-        </div> --}}
-    </div>
+            <div class="col-5">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Cours ajoutés à la formation <span id="formation-name"></span></h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Cours</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cours-list">
+                                    <!-- Cours ajoutés seront chargés ici dynamiquement -->
+                                </tbody>
+                            </table>
+                        </div> <!-- end table-responsive -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <!-- container-fluid -->
 </div>
 <!-- End Page-content -->
-
 @endsection
 
-
-{{-- @section('scripts')
+@section('scripts')
 <script>
     $(document).ready(function() {
-        $('#formationSelect').change(function() {
-            let formationId = $(this).val();
 
-            if (formationId) {
-                $.ajax({
-                    url: '{{ url("getModules") }}/' + formationId,
-                    method: 'GET',
-                    success: function(data) {
-                        let moduleSelect = $('#moduleSelect');
-                        moduleSelect.empty().append('<option value="" selected disabled>Choisissez un module</option>');
-
-                        data.modules.forEach(module => {
-                            moduleSelect.append('<option value="' + module.id + '">' + module.nom + '</option>');
-                        });
-                    },
-                    error: function(xhr) {
-                        console.log(xhr.responseText);
-                    }
-                });
-            }
-        });
-
-        $('#moduleSelect').change(function() {
-            let moduleId = $(this).val();
-
+        // recuperer la formation du module selctionnée
+        function fetchFormation(moduleId) {
             if (moduleId) {
                 $.ajax({
-                    url: '{{ url("getCourses") }}/' + moduleId,
-                    method: 'GET',
-                    success: function(data) {
-                        let courseTableBody = $('#courseTableBody');
-                        let bodyCourse = $('#body-course');
-                        courseTableBody.empty();
-                        bodyCourse.empty();
-
-                        data.courses.forEach((course, index) => {
-                            courseTableBody.append(`
-                                <tr>
-                                    <td>${index + 1}</td>
-                                    <td>${course.nom}</td>
-                                    <td>${course.description.substring(0, 30)}...</td>
-                                    <td>
-                                        <button id="addCourse${course.id}" data-course="${course.id}" data-module="${moduleId}" class="btn btn-primary btn-sm addCourse ${course.existe ? 'hiddenElement' : ''}" title="Ajouter cours">
-                                            <i class="fa fa-plus"></i>
-                                        </button>
-                                        <button id="removeCourse${course.id}" data-course="${course.id}" data-module="${moduleId}" class="btn btn-danger btn-sm removeCourse ${!course.existe ? 'hiddenElement' : ''}" title="Retirer cours">
-                                            <i class="fa fa-minus"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                            `);
-
-                            if (course.existe) {
-                                bodyCourse.append(`
-                                    <tr id="courseRow${course.id}">
-                                        <td>${index + 1}</td>
-                                        <td>${course.nom}</td>
-                                    </tr>
-                                `);
-                            }
-                        });
-
-                        bindCourseActions();
+                    url: '/modules/' + moduleId + '/formation',
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.success) {
+                            $('#formation').empty(); // Vider les formations existantes
+                            $('#formation').append(
+                                '<option value="">Choisir une formation</option>');
+                            $.each(response.formations, function(index, formation) {
+                                $('#formation').append(
+                                    '<option value="' + formation.id + '">' + formation
+                                    .nom + '</option>'
+                                );
+                            });
+                        }
                     },
-                    error: function(xhr) {
-                        console.log(xhr.responseText);
+                    error: function(xhr, status, error) {
+                        console.error('Erreur lors de la récupération de la formation.');
                     }
+                });
+            }
+        }
+
+
+
+        // Vérifier si le champ a déjà une valeur au chargement de la page
+        let initialModuleId = $('#module').val();
+        if (initialModuleId) {
+            fetchFormation(initialModuleId);
+        }
+
+        // Déclencher la fonction AJAX lors de la modification de la valeur du champ
+        $('#module').on('input', function() {
+            let moduleId = $(this).val();
+            fetchFormation(moduleId);
+        });
+
+        function getCoursByModule(formationId, moduleId) {
+            $.ajax({
+                type: 'GET',
+                url: '/get-cours-by-module/',
+                data: {
+                    moduleId: moduleId,
+                    formationId: formationId,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    $('#cours-list').empty();
+                    $('#cours-list').append(response.html);
+                    $.each(response.data, function(index, donnee) {
+                        $('#formation-name').text(donnee.formation.nom);
+                    });
+
+
+                },
+                error: function(xhr, status, error) {
+                    console.error('Erreur lors de la récupération des cours:', error);
+                }
+            });
+        }
+
+
+        $('#formation').change(function() {
+            let formationId = $(this).val();
+            let moduleId = $('#module').val();
+
+            if (moduleId && formationId) {
+                $.ajax({
+                    type: 'GET',
+                    url: '/formation/modules/cours',
+                    data: {
+                        moduleId: moduleId,
+                        formationId: formationId,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        $('#moduleTableBody').empty();
+                        $('#moduleTableBody').append(response.html);
+                        getCoursByModule(formationId, moduleId)
+
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                    }
+
                 });
             }
         });
 
-        function bindCourseActions() {
-            $('.addCourse').click(function() {
-                let courseId = $(this).data('course');
-                let moduleId = $(this).data('module');
 
-                $.ajax({
-                    url: '{{ route("associerCours") }}',
-                    method: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        cours_id: courseId,
-                        module_id: moduleId
-                    },
-                    success: function(response) {
-                        if (response.attacher) {
-                            $('#addCourse' + courseId).addClass('hiddenElement');
-                            $('#removeCourse' + courseId).removeClass('hiddenElement');
-                            $('#body-course').append('<tr id="courseRow' + courseId + '"><td>' + ($('#body-course tr').length + 1) + '</td><td>' + response.nom + '</td></tr>');
-                        }
-                    },
-                    error: function(xhr) {
-                        console.log(xhr.responseText);
+        $('body').on('click', '.selectedcours', function() {
+            let coursId = $(this).data('cours');
+            let formationId = $('#formation').val();
+            let moduleId = $('#module').val();
+            let action = $(this).hasClass('btn-primary') ? 'add' : 'remove';
+
+            $.ajax({
+                type: 'POST',
+                url: '/add/cours/module/formation',
+                data: {
+                    coursId: coursId,
+                    formationId: formationId,
+                    moduleId: moduleId,
+                    action: action,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    $('#body-module').append(response);
+                    // Mise à jour des boutons
+                    if (action === 'add') {
+                        $(`#ligne1${coursId}`).addClass('hiddenElement');
+                        $(`#ligne${coursId}`).removeClass('hiddenElement');
+                    } else {
+                        $(`#ligne1${coursId}`).removeClass('hiddenElement');
+                        $(`#ligne${coursId}`).addClass('hiddenElement');
                     }
-                });
-            });
 
-            $('.removeCourse').click(function() {
-                let courseId = $(this).data('course');
-                let moduleId = $(this).data('module');
+                    getCoursByModule(formationId, moduleId)
 
-                $.ajax({
-                    url: '{{ route("dissocierCours") }}',
-                    method: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        cours_id: courseId,
-                        module_id: moduleId
-                    },
-                    success: function(response) {
-                        if (!response.attacher) {
-                            $('#addCourse' + courseId).removeClass('hiddenElement');
-                            $('#removeCourse' + courseId).addClass('hiddenElement');
-                            $('#courseRow' + courseId).remove();
-                        }
-                    },
-                    error: function(xhr) {
-                        console.log(xhr.responseText);
-                    }
-                });
+                    Toastify({
+                        text: response.message,
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "green",
+                    }).showToast();
+                },
+                error: function(xhr, status, error) {
+                    Toastify({
+                        text: "Une erreur s'est produite. Veuillez réessayer.",
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "red",
+                    }).showToast();
+                }
             });
-        }
+        });
+
+
+
+
     });
 </script>
-@endsection --}}
+@endsection

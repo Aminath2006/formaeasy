@@ -3,8 +3,9 @@
 namespace App\Models;
 
 use App\Models\Module;
+use App\Models\Ressource;
 use App\Models\Souscription;
-use OwenIt\Auditing\Auditable; 
+use OwenIt\Auditing\Auditable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
@@ -22,5 +23,10 @@ class Formation extends Model implements AuditableContract
     public function souscriptions()
     {
         return $this->hasMany(Souscription::class);
+    }
+
+    public function ressources()
+    {
+        return $this->hasMany(Ressource::class);
     }
 }

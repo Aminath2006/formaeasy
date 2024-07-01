@@ -2,15 +2,20 @@
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AjaxController;
+use App\Http\Controllers\ClasseController;
 use App\Http\Controllers\auth\loginController;
 use App\Http\Controllers\dashboard\coursController;
+use App\Http\Controllers\FormationModuleController;
 use App\Http\Controllers\dashboard\moduleController;
 use App\Http\Controllers\dashboard\EtudiantController;
 use App\Http\Controllers\dashboard\dashboardController;
 use App\Http\Controllers\dashboard\formationController;
 use App\Http\Controllers\dashboard\enseignantController;
-use App\Http\Controllers\FormationModuleController;
-use App\Http\Controllers\AjaxController;
+use App\Http\Controllers\dashboard\FormationModuleCoursController;
+use App\Http\Controllers\dashboard\FormationModuleCoursEnseignantController;
+use App\Http\Controllers\dashboard\ressourceController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -25,13 +30,23 @@ use App\Http\Controllers\AjaxController;
 Route::get('/', [dashboardController::class, 'index'])->name('dash');
 
 // CRUD Module
-Route::resource('modules', moduleController::class);
+Route::resource('modules', ModuleController::class);
+Route::get('/modules/{moduleId}/formation', [FormationModuleCoursController::class, 'getFormationByModule'])->name('get-formation-by-module');
+Route::get('formation/modules/cours', [FormationModuleCoursController::class, 'getCoursByModule'])->name('modules.cours');
+Route::post('/add/cours/module/formation', [FormationModuleCoursController::class, 'addCoursByModules'])->name('add-cours-by-modules');
+Route::get('/get-cours-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_by_module');
 
 // CRUD formation
 Route::resource('formations', formationController::class);
 
 // CRUD Cours
 Route::resource('cours', CoursController::class);
+
+// CRUD Classe
+Route::resource('classe', ClasseController::class);
+
+// ressource
+Route::resource('ressources', ressourceController::class);
 
 //modules -formation
 Route::post('/associer-module',[FormationModuleController::class,'associerModule'])->name('associer-module');
@@ -47,6 +62,10 @@ Route::get('/etudiant/modules/formation/{id}',[AjaxController::class,'getEtudian
 
 // CRUD Enseignant
 Route::resource('enseignants', enseignantController::class);
+Route::get('/enseignants/{id}/modules',[FormationModuleCoursEnseignantController::class,'getModulesForEnseignant'])->name('get-modules-for-enseignant');
+Route::post('/enseignants/cours', [FormationModuleCoursEnseignantController::class, 'getCoursByModulesforEnseignant'])->name('get-cours-by-modules-for-enseignant');
+Route::post('/enseignants/add/cours', [FormationModuleCoursEnseignantController::class, 'addCoursByModulesforEnseignant'])->name('add-cours-by-modules-for-enseignant');
+Route::POST('/enseignants/get/cours', [FormationModuleCoursEnseignantController::class, 'getCoursAddByModulesforEnseignant'])->name('get-cours-add-by-modules-for-enseignant');
 
 Route::prefix('')->name('auth')->group(function () {
     Route::get('/login', [loginController::class, 'login'])->name('login');

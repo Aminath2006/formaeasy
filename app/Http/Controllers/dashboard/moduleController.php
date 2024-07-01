@@ -44,9 +44,10 @@ class moduleController extends Controller
      /**
      * Display the specified resource.
      */
-    public function show(Module $modules)
+    public function show(Module $module)
     {
-        return view('dashboard.module.show', compact('modules'));
+        $formations = Formation::all();
+        return view('dashboard.module.show', compact('module', 'formations'));
     }
 
     /**

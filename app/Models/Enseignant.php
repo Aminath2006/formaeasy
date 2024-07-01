@@ -15,6 +15,7 @@ class Enseignant extends Model implements AuditableContract
     ];
     public function cours()
     {
-        return $this->belongsToMany(Cours::class);
+        return $this->belongsTo(Cours::class);
     }
+
 }

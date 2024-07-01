@@ -73,6 +73,22 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
+                                        <label for="sexe" class="form-label">Sexe</label>
+                                        <select class="form-control @error('sexe') is-invalid @enderror" name="sexe" id="sexe">
+                                            <option value="" disabled selected>Choisir le sexe</option>
+                                            <option value="M" {{ old('sexe') == 'M' ? 'selected' : '' }}>Masculin</option>
+                                            <option value="F" {{ old('sexe') == 'F' ? 'selected' : '' }}>Féminin</option>
+                                        </select>
+                                        @error('sexe')
+                                            <div class="my-4">
+                                                <span class="alert alert-danger">{{ $message }}</span>
+                                            </div>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="row mb-1">
+                                    <div class="col-md-12">
                                         <label for="email" class="form-label">Email</label>
                                         <input type="email" class="form-control @error('email') is-invalid @enderror"
                                             value="{{ old('email') }}" name="email" id="email"
@@ -110,6 +126,17 @@
                                         @enderror
                                     </div>
                                 </div>
+                                <div class="row mb-1">
+                                    <div class="col-md-12">
+                                        <label for="image" class="form-label">Photo d'identité</label>
+                                        <input type="file" class="form-control @error('image') is-invalid @enderror" name="image">
+                                        @error('image')
+                                            <div class="my-4">
+                                                <span class="alert alert-danger">{{ $message }}</span>
+                                            </div>
+                                        @enderror
+                                    </div>
+                                </div>
 
                                 <div class="d-flex justify-content-center">
                                     <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
@@ -137,10 +164,10 @@
                                     <tr>
                                         <th>N°</th>
                                         <th>Nom complet</th>
+                                        <th>Sexe</th>
                                         <th>Email</th>
                                         <th>Téléphone</th>
                                         <th>Adresse</th>
-                                        <th>Matière</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -154,10 +181,16 @@
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $enseignant->nom }} {{ $enseignant->prenom }}</td>
+                                                <td>
+                                                    @if ($enseignant->sexe == 'M')
+                                                        Masculin
+                                                    @else
+                                                        Féminin
+                                                    @endif
+                                                </td>
                                                 <td>{{ $enseignant->email }}</td>
                                                 <td>{{ $enseignant->phone }}</td>
                                                 <td>{{ $enseignant->adresse }}</td>
-                                                <td></td>
                                                 <td>
                                                     <span class="d-flex justify-content-between">
                                                         <a href="{{ route('enseignants.show', $enseignant->id) }}"

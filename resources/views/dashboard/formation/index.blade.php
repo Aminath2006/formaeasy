@@ -106,6 +106,7 @@
                                         <th>Nom</th>
                                         <th>Description</th>
                                         <th>Prix</th>
+                                        <th>Module</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>

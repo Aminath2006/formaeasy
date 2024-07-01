@@ -54,9 +54,7 @@ class FormationModuleController extends Controller
         }
 
         return response()->json(['message' => $message,'attacher' => $attacher]);
-
         // Retourner une réponse
-
     }
 
     public function getModules(Request $request, $id)

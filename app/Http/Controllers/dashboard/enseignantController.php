@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers\dashboard;
 
+use App\Models\Cours;
+use App\Models\Formation;
 use App\Models\Enseignant;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
+use App\Models\FormationModuleCoursEnseignant;
 
 class enseignantController extends Controller
 {
@@ -33,10 +37,20 @@ class enseignantController extends Controller
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
+            'sexe' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'phone' => 'required|string|max:15',
             'adresse' => 'nullable|string|max:1000',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validation du fichier photo
         ]);
+
+
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image');
+            $name = time() . '.' . $imagePath->getClientOriginalExtension();
+            $imagePath->storeAs('public/enseignants', $name);
+            $validatedData['photo'] = $name;
+        }
 
         Enseignant::create($validatedData);
 
@@ -48,7 +62,17 @@ class enseignantController extends Controller
      */
     public function show(Enseignant $enseignant)
     {
-        return view('dashboard.enseignant.show', compact('enseignant'));
+        $formations = Formation::all();
+        $data = FormationModuleCoursEnseignant::query()
+            ->where('enseignant_id', $enseignant)
+            ->with('formation', 'module', 'enseignant') // Charger les relations formation, module et enseignant
+            ->get();
+
+        $coursactuels = [];
+        foreach ($data as $donne) {
+            $coursactuels[] = Cours::find($donne->cours_id);
+        }
+        return view('dashboard.enseignant.show', compact('enseignant', 'formations', 'data', 'coursactuels'));
     }
 
     /**
@@ -64,17 +88,19 @@ class enseignantController extends Controller
      */
     public function update(Request $request, Enseignant $enseignant)
     {
-        $validatedData = $request->validate([
+
+        $request->validate([
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
+            'sexe' => 'required|string|max:1',
             'email' => 'required|email|max:255',
             'phone' => 'required|string|max:15',
-            'adresse' => 'nullable|string|max:1000',
-        ]);
+            'adresse' => 'required|string|max:255',
+         ]);
 
-        $enseignant->update($validatedData);
+        $enseignant->update($request->all());
 
-        return redirect()->route('enseignants.index')->with('success', 'Enseignant mis à jour avec succès.');
+        return redirect()->route('enseignants.index')->with('success', 'Enseignant modifié avec succès.');
     }
 
     /**
