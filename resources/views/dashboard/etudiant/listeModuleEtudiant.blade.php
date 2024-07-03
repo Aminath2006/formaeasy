@@ -1,14 +1,15 @@
 
-@foreach ($donneesRegroupes as $formationId => $donneesFormation)
+@foreach ($donnees as $key => $donnee)
     <tr>
-        <td>{{$formationId}}</td>
-        <td> {{ $donneesFormation[0]->formation->nom }}</td>
+        <td>{{++$key }}</td>
+        <td> {{ $donnee->formation->nom }}</td>
         <td>
-            <ul>
-            @foreach ($donneesFormation as $donnee)
-                <li>{{ $donnee->modules->nom }}</li>
-            @endforeach
-            </ul>
+            {{ $donnee->modules->nom }}  {{$donnee->modules->prix }}FCFA
+        </td>
+        <td>
+            <span><button   class="btn btn-primary btn-sm selectedModule  " title="lancer la formation">
+                <i class="fa fa-plus"></i>
+            </button></span>
         </td>
     </tr>
 @endforeach

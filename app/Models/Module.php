@@ -24,4 +24,7 @@ class Module extends Model implements AuditableContract
         return $this->belongsToMany(Formation::class);
     }
 
+    public function payer_par_tranches(){
+        return $this->belongsToMany(PayerParTranche::class);
+    }
 }

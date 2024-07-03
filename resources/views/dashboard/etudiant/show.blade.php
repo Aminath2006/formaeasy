@@ -119,7 +119,7 @@
                     </select>
                 </div>
                 <div class="" >
-                    <label> Scolarité <input type="text" class="form-control"> </label>
+                    <label> Scolarité <input type="text" id="cout-total" class="form-control"> </label>
                 </div>
             </div>
         <div class="row" >
@@ -169,21 +169,40 @@
                         </div> <!-- end table-responsive-->
                     </div>
                 </div>
+                <div class="d-flex justify-content-end" >
+                    <div class="ms-4" >
+                        <a href="{{route('get-comptabilite-etudiant',['id'=>$etudiant->id])}}" class="btn btn-success" >Fiare un versement</a>
+                    </div>
+                    <form action="{{route('add-etudiant-module')}}" method="POST" >
+                        @csrf
+                        @method('POST')
+                        <input type="hidden" id="etudiant_id" name="etudiant_id" value="{{$etudiant->id}}" >
+                        <input type="hidden" name="tabformation" id="tabformation" >
+                        <button class=" btn btn-primary " type="submit" id="valider" >Enregistré</button>
+                    </form>
+
+                </div>
             </div>
 
         </div>
     </div> <!-- container-fluid -->
 </div>
-<input type="hidden" id="etudiant_id" value="{{$etudiant->id}}" >
-<!-- End Page-content -->
+
+
+<!-- Button trigger modal -->
+
+
+<!-- Modal -->
 
 @endsection
 
 @section('scripts')
     <script>
-        let etudiant = $('#etudiant_id').val();
 
-        function getModules(formationId,etudiants_id) {
+        let etudiant = $('#etudiant_id').val();
+        let modulesSelectionnes = [];
+
+        function getModules(formationId, etudiants_id) {
             $.ajax({
                 type: 'POST',
                 url: '{{ route("get-modules-formation") }}',
@@ -194,7 +213,6 @@
                 },
                 success: function(response) {
                     $('#liste-module').empty();
-
                     $('#liste-module').append(response.html);
                 },
                 error: function(xhr, status, error) {
@@ -202,16 +220,18 @@
                 }
             });
         }
-
-
-        function getModulesEtudiant(etudiantId) {
+        function getModuleformation(module,formation) {
             $.ajax({
-                type: 'GET',
-                url: '{{ route("get-etudiant-modules-formation", ":id") }}'.replace(':id', etudiantId),
+                type: 'POST',
+                url: '{{ route("ajax-get-modules-formation") }}',
+                data: {
+                    formation_id: formation,
+                    modules_id: module,
+                    _token: '{{ csrf_token() }}'
+                },
                 success: function(response) {
-                    $('#module-add').empty();
-
-                    $('#module-add').append(response.html);
+                    modulesSelectionnes.push(response.data)
+                    updateModulesSelectionnes();
                 },
                 error: function(xhr, status, error) {
                     console.error(error);
@@ -219,57 +239,76 @@
             });
         }
 
+        function getModulesEtudiant(etudiantId) {
+            $.ajax({
+                type: 'GET',
+                url: '{{ route("get-etudiant-modules-formation", ":id") }}'.replace(':id', etudiantId),
+                success: function(response) {
+                    modulesSelectionnes = response.data;
+                    updateModulesSelectionnes()
+                },
+                error: function(xhr, status, error) {
+                    console.error(error);
+                }
+            });
+        }
 
-        $('#select-formation').change(function(){
+        function updateModulesSelectionnes() {
+            $('#module-add').empty();
+            modulesSelectionnes.forEach(function(module, index) {
+                $('#module-add').append(`
+            <tr>
+                <td>${index + 1}</td>
+                <td>${module.formation.nom}</td>
+                <td>${module.modules.nom} ${module.modules.prix} </td>
+            </tr>
+        `);
+            });
+
+            let coutTotal = calculerCoutTotalFormations();
+            $('#cout-total').val(coutTotal);
+        }
+        function calculerCoutTotalFormations() {
+            let coutTotal = 0;
+            modulesSelectionnes.forEach(function(item) {
+                coutTotal += parseFloat(item.modules.prix);
+            });
+            return coutTotal.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        $('#select-formation').change(function() {
             var formationId = $(this).val();
-            getModules(formationId,etudiant)
-        })
+            getModules(formationId, etudiant);
+        });
 
-        $('body').on('click','.selectedModule', function(){
+        $('body').on('click', '.selectedModule', function() {
             let module = $(this).attr('data-module');
             let formation = $('#select-formation').val();
 
-            $.ajax({
-                type: 'POST',
-                url: '{{ route("add-etudiant-module") }}', // Utilisation de la route Laravel nommée
-                data: {
-                    formation_id: formation,
-                    modules_id: module,
-                    etudiants_id: etudiant,
-                    _token: '{{ csrf_token() }}' // Ajouter le jeton CSRF pour la protection
-                },
-                success: function(response) {
-                    // Afficher un message de succès
-                    if(response.attacher)
-                    {
-                        $('#ligne1' + module).addClass('hiddenElement');
-                        $('#ligne' + module).removeClass('hiddenElement');
-                    }else{
-                        $('#ligne' + module).addClass('hiddenElement');
-                        $('#ligne1' + module).removeClass('hiddenElement');
-                    }
+            if ($(this).hasClass('btn-primary')) {
 
-                    getModulesEtudiant(etudiant)
-                    Toastify({
-                        text: response.message,
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "green",
-                    }).showToast();
-                },
-                error: function(xhr, status, error) {
-                    // Afficher un message d'erreur
-                    Toastify({
-                        text: "Une erreur s'est produite. Veuillez réessayer.",
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                    }).showToast();
+                getModuleformation(module,formation)
+
+                $(this).removeClass('btn-primary').addClass('btn-danger');
+                $(this).html('<i class="fa fa-minus"></i>');
+            } else if ($(this).hasClass('btn-danger')) {
+
+                let index = modulesSelectionnes.findIndex(item => item.modules.id === parseInt(module) && item.formation.id === parseInt(formation));
+                if (index !== -1) {
+                    modulesSelectionnes.splice(index, 1);
                 }
-            })
-        })
+                $(this).removeClass('btn-danger').addClass('btn-primary');
+                $(this).html('<i class="fa fa-plus"></i>');
+                updateModulesSelectionnes()
+            }
 
-        getModulesEtudiant(etudiant)
+        });
+
+        getModulesEtudiant(etudiant);
+
+        $('#valider').on('click', function(e) {
+            $('#tabformation').val(JSON.stringify(modulesSelectionnes))
+        })
 
     </script>
 @endsection

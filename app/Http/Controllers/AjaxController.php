@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comptabilite;
+use App\Models\DetailsComptabiliter;
 use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Models\Module;
+use App\Models\PayerParTranche;
 use App\Models\Souscription;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 
@@ -43,31 +47,48 @@ class AjaxController extends Controller
 
     public function addEtudiantModule( Request $request)
     {
-       $validateData = $request->validate([
-            'formation_id' => 'required|exists:formations,id',
-            'modules_id' => 'required|exists:modules,id',
-            'etudiants_id' => 'required|exists:etudiants,id',
-        ]);
-        $formationId = $request->input('formation_id');
-        $moduleId = $request->input('modules_id');
-        $etudiantId = $request->input('etudiants_id');
-        $message='module ajoutée avec succes';
-        $souscriptions = Souscription:: query()
-            ->where('etudiants_id', $etudiantId)
-            ->where('modules_id', $moduleId)
-            ->where('formation_id',$formationId)
-            ->get();
-        $attacher=false;
-        if ($souscriptions->count() > 0)
-        {
-            $souscriptions->each->delete();
-            $message='module suprimé avec succes';
-        }else{
-            Souscription:: create($validateData);
-            $attacher=true;
+        $aujourdHui = Carbon::now();
+        $aujourdHuiFormate = $aujourdHui->format('Y-m-d H:i:s');
+
+        $etudiantId = $request->etudiant_id;
+        $tabformation = json_decode($request->tabformation, true);
+        $message = 'module ajouté avec succès';
+
+        foreach ($tabformation as $item) {
+            // Vérifier si la souscription existe déjà
+            $souscriptionExistante = Souscription::where('etudiants_id', $etudiantId)
+                ->where('formation_id', $item['formation']['id'])
+                ->where('modules_id', $item['modules']['id'])
+                ->where('etat', true)
+                ->first();
+
+            if (!$souscriptionExistante) {
+                // Créer la souscription si elle n'existe pas
+                $souscription = Souscription::create([
+                    'etudiants_id' => $etudiantId,
+                    'modules_id' => $item['modules']['id'],
+                    'formation_id' => $item['formation']['id'],
+                    'etat' => true,
+                ]);
+
+                // Maintenant, créer la comptabilité associée à cette souscription
+                $comptabilite = Comptabilite::create([
+                    'etudiant_id' => $etudiantId,
+                    'montant' => $item['modules']['prix'],
+                    'solder' => false,
+                    'date_paiement' => $aujourdHuiFormate,
+                    'souscriptions_id' => $souscription->id,
+                    'payer' => 0,
+                ]);
+
+                // Vous pouvez ajouter d'autres traitements nécessaires après la création de la comptabilité
+            }
         }
 
-        return Response::json(['message' => $message, 'attacher' => $attacher]);
+// Retourner une réponse ou effectuer d'autres actions après le traitement
+
+
+        return redirect()->back()->with('success', 'formation ajoutées avec succès.');
     }
 
     public function getEtudiantModule($id)
@@ -77,20 +98,62 @@ class AjaxController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        $donneesRegroupes=[];
+//        $donneesRegroupes=[];
+//
+//        foreach ($donnees as $donnee) {
+//            $formationId = $donnee['formation_id'];
+//            if (!isset($donneesRegroupes[$formationId])) {
+//                $donneesRegroupes[$formationId] = [];
+//            }
+//            $donneesRegroupes[$formationId][] = $donnee;
+//        }
 
-        foreach ($donnees as $donnee) {
-            $formationId = $donnee['formation_id'];
-            if (!isset($donneesRegroupes[$formationId])) {
-                $donneesRegroupes[$formationId] = [];
-            }
-            $donneesRegroupes[$formationId][] = $donnee;
+
+
+        $html = view('dashboard.etudiant.listeModuleEtudiant', compact('donnees'))->render();
+        return Response::json(['html' =>  $html, 'success' => true,'data'=>$donnees]);
+    }
+
+    public function AjaxgetModuleFormation (Request $request) {
+        $validateData = $request->validate([
+            'formation_id' => 'required|exists:formations,id',
+            'modules_id' => 'required|exists:modules,id',
+
+        ]);
+        $formationId = $request->input('formation_id');
+        $moduleId = $request->input('modules_id');
+
+        $formation = Formation:: find($formationId);
+        $module= $formation->modules->firstWhere('id',$moduleId);
+        $data = ['formation'=>$formation, 'modules'=>$module];
+
+        return Response::json(['success' => true,'data'=>$data,'formation'=>$formation]);
+    }
+
+    public function getConptabiliter($id) {
+        $comptabilite= Comptabilite::find($id);
+        $idmodule = $comptabilite->souscription->modules->id;
+
+        $payerParTranche = PayerParTranche::query()->where('modules_id', $idmodule)->get();
+        $payerParTrancheExiste=false;
+        if (sizeof($payerParTranche) > 0) {
+            $payerParTrancheExiste=true;
         }
 
+        $html = view('dashboard.comptabiliter.donneeFacture', compact('comptabilite','payerParTranche','payerParTrancheExiste'))->render();
 
-
-        $html = view('dashboard.etudiant.listeModuleEtudiant', compact('donneesRegroupes'))->render();
-        return Response::json(['html' =>  $html, 'success' => true]);
+        return Response::json(['html' =>  $html, 'success' => true,'formation'=>$comptabilite->souscription->formation->nom .' module : '.$comptabilite->souscription->modules->nom  ]);
     }
+
+    public  function getDetailsComptabiliter($id)
+    {
+        $detailsComptabiliter = DetailsComptabiliter::query()->where('comptabilite_id',$id)->get();
+        $comptabilite = Comptabilite::find($id);
+        $html = view('dashboard.comptabiliter.detailsFacture', compact('detailsComptabiliter'))->render();
+
+        return Response::json(['html' =>  $html, 'success' => true,'formation'=>$comptabilite->souscription->formation->nom .' module : '.$comptabilite->souscription->modules->nom]);
+
+    }
+
 
 }

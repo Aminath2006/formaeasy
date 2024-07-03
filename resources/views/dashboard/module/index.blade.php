@@ -40,16 +40,16 @@
                     <div class="card-header">
                         <h4 class="card-title">Ajouter un module</h4>
                     </div>
-                    <form id="moduleForm" class="needs-validation" novalidate action="/modules" method="post">
+                    <form id="moduleForm" class="needs-validation"  action="/modules" method="post">
                         @csrf
                         <div class="card-body">
                             <div class="container">
                                 <div class="row mb-1">
                                     <div class="col-md-12">
                                         <label for="nom" class="form-label">Nom</label>
-                                        <input type="text" class="form-control @error('nom') is-invalid @enderror"
+                                        <input type="text" class="form-control @error('nom')  is-invalid @enderror"
                                             value="{{ old('nom') }}" name="nom" id="nom"
-                                            placeholder="Nom du module">
+                                            placeholder="Nom du module" required >
 
                                         @error('nom')
                                             <div class="my-4">
@@ -61,8 +61,8 @@
                                 <div class="row mb-1">
                                     <div class="col-md-12">
                                         <label for="description" class="form-label">Description</label>
-                                        <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description"
-                                            placeholder="Description du module">{{ old('description') }}</textarea>
+                                        <textarea  class="form-control @error('description') is-invalid @enderror" name="description" id="description"
+                                            placeholder="Description du module" required >{{ old('description') }} </textarea>
 
                                         @error('description')
                                             <div class="my-4">
@@ -76,7 +76,7 @@
                                         <label for="prix" class="form-label">Prix</label>
                                         <input type="text" class="form-control @error('prix') is-invalid @enderror"
                                             value="{{ old('prix') }}" name="prix" id="prix"
-                                            placeholder="Prix du module">
+                                            placeholder="Prix du module" required  >
 
                                         @error('prix')
                                             <div class="my-4">
@@ -85,6 +85,48 @@
                                         @enderror
                                     </div>
                                 </div>
+                                <div class="row mb-1">
+                                    <div class="col-md-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="1" id="paiementTranche"
+                                                   name="paiementTranche">
+                                            <label class="form-check-label" for="paiementTranche">
+                                                Autoriser le paiement par tranche
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="addTrancheButton" style="display: none;">
+                                    <button type="button" class="btn btn-secondary mt-2" id="addTrancheBtn">
+                                        Ajouter une autre tranche
+                                    </button>
+                                </div>
+
+                                <div id="tranchesContainer" class="mt-2 " style="display: none;">
+                                    <!-- Template pour une tranche de paiement -->
+                                    <div class="tranche-template mt-2 row mb-1" data-tranche-index="0">
+                                        <div class="col-md-6">
+                                            <label for="tranche1Montant" class="form-label">Tranche 1 - Montant</label>
+                                            <input type="text"
+                                                   class="form-control tranche-montant @error('tranches.*.montant') is-invalid @enderror"
+                                                   value="{{ old('tranches.*.montant') }}" name="tranches[0][montant]"
+                                                   placeholder="Montant de la tranche">
+                                        </div>
+                                        <div class="col-md-5">
+                                            <label for="tranche1Date" class="form-labels">Date prévue de paiement</label>
+                                            <input type="date"
+                                                   class="form-control tranche-date @error('tranches.*.date') is-invalid @enderror"
+                                                   value="{{ old('tranches.*.date') }}" name="tranches[0][date]">
+                                        </div>
+                                        <div class="col-md-1">
+                                            <button type="button" class="btn btn-danger mt-4 remove-tranche-btn">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div class="d-flex ">
                                     <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
                                         <i class="fa fa-plus-circle"></i> Ajouter
@@ -160,4 +202,166 @@
 </div>
 <!-- End Page-content -->
 
+@endsection
+@section('scripts')
+    <script>
+        $(document).ready(function () {
+
+            $('#paiementTranche').change(function () {
+                if ($(this).is(':checked')) {
+                    $('#tranchesContainer').slideDown();
+                    $('#addTrancheButton').slideDown();
+                } else {
+                    $('#tranchesContainer').slideUp();
+                    $('#addTrancheButton').slideUp();
+                }
+            });
+
+            function recalculerMontantTotal() {
+                var totalMontantTranches = 0;
+
+                $('.tranche-template').each(function () {
+                    var montant = parseFloat($(this).find('.tranche-montant').val());
+                    if (!isNaN(montant)) {
+                        totalMontantTranches += montant;
+                    }
+                });
+
+                return totalMontantTranches;
+            }
+
+            $('#addTrancheBtn').click(function () {
+                var numTranches = $('.tranche-template').length;
+                var prixModule = parseFloat($('#prix').val());
+
+                if (!isNaN(prixModule) && recalculerMontantTotal() >= prixModule) {
+                    alert('La somme des tranches existantes est déjà égale au prix du module.');
+                    return;
+                }
+
+                var newTrancheIndex = numTranches + 1;
+                var newTrancheHtml = $('.tranche-template').html().replace(/tranche1/g, 'tranche' + newTrancheIndex);
+
+                $('#tranchesContainer').append('<div class="tranche-template row mb-1" data-tranche-index="' + numTranches + '">' + newTrancheHtml + '</div>');
+
+                $('#tranchesContainer').find('.tranche-template:last .form-label').each(function () {
+                    var labelFor = $(this).attr('for').replace(/\d+/, newTrancheIndex);
+
+                    $(this).attr('for', labelFor).text('Tranche ' + newTrancheIndex + ' - ' + $(this).text().split(' - ')[1]);
+                });
+
+                $('#tranchesContainer').find('.tranche-template:last input, .tranche-template:last select').each(function () {
+                    var nameAttr = $(this).attr('name').replace(/\[\d+\]/g, '[' + numTranches + ']');
+                    console.log(nameAttr);
+                    $(this).attr({
+                        'name': nameAttr
+                    }).val('');
+                });
+
+                $('#tranchesContainer').find('.tranche-template:last .remove-tranche-btn').attr('data-tranche-index', numTranches);
+
+            });
+
+            $(document).on('click', '.remove-tranche-btn', function () {
+                var trancheIndex = $(this).closest('.tranche-template').data('tranche-index');
+                $(this).closest('.tranche-template').remove();
+
+                // Ré-indexer les tranches restantes
+                $('.tranche-template').each(function (index) {
+                    $(this).attr('data-tranche-index', index);
+                    $(this).find('input, select').each(function () {
+                        var name = $(this).attr('name').replace(/\[\d+\]/g, '[' + index + ']');
+                        $(this).attr('name', name);
+                        $(this).attr('id', $(this).attr('id').replace(/\d+/, index));
+                    });
+                    $(this).find('label').each(function () {
+                        var forAttr = $(this).attr('for').replace(/\d+/, index);
+                        $(this).attr('for', forAttr);
+                    });
+                    $(this).find('.remove-tranche-btn').attr('data-tranche-index', index);
+                });
+
+                // Vérifier à nouveau les dates après suppression
+                if (verifierDatesTranches() == 1) {
+                    alert('La date de chaque tranche doit être supérieure à celle de la précédente.');
+                }else if (verifierDatesTranches() == 2) {
+                    alert('La date de chaque tranche doit être inférieure à celle de la suivante.');
+                }
+            });
+
+            $(document).on('input', '.tranche-template input, .tranche-template select', function () {
+                var totalMontantTranches = 0;
+                // Calculer la somme actuelle des montants des tranches
+                $('.tranche-template').each(function () {
+                    var montant = parseFloat($(this).find('.tranche-montant').val());
+                    if (!isNaN(montant)) {
+                        totalMontantTranches += montant;
+                    }
+                });
+
+                var prixModule = parseFloat($('#prix').val());
+
+                // Vérifier si la somme dépasse le prix du module
+                if (!isNaN(prixModule) && totalMontantTranches > prixModule) {
+                    $(this).val(0);
+                    alert('La somme des tranches dépasse le prix du module.');
+                    // Vous pouvez ajouter d'autres actions nécessaires ici en cas de dépassement
+                }
+            });
+
+            $(document).on('input', '.tranche-template input[type="date"]', function () {
+
+                if (verifierDatesTranches() == 1) {
+                       $(this).val('');
+                    alert('La date de chaque tranche doit être supérieure à celle de la précédente.');
+                }else if (verifierDatesTranches() == 2) {
+                    $(this).val('');
+                    alert('La date de chaque tranche doit être inférieure à celle de la suivante.');
+                }
+            });
+
+            function verifierDatesTranches() {
+                let valeur = 3
+                $('.tranche-template').each(function (currentIndex) {
+                    var currentInputDate = new Date($(this).find('input[type="date"]').val());
+
+                    // Vérifier avec la tranche précédente si elle existe
+                    if (currentIndex > 0) {
+                        var previousInputDate = new Date($('.tranche-template[data-tranche-index="' + (currentIndex - 1) + '"] input[type="date"]').val());
+                        if (currentInputDate <= previousInputDate) {
+                            valeur = 1;
+
+                        }
+                    }
+
+                    // Vérifier avec la tranche suivante si elle existe
+                    var nextInputDate = $('.tranche-template[data-tranche-index="' + (currentIndex + 1) + '"] input[type="date"]');
+                    if (nextInputDate.length > 0) {
+                        var nextInputDateValue = new Date(nextInputDate.val());
+                        if (currentInputDate >= nextInputDateValue) {
+                            valeur = 2;
+                        }
+                    }
+                });
+
+                return valeur;
+            }
+
+            $('form').submit(function (event) {
+                var isChecked = $('#paiementTranche').prop('checked');
+                if (isChecked) {
+                    var prixModule = parseFloat($('#prix').val());
+                    var totalMontantTranches = recalculerMontantTotal();
+
+                    if (totalMontantTranches !== prixModule) {
+                        alert('La somme des montants des tranches doit être égale au prix du module.');
+                        event.preventDefault(); // Annuler la soumission du formulaire
+                    }
+                }
+            });
+
+        });
+
+
+    </script>
 @endsection

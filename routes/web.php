@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ComptabiliterController;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\auth\loginController;
@@ -43,10 +44,18 @@ Route::get('/formation/{id}/modules',[FormationModuleController::class,'getModul
 Route::resource('etudiants', EtudiantController::class);
 Route::post('/add/module/etudiant', [AjaxController::class,'addEtudiantModule'])->name('add-etudiant-module');
 Route::post('/modules/formation',[AjaxController::class,'listeModule'])->name('get-modules-formation');
+Route::post('/ajax/modules/formation',[AjaxController::class,'AjaxgetModuleFormation'])->name('ajax-get-modules-formation');
 Route::get('/etudiant/modules/formation/{id}',[AjaxController::class,'getEtudiantModule'])->name('get-etudiant-modules-formation');
+Route::get('/comptabiliter/{id}',[AjaxController::class,'getConptabiliter'])->name('get-comptabiliter');
+
 
 // CRUD Enseignant
 Route::resource('enseignants', enseignantController::class);
+
+//comptabiliter
+Route::get('/etudiant/comptabiliter/{id}',[ComptabiliterController::class,'getcomptabiliter'])->name('get-comptabilite-etudiant');
+Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class,'saveComptabillite'])->name('save-comptabilite-etudiant');
+Route::get('/details/comptabiliter/{id}',[AjaxController::class,'getDetailsComptabiliter'])->name('get-details-comptabiliter');
 
 Route::prefix('')->name('auth')->group(function () {
     Route::get('/login', [loginController::class, 'login'])->name('login');
