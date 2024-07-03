@@ -54,7 +54,6 @@ Route::resource('ressources', ressourceController::class);
 Route::resource('notes', Note_Formule_Controller::class);
 Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note');
 
-
 //modules -formation
 Route::post('/associer-module',[FormationModuleController::class,'associerModule'])->name('associer-module');
 Route::post('/dissocier-module',[FormationModuleController::class,'dissocierModule'])->name('dissocier-module');

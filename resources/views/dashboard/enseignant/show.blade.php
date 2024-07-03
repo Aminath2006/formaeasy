@@ -63,7 +63,7 @@
                                     <div class=""><strong>Email:</strong> {{ $enseignant->email }}</div>
                                 </div>
                                 <div class="row mb-2">
-                                    <div class=""><strong>Téléphone:</strong> {{ $enseignant->phone }}</div>
+                                    <div class=""><strong>Téléphone:</strong> {{ $enseignant->telephone }}</div>
                                 </div>
                                 <div class="row mb-2">
                                     <div class=""><strong>Adresse:</strong> {{ $enseignant->adresse }}</div>
