@@ -71,7 +71,6 @@
                     <ul class="sub-menu" aria-expanded="false">
                         <li><a href="{{ Route('notes.index') }}" data-key="t-formule-note">Formule Note</a></li>
                         <li><a href="javascript: void(0);" data-key="t-Ajout-note">Ajout de Note</a></li>
-
                     </ul>
                 </li>
                 <li>
@@ -89,6 +88,14 @@
                     <a href="{{ Route('ressources.index') }}" class="">
                         <i data-feather="file"></i>
                         <span data-key="t-tables">Ressources</span>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ Route('plannification.index') }}" class="">
+                        <i data-feather="clock"></i>
+                        <span data-key="t-tables">Plannification</span>
                     </a>
                 </li>
 

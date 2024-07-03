@@ -38,6 +38,12 @@
                                     <div class=""><strong>Description: </strong> {{ $formation->description }}</div>
                                 </div>
                                 <div class="row mb-2">
+                                    <div class=""><strong>Date de début: </strong> {{ $formation->date_debut }}</div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class=""><strong>Date de fin: </strong> {{ $formation->date_fin }}</div>
+                                </div>
+                                <div class="row mb-2">
                                     <div class=""><strong>Prix:</strong> {{ $formation->prix }}</div>
                                 </div>
 
@@ -84,7 +90,7 @@
                         </div>
                     </div>
 
-                </div>  
+                </div>
             </div>
             <div class="col-4">
             </div> <!-- end row -->

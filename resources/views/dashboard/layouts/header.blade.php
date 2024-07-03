@@ -9,7 +9,7 @@
                     </span>
                     <span class="logo-lg">
                         <img src="images/logo-sm.svg" alt="" height="24"> <span
-                            class="logo-txt">HougniLab</span>
+                            class="logo-txt">hougnilab</span>
                     </span>
                 </a>
 
@@ -224,7 +224,7 @@
                 <div class="dropdown-menu dropdown-menu-end">
                     <!-- item-->
                     <a class="dropdown-item" href="apps-contacts-profile.html"><i
-                            class="mdi mdi-face-profile font-size-16 align-middle me-1"></i> Profile</a> 
+                            class="mdi mdi-face-profile font-size-16 align-middle me-1"></i> Profile</a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" href="auth-logout.html"><i
                             class="mdi mdi-logout font-size-16 align-middle me-1"></i> Logout</a>

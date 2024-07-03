@@ -28,12 +28,15 @@ class FormationController extends Controller
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
             'prix' => 'required|numeric',
-            'modules' => 'nullable|array'
+             'date_debut' => 'required|date',
+            'date_fin' => 'required|date|after_or_equal:date_debut',
         ]);
 
         $formation = Formation::create([
             'nom' => $validatedData['nom'],
             'description' => $validatedData['description'],
+            'date_debut' => $validatedData['date_debut'],
+            'date_fin' => $validatedData['date_fin'],
             'prix' => $validatedData['prix'],
         ]);
         $formation->modules()->attach($request->input('modules'));
@@ -54,7 +57,7 @@ class FormationController extends Controller
         }
         $listemodulesFormation = $formation->modules;
 
-        return view('dashboard.formation.show', compact('formation','modules','listemodulesFormation', 'formationRessources'));
+        return view('dashboard.formation.show', compact('formation', 'modules', 'listemodulesFormation', 'formationRessources'));
     }
 
     /**
@@ -64,7 +67,7 @@ class FormationController extends Controller
     {
         $modules = Module::all();
         $formations = Formation::all();
-        return view('dashboard.formation.edit', compact('formation','formations', 'modules'));
+        return view('dashboard.formation.edit', compact('formation', 'formations', 'modules'));
     }
 
     /**
@@ -76,12 +79,15 @@ class FormationController extends Controller
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
             'prix' => 'nullable|numeric',
-            'modules' => 'nullable|array'
+             'date_debut' => 'required|date',
+            'date_fin' => 'required|date|after_or_equal:date_debut',
         ]);
 
         $formation->update([
             'nom' => $validatedData['nom'],
             'description' => $validatedData['description'],
+            'date_debut' => $validatedData['date_debut'],
+            'date_fin' => $validatedData['date_fin'],
             'prix' => $validatedData['prix'],
         ]);
         $formation->modules()->sync($request->input('modules'));

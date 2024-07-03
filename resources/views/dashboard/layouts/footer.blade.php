@@ -4,12 +4,12 @@
             <div class="col-sm-6">
                 <script>
                     document.write(new Date().getFullYear())
-                </script> © HougniLab.
+                </script> © hougnilab.
             </div>
             <div class="col-sm-6">
                 <div class="text-sm-end d-none d-sm-block">
                     Develop by <a href="#!"
-                        class="text-decoration-underline">HougniLab</a>
+                        class="text-decoration-underline">hougnilab</a>
                 </div>
             </div>
         </div>

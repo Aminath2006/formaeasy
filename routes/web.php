@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\ComptabiliterController;
-use App\Http\Controllers\Controller;
+ use App\Http\Controllers\dashboard\PlannificationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\ClasseController;
@@ -47,8 +47,11 @@ Route::resource('cours', CoursController::class);
 // CRUD Classe
 Route::resource('classe', ClasseController::class);
 
-// ressource
+// CRUD ressource
 Route::resource('ressources', ressourceController::class);
+
+// CRUD plannification
+Route::resource('plannification', PlannificationController::class);
 
 // CRUD Note
 Route::resource('notes', Note_Formule_Controller::class);

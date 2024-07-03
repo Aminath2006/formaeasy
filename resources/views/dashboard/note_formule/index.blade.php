@@ -74,11 +74,11 @@
                                 <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
                                     <div class="modal-content">
                                         <div class="modal-header">
-                                            <h5 class="modal-title" id="exampleModalLabel">Ajouter une formule</h5>
+                                            <h5 class="modal-title" id="exampleModalLabel"></h5>
                                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                 aria-label="Close"></button>
                                         </div>
-                                        <div class="modal-body">
+                                        <div class="modal-body" id="modal-body">
                                             <div class="note-saved">
 
                                             </div>
@@ -129,19 +129,25 @@
                                             @endif
                                         </td>
                                         <td>
-                                            <a href="{{ route('notes.edit', $note->id) }}"
-                                                class="btn btn-info btn-sm"><i class="fa fa-edit"></i></a>
+                                            <a href="{{ route('notes.edit', $note->id) }}" class="btn btn-info btn-sm">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
                                             <form action="{{ route('notes.destroy', $note->id) }}" method="POST"
                                                 style="display:inline;">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit"
-                                                    class="btn btn-danger btn-sm waves-effect waves-light"><i
-                                                        class="fa fa-trash"></i></button>
+                                                    class="btn btn-danger btn-sm waves-effect waves-light">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
                                             </form>
-                                            <a href="javascript:void(0)" data-bs-target="#exampleModal"
-                                                class="btn btn-warning btn-sm waves-effect waves-light"
-                                                data-bs-toggle="modal"><i class="fa fa-check"></i></a>
+                                            @if ($note->formule)
+                                                <button
+                                                    class="btn btn-warning btn-sm waves-effect waves-light modaltest"
+                                                    data-name="{{ $note->name }}" data-formule="{{ $note->formule }}">
+                                                    <i class="fa fa-check"></i>
+                                                </button>
+                                            @endif
                                         </td>
                                     </tr>
                                 @empty
@@ -187,13 +193,77 @@
 
         $('#showModalCheckbox').on('change', function() {
             if ($(this).is(':checked')) {
-                $('#exampleModal').modal('show');
                 $('#formule').empty();
+                $('#exampleModalLabel').text('Formule');
+                $('#exampleModal').modal('show');
                 fetchNotes();
             } else {
                 $('#exampleModal').modal('hide');
             }
         });
+
+        $('body').on('click', '.modaltest', function() {
+            let formule_name = $(this).data('name');
+            let formule = $(this).data('formule');
+            $('#exampleModalLabel').text('Test de formule : ' + formule_name);
+
+            // Extraire les paramètres de la formule
+            let params = formule.match(/[a-zA-Z_]\w*/g);
+
+            // Vider le contenu du modal body
+            $('#modal-body').empty();
+            $('#modal-body').append('<div id="formule">Formule: ' + formule + '</div>');
+
+            // Générer des champs de saisie pour chaque paramètre
+            params.forEach(param => {
+                $('#modal-body').append(`
+                <div class="mb-3">
+                    <label for="${param}" class="form-label">${param}</label>
+                    <input type="number" step="any" class="form-control" id="${param}" name="${param}">
+                </div>
+            `);
+            });
+
+            // Ajouter une div pour afficher le résultat
+            $('#modal-body').append('<div id="resultat" class="mt-3">Résultat: </div>');
+
+            // Ajouter le bouton "Calculer" dynamiquement
+            $('.modal-footer').append(
+                '<button type="button" class="btn btn-primary" id="calculateResult">Calculer</button>'
+            );
+
+            // Afficher le modal
+            $('#exampleModal').modal('show');
+        });
+
+        $('body').on('click', '#calculateResult', function() {
+            let formule = $('#formule').text().replace('Formule: ', '').trim();
+            let params = formule.match(/[a-zA-Z_]\w*/g);
+
+            // Remplacer les paramètres dans la formule par les valeurs des champs de saisie
+            params.forEach(param => {
+                let value = $('#' + param).val();
+                let regex = new RegExp(`\\b${param}\\b`, 'g');
+                formule = formule.replace(regex, value);
+            });
+
+            // Calculer le résultat de la formule
+            let resultat;
+            try {
+                resultat = eval(formule); // Utiliser eval pour évaluer la formule
+            } catch (e) {
+                resultat = 'Erreur dans la formule';
+            }
+
+            // Afficher le résultat
+            $('#resultat').text('Résultat: ' + resultat);
+        });
+
+        // Supprimer le bouton "Calculer" lorsqu'on ferme le modal
+        $('#exampleModal').on('hidden.bs.modal', function() {
+            $('#calculateResult').remove();
+        });
+
 
         $('body').on('click', '.btnNote', function() {
             let noteSlug = $(this).data('slug');
