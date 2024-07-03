@@ -76,7 +76,7 @@
                                 <div class=""><strong>Email:</strong> {{ $etudiant->email }}</div>
                             </div>
                             <div class="row mb-2">
-                                <div class=""><strong>Téléphone:</strong> {{ $etudiant->phone }}</div>
+                                <div class=""><strong>Téléphone:</strong> {{ $etudiant->telephone }}</div>
                             </div>
                             <div class="row mb-2">
                                 <div class=""><strong>Niveau d'étude:</strong> {{ $etudiant->niveau_etude }}

@@ -35,7 +35,7 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-5">
+            <div class="col-3">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Ajouter une formation</h4>
@@ -45,41 +45,61 @@
                         @csrf
                         <div class="card-body">
                             <div class="container">
-                                    <div class="mb-2">
-                                        <label for="nom" class="form-label">Nom</label>
-                                        <input type="text" class="form-control @error('nom') is-invalid @enderror"
-                                            value="{{ old('nom') }}" name="nom" id="nom"
-                                            placeholder="Nom de la formation">
-                                        @error('nom')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
-                                        @enderror
-                                    </div>
-                                    <div class="mb-2">
-                                        <label for="description" class="form-label">Description</label>
-                                        <textarea type="text" class="form-control @error('description') is-invalid @enderror"
-                                            value="{{ old('description') }}" name="description" id="description"
-                                            placeholder="Description de la formation">
+                                <div class="mb-2">
+                                    <label for="nom" class="form-label">Nom</label>
+                                    <input type="text" class="form-control @error('nom') is-invalid @enderror"
+                                        value="{{ old('nom') }}" name="nom" id="nom"
+                                        placeholder="Nom de la formation">
+                                    @error('nom')
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
+                                    @enderror
+                                </div>
+                                <div class="mb-2">
+                                    <label for="description" class="form-label">Description</label>
+                                    <textarea type="text" class="form-control @error('description') is-invalid @enderror"
+                                        value="{{ old('description') }}" name="description" id="description" placeholder="Description de la formation">
                                         </textarea>
-                                        @error('description')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
-                                        @enderror
-                                    </div>
+                                    @error('description')
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
+                                    @enderror
+                                </div>
+                                <div class="mb-2">
+                                    <label for="date_debut" class="form-label">Date de début</label>
+                                    <input type="date" class="form-control @error('date_debut') is-invalid @enderror"
+                                        value="{{ old('date_debut') }}" name="date_debut" id="date_debut">
+                                    @error('date_debut')
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
+                                    @enderror
+                                </div>
 
-                                    <div class="mb-2">
-                                        <label for="prix" class="form-label">Prix</label>
-                                        <input type="text" class="form-control @error('prix') is-invalid @enderror"
-                                            value="{{ old('prix') }}" name="prix" id="prix"
-                                            placeholder="Prix de la formation">
-                                        @error('prix')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
-                                        @enderror
-                                    </div>
+                                <div class="mb-2">
+                                    <label for="date_fin" class="form-label">Date de fin</label>
+                                    <input type="date" class="form-control @error('date_fin') is-invalid @enderror"
+                                        value="{{ old('date_fin') }}" name="date_fin" id="date_fin">
+                                    @error('date_fin')
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
+                                    @enderror
+                                </div>
+
+                                <div class="mb-2">
+                                    <label for="prix" class="form-label">Prix</label>
+                                    <input type="text" class="form-control @error('prix') is-invalid @enderror"
+                                        value="{{ old('prix') }}" name="prix" id="prix"
+                                        placeholder="Prix de la formation">
+                                    @error('prix')
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
+                                    @enderror
+                                </div>
 
                                 <div class="d-flex flex-row  ">
                                     <button class="btn btn-primary waves-effect waves-light" type="submit">
@@ -92,7 +112,7 @@
                 </div>
             </div>
 
-            <div class="col-7">
+            <div class="col-9">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste des formations</h4>
@@ -106,6 +126,8 @@
                                         <th>Nom</th>
                                         <th>Description</th>
                                         <th>Prix</th>
+                                        <th>Date de début</th>
+                                        <th>Date de fin</th>
                                         <th>Module</th>
                                         <th>Actions</th>
                                     </tr>
@@ -113,7 +135,7 @@
                                 <tbody>
                                     @if ($formations->isEmpty())
                                         <tr>
-                                            <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
+                                            <td colspan="8" class="text-center">Aucune donnée dans le tableau</td>
                                         </tr>
                                     @else
                                         @foreach ($formations as $formation)
@@ -122,6 +144,8 @@
                                                 <td>{{ $formation->nom }}</td>
                                                 <td>{{ mb_substr($formation->description, 0, 25) . '...' }}</td>
                                                 <td>{{ intval($formation->prix) }} f</td>
+                                                <td>{{ $formation->date_debut }}</td>
+                                                <td>{{ $formation->date_fin }}</td>
                                                 <td class="w-25">
                                                     @foreach ($formation->modules as $module)
                                                         <span class="badge bg-info">{{ $module->nom }}</span>
