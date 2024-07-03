@@ -39,8 +39,38 @@
     <!-- twitter-bootstrap-wizard css -->
     <link rel="stylesheet" href="libs/twitter-bootstrap-wizard/prettify.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.6.1/toastify.css" integrity="sha512-VSD3lcSci0foeRFRHWdYX4FaLvec89irh5+QAGc00j5AOdow2r5MFPhoPEYBUQdyarXwbzyJEO7Iko7+PnPuBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="select/virtual-select.min.css">
 
 </head>
+
+<style>
+    .loader-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+         /* Ajustez la hauteur selon vos besoins */
+    }
+
+    .loader {
+        border: 4px solid #ffff; /* Couleur et épaisseur de la bordure */
+        border-radius: 50%; /* Forme du cercle */
+        border-top: 4px solid #3498db; /* Couleur de la bordure supérieure (animation) */
+        width: 40px; /* Diamètre du cercle */
+        height: 40px; /* Diamètre du cercle */
+        animation: spin 1s linear infinite; /* Animation de rotation */
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg); /* Début de la rotation */
+        }
+        100% {
+            transform: rotate(360deg); /* Fin de la rotation (un tour complet) */
+        }
+    }
+
+</style>
+
 
 <body data-layout-mode="dark">
 
@@ -123,6 +153,7 @@
     <script src="js/pages/form-wizard.init.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.6.1/toastify.js" integrity="sha512-MnKz2SbnWiXJ/e0lSfSzjaz9JjJXQNb2iykcZkEY2WOzgJIWVqJBFIIPidlCjak0iTH2bt2u1fHQ4pvKvBYy6Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
+    <script src="select/virtual-select.min.js"></script>
 
     @yield('scripts')
 

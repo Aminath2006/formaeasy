@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('modules', function (Blueprint $table) {
-            $table->float('prix')->nullable();
+            $table->integer('prix')->nullable();
         });
     }
 

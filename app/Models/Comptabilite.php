@@ -17,4 +17,15 @@ class Comptabilite extends Model implements AuditableContract
     {
         return $this->belongsTo(Etudiant::class);
     }
+
+    public function detailsComptabilite (){
+        return $this->hasMany(DetailsComptabiliter::class);
+    }
+
+    public function souscription()
+    {
+        return $this->belongsTo(Souscription::class, 'souscriptions_id');
+    }
+
+
 }

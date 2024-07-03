@@ -4,12 +4,18 @@
         <td>{{ ++$key }}</td>
         <td>{{ $module->nom }}</td>
         <td>
-            <button id="ligne1{{$module->id}}" data-module="{{$module->id}}"  class="btn btn-primary btn-sm selectedModule  @if($module->existe) hiddenElement  @endif  " title="Ajouter module">
-                <i class="fa fa-plus"></i>
-            </button>
-            <button id="ligne{{$module->id}}" data-module="{{$module->id}}"  class="btn btn-danger btn-sm selectedModule @if($module->existe === false) hiddenElement  @endif " title="Retirer module">
-                <i class="fa fa-minus"></i>
-            </button>
+            @if (!$module->existe)
+                <button id="ligne1{{$module->id}}" data-module="{{$module->id}}" class="btn btn-primary btn-sm selectedModule" title="Ajouter module">
+                    <i class="fa fa-plus"></i>
+                </button>
+            @endif
+
+            @if ($module->existe)
+                <button id="ligne{{$module->id}}" data-module="{{$module->id}}" class="btn btn-danger btn-sm selectedModule" title="Retirer module">
+                    <i class="fa fa-minus"></i>
+                </button>
+            @endif
         </td>
     </tr>
 @endforeach
+

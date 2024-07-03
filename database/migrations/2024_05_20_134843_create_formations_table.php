@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('formations', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
-            $table->string('description'); 
-            $table->decimal('prix', 8, 2);
+            $table->string('description');
+            $table->integer('prix' );
             $table->timestamps();
         });
     }
