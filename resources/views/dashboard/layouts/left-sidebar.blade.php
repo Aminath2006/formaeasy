@@ -64,10 +64,18 @@
                 </li>
 
                 <li>
-                    <a href="javascript: void(0);" class=" ">
-                        <i data-feather="sliders"></i>
+                    <a href="javascript: void(0);" class="arrow">
+                        <i data-feather="bookmark"></i>
                         <span data-key="t-tables">Notes</span>
                     </a>
+                    <ul class="sub-menu" aria-expanded="false">
+                        <li><a href="{{ Route('notes.index') }}" data-key="t-formule-note">Formule Note</a></li>
+                        <li><a href="javascript: void(0);" data-key="t-Ajout-note">Ajout de Note</a></li>
+
+                    </ul>
+                </li>
+                <li>
+
                 </li>
 
                 <li>

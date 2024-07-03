@@ -15,6 +15,7 @@ use App\Http\Controllers\dashboard\enseignantController;
 use App\Http\Controllers\dashboard\FormationModuleCoursController;
 use App\Http\Controllers\dashboard\FormationModuleCoursEnseignantController;
 use App\Http\Controllers\dashboard\ressourceController;
+use App\Http\Controllers\dashboard\Note_Formule_Controller;
 
 /*
 |--------------------------------------------------------------------------
@@ -47,6 +48,11 @@ Route::resource('classe', ClasseController::class);
 
 // ressource
 Route::resource('ressources', ressourceController::class);
+
+// CRUD Note
+Route::resource('notes', Note_Formule_Controller::class);
+Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note');
+
 
 //modules -formation
 Route::post('/associer-module',[FormationModuleController::class,'associerModule'])->name('associer-module');

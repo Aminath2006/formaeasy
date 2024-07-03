@@ -32,8 +32,9 @@
                         <div class="card-body">
                             <div class="d-flex ">
                                 <div class="">
-                                    <div class="img-responsive" style="width: 200px">
-                                        <img src="{{ asset('storage/' . $enseignant->image) }}" alt="Image de l'enseignant" class="img-fluid">
+                                    <div class="img-responsive" style="width: 300px">
+                                        <img src="{{ asset('storage/enseignants/' . $enseignant->photo) }}"
+                                            alt="Image de l'enseignant" class="img-fluid">
                                     </div>
                                 </div>
                             </div>
@@ -77,30 +78,26 @@
                         <div class="card-header">
                             <h4 class="card-title">Cours actuels</h4>
                         </div>
-                        <div class="card-body">
-                            <table class="table table-bordered align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>N°</th>
-                                        <th>Nom</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($coursactuels as $cours)
-                                        <tr>
-
-                                            <td>{{ $loop->iteration }}</td>
-
-                                            <td>
-                                                <li class="list-group-item">{{ ucfirst($cours->nom) }}</li>
-                                            </td>
-
-                                        </tr>
-                                    @endforeach
-
-                                </tbody>
-                            </table>
+                        <div class="card-body d-flex flex-row">
+                            @forelse($coursParFormation as $formationData)
+                                <div class="mb-4 ">
+                                    <b class="p">Formation ({{ $formationData['formation']->nom }})</b>
+                                    @forelse($formationData['modules'] as $moduleData)
+                                        <div class="mb-2 mx-4">
+                                            <b>Module ({{ $moduleData['module']->nom }}) </b>
+                                            <ul>
+                                                @foreach ($moduleData['cours'] as $cours)
+                                                    <span class="badge bg-info me-1">{{ $cours->nom }}</span><br>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    @empty
+                                        <p>Aucun module trouvé pour cette formation.</p>
+                                    @endforelse
+                                </div>
+                            @empty
+                                <p>Aucune formation trouvée pour cet enseignant.</p>
+                            @endforelse
                         </div>
                     </div>
                 </div>

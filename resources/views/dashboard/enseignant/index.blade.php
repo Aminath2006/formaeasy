@@ -41,7 +41,7 @@
                         <h4 class="card-title">Ajouter un enseignant</h4>
                     </div>
                     <form id="enseignantForm" class="needs-validation" novalidate
-                        action="{{ route('enseignants.store') }}" method="post">
+                        action="{{ route('enseignants.store') }}" method="post" enctype="multipart/form-data">
                         @csrf
                         <div class="card-body">
                             <div class="container">
@@ -129,7 +129,7 @@
                                 <div class="row mb-1">
                                     <div class="col-md-12">
                                         <label for="image" class="form-label">Photo d'identité</label>
-                                        <input type="file" class="form-control @error('image') is-invalid @enderror" name="image">
+                                        <input type="file" class="form-control @error('image') is-invalid @enderror" name="photo">
                                         @error('image')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>

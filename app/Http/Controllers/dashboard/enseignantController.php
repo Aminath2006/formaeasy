@@ -41,13 +41,13 @@ class enseignantController extends Controller
             'email' => 'required|email|max:255',
             'phone' => 'required|string|max:15',
             'adresse' => 'nullable|string|max:1000',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validation du fichier photo
+            'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validation du fichier photo
         ]);
 
 
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image');
-            $name = time() . '.' . $imagePath->getClientOriginalExtension();
+        if ($request->hasFile('photo')) {
+            $imagePath = $request->file('photo,');
+            $name = time() . '_' . $imagePath->getClientOriginalName();
             $imagePath->storeAs('public/enseignants', $name);
             $validatedData['photo'] = $name;
         }
@@ -62,18 +62,26 @@ class enseignantController extends Controller
      */
     public function show(Enseignant $enseignant)
     {
+        // Récupérer toutes les formations
         $formations = Formation::all();
+
+        // Récupérer toutes les données de FormationModuleCoursEnseignant pour l'enseignant donné
         $data = FormationModuleCoursEnseignant::query()
-            ->where('enseignant_id', $enseignant)
-            ->with('formation', 'module', 'enseignant') // Charger les relations formation, module et enseignant
+            ->where('enseignant_id', $enseignant->id)
+            ->with('formation', 'module', 'cours') // Charger les relations formation, module et cours
             ->get();
 
-        $coursactuels = [];
-        foreach ($data as $donne) {
-            $coursactuels[] = Cours::find($donne->cours_id);
+        // Structurer les cours par formation
+        $coursParFormation = [];
+        foreach ($data as $donnee) {
+            $coursParFormation[$donnee->formation->id]['formation'] = $donnee->formation;
+            $coursParFormation[$donnee->formation->id]['modules'][$donnee->module->id]['module'] = $donnee->module;
+            $coursParFormation[$donnee->formation->id]['modules'][$donnee->module->id]['cours'][] = $donnee->cours;
         }
-        return view('dashboard.enseignant.show', compact('enseignant', 'formations', 'data', 'coursactuels'));
+
+        return view('dashboard.enseignant.show', compact('enseignant', 'formations', 'coursParFormation'));
     }
+
 
     /**
      * Show the form for editing the specified resource.
@@ -96,7 +104,7 @@ class enseignantController extends Controller
             'email' => 'required|email|max:255',
             'phone' => 'required|string|max:15',
             'adresse' => 'required|string|max:255',
-         ]);
+        ]);
 
         $enseignant->update($request->all());
 
