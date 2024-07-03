@@ -53,6 +53,8 @@ Route::resource('ressources', ressourceController::class);
 // CRUD Note
 Route::resource('notes', Note_Formule_Controller::class);
 Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note');
+Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note');
+Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule');
 
 
 //modules -formation
