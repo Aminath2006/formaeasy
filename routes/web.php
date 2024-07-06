@@ -52,6 +52,9 @@ Route::resource('ressources', ressourceController::class);
 
 // CRUD plannification
 Route::resource('plannification', PlannificationController::class);
+Route::delete('/plannifications/{id}/destroy', [PlannificationController::class,'destroy'])->name('plannifications.destroy');
+Route::get('/formations/{formation_id}/info', [PlannificationController::class, 'getFormationInfo'])->name('get-formation-info');
+Route::get('/plannification-by-formation/{formation_id}', [PlannificationController::class, 'getPlannification'])->name('get-plannifications');
 
 // CRUD Note
 Route::resource('notes', Note_Formule_Controller::class);

@@ -5,13 +5,9 @@
 @section('content')
     <div class="page-content">
         <div class="container-fluid">
-
-            @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    {{ session('success') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
+            <div class="alert alert-dismissible fade show d-none" id="alert" role="alert">
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
 
             <div class="row">
                 <div class="col-12">
@@ -27,14 +23,22 @@
                 </div>
             </div>
 
+            <div class="col my-3">
+                <select class="form-control" name="formation_id" id="formation_id">
+                    <option value="">Sélectionner une formation</option>
+                    @foreach ($formations as $formation)
+                        <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
+                    @endforeach
+                </select>
+                <div class="alert alert-danger d-none" id="error-formation_id"></div>
+            </div>
             <div class="row">
                 <div class="col-4">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Nouvelle Plannification</h4>
+                            <h4 class="card-title">Ajouter une plannification</h4>
                         </div>
-                        <form id="plannificationForm" class="needs-validation" novalidate
-                            action="{{ route('plannification.store') }}" method="post">
+                        <form id="plannificationForm" action="" class="needs-validation" novalidate>
                             @csrf
                             <div class="card-body">
                                 <div class="container">
@@ -43,56 +47,35 @@
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                             value="{{ old('nom') }}" name="nom" id="nom"
                                             placeholder="Nom de la plannification">
-                                        @error('nom')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
+                                        <div class="alert alert-danger d-none my-2" id="error-nom"></div>
                                     </div>
                                     <div class="mb-3">
                                         <label for="date_debut" class="form-label">Date de début</label>
-                                        <input type="date" class="form-control @error('date_debut') is-invalid @enderror"
-                                            value="{{ old('date_debut') }}" name="date_debut" id="date_debut">
-                                        @error('date_debut')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
+                                        <input type="date" class="form-control" value="{{ old('date_debut') }}"
+                                            name="date_debut" id="date_debut">
+                                        <div class="alert alert-danger d-none my-2" id="error-date_debut"> </div>
                                     </div>
                                     <div class="mb-3">
                                         <label for="date_fin" class="form-label">Date de fin</label>
-                                        <input type="date" class="form-control @error('date_fin') is-invalid @enderror"
-                                            value="{{ old('date_fin') }}" name="date_fin" id="date_fin">
-                                        @error('date_fin')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="formation_id" class="form-label">Formation</label>
-                                        <select class="form-control @error('formation_id') is-invalid @enderror"
-                                            name="formation_id" id="formation_id">
-                                            <option value="">Sélectionner une formation</option>
-                                            @foreach ($formations as $formation)
-                                                <option value="{{ $formation->id }}"
-                                                    {{ old('formation_id') == $formation->id ? 'selected' : '' }}>
-                                                    {{ $formation->nom }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('formation_id')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
+                                        <input type="date" class="form-control" value="{{ old('date_fin') }}"
+                                            name="date_fin" id="date_fin">
+                                        <div class="alert alert-danger d-none my-2" id="error-date_fin"></div>
                                     </div>
                                 </div> <!-- end container -->
                                 <div class="d-flex justify-content-center">
-                                    <button class="btn btn-primary waves-effect waves-light" type="submit">
-                                        <i class="fa fa-plus-circle"></i> Ajouter
+                                    <button class="btn btn-primary waves-effect waves-light" id="btn-submit" type="submit">
+                                        <i class="fa fa-plus-circle" id="icon"></i> Ajouter
                                     </button>
                                 </div>
                             </div>
-
                         </form> <!-- end form -->
                     </div>
                 </div>
                 <div class="col-8">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Liste des Plannifications</h4>
+                            <h4 class="card-title">Liste des Plannifications de la formation <span id="card-title"></span>
+                            </h4>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
@@ -103,46 +86,11 @@
                                             <th>Nom</th>
                                             <th>Date de début</th>
                                             <th>Date de fin</th>
-                                            <th>Formation</th>
                                             <th>Actions</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
-                                        @if ($plannifications->isEmpty())
-                                        <tr>
-                                            <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
-                                        </tr>
-                                    @else
-                                        @foreach ($plannifications as $plannification)
-                                            <tr>
-                                                <td>{{ $plannification->id }}</td>
-                                                <td>{{ $plannification->nom }}</td>
-                                                <td>{{ $plannification->date_debut }}</td>
-                                                <td>{{ $plannification->date_fin }}</td>
-                                                <td>{{ $plannification->formation->nom }}</td>
-                                                <td>
-                                                    <a href="{{ route('plannification.show', $plannification->id) }}"
-                                                        class="btn btn-info btn-sm" title="Voir">
-                                                        <i class="fa fa-eye"></i>
-                                                    </a>
-                                                    <a href="{{ route('plannification.edit', $plannification->id) }}"
-                                                        class="btn btn-primary btn-sm" title="Modifier">
-                                                        <i class="fa fa-edit"></i>
-                                                    </a>
-                                                    <form
-                                                        action="{{ route('plannification.destroy', $plannification->id) }}"
-                                                        method="post" style="display:inline;">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="btn btn-danger btn-sm"
-                                                            title="Supprimer">
-                                                            <i class="fa fa-trash"></i>
-                                                        </button>
-                                                    </form>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    @endif
+                                    <tbody id="plannification-list">
+                                        <!-- Les plannifications seront chargées ici via AJAX -->
                                     </tbody>
                                 </table>
                             </div> <!-- end table-responsive-->
@@ -154,5 +102,261 @@
         </div> <!-- container-fluid -->
     </div>
     <!-- End Page-content -->
+
+@endsection
+
+@section('scripts')
+    <script>
+        $(document).ready(function() {
+            let plannifications = [];
+            let formationDates = {};
+
+            $('#formation_id').on('change', function() {
+                let formation_id = $(this).val();
+                if (formation_id) {
+                    $.ajax({
+                        url: '{{ route('get-formation-info', ':formation_id') }}'.replace(
+                            ':formation_id', formation_id),
+                        method: 'GET',
+                        dataType: 'json',
+                        success: function(response) {
+                            $('#plannification-list').html(response.html);
+                            if (response.formationinfos) {
+                                $('#card-title').text(' : ' + response.formationinfos.nom);
+                                formationDates.date_debut = new Date(response.formationinfos
+                                    .date_debut);
+                                formationDates.date_fin = new Date(response.formationinfos
+                                    .date_fin);
+                            }
+                            if (response.plannifications) {
+                                plannifications = response.plannifications;
+                            }
+                        },
+                        error: function(xhr) {
+                            console.log('Erreur:', xhr.responseText);
+                        }
+                    });
+                }
+            });
+
+            function store(formation_id, nom, date_debut, date_fin) {
+                // Soumettre le formulaire via AJAX
+                $.ajax({
+                    url: "{{ route('plannification.store') }}", // Assuming you have a route for storing plannification
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        formation_id: formation_id,
+                        nom: nom,
+                        date_debut: date_debut,
+                        date_fin: date_fin
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $('#alert').removeClass('d-none').addClass(['alert-success', 'd-flex'])
+                                .text(response.message);
+                            setTimeout(function() {
+                                setTimeout(function() {
+                                    $('#alert').removeClass('d-flex').addClass(
+                                        'd-none')
+                                }, 500);
+                            }, 2000);
+                            // Réinitialiser le formulaire après une soumission réussie
+                            $('#plannificationForm')[0].reset();
+                            $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
+                                'fa fa-plus-circle');
+                        }
+                    },
+                    error: function(xhr) {
+                        if (xhr.status === 422) {
+                            let errors = xhr.responseJSON.errors;
+                            if (errors.nom) {
+                                $('#error-nom').removeClass('d-none').addClass('d-flex').text(errors
+                                    .nom[0]);
+                                setTimeout(function() {
+                                    setTimeout(function() {
+                                        $('#error-nom').removeClass('d-flex').addClass(
+                                            'd-none')
+                                    }, 500);
+                                }, 2000);
+                            }
+                            if (errors.date_debut) {
+                                $('#error-date_debut').removeClass('d-none').addClass('d-flex').text(
+                                    errors.date_debut[0]);
+                                setTimeout(function() {
+                                    setTimeout(function() {
+                                        $('#error-date_debut').removeClass('d-flex')
+                                            .addClass(
+                                                'd-none')
+                                    }, 500);
+                                }, 2000);
+                            }
+                            if (errors.date_fin) {
+                                $('#error-date_fin').removeClass('d-none').addClass('d-flex').text(
+                                    errors.date_fin[0]);
+                                setTimeout(function() {
+                                    setTimeout(function() {
+                                        $('#error-date_fin').removeClass('d-flex')
+                                            .addClass(
+                                                'd-none')
+                                    }, 500);
+                                }, 2000);
+                            }
+                        } else {
+                            console.log('Erreur:', xhr.responseText);
+                        }
+                    },
+                    complete: function() {
+                        $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
+                            'fa fa-plus-circle');
+                    }
+                });
+            }
+
+
+            function verification(plannifications, date_debut, date_fin) {
+                let hasConflict = false;
+                let formationConflict = false;
+
+                // Vérification des conflits de dates
+                for (let i = 0; i < plannifications.length; i++) {
+                    let plannification = plannifications[i];
+
+                    // Vérifier si les dates de plannification sont en dans de la période de formation
+                    if ((date_fin >= date_debut) && (date_debut < formationDates.date_debut && date_debut <
+                            formationDates.date_fin) &&
+                        (date_fin > formationDates.date_debut && date_fin < formationDates.date_fin)) {
+                        formationConflict = true;
+                        break;
+                    } else if (new Date(date_debut).getTime() === new Date(plannification.date_debut).getTime() &&
+                        new Date(date_fin).getTime() === new Date(plannification.date_fin).getTime()) {
+                        hasConflict = true;
+                        break;
+                    }
+                }
+
+                // Afficher les messages d'alerte appropriés en fonction des erreurs détectées
+                if (formationConflict) {
+                    $('#alert').removeClass('d-none').addClass(['alert-danger', 'd-flex']).text(
+                        'Les dates de plannification ne sont pas entre les dates de début et de fin de la formation.'
+                    );
+                    setTimeout(function() {
+                        setTimeout(function() {
+                            $('#alert').removeClass('d-flex').addClass(
+                                'd-none')
+                        }, 500);
+                    }, 2000);
+
+                } else if (hasConflict) {
+                    $('#alert').removeClass('d-none').addClass(['alert-danger', 'd-flex']).text(
+                        'Les dates de plannification entrent en conflit avec une plannification existante.'
+                    );
+                    setTimeout(function() {
+                        setTimeout(function() {
+                            $('#alert').removeClass('d-flex').addClass(
+                                'd-none')
+                        }, 500);
+                    }, 2000);
+                }
+
+                return !formationConflict && !hasConflict;
+            }
+
+            function refreshTable(formation_id) {
+                $.ajax({
+                    url: '{{ route('get-plannifications', ':formation_id') }}'.replace(':formation_id',
+                        formation_id),
+                    method: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        let tbody = $('#plannification-list');
+                        tbody.empty();
+                        tbody.html(response.html);
+                    },
+                    error: function(xhr) {
+                        console.log('Erreur lors de la récupération des plannifications:', xhr
+                            .responseText);
+                    }
+                });
+            }
+
+            $('#plannificationForm').on('submit', function(e) {
+                e.preventDefault();
+                let formation_id = $('#formation_id').val();
+                if (formation_id === '') {
+                    $('#error-formation_id').removeClass('d-none').addClass(['my-2', 'd-flex']).text(
+                        'Veuillez choisir une formation');
+                    setTimeout(function() {
+                        setTimeout(function() {
+                            $('#error-formation_id').removeClass('d-flex').addClass(
+                                'd-none')
+                        }, 500);
+                    }, 2000);
+                } else {
+                    $('#icon').removeClass('fa fa-plus-circle').addClass(
+                        'spinner-border spinner-border-sm');
+                    let date_debut = $('#date_debut').val();
+                    let date_fin = $('#date_fin').val();
+                    let nom = $('#nom').val();
+
+                    if (verification(plannifications, date_debut, date_fin)) {
+                        store(formation_id, nom, date_debut, date_fin);
+                        refreshTable(formation_id);
+                    } else {
+                        $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
+                            'fa fa-plus-circle');
+                    }
+
+                }
+            })
+
+            // Commented out for potential future use
+            $(document).on('submit', '#deleteForm', function(e) {
+                e.preventDefault(); // Empêche le comportement par défaut du formulaire
+
+                let form = $(this);
+                let plannifId = form.data('id'); // Récupérer l'ID de plannification à partir du data-id
+                let formation_id = $('#formation_id').val();
+
+                $.ajax({
+                    url: "{{ route('plannifications.destroy', ':id') }}".replace(':id', plannifId),
+                    type: 'DELETE',
+                    data: {
+                        _token: '{{ csrf_token() }}', // Ajoutez le jeton CSRF ici
+                        id: plannifId // Ajoutez les autres données si nécessaires
+                    },
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.success) {
+                            $('#alert').removeClass('d-none').addClass(['alert-success',
+                                'd-flex'
+                            ]).text(response.message);
+                            setTimeout(function() {
+                                setTimeout(function() {
+                                    $('#alert').removeClass('d-flex').addClass(
+                                        'd-none');
+                                }, 500);
+                            }, 2000);
+                            // Ajoutez ici d'autres actions après la suppression réussie
+                            refreshTable(formation_id);
+                        } else {
+                            $('#alert').removeClass('d-none').addClass(['alert-danger',
+                                'd-flex']).text(response.error);
+                            setTimeout(function() {
+                                setTimeout(function() {
+                                    $('#alert').removeClass('d-flex').addClass(
+                                        'd-none');
+                                }, 500);
+                            }, 2000);
+                        }
+                    },
+                    error: function(xhr) {
+                        console.log('Erreur:', xhr.responseText);
+                    }
+                });
+            });
+
+        });
+    </script>
 
 @endsection

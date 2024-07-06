@@ -46,7 +46,7 @@ class enseignantController extends Controller
 
 
         if ($request->hasFile('photo')) {
-            $imagePath = $request->file('photo,');
+            $imagePath = $request->file('photo');
             $name = time() . '_' . $imagePath->getClientOriginalName();
             $imagePath->storeAs('public/enseignants', $name);
             $validatedData['photo'] = $name;

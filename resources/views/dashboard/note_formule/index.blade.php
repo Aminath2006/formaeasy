@@ -129,7 +129,10 @@
                                             @endif
                                         </td>
                                         <td>
-                                            <a href="{{ route('notes.edit', $note->id) }}" class="btn btn-info btn-sm">
+                                            <a href="{{ route('notes.show', $note->id) }}" class="btn btn-info btn-sm">
+                                                <i class="fa fa-eye"></i>
+                                            </a>
+                                            <a href="{{ route('notes.edit', $note->id) }}" class="btn btn-primary btn-sm">
                                                 <i class="fa fa-edit"></i>
                                             </a>
                                             <form action="{{ route('notes.destroy', $note->id) }}" method="POST"

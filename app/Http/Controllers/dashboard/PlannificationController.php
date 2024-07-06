@@ -26,13 +26,13 @@ class PlannificationController extends Controller
         $request->validate([
             'nom' => 'required|string|max:255',
             'date_debut' => 'required|date',
-            'date_fin' => 'required|date',
+            'date_fin' => 'required|date|after_or_equal:date_debut',
             'formation_id' => 'required|exists:formations,id',
         ]);
 
         Plannification::create($request->all());
-
-        return redirect()->route('plannification.index')->with('success', 'Plannification créée avec succès.');
+        $message = 'Plannification ajoutée avec succès.';
+        return response()->json(['success' => true, 'message' => $message]);
     }
 
     public function show(Plannification $plannification)
@@ -51,7 +51,7 @@ class PlannificationController extends Controller
         $request->validate([
             'nom' => 'required|string|max:255',
             'date_debut' => 'required|date',
-            'date_fin' => 'required|date',
+            'date_fin' => 'required|date|after_or_equal:date_debut',
             'formation_id' => 'required|exists:formations,id',
         ]);
 
@@ -62,7 +62,35 @@ class PlannificationController extends Controller
 
     public function destroy(Plannification $plannification)
     {
+        $plannification = Plannification::find($plannification->id);
         $plannification->delete();
-        return redirect()->route('plannification.index')->with('success', 'Plannification supprimée avec succès.');
+        if ($plannification) {
+            return response()->json(['success' => true, 'message' => 'Plannification supprimée avec succès'], 200);
+        } else {
+            return response()->json(['success' => false, 'error' => 'Erreur lors de la suppression de la plannification'], 500);
+        }
+    }
+    public function getPlannification($formation_id)
+    {
+        $plannifications = Plannification::where('formation_id', $formation_id)->get();
+        if ($plannifications->isEmpty()) {
+            return response()->json(['html' => '<tr><td colspan="4">Aucune plannification trouvée pour cette formation.</td></tr>']);
+        }
+
+        $html = view('dashboard.plannification.listplannification', compact('plannifications'))->render();
+        return response()->json(['html' => $html]);
+    }
+
+    public function getFormationInfo($formation_id)
+    {
+        $formationinfos = Formation::findOrFail($formation_id);
+        $plannifications = Plannification::where('formation_id', $formation_id)->get();
+        $html = view('dashboard.plannification.listplannification', compact('plannifications'))->render();
+
+        return response()->json([
+            'html' => $html,
+            'formationinfos' => $formationinfos,
+            'plannifications' => $plannifications
+        ]);
     }
 }
