@@ -60,6 +60,8 @@ Route::get('/plannification-by-formation/{formation_id}', [PlannificationControl
 // CRUD Note
 Route::resource('notes', Note_Formule_Controller::class);
 Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note');
+Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note');
+Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule');
 
 //modules -formation
 Route::post('/associer-module',[FormationModuleController::class,'associerModule'])->name('associer-module');
@@ -87,6 +89,7 @@ Route::POST('/enseignants/get/cours', [FormationModuleCoursEnseignantController:
 Route::get('/etudiant/comptabiliter/{id}',[ComptabiliterController::class,'getcomptabiliter'])->name('get-comptabilite-etudiant');
 Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class,'saveComptabillite'])->name('save-comptabilite-etudiant');
 Route::get('/details/comptabiliter/{id}',[AjaxController::class,'getDetailsComptabiliter'])->name('get-details-comptabiliter');
+Route::get('/generer/pdf',[AjaxController::class,'genererPdf'])->name('generer-pdf');
 
 Route::prefix('')->name('auth')->group(function () {
     Route::get('/login', [loginController::class, 'login'])->name('login');

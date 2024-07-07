@@ -100,18 +100,22 @@ class moduleController extends Controller
             'prix'=>$request->prix]);
 
         PayerParTranche::query()->where('modules_id', $module->id)->delete();
-
-        if (sizeof($request->tranches) > 0) {
-            foreach ($request->tranches as $key => $trancheData) {
-                $tranche = new PayerParTranche();
-                $tranche->montant = $trancheData['montant'];
-                $tranche->date_prevue = $trancheData['date'];
-                $tranche->numero = $key+1;
-                $tranche->nom = 'tranche '.$key+1;
-                $tranche->modules_id = $module->id;
-                $tranche->save();
+        if (isset($request->tranches))
+        {
+            if ($request->tranches[0]['montant'] !== null ) {
+                foreach ($request->tranches as $key => $trancheData) {
+                    $tranche = new PayerParTranche();
+                    $tranche->montant = $trancheData['montant'];
+                    $tranche->date_prevue = $trancheData['date'];
+                    $tranche->numero = $key+1;
+                    $tranche->nom = 'tranche '.$key+1;
+                    $tranche->modules_id = $module->id;
+                    $tranche->save();
+                }
             }
         }
+
+
 
 
         return redirect()->route('modules.index')->with('success', 'Module updated successfully.');
