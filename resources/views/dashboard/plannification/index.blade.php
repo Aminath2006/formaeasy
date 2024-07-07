@@ -213,7 +213,6 @@
                 });
             }
 
-
             function verification(plannifications, date_debut, date_fin) {
                 let hasConflict = false;
                 let formationConflict = false;
@@ -223,9 +222,7 @@
                     let plannification = plannifications[i];
 
                     // Vérifier si les dates de plannification sont en dans de la période de formation
-                    if ((date_fin >= date_debut) && (date_debut < formationDates.date_debut && date_debut <
-                            formationDates.date_fin) &&
-                        (date_fin > formationDates.date_debut && date_fin < formationDates.date_fin)) {
+                    if ((date_debut < formationDates.date_debut && date_fin < formationDates.date_fin)) {
                         formationConflict = true;
                         break;
                     } else if (new Date(date_debut).getTime() === new Date(plannification.date_debut).getTime() &&
@@ -332,10 +329,7 @@
                                 'd-flex'
                             ]).text(response.message);
                             setTimeout(function() {
-                                setTimeout(function() {
-                                    $('#alert').removeClass('d-flex').addClass(
-                                        'd-none');
-                                }, 500);
+                                $('#alert').removeClass('d-flex').addClass('d-none');
                             }, 2000);
                             // Ajoutez ici d'autres actions après la suppression réussie
                             refreshTable(formation_id);
@@ -343,10 +337,7 @@
                             $('#alert').removeClass('d-none').addClass(['alert-danger',
                                 'd-flex']).text(response.error);
                             setTimeout(function() {
-                                setTimeout(function() {
-                                    $('#alert').removeClass('d-flex').addClass(
-                                        'd-none');
-                                }, 500);
+                                $('#alert').removeClass('d-flex').addClass('d-none');
                             }, 2000);
                         }
                     },

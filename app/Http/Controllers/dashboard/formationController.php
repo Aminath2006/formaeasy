@@ -27,8 +27,7 @@ class FormationController extends Controller
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'prix' => 'required|numeric',
-             'date_debut' => 'required|date',
+              'date_debut' => 'required|date',
             'date_fin' => 'required|date|after_or_equal:date_debut',
         ]);
 
@@ -37,8 +36,7 @@ class FormationController extends Controller
             'description' => $validatedData['description'],
             'date_debut' => $validatedData['date_debut'],
             'date_fin' => $validatedData['date_fin'],
-            'prix' => $validatedData['prix'],
-        ]);
+         ]);
         $formation->modules()->attach($request->input('modules'));
 
         return redirect()->route('formations.index')->with('success', 'Formation ajoutée avec succès.');
@@ -78,8 +76,7 @@ class FormationController extends Controller
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'prix' => 'nullable|numeric',
-             'date_debut' => 'required|date',
+              'date_debut' => 'required|date',
             'date_fin' => 'required|date|after_or_equal:date_debut',
         ]);
 
@@ -88,8 +85,7 @@ class FormationController extends Controller
             'description' => $validatedData['description'],
             'date_debut' => $validatedData['date_debut'],
             'date_fin' => $validatedData['date_fin'],
-            'prix' => $validatedData['prix'],
-        ]);
+         ]);
         $formation->modules()->sync($request->input('modules'));
 
         return redirect()->route('formations.index')->with('success', 'Formation mise à jour avec succès.');

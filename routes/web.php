@@ -36,7 +36,7 @@ Route::resource('modules', ModuleController::class);
 Route::get('/modules/{moduleId}/formation', [FormationModuleCoursController::class, 'getFormationByModule'])->name('get-formation-by-module');
 Route::get('formation/modules/cours', [FormationModuleCoursController::class, 'getCoursByModule'])->name('modules.cours');
 Route::post('/add/cours/module/formation', [FormationModuleCoursController::class, 'addCoursByModules'])->name('add-cours-by-modules');
-Route::get('/get-cours-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_by_module');
+Route::get('/get-cours-Add-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_Add_by_module');
 
 // CRUD formation
 Route::resource('formations', formationController::class);
@@ -49,10 +49,11 @@ Route::resource('classe', ClasseController::class);
 
 // CRUD ressource
 Route::resource('ressources', ressourceController::class);
+Route::get('/get-ressources-by-type-for-formation',[ressourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation');
 
 // CRUD plannification
 Route::resource('plannification', PlannificationController::class);
-Route::delete('/plannifications/{id}/destroy', [PlannificationController::class,'destroy'])->name('plannifications.destroy');
+Route::delete('/plannifications/{id}/destroy', [PlannificationController::class, 'destroy'])->name('plannifications.destroy');
 Route::get('/formations/{formation_id}/info', [PlannificationController::class, 'getFormationInfo'])->name('get-formation-info');
 Route::get('/plannification-by-formation/{formation_id}', [PlannificationController::class, 'getPlannification'])->name('get-plannifications');
 

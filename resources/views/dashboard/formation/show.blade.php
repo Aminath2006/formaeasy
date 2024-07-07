@@ -35,16 +35,15 @@
                                     <div class=""><strong>Nom: </strong> {{ $formation->nom }}</div>
                                 </div>
                                 <div class="row mb-2">
-                                    <div class=""><strong>Description: </strong> {{ $formation->description }}</div>
+                                    <div class=""><strong>Description: </strong> {{ $formation->description }}
+                                    </div>
                                 </div>
                                 <div class="row mb-2">
-                                    <div class=""><strong>Date de début: </strong> {{ $formation->date_debut }}</div>
+                                    <div class=""><strong>Date de début: </strong> {{ $formation->date_debut }}
+                                    </div>
                                 </div>
                                 <div class="row mb-2">
                                     <div class=""><strong>Date de fin: </strong> {{ $formation->date_fin }}</div>
-                                </div>
-                                <div class="row mb-2">
-                                    <div class=""><strong>Prix:</strong> {{ $formation->prix }}</div>
                                 </div>
 
                                 <a href="{{ route('formations.index') }}" class="btn btn-primary">Retour à la liste</a>
@@ -57,7 +56,19 @@
                 <div class="col-7">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Ressources liées</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 class="card-title">Ressources liées</h4>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-control @error('type') is-invalid @enderror" name="type"
+                                        id="type">
+                                        <option value="">Choisir un type</option>
+                                        <option value="financier">Financier</option>
+                                        <option value="materiel">Matériel</option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-body">
                             <table class="table table-bordered align-middle mb-0">
@@ -70,21 +81,8 @@
                                         <th>Type</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    @forelse($formationRessources->ressources as $key => $ressource)
-                                        <tr>
-                                            <td>{{ ++$key }}</td>
-                                            <td>{{ $ressource->nom }}</td>
-                                            <td>{{ $ressource->description }}</td>
-                                            <td>{{ $ressource->prix }}</td>
-                                            <td>{{ ucfirst($ressource->type) }}</td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="5" class="text-center">Aucune ressource liée à cette formation
-                                            </td>
-                                        </tr>
-                                    @endforelse
+                                <tbody id="ressource">
+
                                 </tbody>
                             </table>
                         </div>
@@ -239,5 +237,29 @@
                 }
             })
         })
+
+        $('#type').change(function() {
+            var type_ressource = $(this).val();
+            var formation_id = {{ $formation->id }};
+
+            if (formation_id && type_ressource) {
+                $.ajax({
+                    url: "{{ route('get-ressources-by-type-for-formation') }}",
+                    type: "GET",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        formationId: formation_id,
+                        type: type_ressource, // Assurez-vous que type_ressource contient la valeur attendue
+                    },
+                    success: function(response) {
+                         $('#ressource').empty();
+                        $('#ressource').append(response.html);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Erreur lors de la récupération des ressources:', error);
+                    }
+                });
+            }
+        });
     </script>
 @endsection

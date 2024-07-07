@@ -132,9 +132,13 @@
                                             <a href="{{ route('notes.show', $note->id) }}" class="btn btn-info btn-sm">
                                                 <i class="fa fa-eye"></i>
                                             </a>
-                                            <a href="{{ route('notes.edit', $note->id) }}" class="btn btn-primary btn-sm">
-                                                <i class="fa fa-edit"></i>
-                                            </a>
+                                            @if ($note->formule)
+                                                <button
+                                                    class="btn btn-warning btn-sm waves-effect waves-light modaltest"
+                                                    data-name="{{ $note->name }}" data-formule="{{ $note->formule }}">
+                                                    <i class="fa fa-check"></i>
+                                                </button>
+                                            @endif
                                             <form action="{{ route('notes.destroy', $note->id) }}" method="POST"
                                                 style="display:inline;">
                                                 @csrf
@@ -144,13 +148,6 @@
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
-                                            @if ($note->formule)
-                                                <button
-                                                    class="btn btn-warning btn-sm waves-effect waves-light modaltest"
-                                                    data-name="{{ $note->name }}" data-formule="{{ $note->formule }}">
-                                                    <i class="fa fa-check"></i>
-                                                </button>
-                                            @endif
                                         </td>
                                     </tr>
                                 @empty

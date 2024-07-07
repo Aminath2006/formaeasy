@@ -37,35 +37,30 @@ class FormationModuleCoursController extends Controller
         $formation = Formation::findOrFail($request->input('formationId'));
         $module = Module::findOrFail($request->input('moduleId'));
 
-        // Récupérer les cours pour le module
-        $getcours = Formation_Module_Cours::where('module_id', $module->id)->get();
-        $cours = Cours::whereNotIn('id', $getcours->pluck('cours_id'))->get();
-
-        // Si aucun cours n'est associé au module, récupérer tous les cours
-        if ($cours->isEmpty()) {
-            $cours = Cours::all();
-        }
-
-        // Récupérer les données de la table pivot pour ce module et cette formation
-        $data = DB::table('formation_module_cours') // Utilisez le nom correct de la table
-            ->where('formation_id', $formation->id)
+        // Récupération des IDs des cours associés au module et à la formation spécifiés
+        $getcours_for_module_ids = Formation_Module_Cours::query()
             ->where('module_id', $module->id)
-            ->get();
+            ->where('formation_id', $formation->id)
+            ->pluck('cours_id')
+            ->toArray();
 
-        foreach ($cours as $cour) {
-            $cour->existe = false;
+        // Récupération de tous les cours disponibles
+        $all_cours = Cours::all();
 
-            foreach ($data as $donne) {
-                if ($donne->cours_id == $cour->id) {
-                    $cour->existe = true;
-                    break;
-                }
-            }
+        // Parcours de tous les cours disponibles pour ajouter la propriété 'existe'
+        foreach ($all_cours as $cour) {
+            // Vérification si le cours est dans la liste des cours associés
+            $cour->existe = in_array($cour->id, $getcours_for_module_ids);
         }
 
-        $html = view('dashboard.module.listcours', compact('cours'))->render();
-        return response()->json(['html' => $html, 'success' => true, 'cours' => $cours]);
+         // Rendu du contenu HTML de la vue listcours avec tous les cours modifiés
+        $html = view('dashboard.module.listcours', compact('all_cours'))->render();
+
+        // Retourne une réponse JSON avec le contenu HTML rendu et un indicateur de succès
+        return response()->json(['html' => $html, 'success' => true]);
     }
+
+
 
     public function addCoursByModules(Request $request)
     {
@@ -120,10 +115,10 @@ class FormationModuleCoursController extends Controller
 
         // Récupérer les cours associés au module et à la formation
         $data = Formation_Module_Cours::query()
-        ->where('formation_id', $formationId)
-        ->where('module_id', $moduleId)
-        ->with('formation', 'module') // Charger les relations formation et module
-        ->get();
+            ->where('formation_id', $formationId)
+            ->where('module_id', $moduleId)
+            ->with('formation', 'module') // Charger les relations formation et module
+            ->get();
 
         $coursAjoutes = [];
         foreach ($data as $donne) {

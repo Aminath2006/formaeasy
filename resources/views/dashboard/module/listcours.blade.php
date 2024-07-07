@@ -1,6 +1,6 @@
-@foreach ($cours as $key => $cour)
+@foreach ($all_cours as $cour)
     <tr>
-        <td>{{ ++$key }}</td>
+        <td>{{ $loop->iteration }}</td>
         <td>{{ $cour->nom }}</td>
         <td>
             <button id="ligne1{{ $cour->id }}" data-cours="{{ $cour->id }}"
@@ -9,7 +9,7 @@
                 <i class="fa fa-plus"></i>
             </button>
             <button id="ligne{{ $cour->id }}" data-cours="{{ $cour->id }}"
-                class="btn btn-danger btn-sm selectedcours @if ($cour->existe === false) hiddenElement @endif"
+                class="btn btn-danger btn-sm selectedcours @if (!$cour->existe) hiddenElement @endif"
                 title="Retirer module">
                 <i class="fa fa-minus"></i>
             </button>

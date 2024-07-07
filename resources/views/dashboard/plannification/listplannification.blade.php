@@ -1,4 +1,4 @@
-@forelse ($plannifications as $plannification)
+@foreach ($plannifications as $plannification)
     <tr>
         <td>{{ $loop->iteration }}</td>
         <td>{{ $plannification->nom }}</td>
@@ -12,17 +12,14 @@
                 title="Modifier">
                 <i class="fa fa-edit"></i>
             </a>
-            <form id="deleteForm" action="{{ route('plannifications.destroy', $plannification->id) }}" method="POST" data-id="{{ $plannification->id }}" style="display:inline;">
+            <form id="deleteForm" action="{{ route('plannifications.destroy', $plannification->id) }}" method="POST"
+                data-id="{{ $plannification->id }}" style="display:inline;">
                 @csrf
                 @method('DELETE')
-                 <button type="submit" class="btn btn-danger btn-sm" title="Supprimer">
+                <button type="submit" class="btn btn-danger btn-sm" title="Supprimer">
                     <i class="fa fa-trash"></i>
                 </button>
             </form>
         </td>
     </tr>
-@empty
-    <tr>
-        <td colspan="7" class="text-center">Aucune plannification disponible pour cette formation</td>
-    </tr>
-@endforelse
+@endforeach

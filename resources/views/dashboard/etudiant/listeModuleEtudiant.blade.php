@@ -4,7 +4,7 @@
         <td>{{++$key }}</td>
         <td> {{ $donnee->formation->nom }}</td>
         <td>
-            {{ $donnee->modules->nom }}  {{$donnee->modules->prix }}FCFA
+            {{ $donnee->modules->nom }}  {{$donnee->modules->prix }} FCFA
         </td>
         <td>
             <span><button   class="btn btn-primary btn-sm selectedModule  " title="lancer la formation">

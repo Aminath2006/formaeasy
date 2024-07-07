@@ -137,8 +137,6 @@
             }
         }
 
-
-
         // Vérifier si le champ a déjà une valeur au chargement de la page
         let initialModuleId = $('#module').val();
         if (initialModuleId) {
@@ -151,10 +149,10 @@
             fetchFormation(moduleId);
         });
 
-        function getCoursByModule(formationId, moduleId) {
+        function getCoursAddByModule(formationId, moduleId) {
             $.ajax({
                 type: 'GET',
-                url: '/get-cours-by-module/',
+                url: '/get-cours-Add-by-module/',
                 data: {
                     moduleId: moduleId,
                     formationId: formationId,
@@ -175,7 +173,6 @@
             });
         }
 
-
         $('#formation').change(function() {
             let formationId = $(this).val();
             let moduleId = $('#module').val();
@@ -192,16 +189,15 @@
                     success: function(response) {
                         $('#moduleTableBody').empty();
                         $('#moduleTableBody').append(response.html);
-                        getCoursByModule(formationId, moduleId)
-
+                        getCoursAddByModule(formationId, moduleId);
                     },
                     error: function(xhr, status, error) {
                         console.error(error);
                     }
-
                 });
             }
         });
+
 
 
         $('body').on('click', '.selectedcours', function() {
@@ -231,7 +227,8 @@
                         $(`#ligne${coursId}`).addClass('hiddenElement');
                     }
 
-                    getCoursByModule(formationId, moduleId)
+                    // Rafraîchir la liste des cours après l'ajout ou la suppression
+                    getCoursAddByModule(formationId, moduleId);
 
                     Toastify({
                         text: response.message,
@@ -250,8 +247,6 @@
                 }
             });
         });
-
-
 
 
     });

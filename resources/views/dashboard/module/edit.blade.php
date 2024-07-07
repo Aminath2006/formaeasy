@@ -126,10 +126,6 @@
                             <i class="fa fa-save"></i>
                             Enregistrer
                         </button>
-                        <button class="btn btn-danger waves-effect waves-light " type="reset">
-                            <i class="fa fa-recycle"></i>
-                            Réinitialiser
-                        </button>
                     </div>
                 </form> <!-- end form -->
             </div>

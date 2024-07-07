@@ -65,4 +65,21 @@ class ressourceController extends Controller
 
         return redirect()->route('ressources.index')->with('success', 'Ressource supprimée avec succès.');
     }
-}
+
+    public function get_ressources (Request $request) {
+
+        $validation = $this->validate($request, [
+            'type' => 'required',
+            'formationId' => 'required|exists:formations,id',
+        ]);
+
+        $ressources = Ressource::query()
+            ->where('formation_id', $validation['formationId'])
+            ->where('type', $validation['type'])
+            ->get();
+ 
+            $html = view('dashboard.formation.listressource', compact('ressources'))->render();
+
+            return response()->json(['html' => $html]);
+    }
+ }

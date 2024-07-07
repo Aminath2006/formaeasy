@@ -79,19 +79,7 @@
                                             </div>
                                         @enderror
                                     </div>
-
-
-                                    <div class="mb-2">
-                                        <label for="prix" class="form-label">Prix</label>
-                                        <input type="text" class="form-control @error('prix') is-invalid @enderror"
-                                            value="{{ old('prix', $formation->prix) }}" name="prix" id="prix"
-                                            placeholder="Prix de la formation">
-                                        @error('prix')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
-                                        @enderror
-                                    </div>
+                                    
                                     <div class="d-flex flex-row align-items-center">
                                         <button class="btn btn-primary waves-effect waves-light" type="submit">
                                             <i class="fa fa-save"></i> Mettre à jour
@@ -130,8 +118,7 @@
                                                     <td>{{ $formation->id }}</td>
                                                     <td>{{ $formation->nom }}</td>
                                                     <td>{{ mb_substr($formation->description, 0, 25) . '...' }}</td>
-                                                    <td>{{ intval($formation->prix) }} f</td>
-                                                    <td class="w-25">
+                                                     <td class="w-25">
                                                         @foreach ($formation->modules as $module)
                                                             <span class="badge bg-info">{{ $module->nom }}</span>
                                                         @endforeach

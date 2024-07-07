@@ -29,14 +29,10 @@
                         <div class="card-header">
                             <h4 class="card-title">Photo de profile</h4>
                         </div>
-                        <div class="card-body">
-                            <div class="d-flex ">
-                                <div class="">
-                                    <div class="img-responsive" style="width: 300px">
-                                        <img src="{{ asset('storage/enseignants/' . $enseignant->photo) }}"
-                                            alt="Image de l'enseignant" class="img-fluid">
-                                    </div>
-                                </div>
+                        <div class="card-body d-flex justify-content-between">
+                            <div class="img-responsive overflow-auto w-auto" style="max-width: 81%; margin:auto">
+                                <img src="{{ asset('storage/enseignants/' . $enseignant->photo) }}"
+                                    alt="Image de l'enseignant" class="img-fluid">
                             </div>
                         </div>
                     </div>

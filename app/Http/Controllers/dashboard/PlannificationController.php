@@ -57,19 +57,23 @@ class PlannificationController extends Controller
 
         $plannification->update($request->all());
 
-        return redirect()->route('plannification.index')->with('success', 'Plannification mise à jour avec succès.');
+        $message =  'Plannification mise à jour avec succès.';
+        return response()->json(['success' => true, 'message' => $message]);
+
     }
 
-    public function destroy(Plannification $plannification)
+    public function destroy($id)
     {
-        $plannification = Plannification::find($plannification->id);
-        $plannification->delete();
+        $plannification = Plannification::find($id);
+
         if ($plannification) {
-            return response()->json(['success' => true, 'message' => 'Plannification supprimée avec succès'], 200);
+            $plannification->delete();
+            return response()->json(['success' => true, 'message' => 'Plannification supprimée avec succès.']);
         } else {
-            return response()->json(['success' => false, 'error' => 'Erreur lors de la suppression de la plannification'], 500);
+            return response()->json(['success' => false, 'error' => 'Plannification introuvable.']);
         }
     }
+
     public function getPlannification($formation_id)
     {
         $plannifications = Plannification::where('formation_id', $formation_id)->get();

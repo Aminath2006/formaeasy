@@ -20,14 +20,14 @@
 
                 <li>
                     <a href="/modules" class="">
-                        <i data-feather="file-text"></i>
+                        <i data-feather="server"></i>
                         <span data-key="t-ui-elements">Modules</span>
                     </a>
                 </li>
 
                 <li>
                     <a href="/formations">
-                        <i data-feather="book"></i>
+                        <i data-feather="monitor"></i>
                         <span data-key="t-components">Formations</span>
                     </a>
                 </li>
@@ -36,21 +36,21 @@
 
                 <li>
                     <a href="/cours" class="">
-                        <i data-feather="file"></i>
+                        <i data-feather="award"></i>
                         <span data-key="t-ui-elements">Cours</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="{{ Route('etudiants.index') }}" >
+                    <a href="{{ Route('etudiants.index') }}">
                         <i data-feather="user"></i>
                         <span data-key="t-authentication">Etudiants</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="{{ Route('classe.index') }}" >
-                        <i data-feather="book"></i>
+                    <a href="{{ Route('classe.index') }}">
+                        <i data-feather="briefcase"></i>
                         <span data-key="">Classes</span>
                     </a>
                 </li>
@@ -64,17 +64,9 @@
                 </li>
 
                 <li>
-                    <a href="javascript: void(0);" class="arrow">
-                        <i data-feather="bookmark"></i>
-                        <span data-key="t-tables">Notes</span>
-                    </a>
-                    <ul class="sub-menu" aria-expanded="false">
-                        <li><a href="{{ Route('notes.index') }}" data-key="t-formule-note">Formule Note</a></li>
-                        <li><a href="javascript: void(0);" data-key="t-Ajout-note">Ajout de Note</a></li>
-                    </ul>
-                </li>
-                <li>
-
+                    <a href="javascript: void(0);">
+                        <i data-feather="clipboard"></i>
+                        <span data-key="t-tables">Notes</span></a>
                 </li>
 
                 <li>
@@ -86,26 +78,28 @@
 
                 <li>
                     <a href="{{ Route('ressources.index') }}" class="">
-                        <i data-feather="file"></i>
+                        <i data-feather="package"></i>
                         <span data-key="t-tables">Ressources</span>
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="{{ Route('plannification.index') }}" class="">
-                        <i data-feather="clock"></i>
-                        <span data-key="t-tables">Plannification</span>
                     </a>
                 </li>
 
                 <li>
                     <a href="javascript: void(0);" class="">
-                        <i data-feather="cpu"></i>
+                        <i data-feather="circle"></i>
                         <span data-key="t-icons">Présences</span>
                     </a>
                 </li>
-
+                <li>
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="settings"></i>
+                        <span data-key="t-parametre">Paramètres</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('notes.index') }}" data-key="t-formule-note">Formule Note</a></li>
+                        <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">Plannification</a>
+                        </li>
+                    </ul>
+                </li> 
             </ul>
 
         </div>

@@ -45,7 +45,7 @@ class Note_Formule_Controller extends Controller
 
     public function edit(Note_Formule $note)
     {
-        return view('dashboard.note_formule.edit', compact('note'));
+        // return view('dashboard.note_formule.edit', compact('note'));
     }
     public function show(Note_Formule $note) {
         return view('dashboard.note_formule.show', compact('note'));
@@ -53,15 +53,15 @@ class Note_Formule_Controller extends Controller
 
     public function update(Request $request, Note_Formule $note)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'slug' => 'required|string|max:255',
-            'formule' => 'nullable|string',
-        ]);
+        // $request->validate([
+        //     'name' => 'required|string|max:255',
+        //     'slug' => 'required|string|max:255',
+        //     'formule' => 'nullable|string',
+        // ]);
 
-        $note->update($request->all());
+        // $note->update($request->all());
 
-        return redirect()->route('notes.index')->with('success', 'Note updated successfully.');
+        // return redirect()->route('notes.index')->with('success', 'Note updated successfully.');
     }
 
     public function destroy(Note_Formule $note)
