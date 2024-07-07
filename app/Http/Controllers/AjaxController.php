@@ -12,6 +12,9 @@ use App\Models\Souscription;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
+use Barryvdh\DomPDF\Facade\Pdf;
+
+
 
 class AjaxController extends Controller
 {
@@ -152,6 +155,23 @@ class AjaxController extends Controller
         $html = view('dashboard.comptabiliter.detailsFacture', compact('detailsComptabiliter'))->render();
 
         return Response::json(['html' =>  $html, 'success' => true,'formation'=>$comptabilite->souscription->formation->nom .' module : '.$comptabilite->souscription->modules->nom]);
+
+    }
+
+    public function genererPdf ()
+    {
+
+        $data = [
+            'title' => 'Document PDF généré avec Laravel & DomPDF',
+            'content' => 'Contenu du document PDF',
+        ];
+
+        // Génération du PDF avec DomPDF
+        $pdf = PDF::loadView('pdf.document', $data);
+
+        // Optionnel : Téléchargement du PDF
+        return $pdf->download('document.pdf');
+
 
     }
 

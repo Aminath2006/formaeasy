@@ -85,6 +85,7 @@ Route::POST('/enseignants/get/cours', [FormationModuleCoursEnseignantController:
 Route::get('/etudiant/comptabiliter/{id}',[ComptabiliterController::class,'getcomptabiliter'])->name('get-comptabilite-etudiant');
 Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class,'saveComptabillite'])->name('save-comptabilite-etudiant');
 Route::get('/details/comptabiliter/{id}',[AjaxController::class,'getDetailsComptabiliter'])->name('get-details-comptabiliter');
+Route::get('/generer/pdf',[AjaxController::class,'genererPdf'])->name('generer-pdf');
 
 Route::prefix('')->name('auth')->group(function () {
     Route::get('/login', [loginController::class, 'login'])->name('login');
