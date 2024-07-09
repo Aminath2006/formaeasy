@@ -1,43 +1,3 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
-        @csrf
-
-        <!-- Password Reset Token -->
-        <input type="hidden" name="token" value="{{ $request->route('token') }}">
-
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
-
 @extends('auth.layouts.master')
 
 @section('content')
@@ -62,17 +22,14 @@
                                 <div class="alert alert-success text-center my-4" role="alert">
                                     {{ session('status') }}
                                 </div>
-                            @else
-                                <div class="alert alert-success text-center my-4" role="alert">
-                                    Enter your Email and instructions will be sent to you!
-                                </div>
                             @endif
-                            <form method="POST" action="{{ route('password.email') }}">
+                            <form method="POST" action="{{ route('password.store') }}">
                                 @csrf
+                                <input type="hidden" name="token" value="{{ $request->route('token') }}">
                                 <div class="mb-3">
                                     <label class="form-label">Email</label>
                                     <input type="email" class="form-control @error('email') is-invalid @enderror" required
-                                        autofocus name="email" id="email" value="{{ old('email') }}"
+                                        autofocus name="email" id="email" value="{{ old('email', $request->email) }}"
                                         placeholder="Enter email">
                                     @error('email')
                                         <div class="alert alert-danger my-2">
@@ -80,9 +37,23 @@
                                         </div>
                                     @enderror
                                 </div>
+                                <div class="mb-3">
+                                    <label for="userpassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="userpassword" name="password" placeholder="Enter password" required="">
+                                    <div class="invalid-feedback">
+                                        Please Enter Password
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="confirmuserpassword" class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" id="confirmuserpassword" name="password_confirmation" placeholder="Confirm password" required="">
+                                    <div class="invalid-feedback">
+                                        Please Confirm Password
+                                    </div>
+                                </div>
+
                                 <div class="mb-3 mt-4">
-                                    <button class="btn btn-primary w-100 waves-effect waves-light" type="submit">Email
-                                        Password Reset Link</button>
+                                    <button class="btn btn-primary w-100 waves-effect waves-light" type="submit">Reset Password</button>
                                 </div>
                             </form>
 

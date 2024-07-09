@@ -30,7 +30,6 @@
         </div>
     </div>
 
-
     <!-- JAVASCRIPT -->
     <script src="libs/jquery/jquery.min.js"></script>
     <script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>

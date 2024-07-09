@@ -18,12 +18,15 @@
                                 <h5 class="mb-0">Welcome Back !</h5>
                                 <p class="text-muted mt-2">Sign in to continue to hougnilab.</p>
                             </div>
-                            <form class="mt-4 pt-2" action="{{ route('login.store') }}" method="POST" novalidate >
+                            <form class="mt-4 pt-2" action="{{ route('login.store') }}" method="POST" novalidate>
                                 @csrf
                                 <div class="mb-3">
                                     <label class="form-label">Email</label>
-                                    <input type="text" class="form-control" id="email" name="email"
-                                        placeholder="Enter email">
+                                    <input type="text" class="form-control @error('email') is-invalid @enderror"
+                                        id="email" name="email" placeholder="Enter email" value="{{ old('email') }}">
+                                    @error('email')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
                                 </div>
                                 <div class="mb-3">
                                     <div class="d-flex align-items-start">
@@ -39,11 +42,14 @@
                                     </div>
 
                                     <div class="input-group auth-pass-inputgroup">
-                                        <input type="password" class="form-control" name="password"
-                                            placeholder="Enter password" aria-label="Password"
+                                        <input type="password" class="form-control @error('password') is-invalid @enderror"
+                                            name="password" placeholder="Enter password" aria-label="Password"
                                             aria-describedby="password-addon">
                                         <button class="btn btn-light shadow-none ms-0" type="button" id="password-addon"><i
                                                 class="mdi mdi-eye-outline"></i></button>
+                                        @error('password')
+                                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 </div>
 
@@ -62,7 +68,8 @@
                             <p class="mb-0">©
                                 <script>
                                     document.write(new Date().getFullYear())
-                                </script> hougnilab . Crafted with <i class="mdi mdi-heart text-danger"></i> by
+                                </script> hougnilab . Crafted with <i class="mdi mdi-heart text-danger"></i>
+                                by
                                 Themesbrand
                             </p>
                         </div>

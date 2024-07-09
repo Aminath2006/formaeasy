@@ -136,7 +136,7 @@
                         }
                     });
                 }
-            });sudo nano /etc/php/8.3/cli/php.ini
+            });
 
 
             function store(formation_id, nom, date_debut, date_fin) {
@@ -153,14 +153,12 @@
                     },
                     success: function(response) {
                         if (response.success) {
-                            $('#alert').removeClass('d-none').addClass(['alert-success', 'd-flex'])
-                                .text(response.message);
-                            setTimeout(function() {
-                                setTimeout(function() {
-                                    $('#alert').removeClass('d-flex').addClass(
-                                        'd-none')
-                                }, 500);
-                            }, 3000);
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "green",
+                            }).showToast();
                             // Réinitialiser le formulaire après une soumission réussie
                             $('#plannificationForm')[0].reset();
                             $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
@@ -174,32 +172,23 @@
                                 $('#error-nom').removeClass('d-none').addClass('d-flex').text(errors
                                     .nom[0]);
                                 setTimeout(function() {
-                                    setTimeout(function() {
-                                        $('#error-nom').removeClass('d-flex').addClass(
-                                            'd-none')
-                                    }, 500);
+                                    $('#error-nom').removeClass('d-flex').addClass('d-none')
                                 }, 3000);
                             }
                             if (errors.date_debut) {
                                 $('#error-date_debut').removeClass('d-none').addClass('d-flex').text(
                                     errors.date_debut[0]);
                                 setTimeout(function() {
-                                    setTimeout(function() {
-                                        $('#error-date_debut').removeClass('d-flex')
-                                            .addClass(
-                                                'd-none')
-                                    }, 500);
+                                    $('#error-date_debut').removeClass('d-flex').addClass(
+                                        'd-none')
                                 }, 3000);
                             }
                             if (errors.date_fin) {
                                 $('#error-date_fin').removeClass('d-none').addClass('d-flex').text(
                                     errors.date_fin[0]);
                                 setTimeout(function() {
-                                    setTimeout(function() {
-                                        $('#error-date_fin').removeClass('d-flex')
-                                            .addClass(
-                                                'd-none')
-                                    }, 500);
+                                    $('#error-date_fin').removeClass('d-flex').addClass(
+                                        'd-none')
                                 }, 3000);
                             }
                         } else {
@@ -234,26 +223,33 @@
 
                 // Afficher les messages d'alerte appropriés en fonction des erreurs détectées
                 if (formationConflict) {
-                    $('#alert').removeClass('d-none').addClass(['alert-danger', 'd-flex']).text(
-                        'Les dates de plannification ne sont pas entre les dates de début et de fin de la formation.'
-                    );
-                    setTimeout(function() {
-                        setTimeout(function() {
-                            $('#alert').removeClass('d-flex').addClass(
-                                'd-none')
-                        }, 500);
-                    }, 3000);
+                    Toastify({
+                        text: 'Les dates de plannification ne sont pas entre les dates de début et de fin de la formation.',
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "red",
+                        gravity: "top", // ou "bottom" pour positionner en bas
+                        position: "center", // option utilisée pour centrer horizontalement
+                        style: {
+                            display: "flex",
+                            justifyContent: "center"
+                        }
+                    }).showToast();
 
                 } else if (hasConflict) {
-                    $('#alert').removeClass('d-none').addClass(['alert-danger', 'd-flex']).text(
-                        'Les dates de plannification entrent en conflit avec une plannification existante.'
-                    );
-                    setTimeout(function() {
-                        setTimeout(function() {
-                            $('#alert').removeClass('d-flex').addClass(
-                                'd-none')
-                        }, 500);
-                    }, 3000);
+                    Toastify({
+                        text: 'Les dates de plannification entrent en conflit avec une plannification existante.',
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "red",
+                        gravity: "top", // ou "bottom" pour positionner en bas
+                        position: "center", // option utilisée pour centrer horizontalement
+                        style: {
+                            display: "flex",
+                            justifyContent: "center"
+                        }
+                    }).showToast();
+
                 }
 
                 return !formationConflict && !hasConflict;
@@ -283,34 +279,45 @@
                 let formation_id = $('#formation_id').val();
 
                 if (formation_id === '') {
-                    $('#error-formation_id').removeClass('d-none').addClass(['my-2', 'd-flex']).text(
-                        'Veuillez choisir une formation');
-                    setTimeout(function() {
-                        $('#error-formation_id').removeClass('d-flex').addClass('d-none');
-                    }, 4000);
+                    Toastify({
+                        text: 'Veuillez choisir une formation',
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "red",
+                        gravity: "top", // ou "bottom" pour positionner en bas
+                        position: "center", // option utilisée pour centrer horizontalement
+                        style: {
+                            display: "flex",
+                            justifyContent: "center"
+                        }
+                    }).showToast();
                 } else {
                     $('#icon').removeClass('fa fa-plus-circle').addClass(
-                    'spinner-border spinner-border-sm');
+                        'spinner-border spinner-border-sm');
 
                     let date_debut = $('#date_debut').val();
                     let date_fin = $('#date_fin').val();
                     let nom = $('#nom').val();
+                    let plannif = plannifications;
 
                     if (date_debut === '' || date_fin === '' || nom === '') {
-                        $('#alert').removeClass('d-none').addClass(['alert-danger', 'd-flex']).text(
-                            'Veuillez remplir tous les champs.'
-                        );
-                        setTimeout(function() {
-                            $('#alert').removeClass('d-flex').addClass('d-none');
-                        }, 3000);
-
+                        Toastify({
+                            text: 'Veuillez remplir tous les champs',
+                            duration: 3000,
+                            close: true,
+                            backgroundColor: "red",
+                            gravity: "top", // ou "bottom" pour positionner en bas
+                            position: "center", // option utilisée pour centrer horizontalement
+                            style: {
+                                display: "flex",
+                                justifyContent: "center"
+                            }
+                        }).showToast();
                         $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
                             'fa fa-plus-circle');
                     } else {
-                        alert(plannifications)
-                        alert(date_debut)
-                        alert(date_fin)
-                        if (verification(plannifications, date_debut, date_fin)) {
+                        console.log(plannif)
+                        if (verification(plannif, date_debut, date_fin)) {
                             store(formation_id, nom, date_debut, date_fin);
                             refreshTable(formation_id);
                         } else {
