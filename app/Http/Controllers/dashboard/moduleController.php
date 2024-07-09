@@ -83,7 +83,7 @@ class moduleController extends Controller
         return view('dashboard.module.edit', compact('module', 'modules', 'payerParTranche','payerParTrancheExiste'));
     }
 
-    /**
+    /*je*
      * Update the specified resource in storage.
      */
     public function update(Request $request, Module $module)
@@ -114,8 +114,6 @@ class moduleController extends Controller
                 }
             }
         }
-
-
 
 
         return redirect()->route('modules.index')->with('success', 'Module updated successfully.');

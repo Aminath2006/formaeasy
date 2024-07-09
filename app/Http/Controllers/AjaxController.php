@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comptabilite;
+use App\Models\Cours;
 use App\Models\DetailsComptabiliter;
 use App\Models\Etudiant;
 use App\Models\Formation;
+use App\Models\Formation_Module_Cours;
 use App\Models\Module;
 use App\Models\PayerParTranche;
+use App\Models\Plannification;
 use App\Models\Souscription;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -171,9 +174,43 @@ class AjaxController extends Controller
 
         // Optionnel : Téléchargement du PDF
         return $pdf->download('document.pdf');
+    }
 
+    public function getformationModule($id)
+    {
+        $module = Formation::find($id)->modules;
+        return Response::json(['module' => $module,'success' =>true]);
 
     }
 
+    public function coursFormationModule( Request $request )
+    {
+
+        $validation = $this->validate($request, [
+            'moduleId' => 'required|exists:modules,id',
+            'formationId' => 'required|exists:formations,id',
+        ]);
+
+        $formationId = $request->input('formationId');
+        $moduleId = $request->input('moduleId');
+
+        $data = Formation_Module_Cours::query()
+            ->where('formation_id', $formationId)
+            ->where('module_id', $moduleId)
+            ->with('formation', 'module') // Charger les relations formation et module
+            ->get();
+
+        $cours = [];
+        foreach ($data as $donne) {
+            $cours[] = Cours::find($donne->cours_id);
+        }
+
+        return Response::json(['cours' => $cours,'success' =>true]);
+    }
+
+    public function getPeriode($id) {
+        $periode = Plannification::find($id);
+        return Response::json(['periode' => $periode,'success'=>true]);
+    }
 
 }

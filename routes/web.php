@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ComptabiliterController;
  use App\Http\Controllers\dashboard\PlannificationController;
+use App\Http\Controllers\GestionEmploieDuTemps;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\ClasseController;
@@ -90,6 +91,12 @@ Route::get('/etudiant/comptabiliter/{id}',[ComptabiliterController::class,'getco
 Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class,'saveComptabillite'])->name('save-comptabilite-etudiant');
 Route::get('/details/comptabiliter/{id}',[AjaxController::class,'getDetailsComptabiliter'])->name('get-details-comptabiliter');
 Route::get('/generer/pdf',[AjaxController::class,'genererPdf'])->name('generer-pdf');
+
+//gestion Emploie du temps
+Route::get('/gestion/emploie-du-temps',[GestionEmploieDuTemps::class,'addEmploieDuTemps'])->name('gestion-emploie-du-temps');
+Route::get('/ajax/formation/modules/{id}',[AjaxController::class,'getformationModule'])->name('get-ajax-modules-formation');
+Route::post('/ajax/cours/module/formation',[AjaxController::class,'coursFormationModule'])->name('get-ajax-cours-modules-formation');
+Route::get('/ajax/get-planification/{id}',[AjaxController::class,'getPeriode'])->name('get-ajax-planification');
 
 Route::prefix('')->name('auth')->group(function () {
     Route::get('/login', [loginController::class, 'login'])->name('login');
