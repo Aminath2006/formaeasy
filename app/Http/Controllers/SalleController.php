@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Salle;
+use Illuminate\Http\Request;
+
+class SalleController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $salles = Salle::all();
+        return view('dashboard.salle.index', compact('salles'));
+    }
+
+    public function create()
+    {
+
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nom' => 'required|string|max:255',
+        ]);
+
+        Salle::create($request->all());
+
+        return redirect()->route('salle.index')->with('success', 'salle ajoutée avec succès.');
+    }
+
+    public function show(Salle $salle)
+    {
+        return view('dashboard.salle.show', compact('salle'));
+    }
+
+    public function edit(Salle $salle)
+    {
+        $salles = Salle::all();
+        return view('dashboard.salle.edit', compact('salle', 'salles'));
+    }
+
+    public function update(Request $request, Salle $salle)
+    {
+        $request->validate([
+            'nom' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        $salle->update($request->all());
+
+        return redirect()->route('salle.index')->with('success', 'salle mise à jour avec succès.');
+    }
+
+    public function destroy(Salle $salle)
+    {
+        $salle->delete();
+
+        return redirect()->route('salle.index')->with('success', 'salle supprimée avec succès.');
+    }
+}

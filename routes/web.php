@@ -5,8 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ComptabiliterController;
 use App\Http\Controllers\dashboard\PlannificationController;
 use App\Http\Controllers\AjaxController;
-use App\Http\Controllers\ClasseController;
-use App\Http\Controllers\auth\loginController;
+ use App\Http\Controllers\auth\loginController;
 use App\Http\Controllers\dashboard\coursController;
 use App\Http\Controllers\FormationModuleController;
 use App\Http\Controllers\dashboard\moduleController;
@@ -18,6 +17,7 @@ use App\Http\Controllers\dashboard\FormationModuleCoursController;
 use App\Http\Controllers\dashboard\FormationModuleCoursEnseignantController;
 use App\Http\Controllers\dashboard\ressourceController;
 use App\Http\Controllers\dashboard\Note_Formule_Controller;
+use App\Http\Controllers\SalleController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,11 +30,11 @@ use App\Http\Controllers\dashboard\Note_Formule_Controller;
 |
 */
 
-Route::get('/', function () {
+Route::get('/login', function () {
     return view('auth.login');
 });
 
-Route::get('/', [dashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/', [dashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'verified']);
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -57,7 +57,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('cours', CoursController::class);
 
     // CRUD Classe
-    Route::resource('classe', ClasseController::class);
+    Route::resource('salle', SalleController::class);
 
     // CRUD ressource
     Route::resource('ressources', ressourceController::class);

@@ -1,12 +1,10 @@
 @extends('dashboard.layouts.master')
 
+@section('title', 'Modifier la salle')
+
 @section('content')
-
-@section('title', 'Classes')
-
 <div class="page-content">
     <div class="container-fluid">
-
         @if (session('success') || session('error'))
             <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
                 role="alert">
@@ -20,12 +18,13 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0 font-size-18">Classes</h4>
+                    <h4 class="mb-sm-0 font-size-18">Modifier la salle</h4>
 
                     <div class="page-title-right">
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                            <li class="breadcrumb-item active">Classes</li>
+                            <li class="breadcrumb-item"><a href="{{ route('salle.index') }}">salles</a></li>
+                            <li class="breadcrumb-item active">Modifier la salle</li>
                         </ol>
                     </div>
 
@@ -38,18 +37,19 @@
             <div class="col-5">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Ajouter une classe</h4>
+                        <h4 class="card-title">Modifier la salle</h4>
                     </div>
-                    <form id="classForm" class="needs-validation" novalidate action="{{ route('classe.store') }}"
-                        method="post">
+                    <form id="editClassForm" class="needs-validation" novalidate
+                        action="{{ route('salle.update', $salle->id) }}" method="post">
                         @csrf
+                        @method('PUT')
                         <div class="card-body">
                             <div class="container">
                                 <div class="mb-2">
                                     <label for="nom" class="form-label">Nom</label>
                                     <input type="text" class="form-control @error('nom') is-invalid @enderror"
-                                        value="{{ old('nom') }}" name="nom" id="nom"
-                                        placeholder="Nom de la classe">
+                                        value="{{ old('nom', $salle->nom) }}" name="nom" id="nom"
+                                        placeholder="Nom de la salle">
                                     @error('nom')
                                         <div class="my-4">
                                             <span class="alert alert-danger">{{ $message }}</span>
@@ -57,9 +57,10 @@
                                     @enderror
                                 </div>
 
-                                <div class="d-flex flex-row  ">
+                                <div class="d-flex justify-content-between">
+                                    <a href="{{ route('salle.index') }}" class="btn btn-secondary">Retour</a>
                                     <button class="btn btn-primary waves-effect waves-light" type="submit">
-                                        <i class="fa fa-plus-circle"></i> Ajouter
+                                        <i class="fa fa-save"></i> Sauvegarder
                                     </button>
                                 </div>
                             </div> <!-- end container -->
@@ -67,11 +68,11 @@
                     </form> <!-- end form -->
                 </div>
             </div>
-
+            <!-- end card -->
             <div class="col-7">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste des classes</h4>
+                        <h4 class="card-title">Liste des salles</h4>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
@@ -84,31 +85,31 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @if ($classes->isEmpty())
+                                    @if ($salles->isEmpty())
                                         <tr>
                                             <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
                                         </tr>
                                     @else
-                                        @foreach ($classes as $classe)
+                                        @foreach ($salles as $salle)
                                             <tr>
-                                                <td>{{ $classe->id }}</td>
-                                                <td>{{ $classe->nom }}</td>
+                                                <td>{{ $salle->id }}</td>
+                                                <td>{{ $salle->nom }}</td>
                                                  <td>
                                                     <span class="d-flex justify-content-between">
-                                                        <a href="{{ route('classe.show', $classe->id) }}"
+                                                        <a href="{{ route('salle.show', $salle->id) }}"
                                                             class="btn btn-info btn-sm" title="Voir plus">
                                                             <i class="fa fa-eye"></i>
                                                         </a>
-                                                        <a href="{{ route('classe.edit', $classe->id) }}"
-                                                            class="btn btn-primary btn-sm" title="Modifier la classe">
+                                                        <a href="{{ route('salle.edit', $salle->id) }}"
+                                                            class="btn btn-primary btn-sm" title="Modifier la salle">
                                                             <i class="fa fa-edit"></i>
                                                         </a>
-                                                        <form action="{{ route('classe.destroy', $classe->id) }}"
+                                                        <form action="{{ route('salle.destroy', $salle->id) }}"
                                                             method="post">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit" class="btn btn-danger btn-sm"
-                                                                title="Supprimer la classe">
+                                                                title="Supprimer la salle">
                                                                 <i class="fa fa-trash"></i>
                                                             </button>
                                                         </form>
@@ -124,9 +125,9 @@
                 </div>
                 <!-- end card -->
             </div> <!-- end col -->
-        </div> <!-- end row -->
-    </div> <!-- container-fluid -->
+        </div> <!-- end col -->
+    </div> <!-- end row -->
+</div> <!-- container-fluid -->
 </div>
 <!-- End Page-content -->
-
 @endsection

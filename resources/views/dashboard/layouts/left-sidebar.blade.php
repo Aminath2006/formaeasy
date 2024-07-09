@@ -10,7 +10,7 @@
                 <li class="menu-title" data-key="t-menu">Menu</li>
 
                 <li>
-                    <a href="/">
+                    <a href="{{ route('dashboard') }}">
                         <i data-feather="home"></i>
                         <span data-key="t-dashboard">Dashboard</span>
                     </a>
@@ -49,9 +49,9 @@
                 </li>
 
                 <li>
-                    <a href="{{ Route('classe.index') }}">
+                    <a href="{{ Route('salle.index') }}">
                         <i data-feather="briefcase"></i>
-                        <span data-key="">Classes</span>
+                        <span data-key="">Salles</span>
                     </a>
                 </li>
 
@@ -99,7 +99,7 @@
                         <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">Plannification</a>
                         </li>
                     </ul>
-                </li> 
+                </li>
             </ul>
 
         </div>

@@ -23,7 +23,7 @@
 
 </head>
 
-<body>
+<body data-layout-mode="dark">
     <div class="auth-page">
         <div class="container-fluid p-0">
             @yield('content')

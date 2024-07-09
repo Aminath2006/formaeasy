@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Classe extends Model
+class Salle extends Model
 {
     use HasFactory;
 
@@ -35,5 +35,5 @@ class Classe extends Model
     {
         return $this->belongsTo(Formation::class);
     }
- 
+
 }
