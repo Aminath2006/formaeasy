@@ -62,6 +62,9 @@ Route::middleware('auth')->group(function () {
 
     // CRUD presence
     Route::resource('presence', PresenceController::class);
+    Route::get('/cours-By-Module-by-User', [PresenceController::class, 'coursByModulebyUser'])->name('cours-By-Module-by-User');
+    Route::get('/get-List-Etudiant-From-Module', [PresenceController::class, 'getListEtudiantFromModule'])->name('get-List-Etudiant-From-Module');
+    Route::post('/presences', [PresenceController::class, 'store'])->name('presences.store');
 
     // CRUD ressource
     Route::resource('ressources', ressourceController::class);

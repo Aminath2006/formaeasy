@@ -102,6 +102,19 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
+                                        <label for="pays" class="form-label">Pays</label>
+                                        <input type="text" class="form-control @error('pays') is-invalid @enderror"
+                                            value="{{ old('pays', $etudiant->pays)}}" name="pays" id="pays"
+                                            placeholder="Pays de l'étudiant">
+                                        @error('pays')
+                                            <div class="my-4">
+                                                <span class="alert alert-danger">{{ $message }}</span>
+                                            </div>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <div class="col-md-12">
                                         <label for="phone" class="form-label">Téléphone</label>
                                         <input type="text" class="form-control @error('phone') is-invalid @enderror"
                                             value="{{ old('phone', $etudiant->phone) }}" name="phone" id="phone"
