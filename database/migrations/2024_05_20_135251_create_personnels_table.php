@@ -20,11 +20,7 @@ return new class extends Migration
             $table->string('adresse');
             $table->timestamps();
         });
-
-        Schema::table('user', function (Blueprint $table) {
-            $table->unsignedBigInteger('personnel_id')->after('id')->unique();
-            $table->foreign('personnel_id')->references('id')->on('personnels')->onDelete('cascade');
-        });
+ 
     }
 
     /**
