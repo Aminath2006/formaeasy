@@ -101,6 +101,7 @@
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ Route('notes.index') }}" data-key="t-formule-note">Formule Note</a></li>
                         <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">Plannification</a>
+                        <li><a href="{{ Route('customize.create') }}" data-key="t-customize">Customizer</a>
                         </li>
                     </ul>
                 </li>

@@ -33,7 +33,8 @@
 
                                     <div class="col-md-12">
                                         <label for="logo" class="form-label">Logo</label>
-                                        <input type="file"
+                                        <input type="file" id="fileInput1" accept="image/*"
+                                               onchange="updateImage('fileInput1', 'img1')"
                                                class="form-control @error('image') is-invalid @enderror"
                                                name="logo">
                                         @error('image')
@@ -59,7 +60,8 @@
 
                                     <div class="col-md-12">
                                         <label for="login-background" class="form-label">Fond de Connexion</label>
-                                        <input type="file"
+                                        <input type="file" id="fileInput2" accept="image/*"
+                                               onchange="updateImage('fileInput2', 'img2')"
                                                class="form-control @error('image') is-invalid @enderror"
                                                name="login-background">
                                         @error('image')
@@ -78,23 +80,33 @@
                     </div>
 
                 </div>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <img id="img1" src="./images/small/img-6.jpg" width="100%" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <img src="./images/small/img-6.jpg" id="img2" width="100%" alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="d-flex justify-content-center">
+                    <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
+                        <i class="fa fa-plus-circle"></i> Modifier
+                    </button>
+                </div>
             </form>
 
-            <div class="row">
-                <div class="col-6">
-                <div class="card">
-                    <div class="card-body">
 
-                    <img src="./images/small/img-6.jpg" alt="">
-                </div>
-                    </div>
-                </div>
-
-                <div class="col-6">
-                    <img src="./images/small/img-6.jpg" alt="">
-                </div>
-            </div>
         </div><!-- end row -->
+
     </div>
 
 
@@ -103,5 +115,29 @@
 @endsection
 
 @section('scripts')
+    <script>
 
+        function updateImage(inputId, imgId) {
+            const input = document.getElementById(inputId);
+            const img = document.getElementById(imgId);
+            const file = input.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            initializeImages();
+        });
+
+        function initializeImages() {
+            updateImage('fileInput1', 'img1');
+            updateImage('fileInput2', 'img2')
+        }
+    </script>
 @endsection

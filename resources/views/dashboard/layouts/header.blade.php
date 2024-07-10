@@ -3,12 +3,12 @@
         <div class="d-flex">
             <!-- LOGO -->
             <div class="navbar-brand-box">
-                <a href="index.html" class="logo logo-dark">
+                <a href="" class="logo logo-dark">
                     <span class="logo-sm">
-                        <img src="images/logo-sm.svg" alt="" height="24">
+                        <img src="/storage/customize/logo/logo.jpg" alt="" height="24">
                     </span>
                     <span class="logo-lg">
-                        <img src="images/logo-sm.svg" alt="" height="24"> <span
+                        <img src="/storage/customize/logo/logo.jpg" alt="" height="24"> <span
                             class="logo-txt">hougnilab</span>
                     </span>
                 </a>

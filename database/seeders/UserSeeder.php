@@ -21,5 +21,10 @@ class UserSeeder extends Seeder
             'created_at'    => Carbon::now(),
             'updated_at'    => Carbon::now(),
         ]);
+
+        DB::table('customizes')->insert([
+            'logo' =>  'logo.jpg',
+            'login_background' => 'login_background.jpg',
+        ]);
     }
 }
