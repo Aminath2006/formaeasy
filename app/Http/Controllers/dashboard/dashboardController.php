@@ -20,20 +20,27 @@ class dashboardController extends Controller
         return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount'));
     }
 
+    public function create_customization()
+    {
+        return view('dashboard.customize.index');
+    }
+
     public function customize(Request $request)
     {
         if ($request->hasFile('logo')) {
             $imagePath = $request->file('logo');
             $name = time() . '_' . $imagePath->getClientOriginalName();
             $imagePath->storeAs('public/customize', $name);
-            $validatedData['photo'] = $name;
+            $logo = $name;
         }
 
         if ($request->hasFile('login-background')) {
-            $imagePath = $request->file('logo');
+            $imagePath = $request->file('loging-background');
             $name = time() . '_' . $imagePath->getClientOriginalName();
             $imagePath->storeAs('public/customize', $name);
-            $validatedData['photo'] = $name;
+            $login_background = $name;
         }
+
+        return redirect()->back()->with('success', 'Image Uploaded Successfully');
     }
 }
