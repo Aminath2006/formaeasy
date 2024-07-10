@@ -8,14 +8,6 @@ use OwenIt\Auditing\Auditable;
 use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 
 class Enseignant extends Model implements AuditableContract
-{
-    use HasFactory, Auditable;
-    protected $guarded = [
-
-    ];
-    public function cours()
-    {
-        return $this->belongsTo(Cours::class);
-    }
+{migrations
 
 }

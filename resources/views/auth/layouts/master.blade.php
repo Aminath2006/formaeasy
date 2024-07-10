@@ -24,11 +24,13 @@
 </head>
 
 <body data-layout-mode="dark">
+<body>
     <div class="auth-page">
         <div class="container-fluid p-0">
             @yield('content')
         </div>
     </div>
+
 
     <!-- JAVASCRIPT -->
     <script src="libs/jquery/jquery.min.js"></script>

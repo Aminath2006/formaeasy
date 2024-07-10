@@ -44,4 +44,9 @@ class User extends Authenticatable implements AuditableContract
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    public function personnel()
+    {
+        return $this->hasOne(Personnel::class);
+    }
 }

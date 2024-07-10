@@ -8,7 +8,7 @@ use App\Models\Formation;
 use App\Models\Souscription;
 use Illuminate\Http\Request;
 
-class EtudiantController extends Controller
+class migrationsEtudiantController extends Controller
 {
 
     public function index()
@@ -58,7 +58,7 @@ class EtudiantController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        $donneesRegroupes=[];
+        $donneesRegroupes = [];
 
         foreach ($donnees as $donnee) {
             $formationId = $donnee['formation_id'];
@@ -69,7 +69,7 @@ class EtudiantController extends Controller
         }
 
 
-        return view('dashboard.etudiant.show', compact('etudiant','formations','donneesRegroupes'));
+        return view('dashboard.etudiant.show', compact('etudiant', 'formations', 'donneesRegroupes'));
     }
 
 

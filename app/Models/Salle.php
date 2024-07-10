@@ -28,7 +28,7 @@ class Salle extends Model
 
     public function enseignants()
     {
-        return $this->belongsToMany(Enseignant::class, 'enseignants_classes', 'classe_id', 'enseignant_id');
+        return $this->belongsToMany(Personnel::class, 'enseignants_classes', 'classe_id', 'enseignant_id');
     }
 
     public function formation()
