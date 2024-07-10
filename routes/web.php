@@ -116,6 +116,11 @@ Route::middleware('auth')->group(function () {
         Route::get('personnelData', 'sendPersonnelData')->name('persoData');
     });
 
+    Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->group(function () {
+        Route::get('/', 'create_customization')->name('create');
+        Route::post('/', 'customize')->name('store');
+    });
+
 
 
 
