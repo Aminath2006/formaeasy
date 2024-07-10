@@ -65,6 +65,7 @@ Route::middleware('auth')->group(function () {
 
     // CRUD plannification
     Route::resource('plannification', PlannificationController::class);
+    Route::put('/plannifications/edit/', [PlannificationController::class, 'edit'])->name('plannifications.edit');
     Route::delete('/plannifications/{id}/destroy', [PlannificationController::class, 'destroy'])->name('plannifications.destroy');
     Route::get('/formations/{formation_id}/info', [PlannificationController::class, 'getFormationInfo'])->name('get-formation-info');
     Route::get('/plannification-by-formation/{formation_id}', [PlannificationController::class, 'getPlannification'])->name('get-plannifications');

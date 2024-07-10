@@ -42,24 +42,13 @@ class PlannificationController extends Controller
 
     public function edit(Plannification $plannification)
     {
-        $formations = Formation::all();
-        return view('dashboard.plannification.edit', compact('plannification', 'formations'));
+
+       //
     }
 
     public function update(Request $request, Plannification $plannification)
     {
-        $request->validate([
-            'nom' => 'required|string|max:255',
-            'date_debut' => 'required|date',
-            'date_fin' => 'required|date|after_or_equal:date_debut',
-            'formation_id' => 'required|exists:formations,id',
-        ]);
-
-        $plannification->update($request->all());
-
-        $message =  'Plannification mise à jour avec succès.';
-        return response()->json(['success' => true, 'message' => $message]);
-
+      //
     }
 
     public function destroy($id)

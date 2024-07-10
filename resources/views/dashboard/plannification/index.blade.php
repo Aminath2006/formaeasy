@@ -73,7 +73,7 @@
                 <div class="col-8">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Liste des Plannifications de la formation <span id="card-title"></span>
+                            <h4 class="card-title">Liste des plannifications de la formation <span id="card-title"></span>
                             </h4>
                         </div>
                         <div class="card-body">
@@ -109,7 +109,7 @@
         $(document).ready(function() {
             let plannifications = [];
             let formationDates = {};
-
+            let palnnif = '';
             $('#formation_id').on('change', function() {
                 let formation_id = $(this).val();
                 if (formation_id) {
@@ -265,7 +265,7 @@
                         let tbody = $('#plannification-list');
                         tbody.empty();
                         tbody.html(response.html);
-                    },
+                     },
                     error: function(xhr) {
                         console.log('Erreur lors de la récupération des plannifications:', xhr
                             .responseText);
@@ -369,7 +369,6 @@
                     }
                 });
             });
-
         });
     </script>
 

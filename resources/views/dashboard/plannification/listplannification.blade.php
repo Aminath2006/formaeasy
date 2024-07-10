@@ -5,13 +5,6 @@
         <td>{{ $plannification->date_debut }}</td>
         <td>{{ $plannification->date_fin }}</td>
         <td>
-            <a href="{{ route('plannification.show', $plannification->id) }}" class="btn btn-info btn-sm" title="Voir">
-                <i class="fa fa-eye"></i>
-            </a>
-            <a href="{{ route('plannification.edit', $plannification->id) }}" class="btn btn-primary btn-sm"
-                title="Modifier">
-                <i class="fa fa-edit"></i>
-            </a>
             <form id="deleteForm" action="{{ route('plannifications.destroy', $plannification->id) }}" method="POST"
                 data-id="{{ $plannification->id }}" style="display:inline;">
                 @csrf
