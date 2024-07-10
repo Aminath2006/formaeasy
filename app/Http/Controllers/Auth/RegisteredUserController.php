@@ -6,14 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Mail\Contact;
 use App\Models\Personnel;
 use App\Models\User;
-use App\Providers\RouteServiceProvider;
-use Illuminate\Auth\Events\Registered;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
@@ -51,7 +46,7 @@ class RegisteredUserController extends Controller
             'personnel_id' => $personnel->id,
             'password' => Hash::make($password),
         ];
-        
+        // dd($user_data);
         $user = User::create($user_data);
 
         $account = [

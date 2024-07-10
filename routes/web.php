@@ -13,7 +13,7 @@ use App\Http\Controllers\dashboard\EtudiantController;
 use App\Http\Controllers\dashboard\PresenceController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\dashboard\dashboardController;
-use App\Http\Controllers\dashboard\formationController;
+use App\Http\Controllers\dashboard\FormationController;
 use App\Http\Controllers\dashboard\PersonnelController;
 use App\Http\Controllers\dashboard\ressourceController;
 use App\Http\Controllers\dashboard\Note_Formule_Controller;
@@ -52,7 +52,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/get-cours-Add-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_Add_by_module');
 
     // CRUD formation
-    Route::resource('formations', formationController::class);
+    Route::resource('formations', FormationController::class);
 
     // CRUD Cours
     Route::resource('cours', CoursController::class);
