@@ -7,7 +7,7 @@ use App\Models\Formation;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
-class migrationsFormationController extends Controller
+class FormationController extends Controller
 {
     /**
      * Display a listing of the resource.

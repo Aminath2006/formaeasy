@@ -41,7 +41,7 @@
                         <div class="card-header">
                             <h4 class="card-title">Ajouter un personnel</h4>
                         </div>
-                        <form id="enseignantForm" class="needs-validation" novalidate
+                        <form id="enseignantvalidatedData['Form" class="needs-validation" novalidate
                               action="{{ route('personnels.store') }}" method="post" enctype="multipart/form-data">
                             @csrf
                             <div class="card-body">

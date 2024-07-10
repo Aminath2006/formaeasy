@@ -8,7 +8,7 @@ use App\Models\Formation;
 use App\Models\Souscription;
 use Illuminate\Http\Request;
 
-class migrationsEtudiantController extends Controller
+class EtudiantController extends Controller
 {
 
     public function index()
