@@ -17,6 +17,7 @@ class UserSeeder extends Seeder
         DB::table('users')->insert([
             'email'         => "admin@gmail.com",
             'name'          => "admin",
+            'personnel_id'  => 0,
             'password'      => Hash::make("admin"),
             'created_at'    => Carbon::now(),
             'updated_at'    => Carbon::now(),

@@ -51,7 +51,7 @@ class RegisteredUserController extends Controller
             'personnel_id' => $personnel->id,
             'password' => Hash::make($password),
         ];
-
+        
         $user = User::create($user_data);
 
         $account = [

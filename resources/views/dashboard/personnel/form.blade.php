@@ -42,19 +42,6 @@
     </div>
     <div class="row mb-1">
         <div class="col-md-12">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" class="form-control @error('email') is-invalid @enderror"
-                value="{{ old('email', $personnel->email ?? '') }}" name="email" id="email"
-                placeholder="Email du personnel">
-            @error('email')
-                <div class="my-4">
-                    <span class="alert alert-danger">{{ $message }}</span>
-                </div>
-            @enderror
-        </div>
-    </div>
-    <div class="row mb-1">
-        <div class="col-md-12">
             <label for="phone" class="form-label">Téléphone</label>
             <input type="text" class="form-control @error('phone') is-invalid @enderror"
                 value="{{ old('phone', $personnel->phone ?? '') }}" name="phone" id="phone"

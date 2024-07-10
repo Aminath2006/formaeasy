@@ -88,7 +88,7 @@
                 </li>
 
                 <li>
-                    <a href="javascript: void(0);" class="">
+                    <a href="{{ Route('presence.index') }}" class="">
                         <i data-feather="circle"></i>
                         <span data-key="t-icons">Présences</span>
                     </a>
