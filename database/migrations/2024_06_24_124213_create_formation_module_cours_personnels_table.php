@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('formation_module_cours_enseignants', function (Blueprint $table) {
+        Schema::create('formation_module_cours_personnels', function (Blueprint $table) {
             $table->id();
             $table->foreignId('formation_id')->constrained()->onDelete('cascade');
             $table->foreignId('module_id')->constrained()->onDelete('cascade');
-            $table->foreignId('enseignant_id')->constrained()->onDelete('cascade');
+            $table->foreignId('personnel_id')->constrained()->onDelete('cascade');
             $table->foreignId('cours_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('formation_module_cours_enseignants');
+        Schema::dropIfExists('formation_module_cours_personnels');
     }
 };

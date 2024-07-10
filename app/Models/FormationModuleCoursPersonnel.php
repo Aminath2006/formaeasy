@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class FormationModuleCoursEnseignant extends Model
+class FormationModuleCoursPersonnel extends Model
 {
     use HasFactory;
 
@@ -23,7 +23,7 @@ class FormationModuleCoursEnseignant extends Model
         return $this->belongsTo(Cours::class);
     }
 
-    public function enseignant () {
+    public function personnel () {
         return $this->belongsTo(Personnel::class);
     }
 }

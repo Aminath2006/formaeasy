@@ -7,7 +7,7 @@ use App\Models\Formation;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
-class FormationController extends Controller
+class migrationsFormationController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -27,7 +27,7 @@ class FormationController extends Controller
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-              'date_debut' => 'required|date',
+            'date_debut' => 'required|date',
             'date_fin' => 'required|date|after_or_equal:date_debut',
         ]);
 
@@ -36,7 +36,7 @@ class FormationController extends Controller
             'description' => $validatedData['description'],
             'date_debut' => $validatedData['date_debut'],
             'date_fin' => $validatedData['date_fin'],
-         ]);
+        ]);
         $formation->modules()->attach($request->input('modules'));
 
         return redirect()->route('formations.index')->with('success', 'Formation ajoutée avec succès.');
@@ -76,7 +76,7 @@ class FormationController extends Controller
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-              'date_debut' => 'required|date',
+            'date_debut' => 'required|date',
             'date_fin' => 'required|date|after_or_equal:date_debut',
         ]);
 
@@ -85,7 +85,7 @@ class FormationController extends Controller
             'description' => $validatedData['description'],
             'date_debut' => $validatedData['date_debut'],
             'date_fin' => $validatedData['date_fin'],
-         ]);
+        ]);
         $formation->modules()->sync($request->input('modules'));
 
         return redirect()->route('formations.index')->with('success', 'Formation mise à jour avec succès.');

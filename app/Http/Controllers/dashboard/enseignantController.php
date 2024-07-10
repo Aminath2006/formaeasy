@@ -8,9 +8,9 @@ use App\Models\Enseignant;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Storage;
-use App\Models\FormationModuleCoursEnseignant;
+use App\Models\FormationModuleCoursPersonnel;
 
-class enseignantController extends Controller
+class migrationsenseignantController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -66,7 +66,7 @@ class enseignantController extends Controller
         $formations = Formation::all();
 
         // Récupérer toutes les données de FormationModuleCoursEnseignant pour l'enseignant donné
-        $data = FormationModuleCoursEnseignant::query()
+        $data = FormationModuleCoursPersonnel::query()
             ->where('enseignant_id', $enseignant->id)
             ->with('formation', 'module', 'cours') // Charger les relations formation, module et cours
             ->get();

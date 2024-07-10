@@ -16,7 +16,7 @@ use App\Http\Controllers\dashboard\dashboardController;
 use App\Http\Controllers\dashboard\formationController;
 use App\Http\Controllers\dashboard\PersonnelController;
 use App\Http\Controllers\dashboard\FormationModuleCoursController;
-use App\Http\Controllers\dashboard\FormationModuleCoursEnseignantController;
+use App\Http\Controllers\dashboard\FormationModuleCoursPersonnelController;
 use App\Http\Controllers\dashboard\ressourceController;
 use App\Http\Controllers\dashboard\Note_Formule_Controller;
 
@@ -92,10 +92,10 @@ Route::middleware('auth')->group(function () {
     // CRUD Personnel
     Route::resource('personnels', PersonnelController::class);
 
-    Route::get('/enseignants/{id}/modules', [FormationModuleCoursEnseignantController::class, 'getModulesForEnseignant'])->name('get-modules-for-personnel');
-    Route::post('/enseignants/cours', [FormationModuleCoursEnseignantController::class, 'getCoursByModulesforEnseignant'])->name('get-cours-by-modules-for-personnel');
-    Route::post('/enseignants/add/cours', [FormationModuleCoursEnseignantController::class, 'addCoursByModulesforEnseignant'])->name('add-cours-by-modules-for-personnel');
-
+    Route::get('/personnels/{id}/modules', [FormationModuleCoursPersonnelController::class, 'getModulesForPersonnel'])->name('get-modules-for-personnel');
+    Route::post('/personnels/cours', [FormationModuleCoursPersonnelController::class, 'getCoursByModulesforPersonnel'])->name('get-cours-by-modules-for-personnel');
+    Route::post('/personnels/add/cours', [FormationModuleCoursPersonnelController::class, 'addCoursByModulesforPersonnel'])->name('add-cours-by-modules-for-personnel');
+    Route::POST('/personnelmigrationss/get/cours', [FormationModuleCoursPersonnelController::class, 'getCoursAddByModulesforPersonnel'])->name('get-cours-add-by-modules-for-personnel');
     //comptabiliter
     Route::get('/etudiant/comptabiliter/{id}', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant');
     Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant');
