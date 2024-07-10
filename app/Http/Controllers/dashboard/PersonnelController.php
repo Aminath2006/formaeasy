@@ -39,7 +39,6 @@ class PersonnelController extends Controller
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'sexe' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
             'phone' => 'required|string|max:15',
             'adresse' => 'nullable|string|max:1000',
             'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validation du fichier photo
@@ -102,7 +101,6 @@ class PersonnelController extends Controller
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'sexe' => 'required|string|max:1',
-            'email' => 'required|email|max:255',
             'phone' => 'required|string|max:15',
             'adresse' => 'required|string|max:255',
         ]);
@@ -121,7 +119,4 @@ class PersonnelController extends Controller
 
         return redirect()->route('personnels.index')->with('success', 'Personnel supprimé avec succès.');
     }
-
-
-
 }

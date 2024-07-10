@@ -1,24 +1,25 @@
 <?php
 
-use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ComptabiliterController;
-use App\Http\Controllers\dashboard\PlannificationController;
 use App\Http\Controllers\AjaxController;
- use App\Http\Controllers\auth\loginController;
+use App\Http\Controllers\SalleController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ComptabiliterController;
 use App\Http\Controllers\dashboard\coursController;
+ use App\Http\Controllers\auth\loginController;
 use App\Http\Controllers\FormationModuleController;
 use App\Http\Controllers\dashboard\moduleController;
 use App\Http\Controllers\dashboard\EtudiantController;
+use App\Http\Controllers\dashboard\PresenceController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\dashboard\dashboardController;
-use App\Http\Controllers\dashboard\formationController;
+use App\Http\Controllers\dashboard\FormationController;
 use App\Http\Controllers\dashboard\PersonnelController;
-use App\Http\Controllers\dashboard\FormationModuleCoursController;
-use App\Http\Controllers\dashboard\FormationModuleCoursPersonnelController;
 use App\Http\Controllers\dashboard\ressourceController;
 use App\Http\Controllers\dashboard\Note_Formule_Controller;
-use App\Http\Controllers\SalleController;
+use App\Http\Controllers\dashboard\PlannificationController;
+use App\Http\Controllers\dashboard\FormationModuleCoursController;
+use App\Http\Controllers\dashboard\FormationModuleCoursPersonnelController;
 
 /*
 |--------------------------------------------------------------------------
@@ -51,13 +52,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/get-cours-Add-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_Add_by_module');
 
     // CRUD formation
-    Route::resource('formations', formationController::class);
+    Route::resource('formations', FormationController::class);
 
     // CRUD Cours
     Route::resource('cours', CoursController::class);
 
     // CRUD Classe
     Route::resource('salle', SalleController::class);
+
+    // CRUD presence
+    Route::resource('presence', PresenceController::class);
 
     // CRUD ressource
     Route::resource('ressources', ressourceController::class);

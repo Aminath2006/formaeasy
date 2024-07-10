@@ -25,7 +25,7 @@
                         <div class="container">
                             <div class="row mb-1">
                                 <div class="col-md-12">
-                                    <select name="personnel" id="personnel-select" class="form-control js-example-basic-single bg-light"
+                                    <select name="personnel" id="personnel-select" class="form-control js-example-basic-single bg-dark"
                                     multiple>
                                     </select>
                                 </div>
@@ -46,8 +46,6 @@
                                     @enderror
                                 </div>
                             </div>
-
-
                             <div class="d-flex justify-content-center">
                                 <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
                                     <i class="fa fa-plus-circle"></i> Ajouter

@@ -56,9 +56,6 @@
                                         {{ $personnel->sexe == 'M' ? 'Masculin' : 'Féminin' }}</div>
                                 </div>
                                 <div class="row mb-2">
-                                    <div class=""><strong>Email:</strong> {{ $personnel->email }}</div>
-                                </div>
-                                <div class="row mb-2">
                                     <div class=""><strong>Téléphone:</strong> {{ $personnel->telephone }}</div>
                                 </div>
                                 <div class="row mb-2">

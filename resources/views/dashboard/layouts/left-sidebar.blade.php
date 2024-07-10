@@ -10,7 +10,7 @@
                 <li class="menu-title" data-key="t-menu">Menu</li>
 
                 <li>
-                    <a href="{{ route('dashboard') }}">
+                    <a href="/">
                         <i data-feather="home"></i>
                         <span data-key="t-dashboard">Dashboard</span>
                     </a>
@@ -88,7 +88,7 @@
                 </li>
 
                 <li>
-                    <a href="javascript: void(0);" class="">
+                    <a href="{{ Route('presence.index') }}" class="">
                         <i data-feather="circle"></i>
                         <span data-key="t-icons">Présences</span>
                     </a>
