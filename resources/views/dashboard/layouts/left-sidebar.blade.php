@@ -33,7 +33,6 @@
                 </li>
 
 
-
                 <li>
                     <a href="/cours" class="">
                         <i data-feather="award"></i>
@@ -57,12 +56,17 @@
 
 
                 <li>
-                    <a href="/enseignants" class=" ">
+                    <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="user"></i>
-                        <span data-key="t-tables">Enseignants</span>
-                    </a>
-                </li>
+                        <span data-key="t-tables">Personnels</span>
 
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('personnels.index') }}" data-key="t-formule-note">Liste</a></li>
+                        <li><a href="{{ Route('user.create') }}" data-key="t-plannification">Ajouter Un Compte</a>
+                        </li>
+                    </ul>
+                </li>
                 <li>
                     <a href="javascript: void(0);">
                         <i data-feather="clipboard"></i>
@@ -99,7 +103,7 @@
                         <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">Plannification</a>
                         </li>
                     </ul>
-                </li> 
+                </li>
             </ul>
 
         </div>

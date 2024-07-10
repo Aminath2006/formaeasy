@@ -1,4 +1,4 @@
-@foreach ($plannifications as $plannification)
+@forelse ($plannifications as $plannification)
     <tr>
         <td>{{ $loop->iteration }}</td>
         <td>{{ $plannification->nom }}</td>
@@ -22,4 +22,9 @@
             </form>
         </td>
     </tr>
-@endforeach
+    @empty
+    <tr>
+        <td colspan="5" class="text-center">Aucune plannification pour à cette formation
+        </td>
+    </tr>
+@endforelse

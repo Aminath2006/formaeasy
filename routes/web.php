@@ -1,8 +1,10 @@
 <?php
 
-use App\Http\Controllers\ComptabiliterController;
- use App\Http\Controllers\dashboard\PlannificationController;
+use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ComptabiliterController;
+use App\Http\Controllers\dashboard\PlannificationController;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\ClasseController;
 use App\Http\Controllers\auth\loginController;
@@ -12,7 +14,7 @@ use App\Http\Controllers\dashboard\moduleController;
 use App\Http\Controllers\dashboard\EtudiantController;
 use App\Http\Controllers\dashboard\dashboardController;
 use App\Http\Controllers\dashboard\formationController;
-use App\Http\Controllers\dashboard\enseignantController;
+use App\Http\Controllers\dashboard\PersonnelController;
 use App\Http\Controllers\dashboard\FormationModuleCoursController;
 use App\Http\Controllers\dashboard\FormationModuleCoursEnseignantController;
 use App\Http\Controllers\dashboard\ressourceController;
@@ -28,70 +30,91 @@ use App\Http\Controllers\dashboard\Note_Formule_Controller;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-// Route index dashboard
-Route::get('/', [dashboardController::class, 'index'])->name('dash');
 
-// CRUD Module
-Route::resource('modules', ModuleController::class);
-Route::get('/modules/{moduleId}/formation', [FormationModuleCoursController::class, 'getFormationByModule'])->name('get-formation-by-module');
-Route::get('formation/modules/cours', [FormationModuleCoursController::class, 'getCoursByModule'])->name('modules.cours');
-Route::post('/add/cours/module/formation', [FormationModuleCoursController::class, 'addCoursByModules'])->name('add-cours-by-modules');
-Route::get('/get-cours-Add-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_Add_by_module');
-
-// CRUD formation
-Route::resource('formations', formationController::class);
-
-// CRUD Cours
-Route::resource('cours', CoursController::class);
-
-// CRUD Classe
-Route::resource('classe', ClasseController::class);
-
-// CRUD ressource
-Route::resource('ressources', ressourceController::class);
-Route::get('/get-ressources-by-type-for-formation',[ressourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation');
-
-// CRUD plannification
-Route::resource('plannification', PlannificationController::class);
-Route::delete('/plannifications/{id}/destroy', [PlannificationController::class, 'destroy'])->name('plannifications.destroy');
-Route::get('/formations/{formation_id}/info', [PlannificationController::class, 'getFormationInfo'])->name('get-formation-info');
-Route::get('/plannification-by-formation/{formation_id}', [PlannificationController::class, 'getPlannification'])->name('get-plannifications');
-
-// CRUD Note
-Route::resource('notes', Note_Formule_Controller::class);
-Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note');
-Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note');
-Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule');
-
-//modules -formation
-Route::post('/associer-module',[FormationModuleController::class,'associerModule'])->name('associer-module');
-Route::post('/dissocier-module',[FormationModuleController::class,'dissocierModule'])->name('dissocier-module');
-Route::get('/formation/{id}/modules',[FormationModuleController::class,'getModules'])->name('get-modules');
-
-
-// CRUD Etudiant
-Route::resource('etudiants', EtudiantController::class);
-Route::post('/add/module/etudiant', [AjaxController::class,'addEtudiantModule'])->name('add-etudiant-module');
-Route::post('/modules/formation',[AjaxController::class,'listeModule'])->name('get-modules-formation');
-Route::post('/ajax/modules/formation',[AjaxController::class,'AjaxgetModuleFormation'])->name('ajax-get-modules-formation');
-Route::get('/etudiant/modules/formation/{id}',[AjaxController::class,'getEtudiantModule'])->name('get-etudiant-modules-formation');
-Route::get('/comptabiliter/{id}',[AjaxController::class,'getConptabiliter'])->name('get-comptabiliter');
-
-
-// CRUD Enseignant
-Route::resource('enseignants', enseignantController::class);
-Route::get('/enseignants/{id}/modules',[FormationModuleCoursEnseignantController::class,'getModulesForEnseignant'])->name('get-modules-for-enseignant');
-Route::post('/enseignants/cours', [FormationModuleCoursEnseignantController::class, 'getCoursByModulesforEnseignant'])->name('get-cours-by-modules-for-enseignant');
-Route::post('/enseignants/add/cours', [FormationModuleCoursEnseignantController::class, 'addCoursByModulesforEnseignant'])->name('add-cours-by-modules-for-enseignant');
-Route::POST('/enseignants/get/cours', [FormationModuleCoursEnseignantController::class, 'getCoursAddByModulesforEnseignant'])->name('get-cours-add-by-modules-for-enseignant');
-
-//comptabiliter
-Route::get('/etudiant/comptabiliter/{id}',[ComptabiliterController::class,'getcomptabiliter'])->name('get-comptabilite-etudiant');
-Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class,'saveComptabillite'])->name('save-comptabilite-etudiant');
-Route::get('/details/comptabiliter/{id}',[AjaxController::class,'getDetailsComptabiliter'])->name('get-details-comptabiliter');
-Route::get('/generer/pdf',[AjaxController::class,'genererPdf'])->name('generer-pdf');
-
-Route::prefix('')->name('auth')->group(function () {
-    Route::get('/login', [loginController::class, 'login'])->name('login');
-    Route::post('/login', [loginController::class, 'store'])->name('login.store');
+Route::get('/', function () {
+    return view('auth.login');
 });
+
+Route::get('/', [dashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+
+    // CRUD Module
+    Route::resource('modules', ModuleController::class);
+    Route::get('/modules/{moduleId}/formation', [FormationModuleCoursController::class, 'getFormationByModule'])->name('get-formation-by-module');
+    Route::get('formation/modules/cours', [FormationModuleCoursController::class, 'getCoursByModule'])->name('modules.cours');
+    Route::post('/add/cours/module/formation', [FormationModuleCoursController::class, 'addCoursByModules'])->name('add-cours-by-modules');
+    Route::get('/get-cours-Add-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_Add_by_module');
+
+    // CRUD formation
+    Route::resource('formations', formationController::class);
+
+    // CRUD Cours
+    Route::resource('cours', CoursController::class);
+
+    // CRUD Classe
+    Route::resource('classe', ClasseController::class);
+
+    // CRUD ressource
+    Route::resource('ressources', ressourceController::class);
+    Route::get('/get-ressources-by-type-for-formation', [ressourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation');
+
+    // CRUD plannification
+    Route::resource('plannification', PlannificationController::class);
+    Route::delete('/plannifications/{id}/destroy', [PlannificationController::class, 'destroy'])->name('plannifications.destroy');
+    Route::get('/formations/{formation_id}/info', [PlannificationController::class, 'getFormationInfo'])->name('get-formation-info');
+    Route::get('/plannification-by-formation/{formation_id}', [PlannificationController::class, 'getPlannification'])->name('get-plannifications');
+
+    // CRUD Note
+    Route::resource('notes', Note_Formule_Controller::class);
+    Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note');
+    Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note');
+    Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule');
+
+    //modules -formation
+    Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module');
+    Route::post('/dissocier-module', [FormationModuleController::class, 'dissocierModule'])->name('dissocier-module');
+    Route::get('/formation/{id}/modules', [FormationModuleController::class, 'getModules'])->name('get-modules');
+
+    // CRUD Etudiant
+    Route::resource('etudiants', EtudiantController::class);
+    Route::post('/add/module/etudiant', [AjaxController::class, 'addEtudiantModule'])->name('add-etudiant-module');
+    Route::post('/modules/formation', [AjaxController::class, 'listeModule'])->name('get-modules-formation');
+    Route::post('/ajax/modules/formation', [AjaxController::class, 'AjaxgetModuleFormation'])->name('ajax-get-modules-formation');
+    Route::get('/etudiant/modules/formation/{id}', [AjaxController::class, 'getEtudiantModule'])->name('get-etudiant-modules-formation');
+    Route::get('/comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter');
+
+
+    // CRUD Personnel
+    Route::resource('personnels', PersonnelController::class);
+
+    Route::get('/enseignants/{id}/modules', [FormationModuleCoursEnseignantController::class, 'getModulesForEnseignant'])->name('get-modules-for-personnel');
+    Route::post('/enseignants/cours', [FormationModuleCoursEnseignantController::class, 'getCoursByModulesforEnseignant'])->name('get-cours-by-modules-for-personnel');
+    Route::post('/enseignants/add/cours', [FormationModuleCoursEnseignantController::class, 'addCoursByModulesforEnseignant'])->name('add-cours-by-modules-for-personnel');
+
+    //comptabiliter
+    Route::get('/etudiant/comptabiliter/{id}', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant');
+    Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant');
+    Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter');
+    Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf');
+
+    Route::prefix('/personnel/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
+        Route::get('/', 'create')->name('create');
+        Route::post('', 'store')->name('store');
+        Route::get('personnelData', 'sendPersonnelData')->name('persoData');
+    });
+
+
+
+
+});
+
+require __DIR__ . '/auth.php';
+// Route::prefix('')->name('auth')->group(function () {
+//     Route::get('/login', [loginController::class, 'login'])->name('login');
+//     Route::post('/login', [loginController::class, 'store'])->name('login.store');
+// });

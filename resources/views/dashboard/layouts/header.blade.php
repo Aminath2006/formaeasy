@@ -54,8 +54,7 @@
                                 <input type="text" class="form-control" placeholder="Search ..."
                                     aria-label="Search Result">
 
-                                <button class="btn btn-primary" type="submit"><i
-                                        class="mdi mdi-magnify"></i></button>
+                                <button class="btn btn-primary" type="submit"><i class="mdi mdi-magnify"></i></button>
                             </div>
                         </div>
                     </form>
@@ -65,38 +64,37 @@
             <div class="dropdown d-none d-sm-inline-block">
                 <button type="button" class="btn header-item" data-bs-toggle="dropdown" aria-haspopup="true"
                     aria-expanded="false">
-                    <img id="header-lang-img" src="images/flags/us.jpg" alt="Header Language"
-                        height="16">
+                    <img id="header-lang-img" src="images/flags/us.jpg" alt="Header Language" height="16">
                 </button>
                 <div class="dropdown-menu dropdown-menu-end">
 
                     <!-- item-->
                     <a href="javascript:void(0);" class="dropdown-item notify-item language" data-lang="en">
-                        <img src="images/flags/us.jpg" alt="user-image" class="me-1"
-                            height="12"> <span class="align-middle">English</span>
+                        <img src="images/flags/us.jpg" alt="user-image" class="me-1" height="12"> <span
+                            class="align-middle">English</span>
                     </a>
                     <!-- item-->
                     <a href="javascript:void(0);" class="dropdown-item notify-item language" data-lang="sp">
-                        <img src="images/flags/spain.jpg" alt="user-image" class="me-1"
-                            height="12"> <span class="align-middle">Spanish</span>
+                        <img src="images/flags/spain.jpg" alt="user-image" class="me-1" height="12"> <span
+                            class="align-middle">Spanish</span>
                     </a>
 
                     <!-- item-->
                     <a href="javascript:void(0);" class="dropdown-item notify-item language" data-lang="gr">
-                        <img src="images/flags/germany.jpg" alt="user-image" class="me-1"
-                            height="12"> <span class="align-middle">German</span>
+                        <img src="images/flags/germany.jpg" alt="user-image" class="me-1" height="12"> <span
+                            class="align-middle">German</span>
                     </a>
 
                     <!-- item-->
                     <a href="javascript:void(0);" class="dropdown-item notify-item language" data-lang="it">
-                        <img src="images/flags/italy.jpg" alt="user-image" class="me-1"
-                            height="12"> <span class="align-middle">Italian</span>
+                        <img src="images/flags/italy.jpg" alt="user-image" class="me-1" height="12"> <span
+                            class="align-middle">Italian</span>
                     </a>
 
                     <!-- item-->
                     <a href="javascript:void(0);" class="dropdown-item notify-item language" data-lang="ru">
-                        <img src="images/flags/russia.jpg" alt="user-image" class="me-1"
-                            height="12"> <span class="align-middle">Russian</span>
+                        <img src="images/flags/russia.jpg" alt="user-image" class="me-1" height="12"> <span
+                            class="align-middle">Russian</span>
                     </a>
                 </div>
             </div>
@@ -132,8 +130,8 @@
                         <a href="#!" class="text-reset notification-item">
                             <div class="d-flex">
                                 <div class="flex-shrink-0 me-3">
-                                    <img src="images/users/avatar-3.jpg"
-                                        class="rounded-circle avatar-sm" alt="user-pic">
+                                    <img src="images/users/avatar-3.jpg" class="rounded-circle avatar-sm"
+                                        alt="user-pic">
                                 </div>
                                 <div class="flex-grow-1">
                                     <h6 class="mb-1">James Lemire</h6>
@@ -183,8 +181,8 @@
                         <a href="#!" class="text-reset notification-item">
                             <div class="d-flex">
                                 <div class="flex-shrink-0 me-3">
-                                    <img src="images/users/avatar-6.jpg"
-                                        class="rounded-circle avatar-sm" alt="user-pic">
+                                    <img src="images/users/avatar-6.jpg" class="rounded-circle avatar-sm"
+                                        alt="user-pic">
                                 </div>
                                 <div class="flex-grow-1">
                                     <h6 class="mb-1">Salena Layfield</h6>
@@ -218,16 +216,20 @@
                     aria-expanded="false">
                     <img class="rounded-circle header-profile-user" src="images/users/avatar-1.jpg"
                         alt="Header Avatar">
-                    <span class="d-none d-xl-inline-block ms-1 fw-medium">Shawn L.</span>
+                    <span class="d-none d-xl-inline-block ms-1 fw-medium">{{ Str::ucfirst(Auth::user()->name) }}</span>
                     <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end">
                     <!-- item-->
-                    <a class="dropdown-item" href="apps-contacts-profile.html"><i
+                    <a class="dropdown-item" href="javascript:void(0)"><i
                             class="mdi mdi-face-profile font-size-16 align-middle me-1"></i> Profile</a>
                     <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="auth-logout.html"><i
-                            class="mdi mdi-logout font-size-16 align-middle me-1"></i> Logout</a>
+                    <form action="{{ route('logout') }}" method="post">
+                        @csrf
+                        <button class="dropdown-item"><i
+                                class="mdi mdi-logout font-size-16 align-middle me-1"></i> Logout</button>
+                    </form>
+
                 </div>
             </div>
 

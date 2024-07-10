@@ -24,6 +24,6 @@ class FormationModuleCoursEnseignant extends Model
     }
 
     public function enseignant () {
-        return $this->belongsTo(Enseignant::class);
+        return $this->belongsTo(Personnel::class);
     }
 }

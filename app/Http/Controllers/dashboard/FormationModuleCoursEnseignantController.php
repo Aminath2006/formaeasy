@@ -7,7 +7,7 @@ use App\Models\Module;
 use App\Models\Formation;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Models\Enseignant;
+use App\Models\Personnel;
 use App\Models\Formation_Module_Cours;
 use App\Models\FormationModuleCoursEnseignant;
 
@@ -29,16 +29,16 @@ class FormationModuleCoursEnseignantController extends Controller
             'enseignantId' => 'required|exists:enseignants,id',
         ]);
 
-        // Récupérer les entités formation, module et enseignant
+        // Récupérer les entités formation, module et personnel
         $formation = Formation::findOrFail($request->input('formationId'));
         $module = Module::findOrFail($request->input('moduleId'));
-        $enseignant = Enseignant::findOrFail($request->input('enseignantId'));
+        $enseignant = Personnel::findOrFail($request->input('enseignantId'));
 
         // Récupérer les cours pour le module
         $cours_ids = Formation_Module_Cours::where('module_id', $module->id)->pluck('cours_id')->toArray();
         $cours = Cours::whereIn('id', $cours_ids)->get();
 
-        // Récupérer les données de l'enseignant pour la formation et le module
+        // Récupérer les données de l'personnel pour la formation et le module
         $data = FormationModuleCoursEnseignant::query()
             ->where('formation_id', $formation->id)
             ->where('module_id', $module->id)
@@ -57,7 +57,7 @@ class FormationModuleCoursEnseignantController extends Controller
                     }
                 }
             }
-            $html = view('dashboard.enseignant.listcours', compact('cours'))->render();
+            $html = view('dashboard.personnel.listcours', compact('cours'))->render();
             return response()->json(['html' => $html, 'success' => true, 'cours' => $cours]);
         }
     }
@@ -75,7 +75,7 @@ class FormationModuleCoursEnseignantController extends Controller
         $moduleId = $request->input('moduleId');
         $formationId = $request->input('formationId');
         $enseignantId = $request->input('enseignantId');
-        $message = 'Cours affecté à l\'enseignant avec succès';
+        $message = 'Cours affecté à l\'personnel avec succès';
 
         $formationModuleCoursEnseignant = FormationModuleCoursEnseignant::query()
             ->where('cours_id', $coursId)
@@ -121,12 +121,12 @@ class FormationModuleCoursEnseignantController extends Controller
         $moduleId = $request->input('moduleId');
         $enseignantId = $request->input('enseignantId');
 
-        // Récupérer les cours associés au module et à la formation pour l'enseignant
+        // Récupérer les cours associés au module et à la formation pour l'personnel
         $data = FormationModuleCoursEnseignant::query()
             ->where('formation_id', $formationId)
             ->where('module_id', $moduleId)
             ->where('enseignant_id', $enseignantId)
-            ->with('formation', 'module', 'enseignant') // Charger les relations formation, module et enseignant
+            ->with('formation', 'module', 'personnel') // Charger les relations formation, module et personnel
             ->get();
 
         $coursAjoutes = [];
@@ -134,7 +134,7 @@ class FormationModuleCoursEnseignantController extends Controller
             $coursAjoutes[] = Cours::find($donne->cours_id);
         }
 
-        $html = view('dashboard.enseignant.listeCoursAddByModuleforEnseignant', compact('coursAjoutes'))->render();
+        $html = view('dashboard.personnel.listeCoursAddByModuleforEnseignant', compact('coursAjoutes'))->render();
         return response()->json(['html' => $html, 'success' => true, 'coursAjoutes' => $coursAjoutes, 'data' => $data]);
     }
 }
