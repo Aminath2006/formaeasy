@@ -9,6 +9,7 @@ use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class dashboardController extends Controller
 {
@@ -24,12 +25,17 @@ class dashboardController extends Controller
 
     public function create_customization()
     {
-        return view('dashboard.customize.index');
+        $storagePath = storage_path('app/public/customize');
+        $logo= glob($storagePath . '/logo/logo.*')[0];
+        $background = glob($storagePath . '/login_background/login-background.*')[0];
+
+        return view('dashboard.customize.index',  compact('logo', 'background'));
     }
 
     public function customize(Request $request)
     {
 //        $customize = Customize::findorfail('1');
+        $storagePath = storage_path('app/public/customize');
 
         if ($request->hasFile('logo')) {
             $logoPath = $request->file('logo');
@@ -79,6 +85,15 @@ class dashboardController extends Controller
 
             $login_background = $newBackgroundName;
 //            $customize->login_background =  $login_background;
+
+            // Chemin absolu vers le fichier source dans storage/app
+            $sourceFilePath = storage_path('app/public/customize/login_background/login-background.' . $extension);
+
+            // Chemin absolu vers le fichier de destination dans public
+            $destinationFilePath = public_path('/dashboard/images/auth-bg.jpg');
+
+            copy($sourceFilePath, $destinationFilePath);
+
         }
 
         return redirect()->back()->with('success', 'Images Uploaded Successfully');

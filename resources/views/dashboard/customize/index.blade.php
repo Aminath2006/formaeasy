@@ -33,7 +33,7 @@
 
                                     <div class="col-md-12">
                                         <label for="logo" class="form-label">Logo</label>
-                                        <input type="file" id="fileInput1" accept="image/*"
+                                        <input value="{{$logo}}" type="file" id="fileInput1" accept="image/*"
                                                onchange="updateImage('fileInput1', 'img1')"
                                                class="form-control @error('image') is-invalid @enderror"
                                                name="logo">
@@ -60,7 +60,7 @@
 
                                     <div class="col-md-12">
                                         <label for="login-background" class="form-label">Fond de Connexion</label>
-                                        <input type="file" id="fileInput2" accept="image/*"
+                                        <input  value={{$background}} type="file" id="fileInput2" accept="image/*"
                                                onchange="updateImage('fileInput2', 'img2')"
                                                class="form-control @error('image') is-invalid @enderror"
                                                name="login-background">
@@ -84,14 +84,14 @@
                     <div class="col-6">
                         <div class="card">
                             <div class="card-body">
-                                <img id="img1" src="./images/small/img-6.jpg" width="100%" alt="">
+                                <img id="img1" src="/storage/customize/logo/logo.jpg" width="100%" alt="">
                             </div>
                         </div>
                     </div>
                     <div class="col-6">
                         <div class="card">
                             <div class="card-body">
-                                <img src="./images/small/img-6.jpg" id="img2" width="100%" alt="">
+                                <img src="/storage/customize/login_background/login-background.jpg" id="img2" width="100%" alt="">
                             </div>
                         </div>
                     </div>
@@ -109,8 +109,7 @@
 
     </div>
 
-
-    </div> <!-- container-fluid -->
+<!-- container-fluid -->
 
 @endsection
 
@@ -131,13 +130,15 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', (event) => {
+        document.addEventListener('DOMContentLoaded', () => {
             initializeImages();
         });
 
         function initializeImages() {
             updateImage('fileInput1', 'img1');
             updateImage('fileInput2', 'img2')
+
+
         }
     </script>
 @endsection
