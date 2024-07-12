@@ -4,11 +4,13 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Models\Cours;
 use App\Models\customize;
+use App\Models\description;
 use App\Models\Module;
 use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
 
 class dashboardController extends Controller
@@ -20,16 +22,19 @@ class dashboardController extends Controller
         $moduleCount = Module::count();
         $inscritCount = Etudiant::count();
         $coursCount = Cours::count();
+
+
         return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount'));
     }
 
     public function create_customization()
     {
         $storagePath = storage_path('app/public/customize');
-        $logo= glob($storagePath . '/logo/logo.*')[0];
+        $logo = glob($storagePath . '/logo/logo.*')[0];
         $background = glob($storagePath . '/login_background/login-background.*')[0];
-
-        return view('dashboard.customize.index',  compact('logo', 'background'));
+        $descriptions = description::all();
+        $siteName = env('APP_NAME');
+        return view('dashboard.customize.index', compact('logo', 'background', 'descriptions', 'siteName'));
     }
 
     public function customize(Request $request)
@@ -98,4 +103,62 @@ class dashboardController extends Controller
 
         return redirect()->back()->with('success', 'Images Uploaded Successfully');
     }
+
+    public function create_descriptions_customization()
+    {
+        return view('dashboard.customize.descriptions');
+    }
+
+    public function customize_descriptions(Request $request)
+    {
+        $validatedData = $request->validate([
+            'description' => 'min:30',
+        ]);
+
+
+        description::updateOrCreate(['id' => $request->input('id')], $validatedData);
+
+
+        return redirect()->back()->with('success', 'Description Changed Successfully');
+
+    }
+
+    public function create_name_customization()
+    {
+        return view('dashboard.customize.name');
+    }
+
+    public function customize_name(Request $request)
+    {
+        $request->validate([
+            'site_name' => 'required|string|max:255',
+        ]);
+
+//        customize::updateOrCreate(['id' => '1'], ['site_name' => $request->site_name]);
+        // Méthode 1: Utilisation des variables d'environnement
+        $this->setEnv('APP_NAME', $request->site_name);
+        return redirect()->back()->with('success', 'Nom du site mis à jour avec succès');
+    }
+
+    protected function setEnv($key, $value)
+    {
+        $path = base_path('.env');
+
+        if (file_exists($path)) {
+            file_put_contents(
+                $path,
+                str_replace(
+                    $key . '=' . env($key),
+                    $key . '=' . $value,
+                    file_get_contents($path)
+                )
+            );
+
+            // Recharger les variables d'environnement
+            Artisan::call('config:clear');
+            Artisan::call('config:cache');
+        }
+    }
+
+
 }

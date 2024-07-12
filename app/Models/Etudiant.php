@@ -29,6 +29,10 @@ class Etudiant extends Model implements AuditableContract
         return $this->hasMany(Comptabilite::class);
     }
 
+    public function formations()
+    {
+        return $this->hasManyThrough(Formation::class, Souscription::class, 'etudiant_id', 'id', 'id', 'formation_id');
+    }
     public function certificats()
     {
         return $this->hasMany(Certificat::class);

@@ -6,7 +6,6 @@ use App\Http\Controllers\SalleController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ComptabiliterController;
 use App\Http\Controllers\dashboard\coursController;
- use App\Http\Controllers\auth\loginController;
 use App\Http\Controllers\FormationModuleController;
 use App\Http\Controllers\dashboard\moduleController;
 use App\Http\Controllers\dashboard\EtudiantController;
@@ -116,9 +115,23 @@ Route::middleware('auth')->group(function () {
     Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->group(function () {
         Route::get('/', 'create_customization')->name('create');
         Route::post('/', 'customize')->name('store');
+        Route::get('/descriptions', 'create_descriptions_customization')->name('descriptions.create');
+        Route::post('/descriptions', 'customize_descriptions')->name('descriptions.store');
+        Route::get('/name', 'create_name_customization')->name('name.create');
+        Route::post('/name', 'customize_name')->name('name.store');
     });
 
 
+//    Etudiants
+
+    Route::prefix('/etudiants/{etudiant}')->name('etudiant.')->controller(EtudiantController::class)->group(function () {
+        Route::get('/show', 'etudiant_show')->name('souscriptions');
+        Route::post('/modules/formation', 'listeModule')->name('get-modules-formation');
+        Route::post('/modules/formation', 'listeModuleForNotes')->name('get-modules-formation-notes');
+        Route::post('/modules/formation/cours', 'getcours')->name('get-module-formation-cours');
+        Route::get('/notes', 'showNotes')->name('notes');
+        Route::post('get-notes-cours',  'getNotes')->name('get-notes-cour');
+    });
 
 
 });
