@@ -84,7 +84,6 @@
         </div>
     </div> <!-- container-fluid -->
     </div>
-index.blade
 
     <!-- Button trigger modal -->
 

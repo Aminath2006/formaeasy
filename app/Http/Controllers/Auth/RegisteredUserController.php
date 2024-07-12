@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
@@ -30,7 +31,7 @@ class RegisteredUserController extends Controller
     /**
      * Handle an incoming registration request.
      *
-     * @throws \Illuminate\Validation\ValidationException
+     * @throws ValidationException
      */
     public function store(Request $request)
     {
@@ -39,7 +40,7 @@ class RegisteredUserController extends Controller
         ]);
 
         $personnel = Personnel::findOrFail($request->personnel);
-        $password = $this->generateComplexPassword(10);
+        $password = $this->generateComplexPassword();
         $user_data = [
             'name' => $personnel->nom . ' ' . $personnel->prenom,
             'email' => $request->input('email'),
@@ -62,7 +63,7 @@ class RegisteredUserController extends Controller
 
     }
 
-    private function generateComplexPassword($length)
+    private function generateComplexPassword()
     {
         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $numbers = '0123456789';
@@ -70,12 +71,11 @@ class RegisteredUserController extends Controller
 
         $allCharacters = $characters . $numbers . $specialCharacters;
 
-        $password = '';
-        $password .= $characters[random_int(0, strlen($characters) - 1)];
+        $password = $characters[random_int(0, strlen($characters) - 1)];
         $password .= $numbers[random_int(0, strlen($numbers) - 1)];
         $password .= $specialCharacters[random_int(0, strlen($specialCharacters) - 1)];
 
-        for ($i = 3; $i < $length; $i++) {
+        for ($i = 3; $i < 10; $i++) {
             $password .= $allCharacters[random_int(0, strlen($allCharacters) - 1)];
         }
 

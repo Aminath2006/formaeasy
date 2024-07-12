@@ -54,7 +54,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('formations', FormationController::class);
 
     // CRUD Cours
-    Route::resource('cours', CoursController::class);
+    Route::resource('cours', coursController::class);
 
     // CRUD Classe
     Route::resource('salle', SalleController::class);
