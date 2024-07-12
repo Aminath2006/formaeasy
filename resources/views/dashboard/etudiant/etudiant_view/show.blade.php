@@ -208,7 +208,7 @@
     function getModules(formationId, etudiants_id) {
         $.ajax({
             type: 'POST',
-            url: '{{ route('etudiant.get-modules-formation', ['etudiant'=>$etudiant]) }}',
+            url: '{{ route('etudiant.get-modules-formations', ['etudiant'=>$etudiant]) }}',
             data: {
                 formation_id: formationId,
                 etudiants_id: etudiants_id,

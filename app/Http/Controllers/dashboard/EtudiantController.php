@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\Comptabilite;
 use App\Models\Cours;
 use App\Models\Etudiant;
 use App\Models\Formation;
@@ -238,5 +239,34 @@ class EtudiantController extends Controller
         return Response::json(['html' => $html, 'success' => true]);
     }
 
+    public function showComptabilte(Etudiant $etudiant)
+    {
+        $etudiantId = $etudiant->id;
+        $etudiant = Etudiant::with([
+            'souscription.formation',
+            'souscription.module',
+            'comptabilite.detailComptabilite'
+        ])->findOrFail($etudiantId);
+        $details = [];
+        $i = 1;
+        foreach ($etudiant->comptabilite as $comptabilite) {
 
+            $souscription = $etudiant->souscription->firstWhere('id', $comptabilite->souscriptions_id);
+
+            $detailComptabilite = $comptabilite->detailComptabilite->first();
+            $details[] = [
+                'i' => $i,
+                'formation' => $souscription->formation->nom ?? 'N/A',
+                'module' => $souscription->module->nom ?? 'N/A',
+                'scolarite' => $comptabilite->montant ?? 'N/A',
+                'montant_payer' => $detailComptabilite->payer ?? 0,
+                'montant_restant' => $detailComptabilite->restant ?? 0
+            ];
+
+            $i++;
+        }
+
+
+        return view ('dashboard.etudiant.etudiant_view.comptabiliter', compact('details'))->render();
+    }
 }

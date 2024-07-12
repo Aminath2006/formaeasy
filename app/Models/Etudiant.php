@@ -16,7 +16,7 @@ class Etudiant extends Model implements AuditableContract
 
     public function souscription()
     {
-        return $this->hasMany(Souscription::class);
+        return $this->hasMany(Souscription::class, 'etudiants_id');
     }
 
     public function notes()
@@ -26,7 +26,7 @@ class Etudiant extends Model implements AuditableContract
 
     public function comptabilite()
     {
-        return $this->hasMany(Comptabilite::class);
+        return $this->hasMany(Comptabilite::class,'etudiants_id');
     }
 
     public function formations()

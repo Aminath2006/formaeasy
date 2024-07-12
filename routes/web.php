@@ -101,7 +101,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/personnels/add/cours', [FormationModuleCoursPersonnelController::class, 'addCoursByModulesforPersonnel'])->name('add-cours-by-modules-for-personnel');
     Route::POST('/personnelmigrationss/get/cours', [FormationModuleCoursPersonnelController::class, 'getCoursAddByModulesforPersonnel'])->name('get-cours-add-by-modules-for-personnel');
     //comptabiliter
-    Route::get('/etudiant/comptabiliter/{id}', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant');
+    Route::get('/etudiants/{id}/comptabiliter', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant');
     Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant');
     Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter');
     Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf');
@@ -126,10 +126,11 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('/etudiants/{etudiant}')->name('etudiant.')->controller(EtudiantController::class)->group(function () {
         Route::get('/show', 'etudiant_show')->name('souscriptions');
-        Route::post('/modules/formation', 'listeModule')->name('get-modules-formation');
-        Route::post('/modules/formation', 'listeModuleForNotes')->name('get-modules-formation-notes');
+        Route::post('/modules/formation', 'listeModule')->name('get-modules-formations');
+        Route::post('/modules/formation/notes', 'listeModuleForNotes')->name('get-modules-formation-notes');
         Route::post('/modules/formation/cours', 'getcours')->name('get-module-formation-cours');
         Route::get('/notes', 'showNotes')->name('notes');
+        Route::get('/compte', 'showComptabilte') ->name('comptabilité');
         Route::post('get-notes-cours',  'getNotes')->name('get-notes-cour');
     });
 

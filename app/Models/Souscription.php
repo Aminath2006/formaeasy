@@ -18,12 +18,17 @@ class Souscription extends Model
 
     public function etudiant()
     {
-        return $this->belongsTo(Etudiant::class);
+        return $this->belongsTo(Etudiant::class,  'etudiants_id');
     }
 
     public function modules()
     {
         return $this->belongsTo(Module::class);
+    }
+
+     public function module()
+    {
+        return $this->belongsTo(Module::class, 'modules_id');
     }
 
     public function comptabilite()

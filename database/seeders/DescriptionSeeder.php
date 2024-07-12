@@ -27,3 +27,4 @@ class DescriptionSeeder extends Seeder
 
     }
 }
+index.blade
