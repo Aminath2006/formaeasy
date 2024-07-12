@@ -4,9 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\SalleController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\auth\loginController;
 use App\Http\Controllers\ComptabiliterController;
+use App\Http\Controllers\dashboard\NoteController;
 use App\Http\Controllers\dashboard\coursController;
- use App\Http\Controllers\auth\loginController;
 use App\Http\Controllers\FormationModuleController;
 use App\Http\Controllers\dashboard\moduleController;
 use App\Http\Controllers\dashboard\EtudiantController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\dashboard\dashboardController;
 use App\Http\Controllers\dashboard\FormationController;
 use App\Http\Controllers\dashboard\PersonnelController;
 use App\Http\Controllers\dashboard\ressourceController;
+use App\Http\Controllers\dashboard\NoteEtudiantController;
 use App\Http\Controllers\dashboard\Note_Formule_Controller;
 use App\Http\Controllers\dashboard\PlannificationController;
 use App\Http\Controllers\dashboard\FormationModuleCoursController;
@@ -63,8 +65,12 @@ Route::middleware('auth')->group(function () {
     // CRUD presence
     Route::resource('presence', PresenceController::class);
     Route::get('/cours-By-Module-by-User', [PresenceController::class, 'coursByModulebyUser'])->name('cours-By-Module-by-User');
+    Route::get('/get-List-Module-By-Formation', [PresenceController::class, 'getModuleByFormation'])->name('get-List-Module-By-Formation');
     Route::get('/get-List-Etudiant-From-Module', [PresenceController::class, 'getListEtudiantFromModule'])->name('get-List-Etudiant-From-Module');
     Route::post('/presences', [PresenceController::class, 'store'])->name('presences.store');
+    Route::get('/presences/list', [PresenceController::class,'voir_list_presence'])->name('voir-list-presence');
+    Route::post('/filter-presences', [PresenceController::class, 'filterPresences'])->name('filter-presences');
+
 
     // CRUD ressource
     Route::resource('ressources', ressourceController::class);
@@ -77,11 +83,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/formations/{formation_id}/info', [PlannificationController::class, 'getFormationInfo'])->name('get-formation-info');
     Route::get('/plannification-by-formation/{formation_id}', [PlannificationController::class, 'getPlannification'])->name('get-plannifications');
 
-    // CRUD Note
+    // CRUD Note formule
     Route::resource('notes', Note_Formule_Controller::class);
     Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note');
     Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note');
     Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule');
+
+    //CRUD Note
+    Route::get('/etudiants-notes-save', [NoteEtudiantController::class, 'index'])->name('noteetudiant.index');
+    Route::get('etudiants_notes', [NoteEtudiantController::class, 'list'])->name('noteetudiant.list');
+    
+
+
+
 
     //modules -formation
     Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module');
@@ -99,11 +113,11 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Personnel
     Route::resource('personnels', PersonnelController::class);
-
     Route::get('/personnels/{id}/modules', [FormationModuleCoursPersonnelController::class, 'getModulesForPersonnel'])->name('get-modules-for-personnel');
     Route::post('/personnels/cours', [FormationModuleCoursPersonnelController::class, 'getCoursByModulesforPersonnel'])->name('get-cours-by-modules-for-personnel');
     Route::post('/personnels/add/cours', [FormationModuleCoursPersonnelController::class, 'addCoursByModulesforPersonnel'])->name('add-cours-by-modules-for-personnel');
     Route::POST('/personnelmigrationss/get/cours', [FormationModuleCoursPersonnelController::class, 'getCoursAddByModulesforPersonnel'])->name('get-cours-add-by-modules-for-personnel');
+
     //comptabiliter
     Route::get('/etudiant/comptabiliter/{id}', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant');
     Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant');

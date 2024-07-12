@@ -4,9 +4,9 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Models\User;
 use App\Models\Cours;
-use App\Models\Module;
 use App\Models\Etudiant;
 use App\Models\Presence;
+use App\Models\Formation;
 use App\Models\Personnel;
 use App\Models\Souscription;
 use Illuminate\Http\Request;
@@ -17,8 +17,26 @@ class PresenceController extends Controller
 {
     public function index()
     {
-        $modules = Module::all();
-        return view('dashboard.presence.index', compact('modules'));
+        $formations = Formation::all();
+        return view('dashboard.presence.index', compact('formations'));
+    }
+
+    public function show($id)
+    {
+        //
+    }
+
+    public function getModuleByFormation(Request $request)
+    {
+
+        $data = $request->validate([
+            'formation_id' => 'required|exists:formations,id',
+        ]);
+        $formation = Formation::find($data['formation_id']);
+        $modules = $formation->modules; // get all module
+        if ($modules->count() > 0) {
+            return response()->json(['success' => true, 'modules' => $modules]);
+        }
     }
 
     public function coursByModulebyUser(Request $request)
@@ -78,5 +96,33 @@ class PresenceController extends Controller
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()]);
         }
+    }
+
+    public function voir_list_presence()
+    {
+        $formations = Formation::all();
+        return view('dashboard.presence.listpresence', compact('formations'));
+    }
+
+    public function filterPresences(Request $request)
+    {
+        $query = Presence::query();
+
+        if ($request->input('module_id') !== null) {
+            $query->where('module_id', $request->input('module_id'));
+        }
+
+        if ($request->input('cours_id') !== null) {
+            $query->where('cours_id', $request->input('cours_id'));
+        }
+
+        if ($request->input('statut') !== null) {
+            $query->where('statut', $request->input('statut'));
+        }
+
+        $presences = $query->with(['etudiant', 'module', 'cours'])->paginate(10);
+
+        $html = view('dashboard.presence.tableBody', compact('presences'))->render();
+        return response()->json(['html' => $html, 'success' => true]);
     }
 }

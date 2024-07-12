@@ -84,7 +84,7 @@
                     <div class="col-6">
                         <div class="card">
                             <div class="card-body">
-                                <img id="img1" src="/storage/customize/logo/logo.jpg" width="100%" alt="">
+                                <img id="img1" src="/storage/customize/logo/logo.svg" width="100%" alt="">
                             </div>
                         </div>
                     </div>

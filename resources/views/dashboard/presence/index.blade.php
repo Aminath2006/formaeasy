@@ -30,15 +30,20 @@
 
             <div class="mb-3">
                 <div class="row">
-                    <div class="col-6">
-                        <select name="module" class="form-control" id="module">
-                            <option value="">Choisir le module</option>
-                            @foreach ($modules as $module)
-                                <option value="{{ $module->id }}">{{ $module->nom }}</option>
+                    <div class="col-4">
+                        <select name="formation" class="form-control" id="formation">
+                            <option value="">Choisir la formation</option>
+                            @foreach ($formations as $formation)
+                                <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-6">
+                    <div class="col-4">
+                        <select name="module" class="form-control" id="module">
+                            <option value="">Choisir le module</option>
+                        </select>
+                    </div>
+                    <div class="col-4">
                         <select name="cours" class="form-control" id="cours">
                             <option value="">Choisir le cours</option>
                         </select>
@@ -50,6 +55,7 @@
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste de présences</h4>
+
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
@@ -85,6 +91,7 @@
 @section('scripts')
     <script>
         $(document).ready(function() {
+
             function getEtudiantFromModule(module_id) {
                 if (module_id) {
                     $.ajax({
@@ -108,6 +115,38 @@
                     });
                 }
             }
+
+            function getModuleByFormation(formation_id) {
+                if (formation_id) {
+                    $.ajax({
+                        url: "{{ route('get-List-Module-By-Formation') }}",
+                        type: "GET",
+                        data: {
+                            'formation_id': formation_id
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#module').empty().append(
+                                    '<option value="">Choisir le module</option>');
+                                $.each(response.modules, function(key, module) {
+                                    $('#module').append('<option value="' + module.id + '">' +
+                                        module.nom + '</option>');
+                                });
+                            } else {
+                                $('#module').empty().append('Aucun module n\'est disponible pour cette formation');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Erreur lors de la sélection des cours:', error);
+                        }
+                    });
+                }
+            }
+
+            $('#formation').change(function() {
+                var formation_id = $(this).val();
+                  getModuleByFormation(formation_id);
+            });
 
             $('#module').change(function() {
                 var module_id = $(this).val();
@@ -166,7 +205,7 @@
                     '_token': '{{ csrf_token() }}'
                 };
 
-                console.log(data);
+                // console.log(data);
 
                 $.ajax({
                     url: "{{ route('presences.store') }}",

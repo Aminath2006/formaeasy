@@ -2,9 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Module;
+use App\Models\Presence;
+use App\Models\Personnel;
+use App\Models\NoteEtudiant;
 use OwenIt\Auditing\Auditable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 
 class Cours extends Model implements AuditableContract
@@ -26,7 +30,7 @@ class Cours extends Model implements AuditableContract
 
     public function notes()
     {
-        return $this->hasMany(Note::class);
+        return $this->hasMany(NoteEtudiant::class);
     }
 
     public function presences()
