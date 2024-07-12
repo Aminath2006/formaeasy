@@ -1,6 +1,6 @@
 @extends('dashboard.layouts.master')
 
-@section('title', 'Détails de la Classe')
+@section('title', 'Détails de la salle')
 
 @section('content')
 <div class="page-content">
@@ -18,13 +18,13 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0 font-size-18">Détails de la Classe</h4>
+                    <h4 class="mb-sm-0 font-size-18">Détails de la salle</h4>
 
                     <div class="page-title-right">
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                            <li class="breadcrumb-item"><a href="{{ route('classe.index') }}">Classes</a></li>
-                            <li class="breadcrumb-item active">Détails de la Classe</li>
+                            <li class="breadcrumb-item"><a href="{{ route('salle.index') }}">Salles</a></li>
+                            <li class="breadcrumb-item active">Détails de la salle</li>
                         </ol>
                     </div>
 
@@ -37,16 +37,16 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Détails de la Classe</h4>
+                        <h4 class="card-title">Détails de la salle</h4>
                     </div>
                     <div class="card-body">
                         <div class="container">
                             <div class="mb-3">
-                                <label for="nom" class="form-label">Nom :</label> <span> {{ $classe->nom }} </span>
+                                <label for="nom" class="form-label">Nom :</label> <span> {{ $salle->nom }} </span>
                             </div>
 
                             <div class="d-flex justify-content-between">
-                                <a href="{{ route('classe.index') }}" class="btn btn-secondary">Retour</a>
+                                <a href="{{ route('salle.index') }}" class="btn btn-secondary">Retour</a>
                             </div>
                         </div> <!-- end container -->
                     </div>

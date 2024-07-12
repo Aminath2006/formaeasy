@@ -44,20 +44,19 @@
                                 <div class="container">
                                     <div class="mb-3">
                                         <label for="nom" class="form-label">Nom</label>
-                                        <input type="text" class="form-control @error('nom') is-invalid @enderror"
-                                            value="{{ old('nom') }}" name="nom" id="nom"
-                                            placeholder="Nom de la plannification">
+                                        <input type="text" class="form-control" required value="{{ old('nom') }}"
+                                            name="nom" id="nom" placeholder="Nom de la plannification">
                                         <div class="alert alert-danger d-none my-2" id="error-nom"></div>
                                     </div>
                                     <div class="mb-3">
                                         <label for="date_debut" class="form-label">Date de début</label>
-                                        <input type="date" class="form-control" value="{{ old('date_debut') }}"
+                                        <input type="date" class="form-control" required value="{{ old('date_debut') }}"
                                             name="date_debut" id="date_debut">
                                         <div class="alert alert-danger d-none my-2" id="error-date_debut"> </div>
                                     </div>
                                     <div class="mb-3">
                                         <label for="date_fin" class="form-label">Date de fin</label>
-                                        <input type="date" class="form-control" value="{{ old('date_fin') }}"
+                                        <input type="date" class="form-control" required value="{{ old('date_fin') }}"
                                             name="date_fin" id="date_fin">
                                         <div class="alert alert-danger d-none my-2" id="error-date_fin"></div>
                                     </div>
@@ -137,7 +136,8 @@
                         }
                     });
                 }
-            });
+            });sudo nano /etc/php/8.3/cli/php.ini
+
 
             function store(formation_id, nom, date_debut, date_fin) {
                 // Soumettre le formulaire via AJAX
@@ -160,7 +160,7 @@
                                     $('#alert').removeClass('d-flex').addClass(
                                         'd-none')
                                 }, 500);
-                            }, 2000);
+                            }, 3000);
                             // Réinitialiser le formulaire après une soumission réussie
                             $('#plannificationForm')[0].reset();
                             $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
@@ -178,7 +178,7 @@
                                         $('#error-nom').removeClass('d-flex').addClass(
                                             'd-none')
                                     }, 500);
-                                }, 2000);
+                                }, 3000);
                             }
                             if (errors.date_debut) {
                                 $('#error-date_debut').removeClass('d-none').addClass('d-flex').text(
@@ -189,7 +189,7 @@
                                             .addClass(
                                                 'd-none')
                                     }, 500);
-                                }, 2000);
+                                }, 3000);
                             }
                             if (errors.date_fin) {
                                 $('#error-date_fin').removeClass('d-none').addClass('d-flex').text(
@@ -200,7 +200,7 @@
                                             .addClass(
                                                 'd-none')
                                     }, 500);
-                                }, 2000);
+                                }, 3000);
                             }
                         } else {
                             console.log('Erreur:', xhr.responseText);
@@ -242,7 +242,7 @@
                             $('#alert').removeClass('d-flex').addClass(
                                 'd-none')
                         }, 500);
-                    }, 2000);
+                    }, 3000);
 
                 } else if (hasConflict) {
                     $('#alert').removeClass('d-none').addClass(['alert-danger', 'd-flex']).text(
@@ -253,7 +253,7 @@
                             $('#alert').removeClass('d-flex').addClass(
                                 'd-none')
                         }, 500);
-                    }, 2000);
+                    }, 3000);
                 }
 
                 return !formationConflict && !hasConflict;
@@ -279,33 +279,48 @@
 
             $('#plannificationForm').on('submit', function(e) {
                 e.preventDefault();
+
                 let formation_id = $('#formation_id').val();
+
                 if (formation_id === '') {
                     $('#error-formation_id').removeClass('d-none').addClass(['my-2', 'd-flex']).text(
                         'Veuillez choisir une formation');
                     setTimeout(function() {
-                        setTimeout(function() {
-                            $('#error-formation_id').removeClass('d-flex').addClass(
-                                'd-none')
-                        }, 500);
-                    }, 2000);
+                        $('#error-formation_id').removeClass('d-flex').addClass('d-none');
+                    }, 4000);
                 } else {
                     $('#icon').removeClass('fa fa-plus-circle').addClass(
-                        'spinner-border spinner-border-sm');
+                    'spinner-border spinner-border-sm');
+
                     let date_debut = $('#date_debut').val();
                     let date_fin = $('#date_fin').val();
                     let nom = $('#nom').val();
 
-                    if (verification(plannifications, date_debut, date_fin)) {
-                        store(formation_id, nom, date_debut, date_fin);
-                        refreshTable(formation_id);
-                    } else {
+                    if (date_debut === '' || date_fin === '' || nom === '') {
+                        $('#alert').removeClass('d-none').addClass(['alert-danger', 'd-flex']).text(
+                            'Veuillez remplir tous les champs.'
+                        );
+                        setTimeout(function() {
+                            $('#alert').removeClass('d-flex').addClass('d-none');
+                        }, 3000);
+
                         $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
                             'fa fa-plus-circle');
+                    } else {
+                        alert(plannifications)
+                        alert(date_debut)
+                        alert(date_fin)
+                        if (verification(plannifications, date_debut, date_fin)) {
+                            store(formation_id, nom, date_debut, date_fin);
+                            refreshTable(formation_id);
+                        } else {
+                            $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
+                                'fa fa-plus-circle');
+                        }
                     }
-
                 }
-            })
+            });
+
 
             // Commented out for potential future use
             $(document).on('submit', '#deleteForm', function(e) {
@@ -330,15 +345,16 @@
                             ]).text(response.message);
                             setTimeout(function() {
                                 $('#alert').removeClass('d-flex').addClass('d-none');
-                            }, 2000);
+                            }, 3000);
                             // Ajoutez ici d'autres actions après la suppression réussie
                             refreshTable(formation_id);
                         } else {
                             $('#alert').removeClass('d-none').addClass(['alert-danger',
-                                'd-flex']).text(response.error);
+                                'd-flex'
+                            ]).text(response.error);
                             setTimeout(function() {
                                 $('#alert').removeClass('d-flex').addClass('d-none');
-                            }, 2000);
+                            }, 3000);
                         }
                     },
                     error: function(xhr) {

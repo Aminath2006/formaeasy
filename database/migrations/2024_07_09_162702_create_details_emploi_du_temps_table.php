@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('details_emploi_du_temps', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('emploi_du_temps_id')->constrained('emplois_du_temps');
+            $table->foreignId('emploi_du_temps_id')->constrained('emploi_du_temps');
             $table->string('heure');
-            $table->foreignId('jour_id')->constrained('jours');
+            $table->foreignId('jours_id')->constrained('jours');
             $table->foreignId('cours_id')->constrained('cours');
-            $table->foreignId('salle_id')->constrained('classe')->onDelete('cascade');
+            $table->foreignId('salle_id')->constrained('salles');
             $table->timestamps();
         });
     }

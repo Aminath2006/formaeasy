@@ -64,6 +64,7 @@ class moduleController extends Controller
     public function show(Module $module)
     {
         $formations = Formation::all();
+
         return view('dashboard.module.show', compact('module', 'formations'));
     }
 

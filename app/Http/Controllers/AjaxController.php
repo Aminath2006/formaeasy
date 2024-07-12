@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Comptabilite;
 use App\Models\Cours;
 use App\Models\DetailsComptabiliter;
+use App\Models\EmploiDuTemps;
 use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Models\Formation_Module_Cours;
@@ -211,6 +212,65 @@ class AjaxController extends Controller
     public function getPeriode($id) {
         $periode = Plannification::find($id);
         return Response::json(['periode' => $periode,'success'=>true]);
+    }
+
+    public function filterEmploisDuTemps (Request $request) {
+
+        $query = EmploiDuTemps::query();
+
+        if ($request->input('formation_id') !== null ) {
+            $query->where('formation_id', $request->input('formation_id'));
+        }
+
+        if ($request->input('module_id') !== null ) {
+            $query->where('module_id', $request->input('module_id'));
+        }
+
+        if ($request->input('periode_id') !== null ) {
+            $query->where('plannification_id', $request->input('periode_id'));
+        }
+
+        if ($request->input('date_debut')) {
+            $query->where('date_debut', '>=', $request->input('date_debut'));
+        }
+
+        if ($request->input('date_fin') !== null ) {
+            $query->where('date_fin', '<=', $request->input('date_fin'));
+        }
+
+        $emploisDuTemps = $query-> with(['formations','modules','periode'])-> get();
+
+
+
+        $html = view('dashboard.EmploieDuTemps.tableBody', compact('emploisDuTemps'))->render();
+        return Response::json(['html' =>  $html, 'success' => true,'data'=>$request->input('formation_id')]);
+    }
+
+    public function checkEmploiDuTemps(Request $request)
+    {
+        $formationId = $request->input('formation_id');
+        $moduleId = $request->input('module_id');
+        $dateDebut = $request->input('date_debut');
+        $dateFin = $request->input('date_fin');
+
+        // Récupérer les emplois du temps pour le module de la formation choisie
+        $emploisDuTemps = EmploiDuTemps::where('formation_id', $formationId)
+            ->where('module_id', $moduleId)
+            ->where(function ($query) use ($dateDebut, $dateFin) {
+                // Vérifier les conflits de dates
+                $query->where(function ($query) use ($dateDebut, $dateFin) {
+                    $query->where('date_debut', '<=', $dateDebut)
+                        ->where('date_fin', '>=', $dateDebut);
+                })->orWhere(function ($query) use ($dateDebut, $dateFin) {
+                    $query->where('date_debut', '<=', $dateFin)
+                        ->where('date_fin', '>=', $dateFin);
+                })->orWhere(function ($query) use ($dateDebut, $dateFin) {
+                    $query->where('date_debut', '>=', $dateDebut)
+                        ->where('date_fin', '<=', $dateFin);
+                });
+            })->get();
+
+        return response()->json(['emplois_du_temps' => $emploisDuTemps]);
     }
 
 }

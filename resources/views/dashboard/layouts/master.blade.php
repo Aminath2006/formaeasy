@@ -69,6 +69,32 @@
         }
     }
 
+    .programme-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .programme-details {
+        flex: 1;
+    }
+
+    .programme-cours {
+        font-weight: bold;
+    }
+
+    .programme-heure, .programme-salle {
+        margin-left: 10px;
+        color: #555;
+    }
+
+    .programme-actions {
+        margin-left: 10px;
+    }
+
+
 </style>
 
 
