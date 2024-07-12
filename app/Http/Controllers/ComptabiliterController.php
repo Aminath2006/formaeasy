@@ -10,7 +10,7 @@ class ComptabiliterController extends Controller
 {
     public function getcomptabiliter( $id ){
         $comptabiliters = Comptabilite::with('souscription')
-            ->where('etudiant_id', $id)
+            ->where('etudiants_id', $id)
             ->where('solder', false)
             ->get();
 
