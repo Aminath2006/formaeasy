@@ -52,7 +52,8 @@
                         </select>
                     </div>
                     <div class="col-2">
-                        <button class="btn btn-primary" id="generer" type="button"><i class="fa "></i>Générer</button>
+                        <button class="btn btn-primary" id="generer" type="button"><i
+                                class="fa fa-sync-alt mx-2"></i>Générer</button>
                     </div>
                 </div>
             </div>
@@ -84,4 +85,63 @@
     <input type="hidden" name="personnel_id" id="personnel_id" value="{{ Auth::user()->personnel_id }}">
     <input type="hidden" name="module_id" id="hidden_module_id">
     <input type="hidden" name="cours_id" id="hidden_cours_id">
+@endsection
+
+
+@section('scripts')
+    <script>
+        $(document).ready(function() {
+
+            function getCours(moduleId) {
+                $.ajax({
+                    url: '{{ route('get_cours_by_module_notes') }}',
+                    type: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        module_id: moduleId
+                    },
+                    success: function(response) {
+                        $('#cours').empty();
+                        $('#cours').append('<option value="">Choisir le cours</option>');
+                        response.cours.forEach(function(cours) {
+                            $('#cours').append('<option value="' + cours.id + '">' +
+                                cours.nom +
+                                '</option>');
+                        });
+                    },
+                    error: function(xhr) {
+                        console.log(xhr.responseText);
+                    }
+                });
+            }
+
+            $('#module').on('change', function() {
+                let moduleId = $(this).val();
+                getCours(moduleId);
+            });
+
+            $('#generer').on('click', function() {
+                let moduleId = $('#module').val();
+                let coursId = $('#cours').val();
+                let noteTypeId = $('#note_type').val();
+
+                $.ajax({
+                    url: '{{ route('notes.generate') }}',
+                    type: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        module_id: moduleId,
+                        cours_id: coursId,
+                        note_type_id: noteTypeId
+                    },
+                    success: function(response) {
+                        $('table tbody').html(response.html);
+                    },
+                    error: function(xhr) {
+                        console.log(xhr.responseText);
+                    }
+                });
+            });
+        });
+    </script>
 @endsection
