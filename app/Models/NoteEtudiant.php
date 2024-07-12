@@ -13,6 +13,8 @@ class NoteEtudiant extends Model implements AuditableContract
     protected $guarded = [
 
     ];
+
+    protected $table = "notesetudiants";
     public function etudiant()
     {
         return $this->belongsTo(Etudiant::class);

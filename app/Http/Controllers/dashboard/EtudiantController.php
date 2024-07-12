@@ -8,7 +8,7 @@ use App\Models\Cours;
 use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Models\FormationModuleCours;
-use App\Models\Note;
+use App\Models\NoteEtudiant;
 use App\Models\Souscription;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
@@ -233,7 +233,7 @@ class EtudiantController extends Controller
         $etudiantId = $request->input('etudiants_id');
 
 
-        $notes = Note::where('etudiant_id', $etudiantId)
+        $notes = NoteEtudiant::where('etudiants_id', $etudiantId)
             ->where('cours_id', $coursId)
             ->get();
         $html = view('dashboard.etudiant.etudiant_view.listeNotes', compact('notes'))->render();
@@ -268,6 +268,6 @@ class EtudiantController extends Controller
         }
 
 
-        return view ('dashboard.etudiant.etudiant_view.comptabiliter', compact('details'))->render();
+        return view('dashboard.etudiant.etudiant_view.comptabiliter', compact('details'))->render();
     }
 }
