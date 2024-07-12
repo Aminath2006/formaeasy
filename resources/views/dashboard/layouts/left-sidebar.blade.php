@@ -104,6 +104,15 @@
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="settings"></i>
+                        <span data-key="t-parametre">Gestion emploie du temps</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Liste</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="settings"></i>
                         <span data-key="t-parametre">Paramètres</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">

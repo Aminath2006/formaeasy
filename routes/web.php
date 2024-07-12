@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\SalleController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\auth\loginController;
+use App\Http\Controllers\GestionEmploieDuTemps;
 use App\Http\Controllers\ComptabiliterController;
 use App\Http\Controllers\dashboard\NoteController;
 use App\Http\Controllers\dashboard\coursController;
@@ -92,7 +92,7 @@ Route::middleware('auth')->group(function () {
     //CRUD Note
     Route::get('/etudiants-notes-save', [NoteEtudiantController::class, 'index'])->name('noteetudiant.index');
     Route::get('etudiants_notes', [NoteEtudiantController::class, 'list'])->name('noteetudiant.list');
-    
+
 
 
 
@@ -123,6 +123,17 @@ Route::middleware('auth')->group(function () {
     Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant');
     Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter');
     Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf');
+
+    //gestion Emploie du temps
+    Route::get('/gestion/emploie-du-temps',[GestionEmploieDuTemps::class,'addEmploieDuTemps'])->name('gestion-emploie-du-temps');
+    Route::get('/ajax/formation/modules/{id}',[AjaxController::class,'getformationModule'])->name('get-ajax-modules-formation');
+    Route::post('/ajax/cours/module/formation',[AjaxController::class,'coursFormationModule'])->name('get-ajax-cours-modules-formation');
+    Route::get('/ajax/get-planification/{id}',[AjaxController::class,'getPeriode'])->name('get-ajax-planification');
+    Route::post('/add/emploie-du-temps',[GestionEmploieDuTemps::class,'ajoutEmploieDutemps'])->name('add-emploie-du-temps');
+    Route::get('/liste/emploie-du-temps',[GestionEmploieDuTemps::class,'listeProgrammes'])->name('liste-emploie-du-temps');
+    Route::get('/pdf/emploie-du-temps/{id}',[GestionEmploieDuTemps::class,'generatePDF'])->name('pdf-emploie-du-temps');
+    Route::post('/filter-emplois-du-temps',[AjaxController::class,'filterEmploisDuTemps'])->name('filter-emplois-du-temps');
+    Route::post('/check-emploi-du-temps',[AjaxController::class,'checkEmploiDuTemps'])->name('check-emploi-du-temps');
 
     Route::prefix('/personnel/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
         Route::get('/', 'create')->name('create');
