@@ -30,7 +30,7 @@
 
             <div class="mb-3">
                 <div class="row">
-                    <div class="col-4">
+                    <div class="col-3">
                         <select name="module" class="form-control" id="module">
                             <option value="">Choisir le module</option>
                             @foreach ($modules as $module)
@@ -38,10 +38,21 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-4">
+                    <div class="col-3">
                         <select name="cours" class="form-control" id="cours">
                             <option value="">Choisir le cours</option>
                         </select>
+                    </div>
+                    <div class="col-3">
+                        <select name="note_type" class="form-control" id="note_type">
+                            <option value="">Choisir le type de note</option>
+                            @foreach ($note_types as $note_type)
+                                <option value="{{ $note_type->id }}">{{ $note_type->nom }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-2">
+                        <button class="btn btn-primary" id="generer" type="button"><i class="fa "></i>Générer</button>
                     </div>
                 </div>
             </div>
@@ -55,6 +66,9 @@
                         <div class="table-responsive">
                             <table class="table table-bordered align-middle mb-0">
 
+                                <tbody>
+
+                                </tbody>
                             </table>
                         </div>
                         <div class="d-flex justify-content-end my-3">

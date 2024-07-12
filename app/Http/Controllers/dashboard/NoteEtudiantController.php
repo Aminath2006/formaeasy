@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Module;
+use App\Models\Note_Formule;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -13,10 +14,13 @@ class NoteEtudiantController extends Controller
      */
     public function index()
     {
-        // $modules = Module::all();
-        // $html = view('dashboard.noteetudiant.entete_tableau', compact(''))->render();
-        // return view('dashboard.noteetudiant.index', compact('modules'));
+        $modules = Module::all();
+        $note_types = Note_Formule::whereNull('formule')->get();
+
+        return view('dashboard.noteetudiant.index', compact('modules', 'note_types'));
     }
+
+  // $enteteTableau = view('dashboard.noteetudiant.entete_tableau', compact('noteFormules'))->render();
 
     /**
      * Show the form for creating a new resource.
