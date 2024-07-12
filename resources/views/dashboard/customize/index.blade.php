@@ -60,7 +60,7 @@
 
                                     <div class="col-md-12">
                                         <label for="login-background" class="form-label">Fond de Connexion</label>
-                                        <input  value={{$background}} type="file" id="fileInput2" accept="image/*"
+                                        <input value={{$background}} type="file" id="fileInput2" accept="image/*"
                                                onchange="updateImage('fileInput2', 'img2')"
                                                class="form-control @error('image') is-invalid @enderror"
                                                name="login-background">
@@ -91,7 +91,8 @@
                     <div class="col-6">
                         <div class="card">
                             <div class="card-body">
-                                <img src="/storage/customize/login_background/login-background.jpg" id="img2" width="100%" alt="">
+                                <img src="/storage/customize/login_background/login-background.jpg" id="img2"
+                                     width="100%" alt="">
                             </div>
                         </div>
                     </div>
@@ -104,41 +105,192 @@
                 </div>
             </form>
 
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Liste des Descriptions</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
 
-        </div><!-- end row -->
+                                <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Description</th>
+                                    <th>Modifier</th>
 
-    </div>
+                                </tr>
+                                </thead>
+                                <tbody>
 
-<!-- container-fluid -->
+                                @foreach($descriptions as $description)
+                                    <tr>
+                                        <td>Description N° {{$description->id}}</td>
+                                        <td>{{ $description->description }} </td>
 
-@endsection
+                                        <td>
+                                                    <span class="d-flex justify-content-between">
 
-@section('scripts')
-    <script>
+                                                        <button type="button"
+                                                                class="btn btn-primary btn-sm waves-effect waves-light"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#staticBackdrop{{$description->id}}"
+                                                                title="Modifier info. personnel">
+                                                                                                            <i class="fa fa-edit"></i>
 
-        function updateImage(inputId, imgId) {
-            const input = document.getElementById(inputId);
-            const img = document.getElementById(imgId);
-            const file = input.files[0];
-
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            initializeImages();
-        });
-
-        function initializeImages() {
-            updateImage('fileInput1', 'img1');
-            updateImage('fileInput2', 'img2')
+                                            </button>
 
 
-        }
-    </script>
+                                                    </span>
+                                        </td>
+                                    </tr>
+                                    <div class="card-body">
+                                        <div>
+
+
+                                            <!-- Static Backdrop Modal -->
+                                            <div class="modal fade" id="staticBackdrop{{$description->id}}"
+                                                 data-bs-backdrop="static"
+                                                 data-bs-keyboard="false" tabindex="-1" role="dialog"
+                                                 aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                <div class="modal-dialog modal-dialog-centered" role="document">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="staticBackdropLabel">Description
+                                                                N°{{$description->id}}</h5>
+                                                            <button type="button" class="btn-close"
+                                                                    data-bs-dismiss="modal"
+                                                                    aria-label="Close"></button>
+                                                        </div>
+                                                        <form action="{{route('customize.descriptions.store')}}"
+                                                              method="post">
+                                                            @csrf
+                                                            <div class="modal-body">
+
+                                                                <input type="hidden" name="id"
+                                                                       value="{{$description->id}}">
+                                                                <textarea name="description" id="{{$description->id}}"
+                                                                          cols="30" rows="10">
+                                                                {{$description->description}}
+                                                            </textarea>
+                                                            </div>
+                                                            <div class="modal-footer">
+                                                                <button type="button" class="btn btn-light"
+                                                                        data-bs-dismiss="modal">Close
+                                                                </button>
+                                                                <button type="submit" class="btn btn-primary">
+                                                                    Modifier
+                                                                </button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div><!-- end card body -->
+
+                                @endforeach
+
+                                </tbody>
+                            </table>
+                        </div> <!-- end table-responsive-->
+                    </div>
+                </div>
+                <!-- end cardaa -->
+            </div> <!-- end col -->
+
+
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <p>Mofifier Le Nom De La Plateforme</p>
+                    </div>
+                    <div class="row">
+                        <div class="card">
+                            <div class="card-body col-8">
+                            <p>{{$siteName}}</p>
+
+                        </div>
+                        <div class="col1">
+                            <button class="btn btn-primary btn-sm waves-effect waves-light"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#staticBackdropname"
+                                                                title="Modifier info. personnel" type="submit">Modifier</button>
+                        </div>
+                            </div>
+                    </div>
+                    <!-- Static Backdrop Modal -->
+                    <div class="modal fade" id="staticBackdropname"
+                         data-bs-backdrop="static"
+                         data-bs-keyboard="false" tabindex="-1" role="dialog"
+                         aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="staticBackdropLabel">Modifier le Nom de la Plateforme</h5>
+                                    <button type="button" class="btn-close"
+                                            data-bs-dismiss="modal"
+                                            aria-label="Close"></button>
+                                </div>
+                                <form action="{{route('customize.name.store')}}"
+                                      method="post">
+                                    @csrf
+                                    <div class="modal-body">
+
+                                        <input type="text" name="site_name"
+                                               value="{{$siteName}}">
+
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-light"
+                                                data-bs-dismiss="modal">Close
+                                        </button>
+                                        <button type="submit" class="btn btn-primary">
+                                            Modifier
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div><!-- end row -->
+
+        </div>
+
+        <!-- container-fluid -->
+
+        @endsection
+
+        @section('scripts')
+            <script>
+
+                function updateImage(inputId, imgId) {
+                    const input = document.getElementById(inputId);
+                    const img = document.getElementById(imgId);
+                    const file = input.files[0];
+
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            img.src = e.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+
+                document.addEventListener('DOMContentLoaded', () => {
+                    initializeImages();
+                });
+
+                function initializeImages() {
+                    updateImage('fileInput1', 'img1');
+                    updateImage('fileInput2', 'img2')
+
+
+                }
+            </script>
 @endsection

@@ -3,10 +3,15 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\Comptabilite;
+use App\Models\Cours;
 use App\Models\Etudiant;
 use App\Models\Formation;
+use App\Models\FormationModuleCours;
+use App\Models\Note;
 use App\Models\Souscription;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Response;
 
 class EtudiantController extends Controller
 {
@@ -72,6 +77,112 @@ class EtudiantController extends Controller
         return view('dashboard.etudiant.show', compact('etudiant', 'formations', 'donneesRegroupes'));
     }
 
+    public function etudiant_show(Etudiant $etudiant)
+    {
+        $formations = Formation::all();
+        $donnees = Souscription::query()
+            ->where('etudiants_id', $etudiant->id)
+            ->orderByDesc('id')
+            ->get();
+
+        $donneesRegroupes = [];
+        foreach ($donnees as $donnee) {
+            $formationId = $donnee['formation_id'];
+            if (!isset($donneesRegroupes[$formationId])) {
+                $donneesRegroupes[$formationId] = [];
+            }
+            $donneesRegroupes[$formationId][] = $donnee;
+        }
+
+
+        return view('dashboard.etudiant.etudiant_view.show', compact('etudiant', 'formations', 'donneesRegroupes'));
+    }
+
+
+    public function getFormations(Etudiant $etudiant)
+    {
+        $donnees = Souscription::query()
+            ->where('etudiants_id', $etudiant->id)
+            ->orderByDesc('id')
+            ->get();
+
+        $donneesRegroupes = [];
+        foreach ($donnees as $donnee) {
+            $formationId = $donnee['formation_id'];
+            if (!isset($donneesRegroupes[$formationId])) {
+                $donneesRegroupes[$formationId] = [];
+            }
+            $donneesRegroupes[$formationId][] = $donnee;
+        }
+
+        return $donneesRegroupes;
+    }
+
+    public function getModules(Request $request)
+    {
+        $request->validate([
+            'formation_id' => 'required|exists:formations,id',
+        ]);
+        $formationId = $request->input('formation_id');
+
+        $formation = Formation::findOrFail($formationId);
+
+        $modules = $formation->modules;
+
+        return response()->json($modules);
+    }
+
+    public function getCours(Request $request)
+    {
+        $request->validate([
+            'formation_id' => 'required|exists:formations,id',
+            'module_id' => 'required|exists:modules,id', // Assurez-vous que le nom de la table est correct
+        ]);
+
+        $formation_id = $request->input('formation_id');
+        $module_id = $request->input('module_id');
+        $donnes = FormationModuleCours::where('formation_id', $formation_id)
+            ->where('module_id', $module_id)
+            ->get();
+
+        $coursIds = $donnes->pluck('cours_id')->toArray();
+        $cours = Cours::whereIn('id', $coursIds)->get();
+
+        $html = view('dashboard.etudiant.etudiant_view.listeCours', compact('cours'))->render();
+        return Response::json(['html' => $html, 'success' => true]);
+    }
+
+    public function listeModule(Request $request)
+    {
+        $validateData = $request->validate([
+            'formation_id' => 'required|exists:formations,id',
+            'etudiants_id' => 'required|exists:etudiants,id',
+        ]);
+        $formationId = $request->input('formation_id');
+        $etudiantId = $request->input('etudiants_id');
+
+        $formation = Formation::findOrFail($formationId);
+        $modules = $formation->modules;
+        $donnees = Souscription::query()
+            ->where('etudiants_id', $etudiantId)
+            ->where('formation_id', $formationId)
+            ->get();
+
+        foreach ($modules as $module) {
+            $module->existe = false;
+
+            foreach ($donnees as $donne) {
+                if ($donne->modules_id == $module->id) {
+                    $module->existe = true;
+                    break;
+                }
+            }
+        }
+
+        $html = view('dashboard.etudiant.etudiant_view.listeModule', compact('modules'))->render();
+        return Response::json(['html' => $html, 'success' => true, 'modules' => $modules, 'data' => $donnees]);
+    }
+
 
     public function edit(Etudiant $etudiant)
     {
@@ -105,4 +216,58 @@ class EtudiantController extends Controller
     }
 
 
+    public function showNotes(Etudiant $etudiant)
+    {
+        $donneesRegroupes = $this->getFormations($etudiant);
+
+        return view('dashboard.etudiant.etudiant_view.notes', compact('donneesRegroupes', 'etudiant'));
+    }
+
+    public function getNotes(Request $request)
+    {
+        $validateData = $request->validate([
+            'cours_id' => 'required|exists:cours,id',
+            'etudiants_id' => 'required|exists:etudiants,id',
+        ]);
+        $coursId = $request->input('cours_id');
+        $etudiantId = $request->input('etudiants_id');
+
+
+        $notes = Note::where('etudiant_id', $etudiantId)
+            ->where('cours_id', $coursId)
+            ->get();
+        $html = view('dashboard.etudiant.etudiant_view.listeNotes', compact('notes'))->render();
+        return Response::json(['html' => $html, 'success' => true]);
+    }
+
+    public function showComptabilte(Etudiant $etudiant)
+    {
+        $etudiantId = $etudiant->id;
+        $etudiant = Etudiant::with([
+            'souscription.formation',
+            'souscription.module',
+            'comptabilite.detailComptabilite'
+        ])->findOrFail($etudiantId);
+        $details = [];
+        $i = 1;
+        foreach ($etudiant->comptabilite as $comptabilite) {
+
+            $souscription = $etudiant->souscription->firstWhere('id', $comptabilite->souscriptions_id);
+
+            $detailComptabilite = $comptabilite->detailComptabilite->first();
+            $details[] = [
+                'i' => $i,
+                'formation' => $souscription->formation->nom ?? 'N/A',
+                'module' => $souscription->module->nom ?? 'N/A',
+                'scolarite' => $comptabilite->montant ?? 'N/A',
+                'montant_payer' => $detailComptabilite->payer ?? 0,
+                'montant_restant' => $detailComptabilite->restant ?? 0
+            ];
+
+            $i++;
+        }
+
+
+        return view ('dashboard.etudiant.etudiant_view.comptabiliter', compact('details'))->render();
+    }
 }

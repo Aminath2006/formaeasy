@@ -6,7 +6,7 @@ use App\Models\Cours;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
-class CoursController extends Controller
+class coursController extends Controller
 {
     /**
      * Display a listing of the resource.

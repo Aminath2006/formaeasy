@@ -57,7 +57,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('formations', FormationController::class);
 
     // CRUD Cours
-    Route::resource('cours', CoursController::class);
+    Route::resource('cours', coursController::class);
 
     // CRUD Classe
     Route::resource('salle', SalleController::class);
@@ -119,7 +119,7 @@ Route::middleware('auth')->group(function () {
     Route::POST('/personnelmigrationss/get/cours', [FormationModuleCoursPersonnelController::class, 'getCoursAddByModulesforPersonnel'])->name('get-cours-add-by-modules-for-personnel');
 
     //comptabiliter
-    Route::get('/etudiant/comptabiliter/{id}', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant');
+    Route::get('/etudiants/{id}/comptabiliter', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant');
     Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant');
     Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter');
     Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf');
@@ -133,9 +133,24 @@ Route::middleware('auth')->group(function () {
     Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->group(function () {
         Route::get('/', 'create_customization')->name('create');
         Route::post('/', 'customize')->name('store');
+        Route::get('/descriptions', 'create_descriptions_customization')->name('descriptions.create');
+        Route::post('/descriptions', 'customize_descriptions')->name('descriptions.store');
+        Route::get('/name', 'create_name_customization')->name('name.create');
+        Route::post('/name', 'customize_name')->name('name.store');
     });
 
 
+//    Etudiants
+
+    Route::prefix('/etudiants/{etudiant}')->name('etudiant.')->controller(EtudiantController::class)->group(function () {
+        Route::get('/show', 'etudiant_show')->name('souscriptions');
+        Route::post('/modules/formation', 'listeModule')->name('get-modules-formations');
+        Route::post('/modules/formation/notes', 'listeModuleForNotes')->name('get-modules-formation-notes');
+        Route::post('/modules/formation/cours', 'getcours')->name('get-module-formation-cours');
+        Route::get('/notes', 'showNotes')->name('notes');
+        Route::get('/compte', 'showComptabilte') ->name('comptabilité');
+        Route::post('get-notes-cours',  'getNotes')->name('get-notes-cour');
+    });
 
 
 });
