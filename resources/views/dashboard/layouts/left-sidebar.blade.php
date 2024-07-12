@@ -61,16 +61,17 @@
                         <span data-key="t-tables">Personnels</span>
 
                     </a>
-                    <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('personnels.index') }}" data-key="t-formule-note">Liste</a></li>
-                        <li><a href="{{ Route('user.create') }}" data-key="t-plannification">Ajouter Un Compte</a>
-                        </li>
-                    </ul>
+
                 </li>
                 <li>
-                    <a href="javascript: void(0);">
+                    <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="clipboard"></i>
                         <span data-key="t-tables">Notes</span></a>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer note étudiants</a></li>
+                            <li><a href="{{ Route('noteetudiant.list') }}" data-key="t-list-note-etudiants">Liste notes etuidants</a>
+                            </li>
+                        </ul>
                 </li>
 
                 <li>
@@ -86,12 +87,28 @@
                         <span data-key="t-tables">Ressources</span>
                     </a>
                 </li>
-
                 <li>
-                    <a href="{{ Route('presence.index') }}" class="">
+                    <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="circle"></i>
                         <span data-key="t-icons">Présences</span>
                     </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('presence.index') }}" data-key="t-formule-note">Marquer présence</a></li>
+                        <li><a href="{{ Route('voir-list-presence') }}" data-key="t-plannification">Liste présence</a>
+                         </li>
+                    </ul>
+                </li>
+                <li>
+
+                </li>
+                <li>
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="settings"></i>
+                        <span data-key="t-parametre">Gestion emploie du temps</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Liste</a></li>
+                    </ul>
                 </li>
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">

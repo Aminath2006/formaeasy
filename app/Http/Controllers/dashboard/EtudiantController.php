@@ -197,6 +197,7 @@ class EtudiantController extends Controller
             'prenom' => 'required|string|max:255',
             'sexe' => 'required|string|in:M,F',
             'email' => 'required|string|email|max:255|unique:etudiants,email,' . $etudiant->id,
+            'pays' => 'required|string|max:255',
             'telephone' => 'required|string|max:20',
             'niveau_etude' => 'required|string|max:255',
         ]);

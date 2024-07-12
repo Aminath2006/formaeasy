@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use OwenIt\Auditing\Auditable;
 use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 
-class Note extends Model implements AuditableContract
+class NoteEtudiant extends Model implements AuditableContract
 {
     use HasFactory, Auditable;
     protected $guarded = [
@@ -21,5 +21,9 @@ class Note extends Model implements AuditableContract
     public function cours()
     {
         return $this->belongsTo(Cours::class);
+    }
+
+    public function note_formule() {
+        return $this->belongsTo('Note_Formule');
     }
 }

@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
     <meta content="Themesbrand" name="author" />
+    
     <!-- App favicon -->
     <link rel="shortcut icon" href="images/favicon.ico">
 
@@ -68,6 +69,32 @@
             transform: rotate(360deg); /* Fin de la rotation (un tour complet) */
         }
     }
+
+    .programme-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .programme-details {
+        flex: 1;
+    }
+
+    .programme-cours {
+        font-weight: bold;
+    }
+
+    .programme-heure, .programme-salle {
+        margin-left: 10px;
+        color: #555;
+    }
+
+    .programme-actions {
+        margin-left: 10px;
+    }
+
 
 </style>
 

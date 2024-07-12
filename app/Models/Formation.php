@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Module;
 use App\Models\Ressource;
 use App\Models\Souscription;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use OwenIt\Auditing\Auditable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -29,4 +30,10 @@ class Formation extends Model implements AuditableContract
     {
         return $this->hasMany(Ressource::class);
     }
+
+    public function emploi_du_temps()
+    {
+       return $this->hasMany(EmploiDuTemps::class);
+    }
+
 }

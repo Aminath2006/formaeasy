@@ -45,7 +45,6 @@
                 <div class="col-5">
                     <select name="" class="form-control" id="formation">
                         <option value="">Choisir une formation</option>
-
                     </select>
                 </div>
                 <div class="col-5">
