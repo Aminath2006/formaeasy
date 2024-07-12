@@ -76,7 +76,7 @@ class AjaxController extends Controller
 
                 // Maintenant, créer la comptabilité associée à cette souscription
                 $comptabilite = Comptabilite::create([
-                    'etudiant_id' => $etudiantId,
+                    'etudiants_id' => $etudiantId,
                     'montant' => $item['modules']['prix'],
                     'solder' => false,
                     'date_paiement' => $aujourdHuiFormate,

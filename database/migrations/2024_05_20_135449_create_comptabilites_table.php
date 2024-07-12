@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('comptabilites', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('etudiant_id')->constrained('etudiants')->onDelete('cascade');
+            $table->foreignId('etudiants_id')->constrained('etudiants')->onDelete('cascade');
             $table->integer('montant');
             $table->date('date_paiement');
             $table->timestamps();
