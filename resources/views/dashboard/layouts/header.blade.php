@@ -8,7 +8,7 @@
                         <img src="/storage/customize/logo/logo.jpg" alt="" height="24">
                     </span>
                     <span class="logo-lg">
-                        <img id="logo" src="/storage/customize/logo/logo.jpg" alt="" height="24"> <span
+                        <img id="logoImage" src="" alt="" height="24"> <span
                             class="logo-txt">hougnilab</span>
                     </span>
                 </a>
@@ -236,5 +236,6 @@
         </div>
     </div>
 </header>
+
 
 

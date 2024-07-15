@@ -69,7 +69,9 @@
                                 <tr>
                                     <th>N°</th>
                                     <th>Cours</th>
-                                    <th>Notes</th>
+                                    <th>Note 1</th>
+                                    <th>Note 2</th>
+                                    <th>Note 3</th>
                                 </tr>
                                 </thead>
                                 <tbody id="liste-notes">
@@ -83,7 +85,7 @@
 
         </div>
     </div> <!-- container-fluid -->
-    </div>
+
 
     <!-- Button trigger modal -->
 

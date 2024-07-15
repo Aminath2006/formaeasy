@@ -94,8 +94,9 @@ class EtudiantController extends Controller
             $donneesRegroupes[$formationId][] = $donnee;
         }
 
+        list($details, $reste) =  $this->getComptabiliteDetails($etudiant);
 
-        return view('dashboard.etudiant.etudiant_view.show', compact('etudiant', 'formations', 'donneesRegroupes'));
+        return view('dashboard.etudiant.etudiant_view.show', compact('etudiant', 'formations', 'donneesRegroupes', 'details', 'reste'));
     }
 
 
@@ -242,32 +243,59 @@ class EtudiantController extends Controller
 
     public function showComptabilte(Etudiant $etudiant)
     {
+
+        list($details, $reste) =  $this->getComptabiliteDetails($etudiant);
+
+        return view('dashboard.etudiant.etudiant_view.comptabiliter', compact('details', 'reste'))->render();
+    }
+
+    public function getComptabiliteDetails(Etudiant $etudiant)
+    {
         $etudiantId = $etudiant->id;
         $etudiant = Etudiant::with([
             'souscription.formation',
             'souscription.module',
             'comptabilite.detailComptabilite'
         ])->findOrFail($etudiantId);
-        $details = [];
         $i = 1;
+        $details = [];
+        $uniquePairs = [];
+        $reste = 0;
         foreach ($etudiant->comptabilite as $comptabilite) {
-
             $souscription = $etudiant->souscription->firstWhere('id', $comptabilite->souscriptions_id);
-
             $detailComptabilite = $comptabilite->detailComptabilite->first();
-            $details[] = [
-                'i' => $i,
-                'formation' => $souscription->formation->nom ?? 'N/A',
-                'module' => $souscription->module->nom ?? 'N/A',
-                'scolarite' => $comptabilite->montant ?? 'N/A',
-                'montant_payer' => $detailComptabilite->payer ?? 0,
-                'montant_restant' => $detailComptabilite->restant ?? 0
-            ];
+
+            $formation = $souscription->formation->nom ?? 'N/A';
+            $module = $souscription->module->nom ?? 'N/A';
+            $id = $souscription->module->id ?? 'N/A';
+            $pairKey = $formation . '|' . $module;
+            $reste += $comptabilite->restant;
+            if (isset($uniquePairs[$pairKey])) {
+                // Si le couple formation-module existe déjà, met à jour les montants
+                $details[$uniquePairs[$pairKey]]['montant_payer'] += $detailComptabilite->payer ?? 0;
+                $details[$uniquePairs[$pairKey]]['montant_restant'] = min($details[$uniquePairs[$pairKey]]['montant_restant'], $detailComptabilite->restant ?? 0);
+            } else {
+                // Sinon, ajoute une nouvelle entrée
+                $details[] = [
+                    'i' => $i,
+                    'id' => $id,
+                    'formation' => $formation,
+                    'module' => $module,
+                    'scolarite' => $comptabilite->montant ?? 'N/A',
+                    'montant_payer' => $detailComptabilite->payer ?? 0,
+                    'montant_restant' => $detailComptabilite->restant ?? 0
+                ];
+                // Enregistre l'index du nouveau couple dans le tableau associatif
+                $uniquePairs[$pairKey] = array_key_exists($pairKey, $uniquePairs) ? $uniquePairs[$pairKey] : array_search(end($details), $details);
+            }
 
             $i++;
+
         }
 
-
-        return view('dashboard.etudiant.etudiant_view.comptabiliter', compact('details'))->render();
+        return [
+            $details,
+            $reste
+        ];
     }
 }
