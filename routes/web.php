@@ -6,7 +6,6 @@ use App\Http\Controllers\SalleController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\GestionEmploieDuTemps;
 use App\Http\Controllers\ComptabiliterController;
-use App\Http\Controllers\dashboard\NoteController;
 use App\Http\Controllers\dashboard\coursController;
 use App\Http\Controllers\FormationModuleController;
 use App\Http\Controllers\dashboard\moduleController;
@@ -92,8 +91,9 @@ Route::middleware('auth')->group(function () {
     //CRUD Note
     Route::get('/etudiants-notes-save', [NoteEtudiantController::class, 'index'])->name('noteetudiant.index');
     Route::get('etudiants_notes', [NoteEtudiantController::class, 'list'])->name('noteetudiant.list');
-
-
+    Route::post('get_cours_by_module_notes', [NoteEtudiantController::class, 'getCoursByModuleForNotes'])->name('get_cours_by_module_notes');
+    Route::post('/notes/generate-full-table', [NoteEtudiantController::class, 'generateFullTable'])->name('notes.generateFullTable');
+    Route::post('/notes/updateAll', [NoteEtudiantController::class, 'updateAll'])->name('notes.updateAll');
 
 
 

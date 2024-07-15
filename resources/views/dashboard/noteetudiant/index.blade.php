@@ -47,12 +47,13 @@
                         <select name="note_type" class="form-control" id="note_type">
                             <option value="">Choisir le type de note</option>
                             @foreach ($note_types as $note_type)
-                                <option value="{{ $note_type->id }}">{{ $note_type->nom }}</option>
+                                <option value="{{ $note_type->id }}">{{ $note_type->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="col-2">
-                        <button class="btn btn-primary" id="generer" type="button"><i class="fa "></i>Générer</button>
+                        <button class="btn btn-primary" id="generer" type="button"><i
+                                class="fa fa-sync-alt mx-2"></i>Générer</button>
                     </div>
                 </div>
             </div>
@@ -65,14 +66,10 @@
                     <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-bordered align-middle mb-0">
-
                                 <tbody>
-
+                                    <!-- Table rows will be populated by AJAX -->
                                 </tbody>
                             </table>
-                        </div>
-                        <div class="d-flex justify-content-end my-3">
-                            <button class="btn btn-primary" id="enregistrerPresence" type="button">Enregistrer</button>
                         </div>
                     </div>
                 </div>
@@ -85,3 +82,109 @@
     <input type="hidden" name="module_id" id="hidden_module_id">
     <input type="hidden" name="cours_id" id="hidden_cours_id">
 @endsection
+
+@section('scripts')
+    <script>
+        $(document).ready(function() {
+
+            function getCours(moduleId, userId) {
+                if (moduleId && userId) {
+                    $.ajax({
+                        url: '{{ route('get_cours_by_module_notes') }}',
+                        type: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            module_id: moduleId,
+                            user_id: userId
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#cours').empty().append(
+                                    '<option value="">Sélectionner le cours</option>');
+                                response.cours.forEach(function(cours) {
+                                    $('#cours').append('<option value="' + cours.id + '">' +
+                                        cours.nom + '</option>');
+                                });
+                            } else {
+                                $('#cours').empty().append(
+                                    '<option value="">Aucun cours n\'est associé à ce module</option>'
+                                    );
+                            }
+                        },
+                        error: function(xhr) {
+                            console.log(xhr.responseText);
+                        }
+                    });
+                }
+            }
+
+            $('#module').on('change', function() {
+                let moduleId = $(this).val();
+                let userId = $('#user_id').val();
+                getCours(moduleId, userId);
+            });
+
+            $('#generer').on('click', function() {
+                let moduleId = $('#module').val();
+                let coursId = $('#cours').val();
+                let noteTypeId = $('#note_type').val();
+
+                if (!moduleId || !coursId || !noteTypeId) {
+                    Toastify({
+                        text: 'Veuillez choisir le module, le cours et le type de note',
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "red",
+                    }).showToast();
+                } else {
+                    $.ajax({
+                        url: '{{ route('notes.generateFullTable') }}',
+                        type: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            module_id: moduleId,
+                            cours_id: coursId,
+                            note_type_id: noteTypeId
+                        },
+                        success: function(response) {
+                            if (response) {
+                                $('.table-responsive').html(response.html);
+                            } else {
+                                $('.table-responsive').html(
+                                    '<div class="alert alert-danger">Aucune donnée n\'a été générée pour ces paramètres</div>'
+                                    );
+                            }
+                        },
+                        error: function(xhr) {
+                            console.log(xhr.responseText);
+                        }
+                    });
+                }
+            });
+
+
+            $('#saveChanges').on('click', function() {
+                $.ajax({
+                    url: '{{ route('notes.updateAll') }}',
+                    type: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        notes: editedCells
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            alert('Notes saved successfully.');
+                            // Optionally refresh the table or update the UI
+                        } else {
+                            alert('Error saving the notes.');
+                        }
+                    },
+                    error: function() {
+                        alert('Error saving the notes.');
+                    }
+                });
+            });
+        });
+    </script>
+@endsection
+
