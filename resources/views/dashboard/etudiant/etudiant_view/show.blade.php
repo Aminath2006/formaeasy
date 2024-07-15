@@ -9,8 +9,8 @@
 
             @if (session('success') || session('error'))
                 <div
-                    class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
-                    role="alert">
+                        class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                        role="alert">
                     <i class="mdi mdi-check-all me-2"></i>
                     {{ session('success') ?? session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -115,7 +115,8 @@
                     <label> Scolarité <input type="text" id="cout-total" class="form-control"> </label>
                 </div>
                 <div class="">
-                    <label> Reste à payer <input type="text" id="coureste" value="{{$reste}}" class="form-control"></label>
+                    <label> Reste à payer <input type="text" id="coureste" value="{{$reste}}"
+                                                 class="form-control"></label>
                 </div>
             </div>
             {{-- <div class="">
@@ -142,18 +143,18 @@
                                 </tr>
                                 </thead>
                                 <tbody id="module-add">
-                                     @foreach($details as $detail)
-                                        <tr>
-                                            <td>{{ $detail['i'] }}</td>
-                                            <td>{{ $detail['formation'] }}</td>
-                                            <td>{{ $detail['module'] }}</td>
-                                            <td>{{ $detail['scolarite'] }}</td>
-                                            <td>{{ $detail['montant_payer'] }}</td>
-                                            <td>{{ $detail['montant_restant'] }}</td>
+                                @foreach($details as $detail)
+                                    <tr>
+                                        <td>{{ $detail['i'] }}</td>
+                                        <td>{{ $detail['formation'] }}</td>
+                                        <td>{{ $detail['module'] }}</td>
+                                        <td>{{ $detail['scolarite'] }}</td>
+                                        <td>{{ $detail['montant_payer'] }}</td>
+                                        <td>{{ $detail['montant_restant'] }}</td>
 
-                                        </tr>
+                                    </tr>
 
-                                    @endforeach
+                                @endforeach
                                 </tbody>
                             </table>
                         </div> <!-- end table-responsive-->
@@ -223,12 +224,26 @@
             });
         }
 
-        function updateModulesSelectionnes() {
 
+        function updateModulesSelectionnes() {
+            $('#module-add').empty();
+            modulesSelectionnes.forEach(function (module, index) {
+                @if($details== [])
+                $('#module-add').append(`
+            <tr>
+                <td>${index + 1}</td>
+                <td>${module.formation.nom}</td>
+                <td>${module.modules.nom}  </td>
+                <td>${module.modules.prix} </td>
+            </tr>
+        `);
+                @endif
+            });
 
             let coutTotal = calculerCoutTotalFormations();
             $('#cout-total').val(coutTotal);
         }
+
 
         function calculerCoutTotalFormations() {
             let coutTotal = 0;

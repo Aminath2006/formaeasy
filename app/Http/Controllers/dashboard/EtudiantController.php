@@ -94,7 +94,7 @@ class EtudiantController extends Controller
             $donneesRegroupes[$formationId][] = $donnee;
         }
 
-        list($details, $reste) =  $this->getComptabiliteDetails($etudiant);
+        list($details, $reste) = $this->getComptabiliteDetails($etudiant);
 
         return view('dashboard.etudiant.etudiant_view.show', compact('etudiant', 'formations', 'donneesRegroupes', 'details', 'reste'));
     }
@@ -106,7 +106,6 @@ class EtudiantController extends Controller
             ->where('etudiants_id', $etudiant->id)
             ->orderByDesc('id')
             ->get();
-
         $donneesRegroupes = [];
         foreach ($donnees as $donnee) {
             $formationId = $donnee['formation_id'];
@@ -220,21 +219,34 @@ class EtudiantController extends Controller
     public function showNotes(Etudiant $etudiant)
     {
         $donneesRegroupes = $this->getFormations($etudiant);
+        $notes = NoteEtudiant::where('etudiants_id', 1)
+            ->where('cours_id', 3)
+            ->where('formations_id', 1)
+            ->where('modules_id', 3)
+            ->with('note__formules')
+            ->get();
         return view('dashboard.etudiant.etudiant_view.notes', compact('donneesRegroupes', 'etudiant'));
     }
 
     public function getNotes(Request $request)
     {
         $validateData = $request->validate([
+            'formations_id' => 'required|exists:formations,id',
+            'modules_id' => 'required|exists:modules,id',
             'cours_id' => 'required|exists:cours,id',
             'etudiants_id' => 'required|exists:etudiants,id',
         ]);
+        $formationsId = $request->input('formations_id');
+        $modulesId = $request->input('modules_id');
         $coursId = $request->input('cours_id');
         $etudiantId = $request->input('etudiants_id');
 
 
         $notes = NoteEtudiant::where('etudiants_id', $etudiantId)
             ->where('cours_id', $coursId)
+            ->where('formations_id', $formationsId)
+            ->where('modules_id', $modulesId)
+            ->with('note__formules')
             ->get();
         $html = view('dashboard.etudiant.etudiant_view.listeNotes', compact('notes'))->render();
         return Response::json(['html' => $html, 'success' => true]);
@@ -243,7 +255,7 @@ class EtudiantController extends Controller
     public function showComptabilte(Etudiant $etudiant)
     {
 
-        list($details, $reste) =  $this->getComptabiliteDetails($etudiant);
+        list($details, $reste) = $this->getComptabiliteDetails($etudiant);
 
         return view('dashboard.etudiant.etudiant_view.comptabiliter', compact('details', 'reste'))->render();
     }
@@ -291,6 +303,7 @@ class EtudiantController extends Controller
             $i++;
 
         }
+
 
         return [
             $details,

@@ -15,7 +15,7 @@ class NoteEtudiant extends Model implements AuditableContract
     ];
 
     protected $table = "notesetudiants";
-    public function etudiant()
+    public function etudiants()
     {
         return $this->belongsTo(Etudiant::class);
     }
@@ -24,8 +24,16 @@ class NoteEtudiant extends Model implements AuditableContract
     {
         return $this->belongsTo(Cours::class);
     }
+    public function formations()
+    {
+        return $this->belongsTo(Formation::class);
+    }
 
-    public function note_formule() {
-        return $this->belongsTo('Note_Formule');
+    public function modules()
+    {
+        return $this->belongsTo(Module::class);
+    }
+    public function note__formules() {
+        return $this->belongsTo(Note_Formule::class);
     }
 }

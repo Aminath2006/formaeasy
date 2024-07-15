@@ -9,8 +9,8 @@
 
             @if (session('success') || session('error'))
                 <div
-                    class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
-                    role="alert">
+                        class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                        role="alert">
                     <i class="mdi mdi-check-all me-2"></i>
                     {{ session('success') ?? session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -27,7 +27,7 @@
                         <option value=""> Choisissez votre formation</option>
                         @foreach ($donneesRegroupes as $formationId => $donneesFormation)
                             <option
-                                value="{{  $donneesFormation[0]->formation->id }}">{{  $donneesFormation[0]->formation->nom }}</option>
+                                    value="{{  $donneesFormation[0]->formation->id }}">{{  $donneesFormation[0]->formation->nom }}</option>
                         @endforeach
 
                     </select>
@@ -63,20 +63,10 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-bordered align-middle mb-0">
+                            <table  id="liste-notes" class="table table-bordered align-middle mb-0">
 
-                                <thead>
-                                <tr>
-                                    <th>N°</th>
-                                    <th>Cours</th>
-                                    <th>Note 1</th>
-                                    <th>Note 2</th>
-                                    <th>Note 3</th>
-                                </tr>
-                                </thead>
-                                <tbody id="liste-notes">
 
-                                </tbody>
+
                             </table>
                         </div> <!-- end table-responsive-->
                     </div>
@@ -99,11 +89,14 @@
         let etudiant = $('#etudiant_id').val();
         let modulesSelectionnes = [];
 
-        function getNotes(courId, etudiants_id) {
+        function getNotes(formationId, moduleId, courId, etudiants_id) {
+
             $.ajax({
                 type: 'POST',
                 url: '{{ route('etudiant.get-notes-cour', ['etudiant'=>$etudiant]) }}',
                 data: {
+                    formations_id: formationId,
+                    modules_id: moduleId,
                     cours_id: courId,
                     etudiants_id: etudiants_id,
                     _token: '{{ csrf_token() }}' // Ajouter le jeton CSRF pour la protection
@@ -176,11 +169,13 @@
         })
 
         $('#select-cour').change(function () {
+            var formationId = $('#select-formation').val();
+            var moduleId = $('#select-module').val();
             var courId = $('#select-cour').val();
-            getNotes(courId, etudiant);
+            console.log(formationId, moduleId, courId);
+            getNotes(formationId, moduleId, courId, etudiant);
 
         })
-
 
 
     </script>
