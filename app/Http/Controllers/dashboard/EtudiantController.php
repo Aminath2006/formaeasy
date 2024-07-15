@@ -220,7 +220,6 @@ class EtudiantController extends Controller
     public function showNotes(Etudiant $etudiant)
     {
         $donneesRegroupes = $this->getFormations($etudiant);
-
         return view('dashboard.etudiant.etudiant_view.notes', compact('donneesRegroupes', 'etudiant'));
     }
 

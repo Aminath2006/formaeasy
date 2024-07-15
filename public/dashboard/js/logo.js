@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const logoImage = document.getElementById('logoImage');
+    const img1  = document.getElementById('img1')
     const directoryPath = '/storage/customize/logo/';
     const extensions = ['jpg', 'png', 'svg', 'ico', 'jpeg'];
 
@@ -24,6 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
         checkImage(src, function (exists) {
             if (exists) {
                 logoImage.src = src;
+                img1.src = src;
             } else {
                 setLogoImage(index + 1);
             }
