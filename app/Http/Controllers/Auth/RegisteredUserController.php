@@ -19,7 +19,9 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('dashboard.personnel.addAccount');
+        $personnels = Personnel::with('user')->get();
+        // dd($personnels);
+        return view('dashboard.personnel.addAccount', compact('personnels'));
     }
 
     public function sendPersonnelData(Request $request)
@@ -28,6 +30,17 @@ class RegisteredUserController extends Controller
         return response()->json(['personnels' => $personnels]);
     }
 
+
+    public function search(Request $request)
+    {
+        if ($request->ajax()) {
+            $personnels = Personnel::where('nom', 'LIKE', '%' . $request->search . '%')
+                ->orWhere('prenom', 'LIKE', '%' . $request->search . '%')
+                ->get();
+            $html = view('dashboard.personnel.search', compact('personnels'))->render();
+            return response()->json(['html' => $html]);
+        }
+    }
     /**
      * Handle an incoming registration request.
      *
@@ -59,8 +72,35 @@ class RegisteredUserController extends Controller
         Mail::to($user->email)
             ->send(new Contact($account));
 
-        return redirect()->route('personnels.index')->with('success', 'Compte Creer Avec Succes pour l\'employé' . $personnel->nom . ' ' . $personnel->prenom);
+        return redirect()->back()->with('success', 'Compte Creer Avec Succes pour l\'employé' . $personnel->nom . ' ' . $personnel->prenom);
+    }
+    public function update (Request $request, Personnel $personnel) {
+            $request->validate([
+                'email' => 'required|email|max:255|unique:users,email',
+            ]);
+            dd($personnel);
+        $user = $personnel->user;
+        $password = $this->generateComplexPassword();
+        $user_new_data = [
+            'email' => $request->input('email'),
+            'password' => Hash::make($password),
+        ];
+        dd($user);
+        if ($user) {
+            $user->update($user_new_data);
 
+            // Send email notification if needed
+            $account = [
+                'name' => $user->name,
+                'email' => $user->email,
+                'password' => $password,
+            ];
+
+            Mail::to($user->email)
+                ->send(new Contact($account));
+
+            return redirect()->back()->with('success', 'Informations du personnel mises à jour avec succès.');
+        }
     }
 
     private function generateComplexPassword()
