@@ -19,11 +19,15 @@ class User extends Authenticatable implements AuditableContract
      *
      * @var array<int, string>
      */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
+    protected $guarded = [
+
     ];
+    // protected $fillable = [
+    //     'name',
+    //     'email',
+    //     'personel_id',
+    //     'password',
+    // ];
 
     /**
      * The attributes that should be hidden for serialization.

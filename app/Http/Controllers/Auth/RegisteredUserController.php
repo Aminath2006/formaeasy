@@ -19,7 +19,7 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('dashboard.personnel.test');
+        return view('dashboard.personnel.addAccount');
     }
 
     public function sendPersonnelData(Request $request)
