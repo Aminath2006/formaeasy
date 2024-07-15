@@ -59,9 +59,12 @@
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="user"></i>
                         <span data-key="t-tables">Personnels</span>
-
                     </a>
-
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ route('personnels.index') }}" data-key="t-save-note-etudiant">Liste personnels</a></li>
+                        <li><a href="{{ Route('user.create') }}" data-key="t-list-note-etudiants">Ajoute compte personnel</a>
+                        </li>
+                    </ul>
                 </li>
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
