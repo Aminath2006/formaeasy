@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Cours;
+use App\Models\FormationModuleCours;
 use App\Models\Module;
 use App\Models\Formation;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ class FormationModuleCoursPersonnelController extends Controller
     public function getModulesForPersonnel($formationId)
     {
         $formation = Formation::findOrFail($formationId);
-        $modules = $formation->modules;
+        $modules = $formation->modules ;
         return response()->json(['modules' => $modules]);
     }
 
@@ -35,7 +36,7 @@ class FormationModuleCoursPersonnelController extends Controller
         $personnel = Personnel::findOrFail($request->input('personnelId'));
 
         // Récupérer les cours pour le module
-        $cours_ids = Formation_Module_Cours::where('module_id', $module->id)->pluck('cours_id')->toArray();
+        $cours_ids = FormationModuleCours::where('module_id', $module->id)->pluck('cours_id')->toArray();
         $cours = Cours::whereIn('id', $cours_ids)->get();
 
         // Récupérer les données de l'personnel pour la formation et le module

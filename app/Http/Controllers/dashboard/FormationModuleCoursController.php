@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Cours;
+use App\Models\FormationModuleCours;
 use App\Models\Module;
 use App\Models\Formation;
 use Illuminate\Http\Request;
@@ -38,7 +39,7 @@ class FormationModuleCoursController extends Controller
         $module = Module::findOrFail($request->input('moduleId'));
 
         // Récupération des IDs des cours associés au module et à la formation spécifiés
-        $getcours_for_module_ids = Formation_Module_Cours::query()
+        $getcours_for_module_ids = FormationModuleCours::query()
             ->where('module_id', $module->id)
             ->where('formation_id', $formation->id)
             ->pluck('cours_id')
@@ -114,7 +115,7 @@ class FormationModuleCoursController extends Controller
 
 
         // Récupérer les cours associés au module et à la formation
-        $data = Formation_Module_Cours::query()
+        $data = FormationModuleCours::query()
             ->where('formation_id', $formationId)
             ->where('module_id', $moduleId)
             ->with('formation', 'module') // Charger les relations formation et module
