@@ -172,7 +172,7 @@
             var formationId = $('#select-formation').val();
             var moduleId = $('#select-module').val();
             var courId = $('#select-cour').val();
-            console.log(formationId, moduleId, courId);
+            // console.log(formationId, moduleId, courId);
             getNotes(formationId, moduleId, courId, etudiant);
 
         })
