@@ -229,7 +229,6 @@
 
             modulesSelectionnes.forEach(function (module, index) {
                 @if($details== [])
-                $('#module-add').empty();
                 $('#module-add').append(`
             <tr>
                 <td>${index + 1}</td>
