@@ -138,7 +138,9 @@ Route::middleware('auth')->group(function () {
     Route::prefix('/personnel/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
         Route::get('/', 'create')->name('create');
         Route::post('', 'store')->name('store');
-        Route::post('/{id}', 'update')->name('update');
+        Route::get('/formedit', 'editform')->name('editform');
+        Route::put('/', 'update')->name('update');
+        Route::get('/formadd', 'addform')->name('addform');
         Route::get('/search', 'search')->name('search');
         Route::get('personnelData', 'sendPersonnelData')->name('persoData');
     });

@@ -14,7 +14,7 @@ class DetailsEmploiDuTemps extends Model
 
     public function jour()
     {
-        return $this->belongsTo(Jour::class);
+        return $this->belongsTo(Jours::class);
     }
 
     public function emploiDuTemps()
