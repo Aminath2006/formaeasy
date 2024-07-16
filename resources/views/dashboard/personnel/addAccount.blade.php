@@ -80,19 +80,16 @@
                                                         @if ($personnel->user)
                                                             <button type="button" title="Modifier l'email"
                                                                 data-id = "{{ $personnel->id }}"
-                                                                class="btn btn-primary btn-sm waves-effect waves-light"
-                                                                id="editaccount">
+                                                                class="btn btn-primary btn-sm waves-effect waves-light editaccount">
                                                                 <i class="fa fa-edit"></i>
                                                             </button>
                                                         @else
                                                             <button type="button"
-                                                                class="btn btn-primary btn-sm waves-effect waves-light"
-                                                                data-bs-toggle="modal" data-id = "{{ $personnel->id }}"
-                                                                id="addaccount">
+                                                                class="btn btn-primary btn-sm waves-effect waves-light addaccount"
+                                                                data-id = "{{ $personnel->id }}">
                                                                 <i class="fa fa-plus-circle"></i>
                                                             </button>
                                                         @endif
-
 
                                                         <form action="" method="POST" class="d-inline">
                                                             @csrf
@@ -169,7 +166,7 @@
                 });
             }
 
-            $('#addaccount').on('click', function() {
+            $('.addaccount').on('click', function() {
                 var id = $(this).data('id');
                 $('.modal-body').empty();
                 $('.modal').modal('show');
@@ -189,7 +186,7 @@
                 });
             }
 
-            $('#editaccount').on('click', function() {
+            $('.editaccount').on('click', function() {
                 var id = $(this).data('id');
                 $('.modal-body').empty();
                 $('.modal').modal('show');
