@@ -7,5 +7,6 @@
      @endforeach
  </div>
  <div class="formule">
-     <textarea name="formule" id="formule" cols="30" rows="4" class="form-control" value="" placeholder="Ex : (Note1+Note2)/2 ,..."></textarea>
+     <textarea name="formule" id="formule" cols="30" rows="4" class="form-control" value=""
+         placeholder="Ex : (Note1+Note2)/2 ,..."></textarea>
  </div>
