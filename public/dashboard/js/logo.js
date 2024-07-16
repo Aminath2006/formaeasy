@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     const logoImage = document.getElementById('logoImage');
     const img1  = document.getElementById('img1')
+    const favicon  = document.getElementById('favicon')
     const directoryPath = '/storage/customize/logo/';
     const extensions = ['jpg', 'png', 'svg', 'ico', 'jpeg'];
 
@@ -26,6 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (exists) {
                 logoImage.src = src;
                 img1.src = src;
+                favicon.href= src
             } else {
                 setLogoImage(index + 1);
             }

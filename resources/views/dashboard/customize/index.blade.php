@@ -236,7 +236,7 @@
                                     @csrf
                                     <div class="modal-body">
 
-                                        <input type="text" name="site_name"
+                                        <input type="text" class="form-control" name="site_name"
                                                value="{{$siteName}}">
 
                                     </div>
