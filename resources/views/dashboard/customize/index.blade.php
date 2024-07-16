@@ -163,32 +163,33 @@
                                                                     data-bs-dismiss="modal"
                                                                     aria-label="Close"></button>
                                                         </div>
-                                                        <form action="{{route('customize.descriptions.store')}}"
-                                                              method="post">
-                                                            @csrf
-                                                            <div class="modal-body">
 
+                                                        <div class="modal-body">
+                                                            <form action="{{route('customize.descriptions.store')}}"
+                                                                  method="post">
+                                                                @csrf
                                                                 <input type="hidden" name="id"
                                                                        value="{{$description->id}}">
-                                                                <textarea name="description" id="{{$description->id}}"
-                                                                          cols="30" rows="10">
+                                                                <textarea class="form-control" name="description"
+                                                                          id="{{$description->id}}" rows="8"
+                                                                >
                                                                 {{$description->description}}
-                                                            </textarea>
-                                                            </div>
-                                                            <div class="modal-footer">
-                                                                <button type="button" class="btn btn-light"
-                                                                        data-bs-dismiss="modal">Close
-                                                                </button>
-                                                                <button type="submit" class="btn btn-primary">
-                                                                    Modifier
-                                                                </button>
-                                                            </div>
-                                                        </form>
+                                                                </textarea>
+
+                                                                <div class="modal-footer">
+                                                                    <button type="button" class="btn btn-light"
+                                                                            data-bs-dismiss="modal">Close
+                                                                    </button>
+                                                                    <button type="submit" class="btn btn-primary">
+                                                                        Modifier
+                                                                    </button>
+                                                                </div>
+                                                            </form>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div><!-- end card body -->
+                                        </div><!-- end card body -->
 
                                 @endforeach
 

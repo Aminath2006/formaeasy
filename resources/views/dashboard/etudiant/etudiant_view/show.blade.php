@@ -9,8 +9,8 @@
 
             @if (session('success') || session('error'))
                 <div
-                        class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
-                        role="alert">
+                    class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                    role="alert">
                     <i class="mdi mdi-check-all me-2"></i>
                     {{ session('success') ?? session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -124,7 +124,7 @@
             </div> --}}
         </div>
         <div class="row">
-            <div class="col-10">
+            <div class="col-12">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">formation en cours </h4>
@@ -226,9 +226,10 @@
 
 
         function updateModulesSelectionnes() {
-            $('#module-add').empty();
+
             modulesSelectionnes.forEach(function (module, index) {
                 @if($details== [])
+                $('#module-add').empty();
                 $('#module-add').append(`
             <tr>
                 <td>${index + 1}</td>
