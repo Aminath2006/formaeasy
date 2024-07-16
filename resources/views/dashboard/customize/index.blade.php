@@ -60,7 +60,7 @@
 
                                     <div class="col-md-12">
                                         <label for="login-background" class="form-label">Fond de Connexion</label>
-                                        <input value={{$background}} type="file" id="fileInput2" accept="image/*"
+                                        <input value={{$background}} type="file" id="fileInput2" accept=".jpg"
                                                onchange="updateImage('fileInput2', 'img2')"
                                                class="form-control @error('image') is-invalid @enderror"
                                                name="login-background">
@@ -84,7 +84,7 @@
                     <div class="col-6">
                         <div class="card">
                             <div class="card-body">
-                                <img id="img1" src="/storage/customize/logo/logo.svg" width="100%" alt="">
+                                <img id="img1" width="100%" alt="">
                             </div>
                         </div>
                     </div>
@@ -209,16 +209,17 @@
                     <div class="row">
                         <div class="card">
                             <div class="card-body col-8">
-                            <p>{{$siteName}}</p>
+                                <p>{{$siteName}}</p>
 
-                        </div>
-                        <div class="col1">
-                            <button class="btn btn-primary btn-sm waves-effect waves-light"
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#staticBackdropname"
-                                                                title="Modifier info. personnel" type="submit">Modifier</button>
-                        </div>
                             </div>
+                            <div class="col1">
+                                <button class="btn btn-primary btn-sm waves-effect waves-light"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#staticBackdropname"
+                                        title="Modifier info. personnel" type="submit">Modifier
+                                </button>
+                            </div>
+                        </div>
                     </div>
                     <!-- Static Backdrop Modal -->
                     <div class="modal fade" id="staticBackdropname"
@@ -228,7 +229,8 @@
                         <div class="modal-dialog modal-dialog-centered" role="document">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h5 class="modal-title" id="staticBackdropLabel">Modifier le Nom de la Plateforme</h5>
+                                    <h5 class="modal-title" id="staticBackdropLabel">Modifier le Nom de la
+                                        Plateforme</h5>
                                     <button type="button" class="btn-close"
                                             data-bs-dismiss="modal"
                                             aria-label="Close"></button>
@@ -292,5 +294,7 @@
 
 
                 }
+
+
             </script>
 @endsection

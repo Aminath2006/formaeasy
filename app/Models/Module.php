@@ -9,7 +9,9 @@ use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 
 class Module extends Model implements AuditableContract
 {
+
     use HasFactory, Auditable;
+
     protected $guarded = [
 
     ];
@@ -24,7 +26,8 @@ class Module extends Model implements AuditableContract
         return $this->belongsToMany(Formation::class);
     }
 
-    public function payer_par_tranches(){
+    public function payer_par_tranches()
+    {
         return $this->belongsToMany(PayerParTranche::class);
     }
 }

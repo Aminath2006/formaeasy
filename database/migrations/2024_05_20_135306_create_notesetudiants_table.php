@@ -14,11 +14,13 @@ return new class extends Migration
         Schema::create('notesetudiants', function (Blueprint $table) {
             $table->id();
             $table->foreignId('personnels_id')->constrained()->onDelete('cascade');
+            $table->foreignId('formations_id')->constrained()->onDelete('cascade');
             $table->foreignId('modules_id')->constrained()->onDelete('cascade');
             $table->foreignId('cours_id')->constrained()->onDelete('cascade');
             $table->foreignId('etudiants_id')->constrained()->onDelete('cascade');
             $table->foreignId('note__formules_id')->constrained()->onDelete('cascade');
             $table->integer('note');
+
             $table->timestamps();
         });
     }

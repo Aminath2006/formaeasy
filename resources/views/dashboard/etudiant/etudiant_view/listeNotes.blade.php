@@ -1,20 +1,29 @@
-@php
-    $i = 1;
-@endphp
 @if($notes->isEmpty())
     <p>Aucune Données</p>
 
 @else
-    @foreach($notes as $note)
-    <tr >
-        <td>{{$i}}</td>
-        <td>{{$note->cours->nom}}</td>
-        <td>{{$note->note}}</td>
+
+    <thead>
+    <tr>
+        <th>Cours</th>
+        @foreach($notes as $note)
+            <th>{{$note->note__formules->name}}</th>
+        @endforeach
+
     </tr>
-    @php
-        {{$i++;}}
-     @endphp
-@endforeach
+    </thead>
+    <tbody>
+    <tr>
+        <td>{{$note->cours->nom}}</td>
+
+        @foreach($notes as $note)
+
+            <td>{{$note->note}}</td>
+
+        @endforeach
+    </tr>
+    </tbody>
+
 @endif
 
 

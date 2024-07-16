@@ -13,4 +13,6 @@ class Note_Formule extends Model
     protected $fillable = [
         'name', 'slug', 'formule'
     ];
+
+
 }

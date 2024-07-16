@@ -201,6 +201,8 @@
 
     @yield('scripts')
 
+    <script src="js/logo.js"></script>
+
 </body>
 
 </html>

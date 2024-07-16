@@ -11,7 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('note__formules', function (Blueprint $table) {
+        Schema::create('public function cours()
+    {
+        return $this->belongsTo(Cours::class);
+    }note__formules', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('slug')->nullable();

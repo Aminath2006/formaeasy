@@ -121,11 +121,7 @@
                                         <div class="testi-contain text-white">
                                             <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
-                                            <h4 class="mt-4 fw-medium lh-base text-white">"HougniLab transcende la
-                                                simple gestion de formation. Chaque interaction me laisse enrichi et
-                                                inspiré par l'attention portée aux détails. C'est bien plus qu'une
-                                                plateforme ; c'est un partenaire de formation qui m'encourage à chaque
-                                                étape.”
+                                            <h4 class="mt-4 fw-medium lh-base text-white">"{{\App\Models\description::find(1)->description}}”
                                             </h4>
                                             <div class="mt-4 pt-3 pb-5">
                                                 <div class="d-flex align-items-start">
@@ -147,10 +143,7 @@
                                         <div class="testi-contain text-white">
                                             <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
-                                            <h4 class="mt-4 fw-medium lh-base text-white">“HougniLab se distingue par
-                                                son engagement envers une formation d'excellence. Chaque module est
-                                                conçu avec précision, offrant une expérience captivante et enrichissante
-                                                à chaque connexion.”</h4>
+                                            <h4 class="mt-4 fw-medium lh-base text-white">“{{\App\Models\description::find(2)->description}}”</h4>
                                             <div class="mt-4 pt-3 pb-5">
                                                 <div class="d-flex align-items-start">
                                                     <div class="flex-shrink-0">
@@ -171,10 +164,7 @@
                                         <div class="testi-contain text-white">
                                             <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
-                                            <h4 class="mt-4 fw-medium lh-base text-white">“Utiliser HougniLab pour mes
-                                                formations a été une révélation. Il simplifie la logistique tout en
-                                                élevant l'expérience d'apprentissage à un niveau supérieur, soutenu par
-                                                une équipe dévouée.”</h4>
+                                            <h4 class="mt-4 fw-medium lh-base text-white">“{{\App\Models\description::find(3)->description}}”</h4>
                                             <div class="mt-4 pt-3 pb-5">
                                                 <div class="d-flex align-items-start">
                                                     <img src="images/users/avatar-3.jpg"
