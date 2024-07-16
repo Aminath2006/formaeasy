@@ -159,7 +159,7 @@ Route::middleware('auth')->group(function () {
 //    Etudiants
 
     Route::prefix('/etudiants/{etudiant}')->name('etudiant.')->controller(EtudiantController::class)->group(function () {
-        Route::get('/show', 'etudiant_show')->name('souscriptions');
+        Route::get('/show', 'etudiant_show')->name('show');
         Route::post('/modules/formation', 'listeModule')->name('get-modules-formations');
         Route::post('/modules/formation/notes', 'listeModuleForNotes')->name('get-modules-formation-notes');
         Route::post('/modules/formation/cours', 'getcours')->name('get-module-formation-cours');

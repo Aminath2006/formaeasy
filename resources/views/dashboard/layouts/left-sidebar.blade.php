@@ -46,7 +46,19 @@
                         <span data-key="t-authentication">Etudiants</span>
                     </a>
                 </li>
+                 <li>
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="user"></i>
+                        <span data-key="t-tables">Etudiants</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('etudiants.index') }}" data-key="t-save-note-etudiant">Liste Etudiants</a></li>
+                        <li><a href="{{ Route('etudiant.show', ['etudiant'=>1]) }}" data-key="t-list-note-etudiants">Voir un Etudiant</a>
+                        <li><a href="{{ Route('etudiant.notes', ['etudiant'=>1]) }}" data-key="t-list-note-etudiants">Note Etudiant</a>
 
+                        </li>
+                    </ul>
+                </li>
                 <li>
                     <a href="{{ Route('salle.index') }}">
                         <i data-feather="briefcase"></i>
