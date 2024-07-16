@@ -207,21 +207,16 @@
                     <div class="card-header">
                         <p>Mofifier Le Nom De La Plateforme</p>
                     </div>
-                    <div class="row">
-                        <div class="card">
-                            <div class="card-body col-8">
-                                <p>{{$siteName}}</p>
 
+                            <div class="card-body col-8">
+                                <p>Nom Actuel: <strong><i>{{$siteName}}</i></strong> </p>
                             </div>
-                            <div class="col1">
                                 <button class="btn btn-primary btn-sm waves-effect waves-light"
                                         data-bs-toggle="modal"
                                         data-bs-target="#staticBackdropname"
                                         title="Modifier info. personnel" type="submit">Modifier
                                 </button>
-                            </div>
-                        </div>
-                    </div>
+
                     <!-- Static Backdrop Modal -->
                     <div class="modal fade" id="staticBackdropname"
                          data-bs-backdrop="static"
