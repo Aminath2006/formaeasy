@@ -117,6 +117,27 @@ class RegisteredUserController extends Controller
         return response()->json(['html' => $html]);
     }
 
+
+    public function status(Request $request)
+    {
+        $request->validate([
+            'personnel_id' => 'required|exists:personnels,id'
+        ]);
+
+        $personnel = Personnel::findOrFail($request->personnel_id);
+        $user = $personnel->user;
+
+        if (!$user) {
+            return response()->json(['success' => false, 'message' => 'Utilisateur non trouvé.']);
+        }
+
+        $user->is_active = !$user->is_active;
+        $user->save();
+
+        return response()->json(['success' => true, 'is_active' => $user->is_active, 'message' => 'Statut du compte mis à jour avec succès.']);
+    }
+
+
     private function generateComplexPassword()
     {
         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';

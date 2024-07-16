@@ -58,16 +58,7 @@
                                         </div>
                                     @enderror
 
-                                </div>
-                                <div class="col-md">
-                                    <div class="form-check mt-4">
-                                        <input class="form-check-input" type="checkbox" id="showModalCheckbox"
-                                            name="important">
-                                        <label class="form-check-label" for="showModalCheckbox">
-                                            Voulez-vous ajouter une formule ?
-                                        </label>
-                                    </div>
-                                </div>
+                                </div> <!-- end col -->
                             </div>
                             <div class="modal modal-lg fade" id="exampleModal" tabindex="-1"
                                 aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -128,13 +119,16 @@
                                                 Aucune formule pour cette note
                                             @endif
                                         </td>
-                                        <td>
-                                            <a href="{{ route('notes.show', $note->id) }}" class="btn btn-info btn-sm">
-                                                <i class="fa fa-eye"></i>
-                                            </a>
+                                        <td class="d-flex justify-content-between">
+                                            @if ($note->formule == null)
+                                                <button data-id="{{ $note->id }}"
+                                                    class="btn btn-info btn-sm mx-1 formuleAdd waves-effect waves-light">
+                                                    <i class="fa fa-plus-circle"></i>
+                                                </button>
+                                            @endif
+
                                             @if ($note->formule)
-                                                <button
-                                                    class="btn btn-warning btn-sm waves-effect waves-light modaltest"
+                                                <button class="btn btn-warning btn-sm mx-1 modaltest"
                                                     data-name="{{ $note->name }}" data-formule="{{ $note->formule }}">
                                                     <i class="fa fa-check"></i>
                                                 </button>
@@ -144,11 +138,11 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit"
-                                                    class="btn btn-danger btn-sm waves-effect waves-light">
+                                                    class="btn btn-danger mx-1 btn-sm waves-effect waves-light">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
-                                        </td>
+                                            </tdv>
                                     </tr>
                                 @empty
                                     <tr>
@@ -191,15 +185,11 @@
             });
         }
 
-        $('#showModalCheckbox').on('change', function() {
-            if ($(this).is(':checked')) {
-                $('#formule').empty();
-                $('#exampleModalLabel').text('Formule');
-                $('#exampleModal').modal('show');
-                fetchNotes();
-            } else {
-                $('#exampleModal').modal('hide');
-            }
+        $('.formuleAdd').on('click', function() {
+            $('#formule').empty();
+            $('#exampleModalLabel').text('Formule');
+            $('#exampleModal').modal('show');
+            fetchNotes();
         });
 
         $('body').on('click', '.modaltest', function() {
