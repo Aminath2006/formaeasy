@@ -72,7 +72,7 @@ class RegisteredUserController extends Controller
         Mail::to($user->email)
             ->send(new Contact($account));
 
-        return redirect()->back()->with('success', 'Compte Creer Avec Succes pour l\'employé' . $personnel->nom . ' ' . $personnel->prenom);
+        return redirect()->back()->with('success', 'Compte Creer Avec Succes pour l\'employé ' . $personnel->nom . ' ' . $personnel->prenom);
     }
     public function update(Request $request)
     {
