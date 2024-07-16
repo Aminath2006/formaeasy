@@ -34,7 +34,7 @@
                         <select name="module" class="form-control" id="module">
                             <option value="">Choisir le module</option>
                             @foreach ($modules as $module)
-                                <option value="{{ $module->id }}">{{ $module->nom }}</option>
+                                <option value="{{ $module->id }}">{{ $module->module->nom  }}-{{ $module->formation->nom  }} </option>
                             @endforeach
                         </select>
                     </div>
@@ -72,6 +72,15 @@
                             </table>
                         </div>
                     </div>
+                    <div class="d-flex justify-content-end my-3">
+                        <form action="{{route('notes-add')}}" method="post" id="formNoteEtudiants" >
+                            @csrf
+                            <input type="hidden" id="souscription" name="souscription" >
+                            <input type="hidden" id="noteEtudiantsinput" name="noteEtudiants"  >
+                            <button class="btn btn-primary" id="saveChanges" type="button">Save Changes</button>
+                        </form>
+
+                    </div>
                 </div>
             </div>
         </div>
@@ -86,6 +95,7 @@
 @section('scripts')
     <script>
         $(document).ready(function() {
+            let noteEtudiants = [];
 
             function getCours(moduleId, userId) {
                 if (moduleId && userId) {
@@ -149,6 +159,7 @@
                         success: function(response) {
                             if (response) {
                                 $('.table-responsive').html(response.html);
+                                 noteEtudiants = response.notes;
                             } else {
                                 $('.table-responsive').html(
                                     '<div class="alert alert-danger">Aucune donnée n\'a été générée pour ces paramètres</div>'
@@ -163,28 +174,59 @@
             });
 
 
-            $('#saveChanges').on('click', function() {
-                $.ajax({
-                    url: '{{ route('notes.updateAll') }}',
-                    type: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        notes: editedCells
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            alert('Notes saved successfully.');
-                            // Optionally refresh the table or update the UI
-                        } else {
-                            alert('Error saving the notes.');
-                        }
-                    },
-                    error: function() {
-                        alert('Error saving the notes.');
-                    }
-                });
+            let etudiantEnEdition = null;
+
+            $('body').on('click', '.btn-edit', function() {
+                let etudiantId = $(this).attr('data-id');
+
+                if (etudiantEnEdition && etudiantEnEdition !== etudiantId) {
+                    sauvegarderEtudiant(etudiantEnEdition);
+                }
+
+                etudiantEnEdition = etudiantId;
+
+                let noteElement = $('#note' + etudiantId);
+                let noteValue = noteElement.text().trim();
+                let input = '<input type="text" class="form-control" value="' + noteValue + '" id="inputNote' + etudiantId + '"> ';
+
+                noteElement.empty().append(input);
+                $(this).addClass('d-none');
+                $(`.btn-save[data-id="${etudiantId}"]`).removeClass('d-none');
             });
+
+            $('body').on('click', '.btn-save', function() {
+                let etudiantId = $(this).attr('data-id');
+                sauvegarderEtudiant(etudiantId);
+                etudiantEnEdition = null;
+            });
+
+            function sauvegarderEtudiant(etudiantId) {
+                let inputNote = $('#inputNote' + etudiantId);
+                let nouvelleNote = inputNote.val().trim();
+
+                for (let i = 0; i < noteEtudiants.length; i++) {
+                    if (noteEtudiants[i]['id'] == etudiantId) {
+                        noteEtudiants[i]['note'] = nouvelleNote;
+                        break;
+                    }
+                }
+                $('#note' + etudiantId).text(nouvelleNote);
+
+                $(`.btn-save[data-id="${etudiantId}"]`).addClass('d-none');
+                $(`.btn-edit[data-id="${etudiantId}"]`).removeClass('d-none');
+            }
+
+            $('#saveChanges').click(function() {
+                let soucription = $('#module').val();
+                $('#souscription').val(souscription);
+                let noteEtudiantsData = JSON.stringify(noteEtudiants);
+                $('#noteEtudiantsinput').val(noteEtudiantsData);
+                $('#formNoteEtudiants').submit();
+            });
+
         });
+
+
     </script>
 @endsection
 

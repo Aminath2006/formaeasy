@@ -8,7 +8,7 @@ use App\Models\DetailsComptabiliter;
 use App\Models\EmploiDuTemps;
 use App\Models\Etudiant;
 use App\Models\Formation;
-use App\Models\Formation_Module_Cours;
+use App\Models\FormationModuleCours;
 use App\Models\Module;
 use App\Models\PayerParTranche;
 use App\Models\Plannification;
@@ -79,7 +79,7 @@ class AjaxController extends Controller
                 ]);
 
                 // Maintenant, créer la comptabilité associée à cette souscription
-                $comptabilite = Comptabilite::create([
+                 Comptabilite::create([
                     'etudiants_id' => $etudiantId,
                     'montant' => $item['modules']['prix'],
                     'solder' => false,
@@ -88,12 +88,8 @@ class AjaxController extends Controller
                     'payer' => 0,
                 ]);
 
-                // Vous pouvez ajouter d'autres traitements nécessaires après la création de la comptabilité
             }
         }
-
-// Retourner une réponse ou effectuer d'autres actions après le traitement
-
 
         return redirect()->back()->with('success', 'formation ajoutées avec succès.');
     }
@@ -195,7 +191,7 @@ class AjaxController extends Controller
         $formationId = $request->input('formationId');
         $moduleId = $request->input('moduleId');
 
-        $data = Formation_Module_Cours::query()
+        $data = FormationModuleCours::query()
             ->where('formation_id', $formationId)
             ->where('module_id', $moduleId)
             ->with('formation', 'module') // Charger les relations formation et module

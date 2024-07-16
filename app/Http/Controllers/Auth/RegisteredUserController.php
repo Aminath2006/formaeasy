@@ -74,33 +74,47 @@ class RegisteredUserController extends Controller
 
         return redirect()->back()->with('success', 'Compte Creer Avec Succes pour l\'employé' . $personnel->nom . ' ' . $personnel->prenom);
     }
-    public function update (Request $request, Personnel $personnel) {
-            $request->validate([
-                'email' => 'required|email|max:255|unique:users,email',
-            ]);
-            dd($personnel);
+    public function update(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email|max:255|unique:users,email',
+        ]);
+
+        $personnel = Personnel::find($request->input('personnel'));
+
         $user = $personnel->user;
+
         $password = $this->generateComplexPassword();
         $user_new_data = [
             'email' => $request->input('email'),
             'password' => Hash::make($password),
         ];
-        dd($user);
-        if ($user) {
-            $user->update($user_new_data);
 
-            // Send email notification if needed
-            $account = [
-                'name' => $user->name,
-                'email' => $user->email,
-                'password' => $password,
-            ];
+        $user->update($user_new_data);
 
-            Mail::to($user->email)
-                ->send(new Contact($account));
+        $account = [
+            'name' => $user->name,
+            'email' => $user->email,
+            'password' => $password,
+        ];
 
-            return redirect()->back()->with('success', 'Informations du personnel mises à jour avec succès.');
-        }
+        Mail::to($user->email)->send(new Contact($account));
+
+        return redirect()->back()->with('success', 'Informations du personnel mises à jour avec succès.');
+    }
+
+    public function addform(Request $request)
+    {
+        $personnel = Personnel::findOrFail($request->id);
+        $html = view('dashboard.personnel.formaddAccount', compact('personnel'))->render();
+        return response()->json(['html' => $html]);
+    }
+
+    public function editform(Request $request)
+    {
+        $personnel = Personnel::findOrFail($request->id);
+        $html = view('dashboard.personnel.formeditAccount', compact('personnel'))->render();
+        return response()->json(['html' => $html]);
     }
 
     private function generateComplexPassword()

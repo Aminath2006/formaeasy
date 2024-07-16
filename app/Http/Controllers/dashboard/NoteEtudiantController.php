@@ -11,6 +11,7 @@ use App\Models\Note_Formule;
 use App\Models\NoteEtudiant;
 use App\Models\Souscription;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use PhpParser\Node\Stmt\Return_;
 use App\Http\Controllers\Controller;
 use App\Models\FormationModuleCoursPersonnel;
@@ -22,7 +23,7 @@ class NoteEtudiantController extends Controller
      */
     public function index()
     {
-        $modules = Module::all();
+        $modules = FormationModuleCoursPersonnel::query()->with(['module','formation','cours'])->where('personnel_id',Auth::user()->personnel_id)->get()  ;
         $note_types = Note_Formule::whereNull('formule')->get();
 
         return view('dashboard.noteetudiant.index', compact('modules', 'note_types'));
@@ -73,56 +74,70 @@ class NoteEtudiantController extends Controller
         $moduleId = $data['module_id'];
         $coursId = $data['cours_id'];
         $noteTypeId = $data['note_type_id'];
-
-        // Récupérer le module
         $module = Module::find($moduleId);
-
         $etudiantdata = Souscription::query()
             ->where('modules_id', $module->id)
             ->pluck('etudiants_id')->toArray();
         $etudiants = Etudiant::whereIn('id', $etudiantdata)->get();
-
-        // Récupérer les types de notes
         $noteTypes = Note_Formule::where('id', $noteTypeId)->get();
-
         $noteTypeNom = Note_Formule::where('id', $noteTypeId)->pluck('name')->first();
+        $noteEtudiants = [];
+        foreach ($etudiants as $etudiant)
+        {
+            $noteEtudiant = NoteEtudiant::query()->where('etudiants_id', $etudiant)
+                ->where('modules_id', $module->id)
+                ->where('note__formules_id', $noteTypeId)
+                ->where('cours_id', $coursId)
+                ->get()
+            ;
+            $noteEtudiants[] = [
+                'id' => $etudiant->id,
+                'nom' => $etudiant->nom,
+                'note' => sizeof($noteEtudiant)> 0 ? $noteEtudiant->note : '-',
 
-        // Récupérer les notes des étudiants pour le module, le cours et le type de note spécifiés
-        $notes = NoteEtudiant::where('modules_id', $module->id)
-            ->where('cours_id', $coursId)
-            ->where('note__formules_id', $noteTypeId)
-            ->get()
-            ->groupBy('etudiants_id');
 
-        // Passer les étudiants, les notes et les types de notes à la vue
-        $html = view('dashboard.noteetudiant.fulltableau', compact('etudiants', 'notes', 'noteTypes', 'noteTypeNom'))->render();
+            ];
 
-        return response()->json(['html' => $html]);
+         }
+
+
+        $html = view('dashboard.noteetudiant.fulltableau', compact('etudiants', 'noteEtudiants', 'noteTypes', 'noteTypeNom'))->render();
+
+        return response()->json(['html' => $html,'etudiants'=>$etudiants,'notes' => $noteEtudiants, 'noteTypes' => $noteTypes]);
     }
 
-    public function updateAll(Request $request)
+    public function saveNotes(Request $request)
     {
-        $notes = $request->input('notes');
+        $noteEtudiantsData = json_decode($request->input('noteEtudiants'), true);
+        $souscription = $request->input('souscription');
 
-        foreach ($notes as $etudiantId => $noteValue) {
-            $note = NoteEtudiant::where('etudiants_id', $etudiantId)
-                ->where('modules_id', $request->module_id)
-                ->where('cours_id', $request->cours_id)
-                ->where('note__formules_id', $request->note_type_id)
-                ->first();
+        $objetSouscription = FormationModuleCoursPersonnel::find($souscription);
 
-            if ($note) {
-                $note->note = $noteValue;
-                $note->save();
-            } else {
-                NoteEtudiant::create([
-                    'etudiants_id' => $etudiantId,
-                    'modules_id' => $request->module_id,
-                    'cours_id' => $request->cours_id,
-                    'note__formules_id' => $request->note_type_id,
-                    'note' => $noteValue,
-                ]);
+        foreach ($noteEtudiantsData as $noteEtudiantData) {
+            if ($noteEtudiantData['note'] !=='' || $noteEtudiantData['note'] !== null || $noteEtudiantData['note'] !== '-')
+            {
+                // Vérifier si une note étudiante existe déjà
+                $existingNote = NoteEtudiant::query()
+                    ->where('modules_id', $noteEtudiantData['modules_id'])
+                    ->where('cours_id', $noteEtudiantData['cours_id'])
+                    ->where('etudiants_id', $noteEtudiantData['etudiants_id'])
+                    ->where('note__formules_id', $noteEtudiantData['note__formules_id'])
+                    ->first();
+
+                if ($existingNote) {
+                    $existingNote->note = $noteEtudiantData['note'];
+                    $existingNote->save();
+                } else {
+                    $newNoteEtudiant = new NoteEtudiant();
+                    $newNoteEtudiant->modules_id = $noteEtudiantData['modules_id'];
+                    $newNoteEtudiant->cours_id = $noteEtudiantData['cours_id'];
+                    $newNoteEtudiant->etudiants_id = $noteEtudiantData['etudiants_id'];
+                    $newNoteEtudiant->note__formules_id = $noteEtudiantData['note__formules_id'];
+                    $newNoteEtudiant->note = $noteEtudiantData['note'];
+                    $newNoteEtudiant->save();
+                }
             }
+
         }
 
         return response()->json(['success' => true]);

@@ -78,18 +78,17 @@
                                                     <td></td>
                                                     <td>
                                                         @if ($personnel->user)
-                                                            <a href="{{ route('personnels.edit', $personnel->id) }}"
-                                                                title="Modifier l'email"
+                                                            <button type="button" title="Modifier l'email"
+                                                                data-id = "{{ $personnel->id }}"
                                                                 class="btn btn-primary btn-sm waves-effect waves-light"
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#staticBackdropedit{{ $personnel->id }}">
+                                                                id="editaccount">
                                                                 <i class="fa fa-edit"></i>
-                                                            </a>
+                                                            </button>
                                                         @else
                                                             <button type="button"
                                                                 class="btn btn-primary btn-sm waves-effect waves-light"
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#staticBackdrop{{ $personnel->id }}">
+                                                                data-bs-toggle="modal" data-id = "{{ $personnel->id }}"
+                                                                id="addaccount">
                                                                 <i class="fa fa-plus-circle"></i>
                                                             </button>
                                                         @endif
@@ -114,126 +113,87 @@
                     <!-- end card -->
                 </div> <!-- end col -->
             </div> <!-- end row -->
-
-            @foreach ($personnels as $personnel)
-                <div class="modal fade" id="staticBackdropedit{{ $personnel->id }}" data-bs-backdrop="static"
-                    data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true"
-                    role="dialog">
-                    <div class="modal-dialog modal-dialog-centered" role="document">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="exampleModalLabel">Compte</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                    aria-label="Close"></button>
-                            </div>
-                            <div class="modal-body">
-                                <form id="enseignantForm" class="needs-validation" novalidate
-                                    action="{{ route('user.update', $personnel->user->id) }}" method="post" enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="container">
-                                        <div class="row mb-1">
-                                            <div class="col-md-12">
-                                                <label for="email" class="form-label">Email</label>
-                                                <input type="email"
-                                                    class="form-control @error('email') is-invalid @enderror"
-                                                    value="{{ old('email', $personnel->user->email) }}" name="email" id="email"
-                                                    placeholder="Ex : qy6Vj@example.com">
-                                                @error('email')
-                                                    <div class="my-4">
-                                                        <span class="alert alert-danger">{{ $message }}</span>
-                                                    </div>
-                                                @enderror
-                                            </div>
-                                        </div>
-
-                                    </div> <!-- end container -->
-                                    <div class="d-flex justify-content-between">
-                                        <button type="button" class="btn btn-light my-2"
-                                            data-bs-dismiss="modal">Close</button>
-                                        <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
-                                            <i class="fa fa-save"></i> Modifier
-                                        </button>
-                                    </div>
-                                </form> <!-- end col -->
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            @endforeach
-            @foreach ($personnels as $personnel)
-                <div class="modal fade" id="staticBackdrop{{ $personnel->id }}" data-bs-backdrop="static"
-                    data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true"
-                    role="dialog">
-                    <div class="modal-dialog modal-dialog-centered" role="document">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="exampleModalLabel">Compte</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                    aria-label="Close"></button>
-                            </div>
-                            <div class="modal-body">
-                                <form id="enseignantForm" class="needs-validation" novalidate
-                                    action="{{ route('user.store') }}" method="post" enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="container">
-                                        <input type="hidden" class="form-control" name="personnel"
-                                            value="{{ $personnel->id }}">
-
-                                        <div class="row mb-1">
-                                            <div class="col-md-12">
-                                                <label for="email" class="form-label">Email</label>
-                                                <input type="email"
-                                                    class="form-control @error('email') is-invalid @enderror"
-                                                    value="{{ old('email') }}" name="email" id="email"
-                                                    placeholder="Ex : qy6Vj@example.com">
-                                                @error('email')
-                                                    <div class="my-4">
-                                                        <span class="alert alert-danger">{{ $message }}</span>
-                                                    </div>
-                                                @enderror
-                                            </div>
-                                        </div>
-
-                                    </div> <!-- end container -->
-                                    <div class="d-flex justify-content-between">
-                                        <button type="button" class="btn btn-light my-2"
-                                            data-bs-dismiss="modal">Close</button>
-                                        <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
-                                            <i class="fa fa-plus-circle"></i> Ajouter
-                                        </button>
-                                    </div>
-                                </form> <!-- end col -->
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            @endforeach
         </div>
         <!-- end row -->
     </div>
     <!-- end container-fluid -->
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Compte</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+
+            </div>
+        </div>
+    </div>
 
 @endsection
 
 @section('scripts')
     <script>
-        $("#search").on("keyup", function() {
-            // On recupère la valeur saisie par l'utilisateur dans le champ de recherche
-            $query = $(this).val();
-            // On envoie une requête Ajax GET vers l'URL de recherche avec la valeur saisie comme paramêtre
-            $.ajax({
-                url: "{{ route('user.search') }}",
-                type: 'GET',
-                data: {
-                    'search': $query
-                },
+        $(document).ready(function() {
+            $("#search").on("keyup", function() {
+                // On recupère la valeur saisie par l'utilisateur dans le champ de recherche
+                $query = $(this).val();
+                // On envoie une requête Ajax GET vers l'URL de recherche avec la valeur saisie comme paramêtre
+                $.ajax({
+                    url: "{{ route('user.search') }}",
+                    type: 'GET',
+                    data: {
+                        'search': $query
+                    },
 
-                success: function(response) {
-                    $('#list-personnel').empty();
-                    $('#list-personnel').append(response.html);
-                }
+                    success: function(response) {
+                        $('#list-personnel').empty();
+                        $('#list-personnel').append(response.html);
+                    }
+                });
+            });
+
+            function formAdd(id) {
+                $.ajax({
+                    url: "{{ route('user.addform') }}",
+                    type: 'GET',
+                    data: {
+                        'id': id
+                    },
+                    success: function(response) {
+                        $('.modal-body').append(response.html);
+                    }
+                });
+            }
+
+            $('#addaccount').on('click', function() {
+                var id = $(this).data('id');
+                $('.modal-body').empty();
+                $('.modal').modal('show');
+                formAdd(id);
+            });
+
+            function formEdit(id) {
+                $.ajax({
+                    url: "{{ route('user.editform') }}",
+                    type: 'GET',
+                    data: {
+                        'id': id
+                    },
+                    success: function(response) {
+                        $('.modal-body').append(response.html);
+                    }
+                });
+            }
+
+            $('#editaccount').on('click', function() {
+                var id = $(this).data('id');
+                $('.modal-body').empty();
+                $('.modal').modal('show');
+                formEdit(id);
             });
         });
     </script>
