@@ -95,7 +95,6 @@ class EtudiantController extends Controller
         }
 
         list($details, $reste) = $this->getComptabiliteDetails($etudiant);
-
         return view('dashboard.etudiant.etudiant_view.show', compact('etudiant', 'formations', 'donneesRegroupes', 'details', 'reste'));
     }
 
