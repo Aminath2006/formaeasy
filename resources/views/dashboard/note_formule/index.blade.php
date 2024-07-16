@@ -60,27 +60,7 @@
 
                                 </div> <!-- end col -->
                             </div>
-                            <div class="modal modal-lg fade" id="exampleModal" tabindex="-1"
-                                aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="exampleModalLabel"></h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body" id="modal-body">
-                                            <div class="note-saved">
 
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary"
-                                                data-bs-dismiss="modal">Fermer</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                             <div class="d-flex justify-content-center">
                                 <button class="btn btn-primary waves-effect waves-light" type="submit">
                                     <i class="fa fa-plus-circle"></i> Ajouter
@@ -159,7 +139,25 @@
         </div> <!-- end col -->
     </div> <!-- end row -->
 </div> <!-- container-fluid -->
+<div class="modal modal-lg fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <div class="note-saved">
 
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal"><i class="fa fa-save mx-1"></i>Enregistrer</button>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @section('scripts')

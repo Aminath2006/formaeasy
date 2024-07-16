@@ -46,22 +46,17 @@
                                         <label for="nom" class="form-label">Nom</label>
                                         <input type="text" class="form-control" required value="{{ old('nom') }}"
                                             name="nom" id="nom" placeholder="Nom de la plannification">
-                                        <input type="text" class="form-control" required value="{{ old('nom') }}"
-                                            name="nom" id="nom" placeholder="Nom de la plannification">
                                         <div class="alert alert-danger d-none my-2" id="error-nom"></div>
                                     </div>
                                     <div class="mb-3">
                                         <label for="date_debut" class="form-label">Date de début</label>
-                                        <input type="date" class="form-control" required value="{{ old('date_debut') }}"
                                         <input type="date" class="form-control" required value="{{ old('date_debut') }}"
                                             name="date_debut" id="date_debut">
                                         <div class="alert alert-danger d-none my-2" id="error-date_debut"> </div>
                                     </div>
                                     <div class="mb-3">
                                         <label for="date_fin" class="form-label">Date de fin</label>
-                                        <input type="date" class="form-control" required value="{{ old('date_fin') }}"
-                                        <input type="date" class="form-control" required value="{{ old('date_fin') }}"
-                                            name="date_fin" id="date_fin">
+                                        <input type="date" class="form-control" required value="{{ old('date_fin') }}" name="date_fin" id="date_fin">
                                         <div class="alert alert-danger d-none my-2" id="error-date_fin"></div>
                                     </div>
                                 </div> <!-- end container -->
