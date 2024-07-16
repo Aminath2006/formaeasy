@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('logo');
             $table->string('login_background');
+            $table->string('appName');
             $table->timestamps();
         });
     }

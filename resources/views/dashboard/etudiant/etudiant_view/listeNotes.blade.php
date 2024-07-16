@@ -1,5 +1,22 @@
 @if($notes->isEmpty())
-    <p>Aucune Données</p>
+    <thead>
+    <tr>
+        <th>
+            Cours
+        </th>
+        <th>Note</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>
+            Aucune données
+        </td>
+        <td>
+            Aucune Données
+        </td>
+    </tr>
+    </tbody>
 
 @else
 
@@ -14,7 +31,7 @@
     </thead>
     <tbody>
     <tr>
-        <td>{{$note->cours->nom}}</td>
+        <td>{{$note->formation_module_cours_personnels->cours->nom}}</td>
 
         @foreach($notes as $note)
 

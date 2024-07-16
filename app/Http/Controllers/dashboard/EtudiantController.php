@@ -220,11 +220,19 @@ class EtudiantController extends Controller
     {
         $donneesRegroupes = $this->getFormations($etudiant);
         $notes = NoteEtudiant::where('etudiants_id', 1)
-            ->where('cours_id', 3)
-            ->where('formations_id', 1)
-            ->where('modules_id', 3)
+            ->whereHas('formation_module_cours_personnels', function ($query) {
+                $query->where('cours_id', 1)
+                    ->where('formation_id', 1)
+                    ->where('module_id', 1);
+            })->with(['formation_module_cours_personnels' => function ($query) {
+                $query->where('cours_id', 1)
+                    ->where('formation_id', 1)
+                    ->where('module_id', 1);
+            }])
+            ->with('formation_module_cours_personnels.cours')
             ->with('note__formules')
             ->get();
+//        dd($notes);
         return view('dashboard.etudiant.etudiant_view.notes', compact('donneesRegroupes', 'etudiant'));
     }
 
@@ -238,14 +246,20 @@ class EtudiantController extends Controller
         ]);
         $formationsId = $request->input('formations_id');
         $modulesId = $request->input('modules_id');
-        $coursId = $request->input('cours_id');
         $etudiantId = $request->input('etudiants_id');
-
+        $coursId = $request->input('cours_id');
 
         $notes = NoteEtudiant::where('etudiants_id', $etudiantId)
-            ->where('cours_id', $coursId)
-            ->where('formations_id', $formationsId)
-            ->where('modules_id', $modulesId)
+            ->whereHas('formation_module_cours_personnels', function ($query) use ($modulesId, $coursId, $formationsId) {
+                $query->where('cours_id', $coursId)
+                    ->where('formation_id', $formationsId)
+                    ->where('module_id', $modulesId);
+            })->with(['formation_module_cours_personnels' => function ($query) use ($modulesId, $coursId, $formationsId) {
+                $query->where('cours_id', $coursId)
+                    ->where('formation_id', $formationsId)
+                    ->where('module_id', $modulesId);
+            }])
+            ->with('formation_module_cours_personnels.cours')
             ->with('note__formules')
             ->get();
         $html = view('dashboard.etudiant.etudiant_view.listeNotes', compact('notes'))->render();
