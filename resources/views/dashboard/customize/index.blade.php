@@ -170,11 +170,11 @@
                                                                 @csrf
                                                                 <input type="hidden" name="id"
                                                                        value="{{$description->id}}">
-                                                                <textarea class="form-control" name="description"
-                                                                          id="{{$description->id}}" rows="8"
-                                                                >
-                                                                {{$description->description}}
-                                                                </textarea>
+                                                                <textarea class="form-control" name="description" comptabiliteer pour tous les étudiatns (total , payer ,  restant);
+voir plus  vers  la vue comptabilité;
+détails payement de la journée ;
+ressources financier de la journée ;
+Formations payer pour un  étudiants ;id="{{$description->id}}" rows="8">{{$description->description}}</textarea>
 
                                                                 <div class="modal-footer">
                                                                     <button type="button" class="btn btn-light"

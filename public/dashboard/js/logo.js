@@ -27,7 +27,11 @@ document.addEventListener("DOMContentLoaded", function () {
             if (exists) {
                 logoImage.src = src;
                 img1.src = src;
-                favicon.href= src
+                favicon.href= srccomptabiliteer pour tous les étudiatns (total , payer ,  restant);
+voir plus  vers  la vue comptabilité;
+détails payement de la journée ;
+ressources financier de la journée ;
+Formations payer pour un  étudiants ;
             } else {
                 setLogoImage(index + 1);
             }
