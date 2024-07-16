@@ -17,6 +17,8 @@ Route::middleware('guest')->group(function () {
 
     // Route::post('register', [RegisteredUserController::class, 'store']);
 
+    Route::get('/status', [AuthenticatedSessionController::class, 'statusCompte'])->name('status.compte');
+
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
                 ->name('login');
 

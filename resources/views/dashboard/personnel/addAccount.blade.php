@@ -53,7 +53,7 @@
                                         <tr>
                                             <th>N°</th>
                                             <th>Nom complet</th>
-                                            <th>Email</th>
+                                            <th>Email</th> 
                                             <th>Rôle</th>
                                             <th>Actions</th>
                                         </tr>
@@ -91,13 +91,21 @@
                                                             </button>
                                                         @endif
 
-                                                        <form action="" method="POST" class="d-inline">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button type="submit" title="Supprimer l'email"
-                                                                class="btn btn-danger btn-sm"><i class="fa fa-trash"></i>
+                                                        @if ($personnel->user)
+                                                            <button type="button" title="Desactiver le compte"
+                                                                id="active{{ $personnel->id }}"
+                                                                data-personnel="{{ $personnel->id }}"
+                                                                class="btn btn-success btn-sm statuscompte @if ($personnel->user->is_active == 1) hiddenElement @endif">
+                                                                <i class="fa fa-unlock"></i>
                                                             </button>
-                                                        </form>
+
+                                                            <button type="button" title="Activer le compte"
+                                                                id="desactive{{ $personnel->id }}"
+                                                                data-personnel="{{ $personnel->id }}"
+                                                                class="btn btn-danger btn-sm statuscompte @if ($personnel->user->is_active == 0) hiddenElement @endif">
+                                                                <i class="fa fa-lock"></i>
+                                                            </button>
+                                                        @endif
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -192,6 +200,55 @@
                 $('.modal').modal('show');
                 formEdit(id);
             });
+
+            $('.statuscompte').on('click', function() {
+                var personnel_id = $(this).data('personnel');
+                var $this = $(this);
+                var action = $this.hasClass('btn-success') ? 'remove' : 'add';
+
+                $.ajax({
+                    type: 'POST',
+                    url: "{{ route('user.status-compte') }}",
+                    data: {
+                        personnel_id: personnel_id,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            if (response.is_active) {
+                                $(`#active${personnel_id}`).addClass('hiddenElement');
+                                $(`#desactive${personnel_id}`).removeClass('hiddenElement');
+                            } else {
+                                $(`#active${personnel_id}`).removeClass('hiddenElement');
+                                $(`#desactive${personnel_id}`).addClass('hiddenElement');
+                            }
+
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "green",
+                            }).showToast();
+                        } else {
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "red",
+                            }).showToast();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        Toastify({
+                            text: "Une erreur s'est produite. Veuillez réessayer.",
+                            duration: 3000,
+                            close: true,
+                            backgroundColor: "red",
+                        }).showToast();
+                    }
+                });
+            });
+
         });
     </script>
 @endsection

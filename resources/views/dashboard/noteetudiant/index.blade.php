@@ -77,9 +77,12 @@
                             @csrf
                             <input type="hidden" id="souscription" name="souscription" >
                             <input type="hidden" id="noteEtudiantsinput" name="noteEtudiants"  >
-                            <button class="btn btn-primary" id="saveChanges" type="button">Save Changes</button>
+                            <input type="hidden" id="typeNoteInput" name="typeNoteInput" >
+                            <button class="btn btn-primary" id="saveChanges" type="submit">Save Changes</button>
+                            <div>
+                                <p id="message" class="text-danger mt-2 " > </p>
+                            </div>
                         </form>
-
                     </div>
                 </div>
             </div>
@@ -96,6 +99,7 @@
     <script>
         $(document).ready(function() {
             let noteEtudiants = [];
+            let typeNoteId = 0;
 
             function getCours(moduleId, userId) {
                 if (moduleId && userId) {
@@ -118,7 +122,7 @@
                             } else {
                                 $('#cours').empty().append(
                                     '<option value="">Aucun cours n\'est associé à ce module</option>'
-                                    );
+                                );
                             }
                         },
                         error: function(xhr) {
@@ -137,9 +141,9 @@
             $('#generer').on('click', function() {
                 let moduleId = $('#module').val();
                 let coursId = $('#cours').val();
-                let noteTypeId = $('#note_type').val();
+                typeNoteId = $('#note_type').val();
 
-                if (!moduleId || !coursId || !noteTypeId) {
+                if (!moduleId || !coursId || !typeNoteId) {
                     Toastify({
                         text: 'Veuillez choisir le module, le cours et le type de note',
                         duration: 3000,
@@ -154,16 +158,16 @@
                             _token: '{{ csrf_token() }}',
                             module_id: moduleId,
                             cours_id: coursId,
-                            note_type_id: noteTypeId
+                            note_type_id: typeNoteId
                         },
                         success: function(response) {
                             if (response) {
                                 $('.table-responsive').html(response.html);
-                                 noteEtudiants = response.notes;
+                                noteEtudiants = response.notes;
                             } else {
                                 $('.table-responsive').html(
                                     '<div class="alert alert-danger">Aucune donnée n\'a été générée pour ces paramètres</div>'
-                                    );
+                                );
                             }
                         },
                         error: function(xhr) {
@@ -172,7 +176,6 @@
                     });
                 }
             });
-
 
             let etudiantEnEdition = null;
 
@@ -187,11 +190,16 @@
 
                 let noteElement = $('#note' + etudiantId);
                 let noteValue = noteElement.text().trim();
-                let input = '<input type="text" class="form-control" value="' + noteValue + '" id="inputNote' + etudiantId + '"> ';
+                let input = '<input type="text" class="form-control" value="' + noteValue + '" id="inputNote' + etudiantId + '">';
 
                 noteElement.empty().append(input);
                 $(this).addClass('d-none');
                 $(`.btn-save[data-id="${etudiantId}"]`).removeClass('d-none');
+
+                // Ajouter l'événement input pour valider en temps réel
+                $('#inputNote' + etudiantId).on('input', function() {
+                    this.value = this.value.replace(/[^0-9-]/g, ''); // Autoriser uniquement les chiffres et le signe moins
+                });
             });
 
             $('body').on('click', '.btn-save', function() {
@@ -216,17 +224,22 @@
                 $(`.btn-edit[data-id="${etudiantId}"]`).removeClass('d-none');
             }
 
-            $('#saveChanges').click(function() {
+            $('#formNoteEtudiants').on('submit', function(e) {
+
                 let soucription = $('#module').val();
-                $('#souscription').val(souscription);
+                $('#souscription').val(soucription);
                 let noteEtudiantsData = JSON.stringify(noteEtudiants);
                 $('#noteEtudiantsinput').val(noteEtudiantsData);
-                $('#formNoteEtudiants').submit();
+                $('#typeNoteInput').val(typeNoteId);
+                if(etudiantEnEdition !== null)
+                {
+                    e.preventDefault();
+                    $('#message').text("Une note est en cours d'édition.")
+                    return
+                }
+
             });
-
         });
-
-
     </script>
 @endsection
 

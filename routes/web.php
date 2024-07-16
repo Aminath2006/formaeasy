@@ -36,8 +36,11 @@ use App\Http\Controllers\dashboard\FormationModuleCoursPersonnelController;
 Route::get('/login', function () {
     return view('auth.login');
 });
-
-Route::get('/', [dashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'verified']);
+// Route::middleware(['auth', 'active'])->group(function () {
+//     Route::get('/home', [dashboardController::class, 'index'])->name('home');
+//     // Ajoutez toutes les autres routes protégées ici
+// });
+Route::get('/', [dashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'verified', 'active']);
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -144,6 +147,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/formadd', 'addform')->name('addform');
         Route::get('/search', 'search')->name('search');
         Route::get('personnelData', 'sendPersonnelData')->name('persoData');
+        Route::post('/status/compte', 'status')->name('status-compte');
     });
 
     Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->group(function () {

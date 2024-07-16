@@ -28,6 +28,11 @@ class AuthenticatedSessionController extends Controller
         return view('auth.login', compact('description'));
     }
 
+    public function statusCompte()
+    {
+        return view('auth.compte.status');
+    }
+
     /**
      * Handle an incoming authentication request.
      */
