@@ -78,13 +78,13 @@
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="clipboard"></i>
                         <span data-key="t-tables">Notes</span></a>
-                    <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer note
-                                étudiants</a></li>
-                        <li><a href="{{ Route('noteetudiant.list') }}" data-key="t-list-note-etudiants">Liste notes
-                                etuidants</a>
-                        </li>
-                    </ul>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer note étudiants</a></li>
+                            <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste notes enseignants</a>
+                            </li>
+                            <li><a href="{{ route('liste-notes-etudiant') }}" data-key="t-list-note-etudiants">Liste notes etudiants</a>
+                            </li>
+                        </ul>
                 </li>
 
 

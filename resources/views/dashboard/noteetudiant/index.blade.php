@@ -32,17 +32,17 @@
                 <div class="row">
                     <div class="col-3">
                         <select name="module" class="form-control" id="module">
-                            <option value="">Choisir le module</option>
+                            <option value="">Choisir le cours</option>
                             @foreach ($modules as $module)
-                                <option value="{{ $module->id }}">{{ $module->module->nom  }}-{{ $module->formation->nom  }} </option>
+                                <option value="{{ $module->id }}">{{ $module->cours->nom  }}-{{ $module->module->nom  }}-{{ $module->formation->nom  }} </option>
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-3">
-                        <select name="cours" class="form-control" id="cours">
-                            <option value="">Choisir le cours</option>
-                        </select>
-                    </div>
+{{--                    <div class="col-3">--}}
+{{--                        <select name="cours" class="form-control" id="cours">--}}
+{{--                            <option value="">Choisir le cours</option>--}}
+{{--                        </select>--}}
+{{--                    </div>--}}
                     <div class="col-3">
                         <select name="note_type" class="form-control" id="note_type">
                             <option value="">Choisir le type de note</option>
@@ -66,17 +66,18 @@
                     <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-bordered align-middle mb-0">
+
                                 <tbody>
-                                    <!-- Table rows will be populated by AJAX -->
                                 </tbody>
                             </table>
                         </div>
                     </div>
-                    <div class="d-flex justify-content-end my-3">
+                    <div class="d-flex justify-content-end my-3 formDiv d-none ">
                         <form action="{{route('notes-add')}}" method="post" id="formNoteEtudiants" >
                             @csrf
                             <input type="hidden" id="souscription" name="souscription" >
                             <input type="hidden" id="noteEtudiantsinput" name="noteEtudiants"  >
+                            <input type="hidden" id="courIdInput"  name="coursIdInput" >
                             <input type="hidden" id="typeNoteInput" name="typeNoteInput" >
                             <button class="btn btn-primary" id="saveChanges" type="submit">Save Changes</button>
                             <div>
@@ -89,61 +90,56 @@
         </div>
     </div>
 
-    <input type="hidden" name="user_id" id="user_id" value="{{ Auth::user()->id }}">
-    <input type="hidden" name="personnel_id" id="personnel_id" value="{{ Auth::user()->personnel_id }}">
-    <input type="hidden" name="module_id" id="hidden_module_id">
-    <input type="hidden" name="cours_id" id="hidden_cours_id">
 @endsection
 
 @section('scripts')
     <script>
         $(document).ready(function() {
             let noteEtudiants = [];
-            let typeNoteId = 0;
-
-            function getCours(moduleId, userId) {
-                if (moduleId && userId) {
-                    $.ajax({
-                        url: '{{ route('get_cours_by_module_notes') }}',
-                        type: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                            module_id: moduleId,
-                            user_id: userId
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                $('#cours').empty().append(
-                                    '<option value="">Sélectionner le cours</option>');
-                                response.cours.forEach(function(cours) {
-                                    $('#cours').append('<option value="' + cours.id + '">' +
-                                        cours.nom + '</option>');
-                                });
-                            } else {
-                                $('#cours').empty().append(
-                                    '<option value="">Aucun cours n\'est associé à ce module</option>'
-                                );
-                            }
-                        },
-                        error: function(xhr) {
-                            console.log(xhr.responseText);
-                        }
-                    });
-                }
-            }
-
-            $('#module').on('change', function() {
-                let moduleId = $(this).val();
-                let userId = $('#user_id').val();
-                getCours(moduleId, userId);
-            });
+            let typeNoteId
+            let coursId
+            let moduleId
+            {{--function getCours(moduleId) {--}}
+            {{--    if (moduleId ) {--}}
+            {{--        $.ajax({--}}
+            {{--            url: '{{ route('get_cours_by_module_notes') }}',--}}
+            {{--            type: 'POST',--}}
+            {{--            data: {--}}
+            {{--                _token: '{{ csrf_token() }}',--}}
+            {{--                module_id: moduleId,--}}
+            {{--            },--}}
+            {{--            success: function(response) {--}}
+            {{--                if (response.success) {--}}
+            {{--                    $('#cours').empty().append(--}}
+            {{--                        '<option value="">Sélectionner le cours</option>');--}}
+            {{--                    response.cours.forEach(function(cours) {--}}
+            {{--                        $('#cours').append('<option value="' + cours.id + '">' +--}}
+            {{--                            cours.nom + '</option>');--}}
+            {{--                    });--}}
+            {{--                } else {--}}
+            {{--                    $('#cours').empty().append(--}}
+            {{--                        '<option value="">Aucun cours n\'est associé à ce module</option>'--}}
+            {{--                    );--}}
+            {{--                }--}}
+            {{--            },--}}
+            {{--            error: function(xhr) {--}}
+            {{--                console.log(xhr.responseText);--}}
+            {{--            }--}}
+            {{--        });--}}
+            {{--    }--}}
+            {{--}--}}
+            //
+            // $('#module').on('change', function() {
+            //     moduleId = $('#module').val();
+            //     getCours(moduleId);
+            // });
 
             $('#generer').on('click', function() {
-                let moduleId = $('#module').val();
-                let coursId = $('#cours').val();
+                 moduleId = $('#module').val();
+                 coursId = $('#cours').val();
                 typeNoteId = $('#note_type').val();
 
-                if (!moduleId || !coursId || !typeNoteId) {
+                if (!moduleId  && !typeNoteId) {
                     Toastify({
                         text: 'Veuillez choisir le module, le cours et le type de note',
                         duration: 3000,
@@ -164,6 +160,7 @@
                             if (response) {
                                 $('.table-responsive').html(response.html);
                                 noteEtudiants = response.notes;
+                                $('.formDiv').removeClass('d-none');
                             } else {
                                 $('.table-responsive').html(
                                     '<div class="alert alert-danger">Aucune donnée n\'a été générée pour ces paramètres</div>'
@@ -226,11 +223,11 @@
 
             $('#formNoteEtudiants').on('submit', function(e) {
 
-                let soucription = $('#module').val();
-                $('#souscription').val(soucription);
+                $('#souscription').val(moduleId);
                 let noteEtudiantsData = JSON.stringify(noteEtudiants);
                 $('#noteEtudiantsinput').val(noteEtudiantsData);
                 $('#typeNoteInput').val(typeNoteId);
+                $('#courIdInput').val(coursId);
                 if(etudiantEnEdition !== null)
                 {
                     e.preventDefault();
