@@ -46,9 +46,12 @@
                         <span data-key="t-etudiant">Etudiants</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('etudiants.index') }}" data-key="t-save-note-etudiant">Liste Etudiants</a></li>
-                        <li><a href="{{ Route('etudiant.show', ['etudiant'=>1]) }}" data-key="t-list-note-etudiants">Voir un Etudiant</a>
-                        <li><a href="{{ Route('etudiant.notes', ['etudiant'=>1]) }}" data-key="t-list-note-etudiants">Note Etudiant</a>
+                        <li><a href="{{ Route('etudiants.index') }}" data-key="t-save-note-etudiant">Liste Etudiants</a>
+                        </li>
+                        <li><a href="{{ Route('etudiant.show', ['etudiant'=>1]) }}" data-key="t-list-note-etudiants">Voir
+                                un Etudiant</a>
+                        <li><a href="{{ Route('etudiant.notes', ['etudiant'=>1]) }}" data-key="t-list-note-etudiants">Note
+                                Etudiant</a>
 
                         </li>
                     </ul>
@@ -75,18 +78,30 @@
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="clipboard"></i>
                         <span data-key="t-tables">Notes</span></a>
-                        <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer note étudiants</a></li>
-                            <li><a href="{{ Route('noteetudiant.list') }}" data-key="t-list-note-etudiants">Liste notes etuidants</a>
-                            </li>
-                        </ul>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer note
+                                étudiants</a></li>
+                        <li><a href="{{ Route('noteetudiant.list') }}" data-key="t-list-note-etudiants">Liste notes
+                                etuidants</a>
+                        </li>
+                    </ul>
                 </li>
 
+
                 <li>
-                    <a href="javascript: void(0);" class="">
-                        <i data-feather="pie-chart"></i>
-                        <span data-key="t-charts">Comptabilité</span>
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="user"></i>
+                        <span data-key="t-tables">Comptabilité</span>
                     </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Etudiants</a>
+                        </li>
+
+                        <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Récapitulatif de la journée</a>
+                        </li>
+
+
+                    </ul>
                 </li>
                 <li>
                     <a href="javascript: void(0);" class="">
@@ -110,7 +125,7 @@
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ Route('presence.index') }}" data-key="t-formule-note">Marquer présence</a></li>
                         <li><a href="{{ Route('voir-list-presence') }}" data-key="t-plannification">Liste présence</a>
-                         </li>
+                        </li>
                     </ul>
                 </li>
                 <li>

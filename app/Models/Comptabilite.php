@@ -13,6 +13,10 @@ class Comptabilite extends Model implements AuditableContract
     protected $guarded = [
 
     ];
+    public function etudiants()
+    {
+        return $this->belongsTo(Etudiant::class);
+    }
     public function etudiant()
     {
         return $this->belongsTo(Etudiant::class);

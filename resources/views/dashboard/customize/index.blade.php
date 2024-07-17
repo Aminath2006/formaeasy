@@ -16,7 +16,21 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
+            <div class="row">
+                <div class="col-12">
+                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                        <h4 class="mb-sm-0 font-size-18">Customization</h4>
 
+                        <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
+                                    <li class="breadcrumb-item active">Customization</li>
+                                </ol>
+                            </div>
+
+                    </div>
+                </div>
+            </div>
 
             <form action="" method="post" enctype="multipart/form-data">
                 @csrf
@@ -170,11 +184,7 @@
                                                                 @csrf
                                                                 <input type="hidden" name="id"
                                                                        value="{{$description->id}}">
-                                                                <textarea class="form-control" name="description" comptabiliteer pour tous les étudiatns (total , payer ,  restant);
-voir plus  vers  la vue comptabilité;
-détails payement de la journée ;
-ressources financier de la journée ;
-Formations payer pour un  étudiants ;id="{{$description->id}}" rows="8">{{$description->description}}</textarea>
+                                                                <textarea class="form-control" name="description" id="{{$description->id}}" rows="8">{{$description->description}}</textarea>
 
                                                                 <div class="modal-footer">
                                                                     <button type="button" class="btn btn-light"

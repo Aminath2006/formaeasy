@@ -9,8 +9,8 @@
 
             @if (session('success') || session('error'))
                 <div
-                        class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
-                        role="alert">
+                    class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                    role="alert">
                     <i class="mdi mdi-check-all me-2"></i>
                     {{ session('success') ?? session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -19,42 +19,27 @@
 
             <input type="hidden" id="etudiant_id" name="etudiant_id" value="{{ $etudiant->id }}">
 
-            <div class=" mb-3 d-flex justify-content-between ">
-
-                <div class="">
-                    <label for=""> Formation </label>
-                    <select name="formation" id="select-formation" class="form-select">
-                        <option value=""> Choisissez votre formation</option>
-                        @foreach ($donneesRegroupes as $formationId => $donneesFormation)
-                            <option
-                                    value="{{  $donneesFormation[0]->formation->id }}">{{  $donneesFormation[0]->formation->nom }}</option>
-                        @endforeach
-
-                    </select>
-                </div>
-                <div class="">
-
-                    <label for=""> Module </label>
-                    <select name="cour" id="select-module" class="form-select">
-                        <option value=""> Choisissez votre Module</option>
-
-                    </select>
-                </div>
-                <div class="">
-
-                    <label for=""> Cours </label>
-                    <select name="cour" id="select-cour" class="form-select">
-                        <option value="">Choisisser Un Cours</option>
-
-                    </select>
-                </div>
-
-
-            </div>
             {{-- <div class="">
                 <label> Scolarité <input type="text" class="form-control"> </label>
             </div> --}}
         </div>
+        <div class="row">
+                <div class="col-12">
+                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                        <h4 class="mb-sm-0 font-size-18">Notes</h4>
+
+                        <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
+                                    <li class="breadcrumb-item active">Notes</li>
+                                    <li class="breadcrumb-item active">Etudiants</li>
+                                    <li class="breadcrumb-item active">{{$etudiant->nom .' ' .$etudiant->prenom}}</li>
+                                </ol>
+                            </div>
+
+                    </div>
+                </div>
+            </div>
         <div class="row">
             <div class="col-12">
                 <div class="card">
@@ -63,8 +48,40 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table  id="liste-notes" class="table table-bordered align-middle mb-0">
+                            <div class=" d-flex flex-row mb-2 ">
 
+                                <div class="ms-2  ">
+                                    <label for=""> Formation </label>
+                                    <select name="formation" id="select-formation" class="form-select">
+                                        <option value=""> Choisissez votre formation</option>
+                                        @foreach ($donneesRegroupes as $formationId => $donneesFormation)
+                                            <option
+                                                value="{{  $donneesFormation[0]->formation->id }}">{{  $donneesFormation[0]->formation->nom }}</option>
+                                        @endforeach
+
+                                    </select>
+                                </div>
+                                <div class="ms-2  ">
+
+                                    <label for=""> Module </label>
+                                    <select name="cour" id="select-module" class="form-select">
+                                        <option value=""> Choisissez votre Module</option>
+
+                                    </select>
+                                </div>
+                                <div class="ms-2  ">
+
+                                    <label for=""> Cours </label>
+                                    <select name="cour" id="select-cour" class="form-select">
+                                        <option value="">Choisisser Un Cours</option>
+
+                                    </select>
+                                </div>
+
+
+                            </div>
+
+                            <table id="liste-notes" class="table table-bordered align-middle mb-0">
 
 
                             </table>

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\dashboard\ComptabiliteController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\SalleController;
@@ -171,6 +172,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/notes', 'showNotes')->name('notes');
         Route::get('/compte', 'showComptabilte') ->name('comptabilité');
         Route::post('get-notes-cours',  'getNotes')->name('get-notes-cour');
+    });
+
+    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
+        Route::get('/', 'show')->name('show');
+        Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
     });
 
 
