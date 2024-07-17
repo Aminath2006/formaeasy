@@ -92,11 +92,11 @@
                     <div class="card-body">
                         <div class=" ">
                             @foreach ($donneesRegroupes as $formationId => $donneesFormation)
-                                <p>{{ $donneesFormation[0]->formation->nom }}</p>
+                                <p>{{ $donneesFormation[0]->formation_module->formation->nom }}</p>
                                 <ul>
                                     @foreach ($donneesFormation as $donnee)
                                         <li>
-                                            <span class="badge bg-info">{{ $donnee->modules->nom }}</span>
+                                            <span class="badge bg-info">{{ $donnee->formation_module->module->nom }}</span>
                                         </li>
                                     @endforeach
                                 </ul>

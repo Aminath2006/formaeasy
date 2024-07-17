@@ -229,7 +229,8 @@
 
             modulesSelectionnes.forEach(function (module, index) {
                 @if($details== [])
-                $('#module-add').append(`
+                $('#module-add').append(/home/leo/Downloads/CIBA2024_Megnigbeto-pdc.docx
+/home/leo/Downloads/CIBA2024_Megnigbeto-gmp.docx`
             <tr>
                 <td>${index + 1}</td>
                 <td>${module.formation.nom}</td>

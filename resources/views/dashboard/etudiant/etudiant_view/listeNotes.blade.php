@@ -1,4 +1,4 @@
-@if($notes->isEmpty())
+@if($notes = [])
     <thead>
     <tr>
         <th>
@@ -31,10 +31,10 @@
     </thead>
     <tbody>
     <tr>
-        <td>{{$note->formation_module_cours_personnels->cours->nom}}</td>
+
 
         @foreach($notes as $note)
-
+             <td>{{$note->formation_module_cours->cours->nom}}</td>
             <td>{{$note->note}}</td>
 
         @endforeach

@@ -1,4 +1,3 @@
-formations
 
 @foreach($modules as $key => $module)
     <tr>
