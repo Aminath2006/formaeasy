@@ -71,8 +71,7 @@
                                                         </a>
                                                     </span>
                                             </td>
-                                        </tr>/home/leo/Downloads/CIBA2024_Megnigbeto-pdc.docx
-/home/leo/Downloads/CIBA2024_Megnigbeto-gmp.docx
+                                        </tr>
                                     @endforeach
                                     </tbody>
                                 </table>

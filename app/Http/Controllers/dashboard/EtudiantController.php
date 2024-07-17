@@ -252,8 +252,8 @@ class EtudiantController extends Controller
     {
         $etudiantId = $etudiant->id;
         $etudiant = Etudiant::with([
-            'souscription.formation',
-            'souscription.module',
+            'souscription.formation_module.formation',
+            'souscription.formation_module.module',
             'comptabilite.detailComptabilite'
         ])->findOrFail($etudiantId);
         $i = 1;
@@ -264,9 +264,9 @@ class EtudiantController extends Controller
             $souscription = $etudiant->souscription->firstWhere('id', $comptabilite->souscriptions_id);
             $detailComptabilite = $comptabilite->detailComptabilite->first();
 
-            $formation = $souscription->formation->nom ?? 'N/A';
-            $module = $souscription->module->nom ?? 'N/A';
-            $id = $souscription->module->id ?? 'N/A';
+            $formation = $souscription->formation_module->formation->nom ?? 'N/A';
+            $module = $souscription->formation_module->module->nom ?? 'N/A';
+            $id = $souscription->formation_module->module->id ?? 'N/A';
             $pairKey = $formation . '|' . $module;
             $reste += $comptabilite->restant;
             if (isset($uniquePairs[$pairKey])) {

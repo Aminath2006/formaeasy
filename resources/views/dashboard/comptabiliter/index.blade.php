@@ -61,8 +61,8 @@
                                         @forelse ($comptabiliters as $comptabiliter)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $comptabiliter->souscription->formation->nom  }}</td>
-                                                <td>{{ $comptabiliter->souscription->modules->nom  }}</td>
+                                                <td>{{ $comptabiliter->souscription->formation_module->formation->nom  }}</td>
+                                                <td>{{ $comptabiliter->souscription->formation_module->module->nom  }}</td>
                                                 <td>{{ $comptabiliter->montant }}</td>
                                                 <td>{{ $comptabiliter->payer }}</td>
                                                 <td>{{ $comptabiliter->montant - $comptabiliter->payer }}</td>

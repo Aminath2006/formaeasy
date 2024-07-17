@@ -43,8 +43,8 @@ class ComptabiliteController extends Controller
     public function getComptabiliteDetails()
     {
         $etudiants = Etudiant::with([
-            'souscription.formation',
-            'souscription.module',
+            'souscription.formation_module.formation',
+            'souscription.formation_module.module',
             'comptabilite.detailComptabilite'
         ])->get();
 
