@@ -77,9 +77,28 @@ class ressourceController extends Controller
             ->where('formation_id', $validation['formationId'])
             ->where('type', $validation['type'])
             ->get();
- 
+
             $html = view('dashboard.formation.listressource', compact('ressources'))->render();
 
             return response()->json(['html' => $html]);
+    }
+
+    public function ressourceJournalier () {
+        return view('dashboard.ressources.ressourceJournalier');
+    }
+
+    public function getRessourceJournalier (Request $request) {
+        $validation = $this->validate($request, [
+            'type_ressource' => 'required',
+        ]);
+        $date = date('Y-m-d');
+
+        $ressources = Ressource::query()
+            ->where('type', $validation['type_ressource'])
+            ->whereDate('created_at', $date)
+            ->get();
+        $sommeTotal = $ressources->sum('prix');
+        $html = view('dashboard.ressources.listressourceJournalier', compact('ressources'))->render();
+        return response()->json(['html' => $html, 'sommeTotal' => $sommeTotal]);
     }
  }

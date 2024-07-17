@@ -10,17 +10,44 @@
                     Aucun email associé
                 @endif
             </td>
+            <td>
+                @if ($personnel->user)
+                    @if ($personnel->user->is_active == 1)
+                        Actif
+                    @else
+                        Inactif
+                    @endif
+                @else
+                    Pas de compte
+                @endif
+            </td>
             <td></td>
             <td>
-                <button type="button" class="btn btn-primary btn-sm waves-effect waves-light"
-                    data-bs-toggle="modal" data-bs-target="#staticBackdrop{{ $personnel->id }}">
-                    <i class="fa fa-plus-circle"></i>
-                </button>
-                <form action="" method="POST" class="d-inline">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>
-                </form>
+                @if ($personnel->user)
+                    <button type="button" title="Modifier l'email" data-id = "{{ $personnel->id }}"
+                        class="btn btn-primary btn-sm waves-effect waves-light editaccount">
+                        <i class="fa fa-edit"></i>
+                    </button>
+                @else
+                    <button type="button" class="btn btn-primary btn-sm waves-effect waves-light addaccount"
+                        data-id = "{{ $personnel->id }}">
+                        <i class="fa fa-plus-circle"></i>
+                    </button>
+                @endif
+
+                @if ($personnel->user)
+                    <button type="button" title="Desactiver le compte" id="active{{ $personnel->id }}"
+                        data-personnel="{{ $personnel->id }}"
+                        class="btn btn-success btn-sm statuscompte @if ($personnel->user->is_active == 1) hiddenElement @endif">
+                        <i class="fa fa-unlock"></i>
+                    </button>
+
+                    <button type="button" title="Activer le compte" id="desactive{{ $personnel->id }}"
+                        data-personnel="{{ $personnel->id }}"
+                        class="btn btn-danger btn-sm statuscompte @if ($personnel->user->is_active == 0) hiddenElement @endif">
+                        <i class="fa fa-lock"></i>
+                    </button>
+                @endif
             </td>
         </tr>
     @endforeach

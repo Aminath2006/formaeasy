@@ -13,10 +13,9 @@ return new class extends Migration
     {
         Schema::create('presences', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('personnel_id')->constrained()->onDelete('cascade');
-            $table->foreignId('etudiant_id')->constrained()->onDelete('cascade');
-            $table->foreignId('module_id')->constrained()->onDelete('cascade');
-            $table->foreignId('cours_id')->constrained()->onDelete('cascade');
+            $table->foreignId('formation_module_cours_id')->constrained('formation_module_cours')->onDelete('cascade');
+            $table->foreignId('personnels_id')->constrained()->onDelete('cascade');
+            $table->foreignId('etudiants_id')->constrained()->onDelete('cascade');
             $table->boolean('statut');
             $table->timestamps();
         });

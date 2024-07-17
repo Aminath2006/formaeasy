@@ -53,7 +53,8 @@
                                         <tr>
                                             <th>N°</th>
                                             <th>Nom complet</th>
-                                            <th>Email</th> 
+                                            <th>Email</th>
+                                            <th>Status</th>
                                             <th>Rôle</th>
                                             <th>Actions</th>
                                         </tr>
@@ -73,6 +74,17 @@
                                                             {{ $personnel->user->email }}
                                                         @else
                                                             Aucun email associé
+                                                        @endif
+                                                    </td>
+                                                    <td>
+                                                        @if ($personnel->user)
+                                                            @if ($personnel->user->is_active == 1)
+                                                                Actif
+                                                            @else
+                                                                Inactif
+                                                            @endif
+                                                        @else
+                                                            Pas de compte
                                                         @endif
                                                     </td>
                                                     <td></td>
@@ -174,7 +186,7 @@
                 });
             }
 
-            $('.addaccount').on('click', function() {
+            $('body').on('click', '.addaccount', function() {
                 var id = $(this).data('id');
                 $('.modal-body').empty();
                 $('.modal').modal('show');
@@ -194,14 +206,14 @@
                 });
             }
 
-            $('.editaccount').on('click', function() {
+            $('body').on('click', '.editaccount', function() {
                 var id = $(this).data('id');
                 $('.modal-body').empty();
                 $('.modal').modal('show');
                 formEdit(id);
             });
 
-            $('.statuscompte').on('click', function() {
+            $('body').on('click','.statuscompte', function() {
                 var personnel_id = $(this).data('personnel');
                 var $this = $(this);
                 var action = $this.hasClass('btn-success') ? 'remove' : 'add';

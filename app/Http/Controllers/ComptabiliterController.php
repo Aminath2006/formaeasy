@@ -2,20 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Etudiant;
 use App\Models\Comptabilite;
-use App\Models\DetailsComptabiliter;
 use Illuminate\Http\Request;
+use App\Models\DetailsComptabiliter;
 
 class ComptabiliterController extends Controller
 {
-    public function getcomptabiliter( $id ){
+    public function getcomptabiliter($id)
+    {
         $comptabiliters = Comptabilite::with('souscription')
             ->where('etudiants_id', $id)
             ->where('solder', false)
             ->get();
-
-
-        return view('dashboard.comptabiliter.index', compact('comptabiliters'));
+        return view('dashboard.comptabiliter.index', compact('comptabiliters', 'id'));
     }
 
     public function saveComptabillite(Request $request)
@@ -40,13 +40,19 @@ class ComptabiliterController extends Controller
             ]);
 
             return redirect()
-                ->route('get-comptabilite-etudiant', ['id' => $comptabilite->etudiant_id])
+                ->route('get-comptabilite-etudiant', ['id' => $comptabilite->etudiants_id])
                 ->with('success', 'paiement éffectué avec  succes.');
         }
 
         return redirect()->back()->with('error', 'Error: Comptabilite not found or unable to update.');
     }
 
-
-
+    public function solderComptabilite($id)
+    {
+        $solders = Comptabilite::with('souscription')
+            ->where('etudiants_id', $id)
+            ->where('solder', true)
+            ->get();
+        return view('dashboard.comptabiliter.solder',compact('solders', 'id'));
+    }
 }

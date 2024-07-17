@@ -37,8 +37,9 @@
             <div class="row">
                 <div class="col-12">
                     <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Facture en cours</h4>
+                        <div class="card-header d-flex align-items-center justify-content-between">
+                            <button class="btn btn-success h4" type="button"> Facture en cours </button>
+                            <a class="btn btn-info h4" href="{{ route('solder-comptabilite-etudiants', $id ) }}"><i type="button"></i>Facture soldée</a>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
@@ -48,16 +49,16 @@
                                     <tr>
                                         <th>N°</th>
                                         <th>Formation</th>
-                                        <th>module</th>
+                                        <th>Module</th>
                                         <th>Scolarité</th>
-                                        <th>Montant payer</th>
+                                        <th>Montant payé</th>
                                         <th>Montant restant</th>
                                         <th>Actions</th>
                                     </tr>
                                     </thead>
                                     <tbody>
 
-                                        @foreach ($comptabiliters as $comptabiliter)
+                                        @forelse ($comptabiliters as $comptabiliter)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $comptabiliter->souscription->formation->nom  }}</td>
@@ -67,7 +68,7 @@
                                                 <td>{{ $comptabiliter->montant - $comptabiliter->payer }}</td>
                                                 <td>
                                                     <span class=" ">
-                                                        <button class="btn btn-success btn-sm ms-2 payer " data-id="{{$comptabiliter->id}}" data-bs-toggle="modal" data-bs-target="#staticBackdrop" >payer</button>
+                                                        <button class="btn btn-success btn-sm ms-2 payer " data-id="{{$comptabiliter->id}}" data-bs-toggle="modal" data-bs-target="#staticBackdrop" >Payer</button>
                                                         <button data-id="{{$comptabiliter->id}}" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
                                                            class="btn btn-info btn-sm me-2 details "  title="Voir plus">
                                                             <i class="fa fa-eye"></i>
@@ -75,7 +76,11 @@
                                                     </span>
                                                 </td>
                                             </tr>
-                                        @endforeach
+                                        @empty
+                                        <tr>
+                                            <td colspan="7" class="text-center">Aucune facture en cours</td>
+                                        </tr>
+                                        @endforelse
                                     </tbody>
                                 </table>
                             </div> <!-- end table-responsive-->

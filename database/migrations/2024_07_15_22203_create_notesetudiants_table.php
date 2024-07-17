@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('notesetudiants', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('formation_module_cours_personnels_id')->constrained()->onDelete('cascade');
+            $table->foreignId('formation_module_cours_id')->constrained('formation_module_cours')->onDelete('cascade');
+            $table->foreignId('personnels_id')->constrained()->onDelete('cascade');
             $table->foreignId('etudiants_id')->constrained()->onDelete('cascade');
             $table->foreignId('note__formules_id')->constrained()->onDelete('cascade');
             $table->integer('note');

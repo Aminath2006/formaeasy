@@ -13,8 +13,7 @@ return new class extends Migration
     {
         Schema::create('emploi_du_temps', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('formation_id')->constrained('formations');
-            $table->foreignId('module_id')->constrained('modules');
+            $table->foreignId('formation_module_id')->constrained('formation_module');
             $table->foreignId('plannification_id')->constrained('plannifications');
             $table->date('date_debut');
             $table->date('date_fin');

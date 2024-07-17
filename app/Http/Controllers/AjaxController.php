@@ -111,8 +111,6 @@ class AjaxController extends Controller
 //            $donneesRegroupes[$formationId][] = $donnee;
 //        }
 
-
-
         $html = view('dashboard.etudiant.listeModuleEtudiant', compact('donnees'))->render();
         return Response::json(['html' =>  $html, 'success' => true,'data'=>$donnees]);
     }
@@ -268,5 +266,5 @@ class AjaxController extends Controller
 
         return response()->json(['emplois_du_temps' => $emploisDuTemps]);
     }
-
+ 
 }

@@ -33,13 +33,19 @@ class Note_Formule_Controller extends Controller
         return redirect()->route('notes.index')->with('success', 'Note created successfully.');
     }
 
-    public function getNote(){
+    public function getNote(Request $request)
+    {
+        $request->validate([
+            'note_id' => 'required|exists:note__formules,id',
+        ]);
+
+        $note = Note_Formule::find($request->note_id);
         $notes = Note_Formule::all();
-        $html = view('dashboard.note_formule.list_note_formule', compact('notes'))->render();
+        $html = view('dashboard.note_formule.list_note_formule', compact('notes', 'note'))->render();
         if ($notes->isEmpty()) {
-            return response()->json(['success' => false ,'message' => 'Aucune note n\'est disponible.']);
+            return response()->json(['success' => false, 'message' => 'Aucune note n\'est disponible.']);
         } else {
-            return response()->json(['success' => true ,'html' => $html]);
+            return response()->json(['success' => true, 'html' => $html]);
         }
     }
 
@@ -47,27 +53,26 @@ class Note_Formule_Controller extends Controller
     {
         // return view('dashboard.note_formule.edit', compact('note'));
     }
-    public function show(Note_Formule $note) {
+    public function show(Note_Formule $note)
+    {
         return view('dashboard.note_formule.show', compact('note'));
     }
 
     public function update(Request $request, Note_Formule $note)
     {
-        // $request->validate([
-        //     'name' => 'required|string|max:255',
-        //     'slug' => 'required|string|max:255',
-        //     'formule' => 'nullable|string',
-        // ]);
+        $request->validate([
+            'formule' => 'nullable|string',
+        ]);
 
-        // $note->update($request->all());
+        $note->update($request->all());
 
-        // return redirect()->route('notes.index')->with('success', 'Note updated successfully.');
+        return redirect()->route('notes.index')->with('success', 'Formule note updated successfully.');
     }
 
     public function destroy(Note_Formule $note)
     {
         $note->delete();
-        return redirect()->route('notes.index')->with('success', 'Note deleted successfully.');
+        return redirect()->route('notes.index')->with('success', 'Formule note deleted successfully.');
     }
 
     public function testeFormule()
@@ -78,7 +83,6 @@ class Note_Formule_Controller extends Controller
         $nomsVariables = array_unique($matches[0]);
 
         return view('dashboard.note_formule.testeFormule', compact('nomsVariables'));
-
     }
 
     public function calculerFormule(Request $request)
@@ -99,8 +103,4 @@ class Note_Formule_Controller extends Controller
 
         return redirect()->route('teste-formule-note')->with('success', $resultat);
     }
-
-
-
-
 }
