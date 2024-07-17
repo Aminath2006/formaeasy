@@ -97,6 +97,11 @@ Route::middleware('auth')->group(function () {
     Route::post('get_cours_by_module_notes', [NoteEtudiantController::class, 'getCoursByModuleForNotes'])->name('get_cours_by_module_notes');
     Route::post('/notes/generate-full-table', [NoteEtudiantController::class, 'generateFullTable'])->name('notes.generateFullTable');
     Route::post('/notes/add', [NoteEtudiantController::class, 'saveNotes'])->name('notes-add');
+    Route::get('/liste/notes/recap', [NoteEtudiantController::class, 'listNoteEnseignant'])->name('liste-notes-enseignant');
+    Route::post('/generer/liste/notes/enseignant', [NoteEtudiantController::class, 'genererNoteEnseignant'])->name('generer-liste-notes-enseignant');
+    Route::get('/liste/notes/etudint', [NoteEtudiantController::class, 'listeNoteEtudiant'])->name('liste-notes-etudiant');
+    Route::get('/notes/etudint/{id}', [NoteEtudiantController::class, 'noteEtudiant'])->name('notes-etudiant');
+    Route::post('/generer/etudint', [NoteEtudiantController::class, 'genererNoteEtudiant'])->name('generer-notes-etudiant');
 
 
 
