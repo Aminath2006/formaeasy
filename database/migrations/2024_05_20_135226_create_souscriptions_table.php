@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('souscriptions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('etudiants_id')->constrained()->onDelete('cascade');
-            $table->foreignId('formation_id')->constrained()->onDelete('cascade');
+            $table->foreignId('formation_module_id')->constrained('formation_module')->onDelete('cascade');
             $table->timestamps();
         });
     }

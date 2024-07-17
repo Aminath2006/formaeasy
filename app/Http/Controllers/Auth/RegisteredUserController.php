@@ -156,4 +156,8 @@ class RegisteredUserController extends Controller
 
         return str_shuffle($password);
     }
+
+    public function etudiantstore () {
+        
+    }
 }

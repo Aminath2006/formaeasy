@@ -77,6 +77,8 @@ Route::middleware('auth')->group(function () {
     // CRUD ressource
     Route::resource('ressources', ressourceController::class);
     Route::get('/get-ressources-by-type-for-formation', [ressourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation');
+    Route::get('/ressource/journalier',[ressourceController::class, 'ressourceJournalier'])->name('ressource.create');
+    Route::get('/ressource/journalier/get',[ressourceController::class, 'getRessourceJournalier'])->name('get.ressource.journalier');
 
     // CRUD plannification
     Route::resource('plannification', PlannificationController::class);
@@ -97,9 +99,6 @@ Route::middleware('auth')->group(function () {
     Route::post('get_cours_by_module_notes', [NoteEtudiantController::class, 'getCoursByModuleForNotes'])->name('get_cours_by_module_notes');
     Route::post('/notes/generate-full-table', [NoteEtudiantController::class, 'generateFullTable'])->name('notes.generateFullTable');
     Route::post('/notes/add', [NoteEtudiantController::class, 'saveNotes'])->name('notes-add');
-
-
-
 
     //modules -formation
     Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module');
@@ -127,6 +126,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant');
     Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter');
     Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf');
+    Route::get('/comptabilite/{id}/solder',[ComptabiliterController::class,'solderComptabilite'])->name('solder-comptabilite-etudiants');
 
     //gestion Emploie du temps
     Route::get('/gestion/emploie-du-temps',[GestionEmploieDuTemps::class,'addEmploieDuTemps'])->name('gestion-emploie-du-temps');
@@ -142,6 +142,7 @@ Route::middleware('auth')->group(function () {
     Route::prefix('/personnel/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
         Route::get('/', 'create')->name('create');
         Route::post('', 'store')->name('store');
+        Route::get('/etudiant/create', 'etudiantstore')->name('etudiant.create');
         Route::get('/formedit', 'editform')->name('editform');
         Route::put('/', 'update')->name('update');
         Route::get('/formadd', 'addform')->name('addform');
@@ -176,7 +177,4 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__ . '/auth.php';
-// Route::prefix('')->name('auth')->group(function () {
-//     Route::get('/login', [loginController::class, 'login'])->name('login');
-//     Route::post('/login', [loginController::class, 'store'])->name('login.store');
-// });
+

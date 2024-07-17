@@ -16,19 +16,19 @@
                     </a>
                 </li>
 
-                <li class="menu-title mt-2" data-key="t-components">Elements</li>
+                <li class="menu-title mt-2" data-key="t-element">Elements</li>
 
                 <li>
                     <a href="/modules" class="">
                         <i data-feather="server"></i>
-                        <span data-key="t-ui-elements">Modules</span>
+                        <span data-key="t-modules">Modules</span>
                     </a>
                 </li>
 
                 <li>
                     <a href="/formations">
                         <i data-feather="monitor"></i>
-                        <span data-key="t-components">Formations</span>
+                        <span data-key="t-formations">Formations</span>
                     </a>
                 </li>
 
@@ -36,20 +36,14 @@
                 <li>
                     <a href="/cours" class="">
                         <i data-feather="award"></i>
-                        <span data-key="t-ui-elements">Cours</span>
+                        <span data-key="t-cours">Cours</span>
                     </a>
                 </li>
 
-                <li>
-                    <a href="{{ Route('etudiants.index') }}">
-                        <i data-feather="user"></i>
-                        <span data-key="t-authentication">Etudiants</span>
-                    </a>
-                </li>
                  <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="user"></i>
-                        <span data-key="t-tables">Etudiants</span>
+                        <span data-key="t-etudiant">Etudiants</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ Route('etudiants.index') }}" data-key="t-save-note-etudiant">Liste Etudiants</a></li>
@@ -62,7 +56,7 @@
                 <li>
                     <a href="{{ Route('salle.index') }}">
                         <i data-feather="briefcase"></i>
-                        <span data-key="">Salles</span>
+                        <span data-key="t-salle">Salles</span>
                     </a>
                 </li>
 
@@ -74,7 +68,6 @@
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ route('personnels.index') }}" data-key="t-save-note-etudiant">Liste personnels</a></li>
-                        <li><a href="{{ Route('user.create') }}" data-key="t-list-note-etudiants">Ajoute compte personnel</a>
                         </li>
                     </ul>
                 </li>
@@ -95,12 +88,19 @@
                         <span data-key="t-charts">Comptabilité</span>
                     </a>
                 </li>
-
                 <li>
-                    <a href="{{ Route('ressources.index') }}" class="">
+                    <a href="javascript: void(0);" class="">
                         <i data-feather="package"></i>
                         <span data-key="t-tables">Ressources</span>
                     </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('ressources.index') }}" data-key="t-formule-note">Ajouer une ressource </a></li>
+                        <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">Ressources journaliers</a>
+                         </li>
+                    </ul>
+                </li>
+                <li>
+
                 </li>
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
@@ -114,15 +114,23 @@
                     </ul>
                 </li>
                 <li>
-
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="square"></i>
+                        <span data-key="t-emploi-du-temps">Emploi du temps</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Liste emploi du temps</a></li>
+                    </ul>
                 </li>
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
-                        <i data-feather="settings"></i>
-                        <span data-key="t-parametre">Gestion emploie du temps</span>
+                        <i data-feather="users"></i>
+                        <span data-key="t-utilisateur">Utilisateurs</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Liste</a></li>
+                        <li><a href="{{ Route('user.create') }}" data-key="t-compte-personnel">Compte personnel</a>
+                            <li><a href="{{ Route('user.etudiant.create') }}" data-key="t-ajout-etudiant">Compte étudiant</a>
+                         </li>
                     </ul>
                 </li>
                 <li>

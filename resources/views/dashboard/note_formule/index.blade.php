@@ -139,7 +139,7 @@
         </div> <!-- end col -->
     </div> <!-- end row -->
 </div> <!-- container-fluid -->
-<div class="modal modal-lg fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+<div class="modal modal-lg fade"  data-bs-backdrop="static" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
         <div class="modal-content">
@@ -148,33 +148,30 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body" id="modal-body">
-                <div class="note-saved">
-
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-bs-dismiss="modal"><i class="fa fa-save mx-1"></i>Enregistrer</button>
             </div>
         </div>
     </div>
 </div>
 @endsection
-
 @section('scripts')
 <script>
     $(document).ready(function() {
         // Fetch notes and display in the table
-        function fetchNotes() {
+        function fetchNotes(note_id) {
             $.ajax({
                 url: '{{ route('get-note') }}',
                 method: 'GET',
+                data: {
+                    note_id: note_id,
+                    _token: '{{ csrf_token() }}'
+                },
                 success: function(response) {
                     if (response.success) {
-                        $('.note-saved').empty();
-                        $('.note-saved').append(response.html);
+                        $('.modal-body').empty();
+                        $('.modal-body').append(response.html);
                     } else {
-                        $('.note-saved').empty();
-                        $('.note-saved').append(response.message);
+                        $('.modal-body').empty();
+                        $('.modal-body').append(response.message);
                     }
                 },
                 error: function(xhr, status, error) {
@@ -184,10 +181,13 @@
         }
 
         $('.formuleAdd').on('click', function() {
+            let id = $(this).data('id');
+            $('#modal-body').empty();
             $('#formule').empty();
             $('#exampleModalLabel').text('Formule');
+            fetchNotes(id);
             $('#exampleModal').modal('show');
-            fetchNotes();
+
         });
 
         $('body').on('click', '.modaltest', function() {
@@ -216,8 +216,8 @@
             $('#modal-body').append('<div id="resultat" class="mt-3">Résultat: </div>');
 
             // Ajouter le bouton "Calculer" dynamiquement
-            $('.modal-footer').append(
-                '<button type="button" class="btn btn-primary" id="calculateResult">Calculer</button>'
+            $('.modal-body').append(
+                '<button type="button" class="btn btn-primary float-end" id="calculateResult">Calculer</button>'
             );
 
             // Afficher le modal
@@ -251,7 +251,6 @@
         $('#exampleModal').on('hidden.bs.modal', function() {
             $('#calculateResult').remove();
         });
-
 
         $('body').on('click', '.btnNote', function() {
             let noteSlug = $(this).data('slug');
