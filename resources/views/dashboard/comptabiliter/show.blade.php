@@ -65,8 +65,7 @@
                                             <td>{{$detail['total_restant']}}</td>
                                             <td>
                                                       <span class=" ">
-                                                        <a href="{{ route('get-comptabilite-etudiant/home/leo/Downloads/CIBA2024_Megnigbeto-pdc.docx
-/home/leo/Downloads/CIBA2024_Megnigbeto-gmp.docx', $detail['id']) }}"
+                                                        <a href="{{ route('get-comptabilite-etudiant', $detail['id']) }}"
                                                             class="btn btn-info btn-sm" title="Voir plus">
                                                             <i class="fa fa-eye"></i>
                                                         </a>
