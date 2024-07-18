@@ -33,8 +33,7 @@ class EtudiantController extends Controller
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'sexe' => 'required|string|in:M,F',
-            'email' => 'required|string|email|max:255|unique:etudiants',
-            'telephone' => 'required|string|max:20',
+             'telephone' => 'required|string|max:20',
             'niveau_etude' => 'required|string|max:255',
             'pays' => 'required|string|max:255',
             'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validation du fichier photo
@@ -182,8 +181,7 @@ class EtudiantController extends Controller
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'sexe' => 'required|string|in:M,F',
-            'email' => 'required|string|email|max:255|unique:etudiants,email,' . $etudiant->id,
-            'pays' => 'required|string|max:255',
+             'pays' => 'required|string|max:255',
             'telephone' => 'required|string|max:20',
             'niveau_etude' => 'required|string|max:255',
         ]);

@@ -100,19 +100,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="row mb-1">
-                                    <div class="col-md-12">
-                                        <label for="email" class="form-label">Email</label>
-                                        <input type="email" class="form-control @error('email') is-invalid @enderror"
-                                            value="{{ old('email') }}" name="email" id="email"
-                                            placeholder="Email de l'étudiant">
-                                        @error('email')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
-                                        @enderror
-                                    </div>
-                                </div>
+                               
                                 <div class="row mb-1">
                                     <div class="col-md-12">
                                         <label for="pays" class="form-label">Pays</label>

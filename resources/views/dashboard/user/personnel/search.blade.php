@@ -10,12 +10,12 @@
                     Aucun email associé
                 @endif
             </td>
-            <td>
+            <td class="status{{ $personnel->id }}">
                 @if ($personnel->user)
                     @if ($personnel->user->is_active == 1)
-                        Actif
+                        <span class="badge fs-6 bg-success">Actif</span>
                     @else
-                        Inactif
+                        <span class="badge h4 fs-6 bg-danger">Inactif</span>
                     @endif
                 @else
                     Pas de compte
@@ -49,6 +49,7 @@
                     </button>
                 @endif
             </td>
+        </tr>
         </tr>
     @endforeach
 @else
