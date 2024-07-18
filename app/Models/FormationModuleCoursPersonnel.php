@@ -9,21 +9,15 @@ class FormationModuleCoursPersonnel extends Model
 {
     use HasFactory;
 
+    protected $table = 'formation_module_cours_personnels';
     protected $guarded = [];
 
-    public function formation() {
-        return $this->belongsTo(Formation::class);
-    }
-
-    public function module(){
-        return $this->belongsTo(Module::class);
-    }
-
-    public function cours(){
-        return $this->belongsTo(Cours::class);
+    public function formation_module_cours() {
+        return $this->belongsTo(FormationModuleCours::class);
     }
 
     public function personnel () {
         return $this->belongsTo(Personnel::class);
     }
+
 }

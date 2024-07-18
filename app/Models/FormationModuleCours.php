@@ -11,17 +11,14 @@ class FormationModuleCours extends Model
 
     protected $table = 'formation_module_cours';
 
-    protected $fillable = ['formation_id', 'module_id', 'cours_id'];
+    protected $guarded = [];
 
-    public function formation() {
-        return $this->belongsTo(Formation::class);
+    public function formation_module() {
+        return $this->belongsTo(FormationModule::class);
     }
-
-    public function module(){
-        return $this->belongsTo(Module::class);
-    }
-
     public function cours(){
         return $this->belongsTo(Cours::class);
     }
+
+
 }

@@ -65,25 +65,18 @@
 
 
                 <li>
-                    <a href="javascript: void(0);" class="has-arrow">
+                    <a href="{{ route('personnels.index') }}">
                         <i data-feather="user"></i>
-                        <span data-key="t-tables">Personnels</span>
+                        <span data-key="t-personnel">Personnels</span>
                     </a>
-                    <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ route('personnels.index') }}" data-key="t-save-note-etudiant">Liste personnels</a></li>
-                        </li>
-                    </ul>
                 </li>
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="clipboard"></i>
-                        <span data-key="t-tables">Notes</span></a>
+                        <span data-key="t-notes">Notes</span></a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
                             <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer note étudiants</a></li>
-                            <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste notes enseignants</a>
-                            </li>
-                            <li><a href="{{ route('liste-notes-etudiant') }}" data-key="t-list-note-etudiants">Liste notes etudiants</a>
-                            </li>
+                            <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste notes enseignants</a></li>
                         </ul>
                 </li>
 

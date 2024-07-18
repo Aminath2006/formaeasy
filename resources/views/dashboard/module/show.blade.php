@@ -197,7 +197,15 @@
             }
         });
 
-
+        function updateButtonState(coursId, action) {
+            if (action === 'add') {
+                $(`#ligne1${coursId}`).addClass('hiddenElement');
+                $(`#ligne${coursId}`).removeClass('hiddenElement');
+            } else {
+                $(`#ligne1${coursId}`).removeClass('hiddenElement');
+                $(`#ligne${coursId}`).addClass('hiddenElement');
+            }
+        }
 
         $('body').on('click', '.selectedcours', function() {
             let coursId = $(this).data('cours');
@@ -216,25 +224,24 @@
                     _token: '{{ csrf_token() }}'
                 },
                 success: function(response) {
-                    $('#body-module').append(response);
-                    // Mise à jour des boutons
-                    if (action === 'add') {
-                        $(`#ligne1${coursId}`).addClass('hiddenElement');
-                        $(`#ligne${coursId}`).removeClass('hiddenElement');
+                    if (response.success) {
+                        updateButtonState(coursId, action);
+                        getCoursAddByModule(formationId, moduleId);
+
+                        Toastify({
+                            text: response.message,
+                            duration: 3000,
+                            close: true,
+                            backgroundColor: "green",
+                        }).showToast();
                     } else {
-                        $(`#ligne1${coursId}`).removeClass('hiddenElement');
-                        $(`#ligne${coursId}`).addClass('hiddenElement');
+                        Toastify({
+                            text: "Une erreur s'est produite. Veuillez réessayer.",
+                            duration: 3000,
+                            close: true,
+                            backgroundColor: "red",
+                        }).showToast();
                     }
-
-                    // Rafraîchir la liste des cours après l'ajout ou la suppression
-                    getCoursAddByModule(formationId, moduleId);
-
-                    Toastify({
-                        text: response.message,
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "green",
-                    }).showToast();
                 },
                 error: function(xhr, status, error) {
                     Toastify({
@@ -246,6 +253,9 @@
                 }
             });
         });
+
+
+
 
 
     });

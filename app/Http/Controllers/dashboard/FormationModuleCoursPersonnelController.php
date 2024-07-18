@@ -3,139 +3,189 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Cours;
-use App\Models\FormationModuleCours;
 use App\Models\Module;
 use App\Models\Formation;
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 use App\Models\Personnel;
+use Illuminate\Http\Request;
+use App\Models\FormationModule;
+use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
+use App\Models\FormationModuleCours;
 use App\Models\Formation_Module_Cours;
 use App\Models\FormationModuleCoursPersonnel;
 
 class FormationModuleCoursPersonnelController extends Controller
 {
+    // c'est bon
     public function getModulesForPersonnel($formationId)
     {
         $formation = Formation::findOrFail($formationId);
-        $modules = $formation->modules ;
+        $modules = $formation->modules;
         return response()->json(['modules' => $modules]);
     }
-
     public function getCoursByModulesforPersonnel(Request $request)
     {
         // Valider les entrées
-        $validation = $this->validate($request, [
+        $validation = $request->validate([
             'moduleId' => 'required|exists:modules,id',
             'formationId' => 'required|exists:formations,id',
             'personnelId' => 'required|exists:personnels,id',
         ]);
 
-        // Récupérer les entités formation, module et personnel
-        $formation = Formation::findOrFail($request->input('formationId'));
-        $module = Module::findOrFail($request->input('moduleId'));
-        $personnel = Personnel::findOrFail($request->input('personnelId'));
+        // Récupérer l'entité FormationModule
+        $formationModule = FormationModule::where('module_id', $validation['moduleId'])
+            ->where('formation_id', $validation['formationId'])
+            ->first();
 
-        // Récupérer les cours pour le module
-        $cours_ids = FormationModuleCours::where('module_id', $module->id)->pluck('cours_id')->toArray();
-        $cours = Cours::whereIn('id', $cours_ids)->get();
+        // Vérifier si formationModule existe
+        if (!$formationModule) {
+            return response()->json(['success' => false, 'message' => 'Formation Module not found'], 404);
+        }
 
-        // Récupérer les données de l'personnel pour la formation et le module
-        $data = FormationModuleCoursPersonnel::query()
-            ->where('formation_id', $formation->id)
-            ->where('module_id', $module->id)
-            ->where('personnel_id', $personnel->id)
+        // Récupérer les FormationModuleCours associés
+        $formationModuleCours = FormationModuleCours::where('formation_module_id', $formationModule->id)
+            ->with('cours')
             ->get();
 
-        if ($cours->isEmpty()) {
-            return response()->json(['success' => false]);
-        } else {
-            foreach ($cours as $cour) {
-                $cour->existe = false;
-                foreach ($data as $donne) {
-                    if ($donne->cours_id == $cour->id) {
-                        $cour->existe = true;
-                        break;
-                    }
-                }
-            }
-            $html = view('dashboard.personnel.listcours', compact('cours'))->render();
-            return response()->json(['html' => $html, 'success' => true, 'cours' => $cours]);
+        // Vérifier s'il y a des cours associés
+        if ($formationModuleCours->isEmpty()) {
+            return response()->json(['success' => false, 'message' => 'Aucun cours n\'est associé à ce module'], 404);
         }
+
+        // Récupérer les IDs des FormationModuleCours
+        $formationModuleCoursIds = $formationModuleCours->pluck('id')->toArray();
+
+        // Récupérer les relations FormationModuleCoursPersonnel pour le personnel donné
+        $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::whereIn('form_mod_cours_id', $formationModuleCoursIds)
+            ->where('personnels_id', $validation['personnelId'])
+            ->get();
+
+        // Récupérer les cours associés
+        $cours = Cours::whereIn('id', $formationModuleCours->pluck('cours_id'))->get();
+
+        // Créer une collection des cours avec l'information si assigné ou non
+        $cours = $formationModuleCours->map(function ($formationModuleCour) use ($formationModuleCoursPersonnel) {
+            $cours = $formationModuleCour->cours;
+            $cours->existe = $formationModuleCoursPersonnel->contains('form_mod_cours_id', $formationModuleCour->id);
+            return $cours;
+        });
+        // Générer le HTML de la vue
+        $html = view('dashboard.personnel.listcours', compact('cours'))->render();
+
+        return response()->json(['html' => $html, 'success' => true, 'cours' => $cours]);
     }
 
     public function addCoursByModulesforPersonnel(Request $request)
     {
-        $validation = $this->validate($request, [
+        $validation = $request->validate([
             'coursId' => 'required|exists:cours,id',
             'moduleId' => 'required|exists:modules,id',
             'formationId' => 'required|exists:formations,id',
             'personnelId' => 'required|exists:personnels,id',
         ]);
 
-        $coursId = $request->input('coursId');
-        $moduleId = $request->input('moduleId');
-        $formationId = $request->input('formationId');
-        $personnelId = $request->input('personnelId');
-        $message = 'Cours affecté à l\'personnel avec succès';
-
-        $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::query()
-            ->where('cours_id', $coursId)
-            ->where('module_id', $moduleId)
-            ->where('formation_id', $formationId)
-            ->where('personnel_id', $personnelId)
+        // Récupérer les entités formation, module et cours
+        $formationModule = FormationModule::where('module_id', $validation['moduleId'])
+            ->where('formation_id', $validation['formationId'])
             ->first();
 
-        if ($formationModuleCoursPersonnel) {
-            FormationModuleCoursPersonnel::query()
-                ->where('cours_id', $coursId)
-                ->where('module_id', $moduleId)
-                ->where('formation_id', $formationId)
-                ->where('personnel_id', $personnelId)
-                ->delete();
-
-            $message = 'Cours supprimé avec succès';
-            $action = 'delete';
-        } else {
-            FormationModuleCoursPersonnel::create([
-                'cours_id' => $coursId,
-                'module_id' => $moduleId,
-                'formation_id' => $formationId,
-                'personnel_id' => $personnelId,
-                'created_at' => now(),
-                'updated_at' => now()
-            ]);
-            $action = 'add';
+        if (!$formationModule) {
+            return response()->json(['message' => 'Formation ou module introuvable', 'success' => false], 404);
         }
 
-        return response()->json(['message' => $message, 'success' => true, 'action' => $action]);
+        $formationModuleCours = FormationModuleCours::where('formation_module_id', $formationModule->id)
+            ->where('cours_id', $validation['coursId'])
+            ->first();
+
+        if (!$formationModuleCours) {
+            return response()->json(['message' => 'Cours introuvable pour cette formation et module', 'success' => false], 404);
+        }
+
+        $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::where('form_mod_cours_id', $formationModuleCours->id)
+            ->where('personnels_id', $validation['personnelId'])
+            ->first();
+
+        DB::beginTransaction();
+        try {
+            if ($formationModuleCoursPersonnel) {
+                $formationModuleCoursPersonnel->delete();
+                $message = 'Cours supprimé avec succès';
+                $action = 'delete';
+            } else {
+                FormationModuleCoursPersonnel::create([
+                    'form_mod_cours_id' => $formationModuleCours->id,
+                    'personnels_id' => $validation['personnelId']
+                ]);
+                $message = 'Cours affecté à l\'personnel avec succès';
+                $action = 'add';
+            }
+            DB::commit();
+
+            return response()->json(['message' => $message, 'success' => true, 'action' => $action]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json(['message' => 'Une erreur s\'est produite. Veuillez réessayer.', 'success' => false], 500);
+        }
     }
+
 
     public function getCoursAddByModulesforPersonnel(Request $request)
     {
-        $validation = $this->validate($request, [
+        // Valider les entrées
+        $validation = $request->validate([
             'moduleId' => 'required|exists:modules,id',
             'formationId' => 'required|exists:formations,id',
             'personnelId' => 'required|exists:personnels,id',
         ]);
 
-        $formationId = $request->input('formationId');
-        $moduleId = $request->input('moduleId');
-        $personnelId = $request->input('personnelId');
+        // Récupérer l'entité FormationModule
+        $formationModule = FormationModule::where('module_id', $validation['moduleId'])
+            ->where('formation_id', $validation['formationId'])
+            ->first();
 
-        // Récupérer les cours associés au module et à la formation pour l'personnel
-        $data = FormationModuleCoursPersonnel::query()
-            ->where('formation_id', $formationId)
-            ->where('module_id', $moduleId)
-            ->where('personnel_id', $personnelId)
-            ->with('formation', 'module', 'personnel') // Charger les relations formation, module et personnel
-            ->get();
-
-        $coursAjoutes = [];
-        foreach ($data as $donne) {
-            $coursAjoutes[] = Cours::find($donne->cours_id);
+        // Vérifier si formationModule existe
+        if (!$formationModule) {
+            return response()->json(['success' => false, 'message' => 'Formation Module not found'], 404);
         }
 
+        // Récupérer les FormationModuleCours associés
+        $formationModuleCours = FormationModuleCours::where('formation_module_id', $formationModule->id)
+            ->with('cours')
+            ->get();
+
+        // Vérifier s'il y a des cours associés
+        if ($formationModuleCours->isEmpty()) {
+            return response()->json(['success' => false, 'message' => 'Aucun cours n\'est associé à ce module'], 404);
+        }
+
+        // Récupérer les IDs des FormationModuleCours
+        $formationModuleCoursIds = $formationModuleCours->pluck('id')->toArray();
+
+        // Récupérer les relations FormationModuleCoursPersonnel pour le personnel donné
+        $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::whereIn('form_mod_cours_id', $formationModuleCoursIds)
+            ->where('personnels_id', $validation['personnelId'])
+            ->get();
+
+        // Récupérer les cours associés
+        $coursInfo = Cours::whereIn('id', $formationModuleCours->pluck('cours_id'))->get();
+
+        // Récupérer les cours associés
+        $coursAjoutes = [];
+
+        foreach ($coursInfo as $cours) {
+            foreach ($formationModuleCoursPersonnel as $value) {
+                if ($cours->id) {
+                }
+            }
+        }
+
+        // Générer le HTML de la vue
         $html = view('dashboard.personnel.listeCoursAddByModuleforPersonnel', compact('coursAjoutes'))->render();
-        return response()->json(['html' => $html, 'success' => true, 'coursAjoutes' => $coursAjoutes, 'data' => $data]);
+
+        return response()->json([
+            'html' => $html,
+            'success' => true,
+            'coursAjoutes' => $coursAjoutes,
+        ]);
     }
 }

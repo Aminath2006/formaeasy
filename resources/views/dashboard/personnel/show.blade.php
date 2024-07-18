@@ -208,19 +208,25 @@
                         _token: '{{ csrf_token() }}'
                     },
                     success: function(response) {
-                        if (response.success) {
-                            $('#cours-list').empty();
-                            $('#cours-list').append(response.html);
-                        } else {
-                            console.error('Erreur lors de la récupération des cours:', response
-                                .message);
-                        }
+                        console.log(response.cours);
+                        // if (response.success) {
+                        //     $('#cours-list').empty();
+                        //     $('#cours-list').append(response.html);
+                        // } else {
+                        //     Toastify({
+                        //     text: message,
+                        //         duration: 3000,
+                        //         close: true,
+                        //         backgroundColor: "red",
+                        //     }).showToast();
+                        // }
                     },
                     error: function(xhr, status, error) {
                         console.error('Erreur lors de la récupération des cours:', error);
                     }
                 });
             }
+
 
             // Changement du module sélectionné
             $('#moduleName').change(function() {
@@ -257,7 +263,60 @@
                 }
             });
 
-            // Clic sur un cours sélectionné
+            // Fonction pour ajouter ou supprimer un cours pour un personnel
+            function updateCoursForPersonnel(coursId, formationId, personnelId, moduleId, action) {
+                $.ajax({
+                    url: "{{ route('add-cours-by-modules-for-personnel') }}",
+                    type: "POST",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        coursId: coursId,
+                        formationId: formationId,
+                        personnelId: personnelId,
+                        moduleId: moduleId
+                    },
+                    dataType: "json",
+                    success: function(response) {
+                        if (response.success) {
+                            // Mettre à jour l'interface utilisateur en fonction de l'action effectuée
+                            if (action === 'add') {
+                                $(`.ligne1${coursId}`).addClass('hiddenElement');
+                                $(`.ligne${coursId}`).removeClass('hiddenElement');
+                            } else {
+                                $(`.ligne1${coursId}`).removeClass('hiddenElement');
+                                $(`.ligne${coursId}`).addClass('hiddenElement');
+                            }
+
+                            // Afficher un message de succès
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "green",
+                            }).showToast();
+                        } else {
+                            // Afficher un message d'erreur si la requête échoue
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "red",
+                            }).showToast();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        // Afficher un message d'erreur en cas d'erreur AJAX
+                        Toastify({
+                            text: "Une erreur s'est produite. Veuillez réessayer.",
+                            duration: 3000,
+                            close: true,
+                            backgroundColor: "red",
+                        }).showToast();
+                    }
+                });
+            }
+
+            // Événement de clic sur un cours sélectionné
             $(document).on('click', '.selectedcours', function() {
                 var coursId = $(this).data('cours');
                 var formationId = $('#formation').val();
@@ -265,50 +324,11 @@
                 var moduleId = $('#moduleName').val();
 
                 if (coursId && formationId && personnelId && moduleId) {
-                    $.ajax({
-                        url: "{{ route('add-cours-by-modules-for-personnel') }}",
-                        type: "POST",
-                        data: {
-                            _token: "{{ csrf_token() }}",
-                            coursId: coursId,
-                            formationId: formationId,
-                            personnelId: personnelId,
-                            moduleId: moduleId
-                        },
-                        dataType: "json",
-                        success: function(response) {
-                            if (response.success) {
-                                // Si la réponse contient un indicateur d'action, traiter en conséquence
-                                if (response.action === 'add') {
-                                    $(`#ligne1${coursId}`).addClass('hiddenElement');
-                                    $(`#ligne${coursId}`).removeClass('hiddenElement');
-                                } else {
-                                    $(`#ligne1${coursId}`).removeClass('hiddenElement');
-                                    $(`#ligne${coursId}`).addClass('hiddenElement');
-                                }
-
-                                // Afficher le message de succès
-                                Toastify({
-                                    text: response.message,
-                                    duration: 3000,
-                                    close: true,
-                                    backgroundColor: "green",
-                                }).showToast();
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            // Afficher le message d'erreur
-                            Toastify({
-                                text: "Une erreur s'est produite. Veuillez réessayer.",
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
-                        }
-                    });
-                    getCoursByModuleforPersonnel(formationId, moduleId, personnelId);
+                    var action = $(this).hasClass('btn-primary') ? 'add' : 'remove';
+                    updateCoursForPersonnel(coursId, formationId, personnelId, moduleId, action);
                 }
             });
+
         });
     </script>
 @endsection

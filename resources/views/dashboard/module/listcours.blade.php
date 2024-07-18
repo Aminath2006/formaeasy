@@ -1,4 +1,4 @@
-@foreach ($all_cours as $cour)
+@forelse ($all_cours as $cour)
     <tr>
         <td>{{ $loop->iteration }}</td>
         <td>{{ $cour->nom }}</td>
@@ -15,4 +15,8 @@
             </button>
         </td>
     </tr>
-@endforeach
+@empty
+    <tr>
+        <td class="text-center" colspan="3">Aucun cours ajouté</td>
+    </tr>
+@endforelse
