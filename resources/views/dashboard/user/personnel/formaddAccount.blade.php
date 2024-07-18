@@ -2,8 +2,9 @@
     enctype="multipart/form-data">
     @csrf
     <div class="container">
-        <input type="hidden" class="form-control" name="personnel" value="{{ $personnel->id }}">
-        <input type="text" value="{{ $personnel->nom }} {{ $personnel->prenom }}" class="form-control my-2" disabled readonly>
+        <input type="hidden" class="form-control" name="personnel" value="{{ $account->id }}">
+        <input type="hidden" class="form-control" name="type" value="{{$account->type}}" >
+        <input type="text" value="{{ $account->nom }} {{ $account->prenom }}" class="form-control my-2" disabled readonly>
         <div class="row mb-1">
             <div class="col-md-12">
                 <label for="email" class="form-label">Email</label>

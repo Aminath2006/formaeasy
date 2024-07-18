@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Mail\Contact;
+use App\Models\Etudiant;
 use App\Models\Personnel;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -21,7 +22,7 @@ class RegisteredUserController extends Controller
     {
         $personnels = Personnel::with('user')->get();
         // dd($personnels);
-        return view('dashboard.personnel.addAccount', compact('personnels'));
+        return view('dashboard.user.personnel.addAccount', compact('personnels'));
     }
 
     public function sendPersonnelData(Request $request)
@@ -34,13 +35,25 @@ class RegisteredUserController extends Controller
     public function search(Request $request)
     {
         if ($request->ajax()) {
-            $personnels = Personnel::where('nom', 'LIKE', '%' . $request->search . '%')
-                ->orWhere('prenom', 'LIKE', '%' . $request->search . '%')
-                ->get();
-            $html = view('dashboard.personnel.search', compact('personnels'))->render();
+            if ($request->type == 'personnel') {
+
+                $personnels = Personnel::where('nom', 'LIKE', '%' . $request->search . '%')
+                    ->orWhere('prenom', 'LIKE', '%' . $request->search . '%')
+                    ->get();
+                $html = view('dashboard.user.personnel.search', compact('personnels'))->render();
+
+            } elseif ($request->type == 'etudiant') {
+
+                $etudiants = Etudiant::where('nom', 'LIKE', '%' . $request->search . '%')
+                    ->orWhere('prenom', 'LIKE', '%' . $request->search . '%')
+                    ->get();
+                $html = view('dashboard.user.etudiant.search', compact('etudiants'))->render();
+
+            }
             return response()->json(['html' => $html]);
         }
     }
+
     /**
      * Handle an incoming registration request.
      *
@@ -51,13 +64,26 @@ class RegisteredUserController extends Controller
         $request->validate([
             'email' => 'unique:users|email|max:255',
         ]);
+        $etudiantId = null;
+        $personnelId = null;
+        if ($request->type == 'personnel') {
 
-        $personnel = Personnel::findOrFail($request->personnel);
+            $data = Personnel::findOrFail($request->personnel);
+            $etudiantId = null;
+            $personnelId = $data->id;
+
+        } elseif ($request->type == 'etudiant') {
+            $data = Etudiant::findOrFail($request->personnel);
+            $etudiantId = $data->id;
+            $personnelId = null;
+
+        }
         $password = $this->generateComplexPassword();
         $user_data = [
-            'name' => $personnel->nom . ' ' . $personnel->prenom,
+            'name' => $data->nom . ' ' . $data->prenom,
             'email' => $request->input('email'),
-            'personnel_id' => $personnel->id,
+            'personnel_id' => $personnelId,
+            'etudiant_id' => $etudiantId,
             'password' => Hash::make($password),
         ];
         // dd($user_data);
@@ -72,17 +98,26 @@ class RegisteredUserController extends Controller
         Mail::to($user->email)
             ->send(new Contact($account));
 
-        return redirect()->back()->with('success', 'Compte Creer Avec Succes pour l\'employé ' . $personnel->nom . ' ' . $personnel->prenom);
+
+        return redirect()->back()->with('success', 'Compte Creer Avec Succes pour  ' . $data->nom . ' ' . $data->prenom);
     }
+
     public function update(Request $request)
     {
         $request->validate([
             'email' => 'required|email|max:255|unique:users,email',
         ]);
+        if ($request->type == 'personnel') {
 
-        $personnel = Personnel::find($request->input('personnel'));
+            $data = Personnel::find($request->input('personnel'));;
 
-        $user = $personnel->user;
+
+        } elseif ($request->type == 'etudiant') {
+            $data = Etudiant::findOrFail($request->input('personnel'));
+
+
+        }
+        $user = $data->user;
 
         $password = $this->generateComplexPassword();
         $user_new_data = [
@@ -100,32 +135,66 @@ class RegisteredUserController extends Controller
 
         Mail::to($user->email)->send(new Contact($account));
 
-        return redirect()->back()->with('success', 'Informations du personnel mises à jour avec succès.');
+        return redirect()->back()->with('success', 'Informations du compte mises à jour avec succès.');
     }
 
     public function addform(Request $request)
     {
-        $personnel = Personnel::findOrFail($request->id);
-        $html = view('dashboard.personnel.formaddAccount', compact('personnel'))->render();
+
+        if ($request->type == 'personnel') {
+            $account = Personnel::findOrFail($request->id);
+            $account->type = 'personnel';
+
+        } elseif ($request->type == 'etudiant') {
+            $account = Etudiant::findOrFail($request->id);
+            $account->type = 'etudiant';
+
+        }
+
+        $html = view('dashboard.user.personnel.formaddAccount', compact('account'))->render();
+
         return response()->json(['html' => $html]);
     }
 
-    public function editform(Request $request)
+    public
+    function editform(Request $request)
     {
-        $personnel = Personnel::findOrFail($request->id);
-        $html = view('dashboard.personnel.formeditAccount', compact('personnel'))->render();
+        if ($request->type == 'personnel') {
+            $account = Personnel::findOrFail($request->id);
+            $account->type = 'personnel';
+
+
+        } elseif ($request->type == 'etudiant') {
+            $account = Etudiant::findOrFail($request->id);
+            $account->type = 'etudiant';
+
+        }
+
+        $html = view('dashboard.user.personnel.formeditAccount', compact('account'))->render();
+
         return response()->json(['html' => $html]);
     }
 
 
-    public function status(Request $request)
+    public
+    function status(Request $request)
     {
-        $request->validate([
-            'personnel_id' => 'required|exists:personnels,id'
-        ]);
+        if ($request->type == 'personnel') {
+            $request->validate([
+                'personnel_id' => 'required|exists:personnels,id'
+            ]);
 
-        $personnel = Personnel::findOrFail($request->personnel_id);
-        $user = $personnel->user;
+            $personnel = Personnel::findOrFail($request->personnel_id);
+            $user = $personnel->user;
+        } elseif ($request->type == 'etudiant') {
+            $request->validate([
+                'etudiant_id' => 'required|exists:etudiants,id'
+            ]);
+
+            $etudiant = Etudiant::findOrFail($request->etudiant_id);
+            $user = $etudiant->user;
+        }
+
 
         if (!$user) {
             return response()->json(['success' => false, 'message' => 'Utilisateur non trouvé.']);
@@ -138,7 +207,8 @@ class RegisteredUserController extends Controller
     }
 
 
-    private function generateComplexPassword()
+    private
+    function generateComplexPassword()
     {
         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $numbers = '0123456789';
@@ -157,7 +227,12 @@ class RegisteredUserController extends Controller
         return str_shuffle($password);
     }
 
-    public function etudiantstore () {
-        
+    public function etudiantstore()
+    {
+        $etudiants = Etudiant::with('user')->get();
+
+        return view('dashboard.user.etudiant.addAccount', compact('etudiants'));
+
     }
+
 }
