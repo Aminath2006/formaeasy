@@ -208,18 +208,17 @@
                         _token: '{{ csrf_token() }}'
                     },
                     success: function(response) {
-                        console.log(response.cours);
-                        // if (response.success) {
-                        //     $('#cours-list').empty();
-                        //     $('#cours-list').append(response.html);
-                        // } else {
-                        //     Toastify({
-                        //     text: message,
-                        //         duration: 3000,
-                        //         close: true,
-                        //         backgroundColor: "red",
-                        //     }).showToast();
-                        // }
+                        if (response.success) {
+                            $('#cours-list').empty();
+                            $('#cours-list').append(response.html);
+                        } else {
+                            Toastify({
+                            text: message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "red",
+                            }).showToast();
+                        }
                     },
                     error: function(xhr, status, error) {
                         console.error('Erreur lors de la récupération des cours:', error);
@@ -317,7 +316,7 @@
             }
 
             // Événement de clic sur un cours sélectionné
-            $(document).on('click', '.selectedcours', function() {
+            $('body').on('click', '.selectedcours', function() {
                 var coursId = $(this).data('cours');
                 var formationId = $('#formation').val();
                 var personnelId = "{{ $personnel->id }}";

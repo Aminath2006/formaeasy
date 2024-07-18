@@ -148,7 +148,7 @@ class FormationModuleCoursPersonnelController extends Controller
             return response()->json(['success' => false, 'message' => 'Formation Module not found'], 404);
         }
 
-        // Récupérer les FormationModuleCours associés
+        // Récupérer les FormationModuleCours associés au module et à la formation
         $formationModuleCours = FormationModuleCours::where('formation_module_id', $formationModule->id)
             ->with('cours')
             ->get();
@@ -166,16 +166,17 @@ class FormationModuleCoursPersonnelController extends Controller
             ->where('personnels_id', $validation['personnelId'])
             ->get();
 
-        // Récupérer les cours associés
-        $coursInfo = Cours::whereIn('id', $formationModuleCours->pluck('cours_id'))->get();
-
-        // Récupérer les cours associés
+        // Construire la liste des cours ajoutés
         $coursAjoutes = [];
 
-        foreach ($coursInfo as $cours) {
-            foreach ($formationModuleCoursPersonnel as $value) {
-                if ($cours->id) {
-                }
+        // Parcourir les FormationModuleCours pour vérifier l'association avec FormationModuleCoursPersonnel
+        foreach ($formationModuleCours as $fmc) {
+            // Vérifier si ce FormationModuleCours est associé au personnel donné
+            $isAdded = $formationModuleCoursPersonnel->contains('form_mod_cours_id', $fmc->id);
+
+            // Si ajouté, récupérer les détails du cours et l'ajouter à la liste
+            if ($isAdded) {
+                $coursAjoutes[] = $fmc->cours;
             }
         }
 
