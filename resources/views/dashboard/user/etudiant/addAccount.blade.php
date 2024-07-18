@@ -77,12 +77,12 @@
                                                         Aucun email associé
                                                     @endif
                                                 </td>
-                                                <td>
+                                                <td class="status{{ $etudiant->id }}">
                                                     @if ($etudiant->user)
                                                         @if ($etudiant->user->is_active == 1)
-                                                            Actif
+                                                            <span class="badge h4 bg-success">Actif</span>
                                                         @else
-                                                            Inactif
+                                                            <span class="badge h4 bg-danger">Inactif</span>
                                                         @endif
                                                     @else
                                                         Pas de compte
@@ -105,14 +105,14 @@
                                                     @endif
 
                                                     @if ($etudiant->user)
-                                                        <button type="button" title="Desactiver le compte"
+                                                        <button type="button" title="Activer le compte"
                                                                 id="active{{ $etudiant->id }}"
                                                                 data-etudiant="{{ $etudiant->id }}"
                                                                 class="btn btn-success btn-sm statuscompte @if ($etudiant->user->is_active == 1) hiddenElement @endif">
                                                             <i class="fa fa-unlock"></i>
                                                         </button>
 
-                                                        <button type="button" title="Activer le compte"
+                                                        <button type="button" title="Desactiver le compte"
                                                                 id="desactive{{ $etudiant->id }}"
                                                                 data-etudiant="{{ $etudiant->id }}"
                                                                 class="btn btn-danger btn-sm statuscompte @if ($etudiant->user->is_active == 0) hiddenElement @endif">
@@ -232,7 +232,7 @@
                     url: "{{ route('user.status-compte') }}",
                     data: {
                         etudiant_id: etudiant_id,
-                        type  : type,
+                        type: type,
                         _token: '{{ csrf_token() }}'
                     },
                     success: function (response) {
@@ -240,9 +240,13 @@
                             if (response.is_active) {
                                 $(`#active${etudiant_id}`).addClass('hiddenElement');
                                 $(`#desactive${etudiant_id}`).removeClass('hiddenElement');
+                                $(`.status${etudiant_id}`).empty();
+                                $(`.status${etudiant_id}`).append('<span class="badge h4 bg-success">Actif</span>');
                             } else {
                                 $(`#active${etudiant_id}`).removeClass('hiddenElement');
                                 $(`#desactive${etudiant_id}`).addClass('hiddenElement');
+                                $(`.status${etudiant_id}`).empty();
+                                $(`.status${etudiant_id}`).append('<span class="badge h4 bg-danger">Inactif</span>');
                             }
 
                             Toastify({
