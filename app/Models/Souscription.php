@@ -11,9 +11,9 @@ class Souscription extends Model
     protected $guarded = [
 
     ];
-    public function formation()
+    public function formation_module()
     {
-        return $this->belongsTo(Formation::class);
+        return $this->belongsTo(FormationModule::class, 'formation_module_id');
     }
 
     public function etudiant()
@@ -21,15 +21,7 @@ class Souscription extends Model
         return $this->belongsTo(Etudiant::class,  'etudiants_id');
     }
 
-    public function modules()
-    {
-        return $this->belongsTo(Module::class);
-    }
 
-     public function module()
-    {
-        return $this->belongsTo(Module::class, 'modules_id');
-    }
 
     public function comptabilite()
     {

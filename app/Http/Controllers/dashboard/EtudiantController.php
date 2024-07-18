@@ -58,13 +58,21 @@ class EtudiantController extends Controller
     public function show(Etudiant $etudiant)
     {
         $formations = Formation::all();
+        $donneesRegroupes = $this->getFormations($etudiant);
+
+
+        return view('dashboard.etudiant.show', compact('etudiant', 'formations', 'donneesRegroupes'));
+    }
+
+    public function getFormations(Etudiant $etudiant)
+    {
         $donnees = Souscription::query()
             ->where('etudiants_id', $etudiant->id)
+            ->with('formation_module.formation')
+            ->with('formation_module.module')
             ->orderByDesc('id')
             ->get();
-
         $donneesRegroupes = [];
-
         foreach ($donnees as $donnee) {
             $formationId = $donnee['formation_id'];
             if (!isset($donneesRegroupes[$formationId])) {
@@ -73,8 +81,7 @@ class EtudiantController extends Controller
             $donneesRegroupes[$formationId][] = $donnee;
         }
 
-
-        return view('dashboard.etudiant.show', compact('etudiant', 'formations', 'donneesRegroupes'));
+        return $donneesRegroupes;
     }
 
     public function etudiant_show(Etudiant $etudiant)
@@ -95,27 +102,11 @@ class EtudiantController extends Controller
         }
 
         list($details, $reste) = $this->getComptabiliteDetails($etudiant);
-    return view('dashboard.etudiant.etudiant_view.show', compact('etudiant', 'formations', 'donneesRegroupes', 'details', 'reste'));
+        return view('dashboard.etudiant.etudiant_view.show', compact('etudiant', 'formations', 'donneesRegroupes', 'details', 'reste'));
     }
 
 
-    public function getFormations(Etudiant $etudiant)
-    {
-        $donnees = Souscription::query()
-            ->where('etudiants_id', $etudiant->id)
-            ->orderByDesc('id')
-            ->get();
-        $donneesRegroupes = [];
-        foreach ($donnees as $donnee) {
-            $formationId = $donnee['formation_id'];
-            if (!isset($donneesRegroupes[$formationId])) {
-                $donneesRegroupes[$formationId] = [];
-            }
-            $donneesRegroupes[$formationId][] = $donnee;
-        }
 
-        return $donneesRegroupes;
-    }
 
     public function getModules(Request $request)
     {
@@ -140,12 +131,15 @@ class EtudiantController extends Controller
 
         $formation_id = $request->input('formation_id');
         $module_id = $request->input('module_id');
-        $donnes = FormationModuleCours::where('formation_id', $formation_id)
-            ->where('module_id', $module_id)
-            ->get();
+        $donnes = FormationModuleCours::all();
+        $cours = [];
 
-        $coursIds = $donnes->pluck('cours_id')->toArray();
-        $cours = Cours::whereIn('id', $coursIds)->get();
+        foreach ($donnes as $donne) {
+            if ($donne->formation_module->formation->id == $formation_id && $donne->formation_module->module->id == $module_id) {
+                $cours[] = $donne->cours;
+            }
+        }
+
 
         $html = view('dashboard.etudiant.etudiant_view.listeCours', compact('cours'))->render();
         return Response::json(['html' => $html, 'success' => true]);
@@ -159,24 +153,17 @@ class EtudiantController extends Controller
         ]);
         $formationId = $request->input('formation_id');
         $etudiantId = $request->input('etudiants_id');
-
-        $formation = Formation::findOrFail($formationId);
-        $modules = $formation->modules;
         $donnees = Souscription::query()
             ->where('etudiants_id', $etudiantId)
-            ->where('formation_id', $formationId)
+            ->with('formation_module.formation')
             ->get();
-
-        foreach ($modules as $module) {
-            $module->existe = false;
-
-            foreach ($donnees as $donne) {
-                if ($donne->modules_id == $module->id) {
-                    $module->existe = true;
-                    break;
-                }
+        $modules = [];
+        foreach ($donnees as $donnee) {
+            if ($donnee->formation_module->formation->id == $formationId) {
+                $modules[] = $donnee->formation_module->module;
             }
         }
+
 
         $html = view('dashboard.etudiant.etudiant_view.listeModule', compact('modules'))->render();
         return Response::json(['html' => $html, 'success' => true, 'modules' => $modules, 'data' => $donnees]);
@@ -218,20 +205,6 @@ class EtudiantController extends Controller
     public function showNotes(Etudiant $etudiant)
     {
         $donneesRegroupes = $this->getFormations($etudiant);
-        $notes = NoteEtudiant::where('etudiants_id', 1)
-            ->whereHas('formation_module_cours_personnels', function ($query) {
-                $query->where('cours_id', 1)
-                    ->where('formation_id', 1)
-                    ->where('module_id', 1);
-            })->with(['formation_module_cours_personnels' => function ($query) {
-                $query->where('cours_id', 1)
-                    ->where('formation_id', 1)
-                    ->where('module_id', 1);
-            }])
-            ->with('formation_module_cours_personnels.cours')
-            ->with('note__formules')
-            ->get();
-//        dd($notes);
         return view('dashboard.etudiant.etudiant_view.notes', compact('donneesRegroupes', 'etudiant'));
     }
 
@@ -248,21 +221,23 @@ class EtudiantController extends Controller
         $etudiantId = $request->input('etudiants_id');
         $coursId = $request->input('cours_id');
 
-        $notes = NoteEtudiant::where('etudiants_id', $etudiantId)
-            ->whereHas('formation_module_cours_personnels', function ($query) use ($modulesId, $coursId, $formationsId) {
-                $query->where('cours_id', $coursId)
-                    ->where('formation_id', $formationsId)
-                    ->where('module_id', $modulesId);
-            })->with(['formation_module_cours_personnels' => function ($query) use ($modulesId, $coursId, $formationsId) {
-                $query->where('cours_id', $coursId)
-                    ->where('formation_id', $formationsId)
-                    ->where('module_id', $modulesId);
+        $notesetudiants = NoteEtudiant::where('etudiants_id', $etudiantId)
+            ->with(['formation_module_cours' => function ($query) use ($modulesId, $coursId, $formationsId) {
+                $query->where('cours_id', $coursId);
             }])
-            ->with('formation_module_cours_personnels.cours')
+            ->with('formation_module_cours.cours')
+            ->with('formation_module_cours.formation_module.formation')
+            ->with('formation_module_cours.formation_module.module')
             ->with('note__formules')
             ->get();
+        $notes = [];
+        foreach ($notesetudiants as $note) {
+            if ($note->formation_module_cours->formation_module->formation->id == $formationsId && $note->formation_module_cours->formation_module->module->id == $modulesId && $note->formation_module_cours->cours->id == $coursId) {
+                $notes[] = $note;
+            }
+        }
         $html = view('dashboard.etudiant.etudiant_view.listeNotes', compact('notes'))->render();
-        return Response::json(['html' => $html, 'success' => true]);
+        return Response::json(['html' => $html, 'success' => true, 'notes' => $notes]);
     }
 
     public function showComptabilte(Etudiant $etudiant)
@@ -277,8 +252,8 @@ class EtudiantController extends Controller
     {
         $etudiantId = $etudiant->id;
         $etudiant = Etudiant::with([
-            'souscription.formation',
-            'souscription.module',
+            'souscription.formation_module.formation',
+            'souscription.formation_module.module',
             'comptabilite.detailComptabilite'
         ])->findOrFail($etudiantId);
         $i = 1;
@@ -289,9 +264,9 @@ class EtudiantController extends Controller
             $souscription = $etudiant->souscription->firstWhere('id', $comptabilite->souscriptions_id);
             $detailComptabilite = $comptabilite->detailComptabilite->first();
 
-            $formation = $souscription->formation->nom ?? 'N/A';
-            $module = $souscription->module->nom ?? 'N/A';
-            $id = $souscription->module->id ?? 'N/A';
+            $formation = $souscription->formation_module->formation->nom ?? 'N/A';
+            $module = $souscription->formation_module->module->nom ?? 'N/A';
+            $id = $souscription->formation_module->module->id ?? 'N/A';
             $pairKey = $formation . '|' . $module;
             $reste += $comptabilite->restant;
             if (isset($uniquePairs[$pairKey])) {

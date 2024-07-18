@@ -37,7 +37,7 @@ class NoteEtudiant extends Model implements AuditableContract
         return $this->belongsTo(Note_Formule::class);
     }
 
-    public function formation_module_cours_personnels(){
-        return $this->belongsTo(FormationModuleCoursPersonnel::class);
+    public function formation_module_cours(){
+        return $this->belongsTo(FormationModuleCours::class);
     }
 }

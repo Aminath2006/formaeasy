@@ -13,12 +13,12 @@ class FormationModuleCours extends Model
 
     protected $guarded = [];
 
-    public function formation_module() {
-        return $this->belongsTo(FormationModule::class);
+    public function formation_module()
+    {
+        return $this->belongsTo(FormationModule::class, 'formation_module_id');
     }
+
     public function cours(){
         return $this->belongsTo(Cours::class);
     }
-
-
 }

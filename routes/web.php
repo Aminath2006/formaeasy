@@ -145,9 +145,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/filter-emplois-du-temps',[AjaxController::class,'filterEmploisDuTemps'])->name('filter-emplois-du-temps');
     Route::post('/check-emploi-du-temps',[AjaxController::class,'checkEmploiDuTemps'])->name('check-emploi-du-temps');
 
-    Route::prefix('/personnel/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
-        Route::get('/', 'create')->name('create');
-        Route::post('', 'store')->name('store');
+    Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
+        Route::get('/personnel/create', 'create')->name('create');
+        Route::post('/store', 'store')->name('store');
         Route::get('/etudiant/create', 'etudiantstore')->name('etudiant.create');
         Route::get('/formedit', 'editform')->name('editform');
         Route::put('/', 'update')->name('update');
@@ -179,7 +179,8 @@ Route::middleware('auth')->group(function () {
         Route::post('get-notes-cours',  'getNotes')->name('get-notes-cour');
     });
 
-    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
+    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function (){
+
         Route::get('/', 'show')->name('show');
         Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
     });

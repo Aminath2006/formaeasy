@@ -57,6 +57,7 @@
                                     </thead>
                                     <tbody>
 
+
                                     @foreach($details as $detail)
                                         <tr>
                                             <td>{{ $detail['i'] }}</td>

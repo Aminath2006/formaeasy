@@ -12,11 +12,13 @@ class FormationModule extends Model
     protected $table = 'formation_module';
     protected $guarded = [];
 
-    public function formation() {
+    public function formation()
+    {
         return $this->belongsTo(Formation::class);
     }
 
-    public function module(){
+    public function module()
+    {
         return $this->belongsTo(Module::class);
     }
 }

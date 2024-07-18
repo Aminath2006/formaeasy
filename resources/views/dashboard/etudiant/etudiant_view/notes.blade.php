@@ -56,7 +56,7 @@
                                         <option value=""> Choisissez votre formation</option>
                                         @foreach ($donneesRegroupes as $formationId => $donneesFormation)
                                             <option
-                                                value="{{  $donneesFormation[0]->formation->id }}">{{  $donneesFormation[0]->formation->nom }}</option>
+                                                value="{{  $donneesFormation[0]->formation_module->formation->id }}">{{  $donneesFormation[0]->formation_module->formation->nom }}</option>
                                         @endforeach
 
                                     </select>
@@ -121,6 +121,7 @@
                 success: function (response) {
                     $('#liste-notes').empty();
                     $('#liste-notes').append(response.html);
+                    console.log(response.notes);
                 },
                 error: function (xhr, status, error) {
                     console.error(error);
@@ -129,10 +130,15 @@
         }
 
 
-        function getModulesEtudiant(etudiantId) {
+        function getModulesEtudiant(formationId,etudiantId) {
             $.ajax({
-                type: 'GET',
-                url: '{{ route('get-etudiant-modules-formation', ':id') }}'.replace(':id', etudiantId),
+                type: 'POST',
+                data: {
+                    formation_id: formationId,
+                    etudiants_id: etudiantId,
+                    _token: '{{ csrf_token() }}' // Ajouter le jeton CSRF pour la protection
+                },
+                url: '{{ route('etudiant.get-modules-formations', ':id') }}'.replace(':id', etudiantId),
                 success: function (response) {
                     modulesSelectionnes = response.data;
                     updateModulesSelectionnes()
@@ -144,10 +150,11 @@
         }
 
         function updateModulesSelectionnes() {
+
             modulesSelectionnes.forEach(function (module, index) {
                 $('#select-module').append(`
 
-            <option value="${module.modules.id}">${module.modules.nom}</option>
+            <option value="${module.formation_module.module.id}">${module.formation_module.module.nom}</option>
 
         `);
             });
@@ -175,7 +182,7 @@
 
         $('#select-formation').change(function () {
             var formationId = $(this).val();
-            getModulesEtudiant(formationId, etudiant);
+            getModulesEtudiant(formationId,etudiant);
         });
 
         $('#select-module').change(function () {

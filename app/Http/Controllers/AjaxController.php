@@ -8,6 +8,7 @@ use App\Models\DetailsComptabiliter;
 use App\Models\EmploiDuTemps;
 use App\Models\Etudiant;
 use App\Models\Formation;
+use App\Models\FormationModule;
 use App\Models\FormationModuleCours;
 use App\Models\Module;
 use App\Models\PayerParTranche;
@@ -35,19 +36,28 @@ class AjaxController extends Controller
         $modules = $formation->modules;
         $donnees = Souscription::query()
             ->where('etudiants_id', $etudiantId)
-            ->where('formation_id',$formationId)
+            ->with('formation_module.module')
+            ->with('formation_module.formation')
             ->get();
-
+        foreach ($donnees as $donnee)
+        {
+            if ($donnee->formation_module->formation->id != $formationId)
+            {
+                $donnees->except($donnee->id);
+            }
+        }
         foreach ($modules as $module) {
             $module->existe = false;
 
             foreach ($donnees as $donne) {
-                if ($donne->modules_id == $module->id) {
+                if ($donne->formation_module->modules_id == $module->id) {
                     $module->existe = true;
                     break;
                 }
             }
         }
+
+
             $html = view('dashboard.etudiant.listeModule', compact('modules'))->render();
             return Response::json(['html' => $html, 'success' => true, 'modules'=>$modules,'data'=>$donnees]);
     }
@@ -63,9 +73,9 @@ class AjaxController extends Controller
 
         foreach ($tabformation as $item) {
             // Vérifier si la souscription existe déjà
+            $formaton_module = FormationModule::where('formation_id', '=', $item['formation']['id'])->where('module_id', '=', $item['modules']['id'])->first();
             $souscriptionExistante = Souscription::where('etudiants_id', $etudiantId)
-                ->where('formation_id', $item['formation']['id'])
-                ->where('modules_id', $item['modules']['id'])
+                ->where('formation_module_id', $formaton_module->id)
                 ->where('etat', true)
                 ->first();
 
@@ -73,8 +83,7 @@ class AjaxController extends Controller
                 // Créer la souscription si elle n'existe pas
                 $souscription = Souscription::create([
                     'etudiants_id' => $etudiantId,
-                    'modules_id' => $item['modules']['id'],
-                    'formation_id' => $item['formation']['id'],
+                    'formation_module_id' => $formaton_module->id,
                     'etat' => true,
                 ]);
 
@@ -266,5 +275,5 @@ class AjaxController extends Controller
 
         return response()->json(['emplois_du_temps' => $emploisDuTemps]);
     }
- 
+
 }

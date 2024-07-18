@@ -50,14 +50,14 @@
                             <div class="table-responsive">
                                 <table class="table table-bordered align-middle mb-0">
                                     <thead>
-                                        <tr>
-                                            <th>N°</th>
-                                            <th>Nom complet</th>
-                                            <th>Email</th>
-                                            <th>Status</th>
-                                            <th>Rôle</th>
-                                            <th>Actions</th>
-                                        </tr>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Nom complet</th>
+                                        <th>Email</th>
+                                        <th>Status</th>
+                                        <th>Rôle</th>
+                                        <th>Actions</th>
+                                    </tr>
                                     </thead>
                                     <tbody id="list-personnel">
                                         @if ($personnels->isEmpty())
@@ -154,8 +154,9 @@
 
 @section('scripts')
     <script>
-        $(document).ready(function() {
-            $("#search").on("keyup", function() {
+        var type = 'personnel';
+        $(document).ready(function () {
+            $("#search").on("keyup", function () {
                 // On recupère la valeur saisie par l'utilisateur dans le champ de recherche
                 $query = $(this).val();
                 // On envoie une requête Ajax GET vers l'URL de recherche avec la valeur saisie comme paramêtre
@@ -163,10 +164,11 @@
                     url: "{{ route('user.search') }}",
                     type: 'GET',
                     data: {
-                        'search': $query
+                        'search': $query,
+                        'type': type
                     },
 
-                    success: function(response) {
+                    success: function (response) {
                         $('#list-personnel').empty();
                         $('#list-personnel').append(response.html);
                     }
@@ -178,15 +180,17 @@
                     url: "{{ route('user.addform') }}",
                     type: 'GET',
                     data: {
-                        'id': id
+                        'id': id,
+                        'type': type
+
                     },
-                    success: function(response) {
+                    success: function (response) {
                         $('.modal-body').append(response.html);
                     }
                 });
             }
 
-            $('body').on('click', '.addaccount', function() {
+            $('body').on('click', '.addaccount', function () {
                 var id = $(this).data('id');
                 $('.modal-body').empty();
                 $('.modal').modal('show');
@@ -198,33 +202,37 @@
                     url: "{{ route('user.editform') }}",
                     type: 'GET',
                     data: {
-                        'id': id
+                        'id': id,
+                        'type': type
+
                     },
-                    success: function(response) {
+                    success: function (response) {
                         $('.modal-body').append(response.html);
                     }
                 });
             }
 
-            $('body').on('click', '.editaccount', function() {
+            $('body').on('click', '.editaccount', function () {
                 var id = $(this).data('id');
                 $('.modal-body').empty();
                 $('.modal').modal('show');
                 formEdit(id);
             });
 
-            $('body').on('click','.statuscompte', function() {
+            $('body').on('click', '.statuscompte', function () {
                 var personnel_id = $(this).data('personnel');
                 var $this = $(this);
                 var action = $this.hasClass('btn-success') ? 'remove' : 'add';
+
                 $.ajax({
                     type: 'POST',
                     url: "{{ route('user.status-compte') }}",
                     data: {
                         personnel_id: personnel_id,
+                        type: type,
                         _token: '{{ csrf_token() }}'
                     },
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
                             if (response.is_active) {
                                 $(`#active${personnel_id}`).addClass('hiddenElement');
@@ -253,7 +261,7 @@
                             }).showToast();
                         }
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         Toastify({
                             text: "Une erreur s'est produite. Veuillez réessayer.",
                             duration: 3000,
