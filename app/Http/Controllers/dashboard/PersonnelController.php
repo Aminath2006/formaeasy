@@ -67,8 +67,7 @@ class PersonnelController extends Controller
 
         // Récupérer toutes les données de FormationModuleCoursPersonnel pour l'personnel donné
         $data = FormationModuleCoursPersonnel::query()
-            ->where('personnel_id', $personnel->id)
-            ->with('formation', 'module', 'cours') // Charger les relations formation, module et cours
+            ->where('personnels_id', $personnel)
             ->get();
 
         // Structurer les cours par formation

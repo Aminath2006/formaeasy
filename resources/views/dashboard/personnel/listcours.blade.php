@@ -1,6 +1,6 @@
-@foreach ($cours as $key => $cour)
+@forelse ($cours as $cour)
     <tr>
-        <td>{{ ++$key }}</td>
+        <td>{{ $loop->iteration }}</td>
         <td>{{ $cour->nom }}</td>
         <td>
             <button id="ligne1{{ $cour->id }}" data-cours="{{ $cour->id }}"
@@ -15,5 +15,10 @@
             </button>
         </td>
     </tr>
-@endforeach
-    
+@empty
+    <tr>
+        <td colspan="3" class="text-center">
+            Aucun cours associé à ce module
+        </td>
+    </tr>
+@endforelse

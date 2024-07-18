@@ -11,8 +11,7 @@ class FormationModuleCours extends Model
 
     protected $table = 'formation_module_cours';
 
-    protected $fillable = ['formation_id', 'module_id', 'cours_id'];
-
+    protected $guarded = [];
 
     public function formation_module()
     {

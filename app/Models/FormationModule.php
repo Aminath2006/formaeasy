@@ -8,7 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class FormationModule extends Model
 {
     use HasFactory;
-    public $table = 'formation_module';
+
+    protected $table = 'formation_module';
+    protected $guarded = [];
+
     public function formation()
     {
         return $this->belongsTo(Formation::class);

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('formation_module_cours_personnels', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('form_mod_ccours_id')->constrained('formation_module_cours')->onDelete('cascade');
+            $table->foreignId('form_mod_cours_id')->constrained('formation_module_cours')->onDelete('cascade');
             $table->foreignId('personnels_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });

@@ -3,13 +3,13 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Cours;
-use App\Models\FormationModuleCours;
 use App\Models\Module;
 use App\Models\Formation;
 use Illuminate\Http\Request;
+use App\Models\FormationModule;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use App\Models\Formation_Module_Cours;
+use App\Models\FormationModuleCours;
 use Illuminate\Support\Facades\Response;
 
 class FormationModuleCoursController extends Controller
@@ -38,10 +38,14 @@ class FormationModuleCoursController extends Controller
         $formation = Formation::findOrFail($request->input('formationId'));
         $module = Module::findOrFail($request->input('moduleId'));
 
-        // Récupération des IDs des cours associés au module et à la formation spécifiés
-        $getcours_for_module_ids = FormationModuleCours::query()
+        $formation_module = FormationModule::query()
             ->where('module_id', $module->id)
             ->where('formation_id', $formation->id)
+            ->pluck('id');
+
+        // Récupération des IDs des cours associés au module et à la formation spécifiés
+        $getcours_for_module_ids = FormationModuleCours::query()
+            ->where('formation_module_id', $formation_module)
             ->pluck('cours_id')
             ->toArray();
 
@@ -54,7 +58,7 @@ class FormationModuleCoursController extends Controller
             $cour->existe = in_array($cour->id, $getcours_for_module_ids);
         }
 
-         // Rendu du contenu HTML de la vue listcours avec tous les cours modifiés
+        // Rendu du contenu HTML de la vue listcours avec tous les cours modifiés
         $html = view('dashboard.module.listcours', compact('all_cours'))->render();
 
         // Retourne une réponse JSON avec le contenu HTML rendu et un indicateur de succès
@@ -65,7 +69,7 @@ class FormationModuleCoursController extends Controller
 
     public function addCoursByModules(Request $request)
     {
-        $validation = $this->validate($request, [
+        $request->validate([
             'coursId' => 'required|exists:cours,id',
             'moduleId' => 'required|exists:modules,id',
             'formationId' => 'required|exists:formations,id',
@@ -74,34 +78,30 @@ class FormationModuleCoursController extends Controller
         $coursId = $request->input('coursId');
         $moduleId = $request->input('moduleId');
         $formationId = $request->input('formationId');
-        $message = 'Cours ajouté avec succès';
 
-        $formation_module_cours = DB::table('formation_module_cours')
-            ->where('cours_id', $coursId)
-            ->where('module_id', $moduleId)
+        $formationModule = FormationModule::where('module_id', $moduleId)
             ->where('formation_id', $formationId)
+            ->firstOrFail();
+
+        $formationModuleCours = FormationModuleCours::where('formation_module_id', $formationModule->id)
+            ->where('cours_id', $coursId)
             ->first();
 
-        if ($formation_module_cours) {
-            DB::table('formation_module_cours')
-                ->where('cours_id', $coursId)
-                ->where('module_id', $moduleId)
-                ->where('formation_id', $formationId)
-                ->delete();
-
+        if ($formationModuleCours) {
+            $formationModuleCours->delete();
             $message = 'Cours supprimé avec succès';
         } else {
-            DB::table('formation_module_cours')->insert([
+            FormationModuleCours::create([
+                'formation_module_id' => $formationModule->id,
                 'cours_id' => $coursId,
-                'module_id' => $moduleId,
-                'formation_id' => $formationId,
-                'created_at' => now(),
-                'updated_at' => now()
             ]);
+            $message = 'Cours ajouté avec succès';
         }
 
         return response()->json(['message' => $message, 'success' => true]);
     }
+
+
 
     public function getCoursAddByModules(Request $request)
     {
@@ -110,15 +110,17 @@ class FormationModuleCoursController extends Controller
             'formationId' => 'required|exists:formations,id',
         ]);
 
-        $formationId = $request->input('formationId');
-        $moduleId = $request->input('moduleId');
+        $formation = $request->input('formationId');
+        $module = $request->input('moduleId');
 
+        $formation_module = FormationModule::query()
+            ->where('module_id', $module)
+            ->where('formation_id', $formation)
+            ->pluck('id');
 
         // Récupérer les cours associés au module et à la formation
         $data = FormationModuleCours::query()
-            ->where('formation_id', $formationId)
-            ->where('module_id', $moduleId)
-            ->with('formation', 'module') // Charger les relations formation et module
+            ->where('formation_module_id', $formation_module)
             ->get();
 
         $coursAjoutes = [];

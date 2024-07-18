@@ -9,7 +9,9 @@ class Salle extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nom'];
+    protected $guarded = [
+        
+    ];
 
     public function etudiants()
     {

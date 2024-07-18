@@ -9,8 +9,7 @@ class Ressource extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'nom', 'description', 'prix', 'type', 'formation_id'
+    protected $guarded = [ 
     ];
 
     public function formation()
