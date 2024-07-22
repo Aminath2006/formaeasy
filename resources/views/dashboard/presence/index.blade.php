@@ -31,16 +31,13 @@
             <div class="mb-3">
                 <div class="row">
                     <div class="col-4">
-                        <select name="formation" class="form-control" id="formation">
-                            <option value="">Choisir la formation</option>
-                            @foreach ($formations as $formation)
-                                <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="col-4">
                         <select name="module" class="form-control" id="module">
                             <option value="">Choisir le module</option>
+                            @forelse ($modules as $module)
+                                <option value="{{ $module->module_id }}">{{ $module->module_nom }} ({{ $module->formation_nom }})</option>
+                            @empty
+                                <option value="">Aucun module ne vous avait été assignés</option>
+                            @endforelse
                         </select>
                     </div>
                     <div class="col-4">
@@ -82,8 +79,6 @@
         </div>
     </div>
 
-    <input type="hidden" name="user_id" id="user_id" value="{{ Auth::user()->id }}">
-    <input type="hidden" name="personnel_id" id="personnel_id" value="{{ Auth::user()->personnel_id }}">
     <input type="hidden" name="module_id" id="hidden_module_id">
     <input type="hidden" name="cours_id" id="hidden_cours_id">
 @endsection
@@ -101,13 +96,14 @@
                             'module_id': module_id
                         },
                         success: function(response) {
-                            if (response.success) {
-                                $('#listepresence').empty().append(response.html);
-                            } else {
-                                $('#listepresence').empty().append(
-                                    '<tr><td colspan="4" class="text-center">Aucun étudiant n\'est affecté à ce module</td></tr>'
-                                );
-                            }
+                            console.log(response.moduleInfo);
+                            // if (response.success) {
+                            //     $('#listepresence').empty().append(response.html);
+                            // } else {
+                            //     $('#listepresence').empty().append(
+                            //         '<tr><td colspan="4" class="text-center">Aucun étudiant n\'est affecté à ce module</td></tr>'
+                            //     );
+                            // }
                         },
                         error: function(xhr, status, error) {
                             console.error('Erreur lors de la sélection des cours:', error);
@@ -115,55 +111,24 @@
                     });
                 }
             }
-
-            function getModuleByFormation(formation_id) {
-                if (formation_id) {
-                    $.ajax({
-                        url: "{{ route('get-List-Module-By-Formation') }}",
-                        type: "GET",
-                        data: {
-                            'formation_id': formation_id
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                $('#module').empty().append(
-                                    '<option value="">Choisir le module</option>');
-                                $.each(response.modules, function(key, module) {
-                                    $('#module').append('<option value="' + module.id + '">' +
-                                        module.nom + '</option>');
-                                });
-                            } else {
-                                $('#module').empty().append('Aucun module n\'est disponible pour cette formation');
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            console.error('Erreur lors de la sélection des cours:', error);
-                        }
-                    });
-                }
-            }
-
-            $('#formation').change(function() {
-                var formation_id = $(this).val();
-                  getModuleByFormation(formation_id);
-            });
 
             $('#module').change(function() {
                 var module_id = $(this).val();
                 $('#hidden_module_id').val(module_id);
                 let user_id = $('#user_id').val();
+
                 $('#cours').append('<option value="">Choisir le cours</option>');
                 $.ajax({
                     url: "{{ route('cours-By-Module-by-User') }}",
                     type: "GET",
                     data: {
                         'module_id': $(this).val(),
-                        'user_id': user_id
                     },
                     success: function(response) {
+                        console.log(response.coursmodule);
                         if (response.success) {
                             $('#cours').empty().append(
-                                '<option value="">Choisir le cours</option>');
+                                '<option value="">Selectionner le cours</option>');
                             $.each(response.cours, function(key, cours) {
                                 $('#cours').append('<option value="' + cours.id + '">' +
                                     cours.nom + '</option>');

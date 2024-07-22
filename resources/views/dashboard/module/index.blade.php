@@ -41,7 +41,7 @@
                         <div class="card-header">
                             <h4 class="card-title">Ajouter un module</h4>
                         </div>
-                        <form id="moduleForm" class="needs-validation" action="/modules" method="post">
+                        <form id="moduleForm" class="needs-validation" action="" method="post">
                             @csrf
                             <div class="card-body">
                                 <div class="container">
@@ -65,8 +65,7 @@
                                             <textarea class="form-control @error('description') is-invalid @enderror"
                                                       name="description" id="description"
                                                       placeholder="Description du module"
-                                                      required>{{ old('description') }} </textarea>
-
+                                                      required>{{ old('description') }}</textarea>
                                             @error('description')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>

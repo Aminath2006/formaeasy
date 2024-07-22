@@ -62,8 +62,7 @@
                                         <textarea type="text"
                                                   class="form-control @error('description') is-invalid @enderror"
                                                   value="{{ old('description') }}" name="description" id="description"
-                                                  placeholder="Description de la formation">
-                                        </textarea>
+                                                  placeholder="Description de la formation"></textarea>
                                         @error('description')
                                         <div class="my-4">
                                             <span class="alert alert-danger">{{ $message }}</span>

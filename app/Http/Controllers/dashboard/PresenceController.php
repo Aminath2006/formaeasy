@@ -11,14 +11,19 @@ use App\Models\Personnel;
 use App\Models\Souscription;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\FormationModule;
+use Illuminate\Support\Facades\Auth;
 use App\Models\FormationModuleCoursPersonnel;
+use App\Models\PersonnelInfo;
 
 class PresenceController extends Controller
 {
     public function index()
     {
-        $formations = Formation::all();
-        return view('dashboard.presence.index', compact('formations'));
+        $user = Auth::user()->personnel_id;
+
+        $modules = PersonnelInfo::where('personnel_id', $user)->get()->unique('module_id');
+        return view('dashboard.presence.index', compact('modules'));
     }
 
     public function show($id)
@@ -42,16 +47,15 @@ class PresenceController extends Controller
     public function coursByModulebyUser(Request $request)
     {
 
-        $data = $request->validate([
+        $request->validate([
             'module_id' => 'required|exists:modules,id',
-            'user_id' => 'required|exists:users,id',
         ]);
-        $user = User::where('id', $data['user_id'])->first();
-        $personnel = Personnel::where('id', $user->personnel_id)->first();
-        $coursmodule = FormationModuleCoursPersonnel::where('module_id', $data['module_id'])
-            ->where('personnel_id', $personnel->id)
-            ->pluck('cours_id')->toArray();
+
+        $coursmodule = PersonnelInfo::where('module_id', $request->input('module_id'))
+            ->where('personnel_id', Auth::user()->personnel_id)->pluck('cours_id')->toArray();
+
         $cours = Cours::whereIn('id', $coursmodule)->get();
+
         if ($cours->count() > 0) {
             return response()->json(['success' => true, 'cours' => $cours]);
         }
@@ -59,15 +63,21 @@ class PresenceController extends Controller
 
     public function getListEtudiantFromModule(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
             'module_id' => 'required|exists:modules,id',
         ]);
+        $moduleInfo = FormationModule::where('module_id', $request->input('module_id'))->pluck('id')->first();
+
         $etudiants = Souscription::query()
-            ->where('modules_id', $data['module_id'])
+            ->where('formation_module_id', $moduleInfo)
             ->pluck('etudiants_id')->toArray();
+
         $etudiants = Etudiant::whereIn('id', $etudiants)->get();
-        $html = view('dashboard.presence.listetudiants', compact('etudiants'))->render();
-        return response()->json(['html' => $html, 'success' => true]);
+
+        return
+
+        // $html = view('dashboard.presence.listetudiants', compact('etudiants'))->render();
+        // return response()->json(['html' => $html, 'success' => true]);
     }
 
     public function store(Request $request)
