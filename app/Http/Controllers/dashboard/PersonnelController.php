@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\dashboard;
 
+use App\Models\User;
 use App\Models\Cours;
 use App\Models\Formation;
 use App\Models\Personnel;
-use App\Models\User;
 use Illuminate\Http\Request;
+use App\Models\PersonnelInfo;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Storage;
 use App\Models\FormationModuleCoursPersonnel;
@@ -65,21 +67,18 @@ class PersonnelController extends Controller
         // Récupérer toutes les formations
         $formations = Formation::all();
 
-        // Récupérer toutes les données de FormationModuleCoursPersonnel pour l'personnel donné
-        $data = FormationModuleCoursPersonnel::query()
-            ->where('personnels_id', $personnel)
-            ->get();
+        // Récupérer les informations du personnel depuis la vue
+        $personnelInfos = PersonnelInfo::where('personnel_id', $personnel->id)->get();
 
-        // Structurer les cours par formation
-        $coursParFormation = [];
-        foreach ($data as $donnee) {
-            $coursParFormation[$donnee->formation->id]['formation'] = $donnee->formation;
-            $coursParFormation[$donnee->formation->id]['modules'][$donnee->module->id]['module'] = $donnee->module;
-            $coursParFormation[$donnee->formation->id]['modules'][$donnee->module->id]['cours'][] = $donnee->cours;
-        }
+        // Structurer les données par formation et module
+        $groupedInfos = $personnelInfos->groupBy('formation_nom')->map(function ($formationGroup) {
+            return $formationGroup->groupBy('module_nom');
+        });
 
-        return view('dashboard.personnel.show', compact('personnel', 'formations', 'coursParFormation'));
+        return view('dashboard.personnel.show', compact('personnel', 'formations', 'groupedInfos'));
     }
+
+
 
 
     /**

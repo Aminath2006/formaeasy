@@ -39,7 +39,7 @@ class FormationModuleCoursPersonnelController extends Controller
 
         // Vérifier si formationModule existe
         if (!$formationModule) {
-            return response()->json(['success' => false, 'message' => 'Formation Module not found'], 404);
+            return response()->json(['success' => false, 'message' => 'Formation Module not found']);
         }
 
         // Récupérer les FormationModuleCours associés
@@ -49,7 +49,7 @@ class FormationModuleCoursPersonnelController extends Controller
 
         // Vérifier s'il y a des cours associés
         if ($formationModuleCours->isEmpty()) {
-            return response()->json(['success' => false, 'message' => 'Aucun cours n\'est associé à ce module'], 404);
+            return response()->json(['success' => false, 'message' => 'Aucun cours n\'est associé à ce module']);
         }
 
         // Récupérer les IDs des FormationModuleCours
@@ -90,7 +90,7 @@ class FormationModuleCoursPersonnelController extends Controller
             ->first();
 
         if (!$formationModule) {
-            return response()->json(['message' => 'Formation ou module introuvable', 'success' => false], 404);
+            return response()->json(['message' => 'Formation ou module introuvable', 'success' => false]);
         }
 
         $formationModuleCours = FormationModuleCours::where('formation_module_id', $formationModule->id)
@@ -98,7 +98,7 @@ class FormationModuleCoursPersonnelController extends Controller
             ->first();
 
         if (!$formationModuleCours) {
-            return response()->json(['message' => 'Cours introuvable pour cette formation et module', 'success' => false], 404);
+            return response()->json(['message' => 'Cours introuvable pour cette formation et module', 'success' => false]);
         }
 
         $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::where('form_mod_cours_id', $formationModuleCours->id)
@@ -124,7 +124,7 @@ class FormationModuleCoursPersonnelController extends Controller
             return response()->json(['message' => $message, 'success' => true, 'action' => $action]);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json(['message' => 'Une erreur s\'est produite. Veuillez réessayer.', 'success' => false], 500);
+            return response()->json(['message' => 'Une erreur s\'est produite. Veuillez réessayer.', 'success' => false]);
         }
     }
 
@@ -145,17 +145,17 @@ class FormationModuleCoursPersonnelController extends Controller
 
         // Vérifier si formationModule existe
         if (!$formationModule) {
-            return response()->json(['success' => false, 'message' => 'Formation Module not found'], 404);
+            return response()->json(['success' => false, 'message' => 'Formation et Module not found']);
         }
 
-        // Récupérer les FormationModuleCours associés
+        // Récupérer les FormationModuleCours associés au module et à la formation
         $formationModuleCours = FormationModuleCours::where('formation_module_id', $formationModule->id)
             ->with('cours')
             ->get();
 
         // Vérifier s'il y a des cours associés
         if ($formationModuleCours->isEmpty()) {
-            return response()->json(['success' => false, 'message' => 'Aucun cours n\'est associé à ce module'], 404);
+            return response()->json(['success' => false, 'message' => 'Aucun cours n\'est associé à ce module']);
         }
 
         // Récupérer les IDs des FormationModuleCours
@@ -166,16 +166,17 @@ class FormationModuleCoursPersonnelController extends Controller
             ->where('personnels_id', $validation['personnelId'])
             ->get();
 
-        // Récupérer les cours associés
-        $coursInfo = Cours::whereIn('id', $formationModuleCours->pluck('cours_id'))->get();
-
-        // Récupérer les cours associés
+        // Construire la liste des cours ajoutés
         $coursAjoutes = [];
 
-        foreach ($coursInfo as $cours) {
-            foreach ($formationModuleCoursPersonnel as $value) {
-                if ($cours->id) {
-                }
+        // Parcourir les FormationModuleCours pour vérifier l'association avec FormationModuleCoursPersonnel
+        foreach ($formationModuleCours as $fmc) {
+            // Vérifier si ce FormationModuleCours est associé au personnel donné
+            $isAdded = $formationModuleCoursPersonnel->contains('form_mod_cours_id', $fmc->id);
+
+            // Si ajouté, récupérer les détails du cours et l'ajouter à la liste
+            if ($isAdded) {
+                $coursAjoutes[] = $fmc->cours;
             }
         }
 

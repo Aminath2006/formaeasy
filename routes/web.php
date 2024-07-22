@@ -62,6 +62,8 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Cours
     Route::resource('cours', coursController::class);
+    Route::get('/cours/search/filtre', [coursController::class, 'cours_search'])->name('cours.search');
+    Route::get('/cours/export-pdf', [coursController::class, 'Cours_exportPdf'])->name('cours.export.pdf');
 
     // CRUD Classe
     Route::resource('salle', SalleController::class);
@@ -72,15 +74,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/get-List-Module-By-Formation', [PresenceController::class, 'getModuleByFormation'])->name('get-List-Module-By-Formation');
     Route::get('/get-List-Etudiant-From-Module', [PresenceController::class, 'getListEtudiantFromModule'])->name('get-List-Etudiant-From-Module');
     Route::post('/presences', [PresenceController::class, 'store'])->name('presences.store');
-    Route::get('/presences/list', [PresenceController::class,'voir_list_presence'])->name('voir-list-presence');
+    Route::get('/presences/list', [PresenceController::class, 'voir_list_presence'])->name('voir-list-presence');
     Route::post('/filter-presences', [PresenceController::class, 'filterPresences'])->name('filter-presences');
 
 
     // CRUD ressource
     Route::resource('ressources', ressourceController::class);
     Route::get('/get-ressources-by-type-for-formation', [ressourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation');
-    Route::get('/ressource/journalier',[ressourceController::class, 'ressourceJournalier'])->name('ressource.create');
-    Route::get('/ressource/journalier/get',[ressourceController::class, 'getRessourceJournalier'])->name('get.ressource.journalier');
+    Route::get('/ressource/journalier', [ressourceController::class, 'ressourceJournalier'])->name('ressource.create');
+    Route::get('/ressource/journalier/get', [ressourceController::class, 'getRessourceJournalier'])->name('get.ressource.journalier');
 
     // CRUD plannification
     Route::resource('plannification', PlannificationController::class);
@@ -133,18 +135,18 @@ Route::middleware('auth')->group(function () {
     Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant');
     Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter');
     Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf');
-    Route::get('/comptabilite/{id}/solder',[ComptabiliterController::class,'solderComptabilite'])->name('solder-comptabilite-etudiants');
+    Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants');
 
     //gestion Emploie du temps
-    Route::get('/gestion/emploie-du-temps',[GestionEmploieDuTemps::class,'addEmploieDuTemps'])->name('gestion-emploie-du-temps');
-    Route::get('/ajax/formation/modules/{id}',[AjaxController::class,'getformationModule'])->name('get-ajax-modules-formation');
-    Route::post('/ajax/cours/module/formation',[AjaxController::class,'coursFormationModule'])->name('get-ajax-cours-modules-formation');
-    Route::get('/ajax/get-planification/{id}',[AjaxController::class,'getPeriode'])->name('get-ajax-planification');
-    Route::post('/add/emploie-du-temps',[GestionEmploieDuTemps::class,'ajoutEmploieDutemps'])->name('add-emploie-du-temps');
-    Route::get('/liste/emploie-du-temps',[GestionEmploieDuTemps::class,'listeProgrammes'])->name('liste-emploie-du-temps');
-    Route::get('/pdf/emploie-du-temps/{id}',[GestionEmploieDuTemps::class,'generatePDF'])->name('pdf-emploie-du-temps');
-    Route::post('/filter-emplois-du-temps',[AjaxController::class,'filterEmploisDuTemps'])->name('filter-emplois-du-temps');
-    Route::post('/check-emploi-du-temps',[AjaxController::class,'checkEmploiDuTemps'])->name('check-emploi-du-temps');
+    Route::get('/gestion/emploie-du-temps', [GestionEmploieDuTemps::class, 'addEmploieDuTemps'])->name('gestion-emploie-du-temps');
+    Route::get('/ajax/formation/modules/{id}', [AjaxController::class, 'getformationModule'])->name('get-ajax-modules-formation');
+    Route::post('/ajax/cours/module/formation', [AjaxController::class, 'coursFormationModule'])->name('get-ajax-cours-modules-formation');
+    Route::get('/ajax/get-planification/{id}', [AjaxController::class, 'getPeriode'])->name('get-ajax-planification');
+    Route::post('/add/emploie-du-temps', [GestionEmploieDuTemps::class, 'ajoutEmploieDutemps'])->name('add-emploie-du-temps');
+    Route::get('/liste/emploie-du-temps', [GestionEmploieDuTemps::class, 'listeProgrammes'])->name('liste-emploie-du-temps');
+    Route::get('/pdf/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'generatePDF'])->name('pdf-emploie-du-temps');
+    Route::post('/filter-emplois-du-temps', [AjaxController::class, 'filterEmploisDuTemps'])->name('filter-emplois-du-temps');
+    Route::post('/check-emploi-du-temps', [AjaxController::class, 'checkEmploiDuTemps'])->name('check-emploi-du-temps');
 
     Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
         Route::get('/personnel/create', 'create')->name('create');
@@ -168,7 +170,7 @@ Route::middleware('auth')->group(function () {
     });
 
 
-//    Etudiants
+    //    Etudiants
 
     Route::prefix('/etudiants/{etudiant}')->name('etudiant.')->controller(EtudiantController::class)->group(function () {
         Route::get('/show', 'etudiant_show')->name('show');
@@ -176,18 +178,15 @@ Route::middleware('auth')->group(function () {
         Route::post('/modules/formation/notes', 'listeModuleForNotes')->name('get-modules-formation-notes');
         Route::post('/modules/formation/cours', 'getcours')->name('get-module-formation-cours');
         Route::get('/notes', 'showNotes')->name('notes');
-        Route::get('/compte', 'showComptabilte') ->name('comptabilité');
+        Route::get('/compte', 'showComptabilte')->name('comptabilité');
         Route::post('get-notes-cours',  'getNotes')->name('get-notes-cour');
     });
 
-    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function (){
+    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
 
         Route::get('/', 'show')->name('show');
         Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
     });
-
-
 });
 
 require __DIR__ . '/auth.php';
-

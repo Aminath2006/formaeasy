@@ -35,7 +35,7 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-5">
+            <div class="col-4">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Ajouter un cours</h4>
@@ -81,12 +81,41 @@
                     </form> <!-- end form -->
                 </div>
             </div>
-            <div class="col-7">
+            <div class="col-8">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste des cours</h4>
                     </div>
                     <div class="card-body">
+                        <div class="row d-flex justify-content-between align-items-center">
+                            <div class="col-md-4 d-flex">
+                                <button type="button" class="btn btn-light waves-effect waves-light me-2" onclick="window.location.href='{{ route('cours.export.pdf') }}'">
+                                    <i class="fa fa-upload fa-1x mx-2"></i>Exporter
+                                </button>
+                            </div>
+                            <div class="col-md-5 d-flex align-items-center justify-content-end">
+                                <div class="col-md-10">
+                                    <form action="{{ route('cours.search') }}" method="get" class="app-search">
+                                        @csrf
+                                        <div class="position-relative">
+                                            <input type="text" class="form-control" name="search_text"
+                                                placeholder="Search..." value="{{ old('search_text') }}">
+                                            <button class="btn btn-primary" type="submit">
+                                                <i class="bx bx-search-alt align-middle"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="col-md-2">
+                                    <form action="" method="get" class=" mx-2">
+                                        @csrf
+                                        <button type="submit" class="btn btn-primary waves-effect waves-light me-2">
+                                            <i class="fa fa-sync-alt fa-1x"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                         <div class="table-responsive">
                             <table class="table table-bordered align-middle mb-0">
                                 <thead>
@@ -125,7 +154,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="4" class="text-center">Aucune donnée dans le tableau</td>
+                                            <td colspan="4" class="text-center">{{ $message }}</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

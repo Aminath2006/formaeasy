@@ -71,27 +71,62 @@
                         <div class="card-header">
                             <h4 class="card-title">Cours actuels</h4>
                         </div>
-                        <div class="card-body d-flex flex-row">
-                            @forelse($coursParFormation as $formationData)
-                                <div class="mb-4 ">
-                                    <b class="p">Formation ({{ $formationData['formation']->nom }})</b>
-                                    @forelse($formationData['modules'] as $moduleData)
-                                        <div class="mb-2 mx-4">
-                                            <b>Module ({{ $moduleData['module']->nom }}) </b>
-                                            <ul>
-                                                @foreach ($moduleData['cours'] as $cours)
-                                                    <span class="badge bg-info me-1">{{ $cours->nom }}</span><br>
-                                                @endforeach
-                                            </ul>
+                        <div class="card-body d-flex flex-row overflow-auto">
+                            @if ($groupedInfos->isEmpty())
+                                <p>Aucune information trouvée pour ce personnel.</p>
+                            @else
+                                @foreach ($groupedInfos as $formationNom => $modules)
+                                    <div class="mb-2 mx-2">
+                                        <div class="mb-3">
+                                            <h5>Formation: {{ $formationNom }}</h5>
                                         </div>
-                                    @empty
-                                        <p>Aucun module trouvé pour cette formation.</p>
-                                    @endforelse
+                                        @foreach ($modules as $moduleNom => $cours)
+                                            <div class="mb-3">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div class="mx-2">
+                                                        <h6>Module: {{ $moduleNom }}</h6>
+                                                    </div>
+                                                    <button type="button" class="btn btn-info btn-sm" title="Voir les cours"
+                                                        data-bs-toggle="modal" data-bs-target="#coursModal"
+                                                        data-formation="{{ $formationNom }}"
+                                                        data-module="{{ $moduleNom }}"
+                                                        data-cours="{{ json_encode($cours) }}">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endforeach
+                            @endif
+
+                            <!-- Modal Unique -->
+                            <!-- Modal Unique -->
+                            <div class="modal fade" id="coursModal" tabindex="-1" aria-labelledby="modalLabel"
+                                aria-hidden="true">
+                                <div class="modal-dialog modal-md modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="modalLabel">Cours</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div id="modalBodyContent">
+                                                <!-- Contenu dynamique sera ajouté ici -->
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary"
+                                                data-bs-dismiss="modal">Fermer</button>
+                                        </div>
+                                    </div>
                                 </div>
-                            @empty
-                                <p>Aucune formation trouvée pour cet personnel.</p>
-                            @endforelse
+                            </div>
+
+
                         </div>
+
                     </div>
                 </div>
             </div> <!-- end row -->
@@ -168,6 +203,30 @@
 @section('scripts')
     <script>
         $(document).ready(function() {
+            $('#coursModal').on('show.bs.modal', function(event) {
+                var button = $(event.relatedTarget); // Bouton qui a déclenché le modal
+                var formationNom = button.data('formation');
+                var moduleNom = button.data('module');
+                var cours = button.data('cours'); // Données des cours en JSON
+
+                // Mettre à jour le titre du modal
+                var modalTitle = 'Cours pour Formation: ' + formationNom + ' - Module: ' + moduleNom;
+                $(this).find('.modal-title').text(modalTitle);
+
+                // Générer le contenu HTML pour les cours
+                var modalBodyContent = '<ul class="list-unstyled">';
+                cours.forEach(function(cours) {
+                    modalBodyContent += '<li class="mb-2"><span class="badge bg-info me-1">' + cours
+                        .cours_nom + '</span></li>';
+                });
+                modalBodyContent += '</ul>';
+
+                // Mettre à jour le contenu du modal
+                $(this).find('#modalBodyContent').html(modalBodyContent);
+            });
+        });
+
+        $(document).ready(function() {
             // Changement de la formation sélectionnée
             $('#formation').change(function() {
                 var formation_id = $(this).val();
@@ -192,7 +251,7 @@
                     });
                 } else {
                     $('#moduleName').empty();
-                    $('#moduleName').append('<option value="">Choisir un module</option>');
+                    $('#moduleName').append('<option value="">Veuillez choisir une formation</option>');
                 }
             });
 
@@ -208,18 +267,14 @@
                         _token: '{{ csrf_token() }}'
                     },
                     success: function(response) {
-                        console.log(response.cours);
-                        // if (response.success) {
-                        //     $('#cours-list').empty();
-                        //     $('#cours-list').append(response.html);
-                        // } else {
-                        //     Toastify({
-                        //     text: message,
-                        //         duration: 3000,
-                        //         close: true,
-                        //         backgroundColor: "red",
-                        //     }).showToast();
-                        // }
+                        if (response.success) {
+                            $('#cours-list').empty();
+                            $('#cours-list').append(response.html);
+                        } else {
+                            $('#cours-list').empty();
+                            $('#cours-list').append('<tr><td colspan="3" class="text-center">' +
+                                response.message + '</td></tr>');
+                        }
                     },
                     error: function(xhr, status, error) {
                         console.error('Erreur lors de la récupération des cours:', error);
@@ -246,23 +301,34 @@
                         },
                         dataType: "json",
                         success: function(response) {
-                            $('#Cour-list').empty();
-                            if (response.success === false) {
-                                $('#Cour-list').append(
-                                    '<tr><td colspan="3" class="text-center">Aucun cours associé à ce module !</td></tr>'
-                                );
-                            } else {
+                            if (response.success) {
+                                $('#Cour-list').empty();
                                 $('#Cour-list').append(response.html);
+                            } else {
+                                $('#Cour-list').empty();
+                                $('#Cour-list').append(
+                                    '<tr><td colspan="3" class="text-center">' + response
+                                    .message + '</td></tr>'
+                                );
                             }
+                            getCoursByModuleforPersonnel(formation_id, module_id, personnel_id);
                         },
                         error: function(xhr, status, error) {
                             console.error('Erreur lors de la sélection des cours:', error);
                         }
                     });
-                    getCoursByModuleforPersonnel(formation_id, module_id, personnel_id);
                 }
             });
 
+            function updateButtonState(coursId, action) {
+                if (action === 'add') {
+                    $(`#ligne1${coursId}`).addClass('hiddenElement');
+                    $(`#ligne${coursId}`).removeClass('hiddenElement');
+                } else {
+                    $(`#ligne1${coursId}`).removeClass('hiddenElement');
+                    $(`#ligne${coursId}`).addClass('hiddenElement');
+                }
+            }
             // Fonction pour ajouter ou supprimer un cours pour un personnel
             function updateCoursForPersonnel(coursId, formationId, personnelId, moduleId, action) {
                 $.ajax({
@@ -279,14 +345,7 @@
                     success: function(response) {
                         if (response.success) {
                             // Mettre à jour l'interface utilisateur en fonction de l'action effectuée
-                            if (action === 'add') {
-                                $(`.ligne1${coursId}`).addClass('hiddenElement');
-                                $(`.ligne${coursId}`).removeClass('hiddenElement');
-                            } else {
-                                $(`.ligne1${coursId}`).removeClass('hiddenElement');
-                                $(`.ligne${coursId}`).addClass('hiddenElement');
-                            }
-
+                            updateButtonState(coursId, action)
                             // Afficher un message de succès
                             Toastify({
                                 text: response.message,
@@ -303,6 +362,7 @@
                                 backgroundColor: "red",
                             }).showToast();
                         }
+                        getCoursByModuleforPersonnel(formationId, moduleId, personnelId);
                     },
                     error: function(xhr, status, error) {
                         // Afficher un message d'erreur en cas d'erreur AJAX
@@ -317,7 +377,7 @@
             }
 
             // Événement de clic sur un cours sélectionné
-            $(document).on('click', '.selectedcours', function() {
+            $('body').on('click', '.selectedcours', function() {
                 var coursId = $(this).data('cours');
                 var formationId = $('#formation').val();
                 var personnelId = "{{ $personnel->id }}";

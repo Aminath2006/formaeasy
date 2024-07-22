@@ -35,7 +35,7 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-5">
+            <div class="col-4">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Ajouter un étudiant</h4>
@@ -100,19 +100,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="row mb-1">
-                                    <div class="col-md-12">
-                                        <label for="email" class="form-label">Email</label>
-                                        <input type="email" class="form-control @error('email') is-invalid @enderror"
-                                            value="{{ old('email') }}" name="email" id="email"
-                                            placeholder="Email de l'étudiant">
-                                        @error('email')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
-                                        @enderror
-                                    </div>
-                                </div>
+
                                 <div class="row mb-1">
                                     <div class="col-md-12">
                                         <label for="pays" class="form-label">Pays</label>
@@ -167,7 +155,7 @@
                 </div>
 
             </div>
-            <div class="col-7">
+            <div class="col-8">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste des étudiants</h4>
@@ -181,8 +169,7 @@
                                         <th>N°</th>
                                         <th>Nom complet</th>
                                         <th>Sexe</th>
-                                        <th>Email</th>
-                                        <th>Téléphone</th>
+                                         <th>Téléphone</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -197,8 +184,7 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $etudiant->nom }} {{ $etudiant->prenom }}</td>
                                                 <td>{{ $etudiant->sexe }}</td>
-                                                <td>{{ $etudiant->email }}</td>
-                                                <td>{{ $etudiant->telephone }}</td>
+                                                 <td>{{ $etudiant->telephone }}</td>
                                                 <td>
                                                     <span class="d-flex justify-content-between">
                                                         <a href="{{ route('etudiants.show', $etudiant->id) }}"

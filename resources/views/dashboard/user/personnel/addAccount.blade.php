@@ -79,9 +79,9 @@
                                                     <td class="status{{ $personnel->id }}">
                                                         @if ($personnel->user)
                                                             @if ($personnel->user->is_active == 1)
-                                                                <span class="badge h4 bg-success">Actif</span>
+                                                                <span class="badge fs-6 bg-success">Actif</span>
                                                             @else
-                                                            <span class="badge h4 bg-danger">Inactif</span>
+                                                            <span class="badge fs-6 bg-danger">Inactif</span>
                                                             @endif
                                                         @else
                                                             Pas de compte
@@ -238,12 +238,12 @@
                                 $(`#active${personnel_id}`).addClass('hiddenElement');
                                 $(`#desactive${personnel_id}`).removeClass('hiddenElement');
                                 $(`.status${personnel_id}`).empty();
-                                $(`.status${personnel_id}`).append('<span class="badge h4 bg-success">Actif</span>');
+                                $(`.status${personnel_id}`).append('<span class="badge fs-6 bg-success">Actif</span>');
                             } else {
                                 $(`#active${personnel_id}`).removeClass('hiddenElement');
                                 $(`#desactive${personnel_id}`).addClass('hiddenElement');
                                 $(`.status${personnel_id}`).empty();
-                                $(`.status${personnel_id}`).append('<span class="badge h4 bg-danger">Inactif</span>');
+                                $(`.status${personnel_id}`).append('<span class="badge fs-6 bg-danger">Inactif</span>');
                             }
 
                             Toastify({

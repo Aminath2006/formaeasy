@@ -2,23 +2,22 @@
 
 namespace App\Models;
 
+use App\Models\Cours;
+use OwenIt\Auditing\Auditable;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use OwenIt\Auditing\Auditable;
 use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 
 class Personnel extends Model implements AuditableContract
 {
     use HasFactory, Auditable;
-    protected $guarded = [
-
-    ];
+    protected $guarded = [];
     public function cours()
     {
         return $this->belongsTo(Cours::class);
     }
-
 
     /**
      * Scope a query to only include personnels without a user.
@@ -38,5 +37,4 @@ class Personnel extends Model implements AuditableContract
     {
         return $this->hasOne(User::class, 'personnel_id');
     }
-
 }
