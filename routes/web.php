@@ -59,6 +59,11 @@ Route::middleware('auth')->group(function () {
 
     // CRUD formation
     Route::resource('formations', FormationController::class);
+    // Cloturer formation
+
+    Route::post('formations/{formation}/cloture', [FormationController::class, 'handleCloture'])->name('formations.cloture');
+
+    Route::post('formations/{formation}/rapport', [FormationController::class, 'rapport'])->name('formations.rapport');
 
     // CRUD Cours
     Route::resource('cours', coursController::class);

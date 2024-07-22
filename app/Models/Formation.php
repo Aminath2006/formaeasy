@@ -26,6 +26,10 @@ class Formation extends Model implements AuditableContract
         return $this->hasMany(Souscription::class);
     }
 
+    public function formation_module()
+    {
+        return $this->hasMany(FormationModule::class);
+    }
     public function ressources()
     {
         return $this->hasMany(Ressource::class);
