@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Cours;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -46,7 +47,11 @@ class coursController extends Controller
     public function edit(Cours $cour)
     {
         $cours = Cours::all();
-        return view('dashboard.cours.edit', compact('cour', 'cours'));
+        $message = "Aucune donnée dans le tableau.";
+        if (count($cours) > 0) {
+            $message = "";
+        }
+        return view('dashboard.cours.edit', compact('cour', 'cours', 'message'));
     }
 
     /**
@@ -72,5 +77,24 @@ class coursController extends Controller
         $cour->delete();
 
         return redirect()->route('cours.index')->with('success', 'Cours supprimé avec succès.');
+    }
+
+    public function cours_search(Request $request)
+    {
+        $search = $request->input('search_text');
+        $cours = Cours::where('nom', 'like', '%' . $search . '%')->get();
+        $message = "Aucun cours ne correspond à votre recherche.";
+        if (count($cours) > 0) {
+            $message = "";
+        }
+        return view('dashboard.cours.index', compact('cours', 'message'));
+    }
+    public function exportPdf()
+    {
+        $cours = Cours::all();
+
+        $pdf = PDF::loadView('dashboard.cours.pdf', compact('cours'))->setPaper('A4', 'landscape');
+
+        return $pdf->download('cours.pdf');
     }
 }

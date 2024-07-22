@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\DetailsEmploiDuTemps;
-use App\Models\EmploiDuTemps;
-use App\Models\Formation;
 use App\Models\Jours;
-use App\Models\Plannification;
 use App\Models\Salle;
-use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\Formation;
 use Illuminate\Http\Request;
+use App\Models\EmploiDuTemps;
+use App\Models\Plannification;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\DB;
+use App\Models\DetailsEmploiDuTemps;
 use Illuminate\Support\Facades\Validator;
 
 class GestionEmploieDuTemps extends Controller
