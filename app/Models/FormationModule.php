@@ -21,4 +21,12 @@ class FormationModule extends Model
     {
         return $this->belongsTo(Module::class);
     }
+
+     public function souscriptions()
+    {
+        return $this->hasMany(Souscription::class, 'formation_module_id');
+    }
+
+
+
 }

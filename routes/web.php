@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\dashboard\ComptabiliteController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
@@ -57,6 +58,11 @@ Route::middleware('auth')->group(function () {
 
     // CRUD formation
     Route::resource('formations', FormationController::class);
+    // Cloturer formation
+
+    Route::post('formations/{formation}/cloture', [FormationController::class, 'handleCloture'])->name('formations.cloture');
+
+    Route::post('formations/{formation}/rapport', [FormationController::class, 'rapport'])->name('formations.rapport');
 
     // CRUD Cours
     Route::resource('cours', coursController::class);
@@ -184,6 +190,12 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/', 'show')->name('show');
         Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
+    });
+
+    Route::prefix('/certifications')->name('certification.')->controller(CertificationController::class)->group(function (){
+        Route::get('/', 'index')->name('index');
+        Route::post('/', 'filter')->name('filter');
+        Route::post('/generate', 'generate')->name('generate');
     });
 });
 

@@ -209,8 +209,43 @@
                                                                 <i class="fa fa-trash"></i>
                                                             </button>
                                                         </form>
+                                                        <form
+                                                            action="{{ route('formations.cloture', $formation->id) }}"
+                                                            method="post">
+                                                            @csrf
+                                                            @method('POST')
+                                                            <button type="submit"
+
+                                                                    @if($formation->cloture == 0)
+                                                                        title="Cloturer La Formation"
+                                                                    class="btn  btn-sm btn-dark ">
+                                                                <i class="fa fa-lock"></i>
+                                                            @elseif($formation->cloture == 1)
+                                                                    title="Ouvrir La Formation" class="btn  btn-sm
+                                                                    btn-success ">
+
+                                                                    <i class="fa fa-unlock"></i>
+                                                                @endif
+
+                                                                </button>
+                                                        </form>
                                                     </span>
+
                                                 </td>
+                                                @if($formation->cloture == 1)
+                                                    <td>
+                                                        <form action="{{route('formations.rapport', $formation->id)}}" method="post">
+                                                            @csrf
+                                                            <button class="btn btn-light waves-effect waves-light me-2"
+                                                                    title="Exporter"
+                                                                    type="submit"
+                                                                    name="print">
+                                                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                                            </button>
+                                                        </form>
+                                                    </td>
+                                                @endif
+
                                             </tr>
 
                                         @endforeach

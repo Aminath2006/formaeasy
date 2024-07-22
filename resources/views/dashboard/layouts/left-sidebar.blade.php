@@ -123,6 +123,16 @@
                 </li>
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="circle"></i>
+                        <span data-key="t-icons">Certifications</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Nouvelle</a></li>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="square"></i>
                         <span data-key="t-emploi-du-temps">Emploi du temps</span>
                     </a>

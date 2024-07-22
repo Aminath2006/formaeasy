@@ -14,9 +14,15 @@ use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 class Cours extends Model implements AuditableContract
 {
     use HasFactory, Auditable;
+
     protected $guarded = [
 
     ];
+
+    public function formationModules()
+    {
+        return $this->belongsToMany(FormationModule::class, 'formation_module_cours', 'cours_id', 'formation_module_id');
+    }
 
     public function modules()
     {

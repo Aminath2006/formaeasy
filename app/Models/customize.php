@@ -8,5 +8,5 @@ use OwenIt\Auditing\Auditable;
 
 class customize extends Model
 {
-    use HasFactory, Auditable;
+    use HasFactory;
 }
