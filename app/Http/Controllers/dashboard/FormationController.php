@@ -4,6 +4,7 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Models\Module;
 use App\Models\Formation;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -14,9 +15,26 @@ class FormationController extends Controller
      */
     public function index()
     {
-        $formations = Formation::with('modules')->get();
+        $formations = Formation::with('modules')->paginate(5);
         $modules = Module::all();
-        return view('dashboard.formation.index', compact('formations', 'modules'));
+        $q = null;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->paginate(5);
+
+        }
+        if (isset($_GEt['reset'])) {
+            $_GET['search']=null;
+            return redirect()->route('module.index');
+        }
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
+            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->paginate(5);
+            $pdf = PDF::loadView('pdf.formationList', compact('formations', 'q'))
+                ->setPaper('A4');
+            return $pdf->download('ListeFormations.pdf');
+        }
+        return view('dashboard.formation.index', compact('formations', 'modules', 'q'));
     }
 
     /**

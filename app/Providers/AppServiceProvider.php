@@ -14,7 +14,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-         $this->app->singleton(ApplicationSettingsService::class, function ($app) {
+        $this->app->singleton(ApplicationSettingsService::class, function ($app) {
             return new ApplicationSettingsService();
         });
     }
@@ -24,6 +24,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Paginator::useBootstrapFive();
+
         Carbon::setLocale('fr');
         Paginator::useBootstrapFive();
     }

@@ -6,6 +6,7 @@ use App\Models\Cours;
 use App\Models\Module;
 use App\Models\Formation;
 use App\Models\PayerParTranche;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -16,9 +17,29 @@ class moduleController extends Controller
      */
     public function index()
     {
-        $modules = Module::all();
-        return view('dashboard.module.index', compact('modules'));
+        $modules = Module::paginate(8);
+        $q = null ;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            $modules = Module::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
+
+        }
+        if (isset($_GEt['reset'])) {
+            $_GEt['search']=null;
+            return redirect()->route('module.index');
+        }
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
+            $modules = Module::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
+            $pdf = PDF::loadView('pdf.moduleList', compact('modules', 'q'))
+                ->setPaper('A4');
+            return $pdf->download('ListeModules.pdf');
+        }
+
+
+        return view('dashboard.module.index', compact('modules', 'q'));
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -36,29 +57,29 @@ class moduleController extends Controller
             'prix' => 'required|numeric',
         ]);
 
-         $module = Module::create([
-             'nom' => $request->nom,
-             'description'=>$request->description,
-             'prix'=>$request->prix
-         ]);
+        $module = Module::create([
+            'nom' => $request->nom,
+            'description' => $request->description,
+            'prix' => $request->prix
+        ]);
 
-        if ($request->tranches[0]['montant'] !== null ) {
+        if ($request->tranches[0]['montant'] !== null) {
             foreach ($request->tranches as $key => $trancheData) {
                 $tranche = new PayerParTranche();
                 $tranche->montant = $trancheData['montant'];
                 $tranche->date_prevue = $trancheData['date'];
-                $tranche->numero = $key+1;
-                $tranche->nom = 'tranche '.$key+1;
+                $tranche->numero = $key + 1;
+                $tranche->nom = 'tranche ' . $key + 1;
                 $tranche->modules_id = $module->id;
                 $tranche->save();
             }
         }
 
         return redirect()->route('modules.index')
-                        ->with('success', 'Module created successfully.');
+            ->with('success', 'Module created successfully.');
     }
 
-     /**
+    /**
      * Display the specified resource.
      */
     public function show(Module $module)
@@ -74,14 +95,13 @@ class moduleController extends Controller
     public function edit(Module $module)
     {
         $modules = Module::All();
-        $payerParTranche = PayerParTranche::query()->where('modules_id',  $module->id)->get();
+        $payerParTranche = PayerParTranche::query()->where('modules_id', $module->id)->get();
         $payerParTrancheExiste = false;
-        if (sizeof($payerParTranche) > 0)
-        {
-            $payerParTrancheExiste= true;
+        if (sizeof($payerParTranche) > 0) {
+            $payerParTrancheExiste = true;
         }
 
-        return view('dashboard.module.edit', compact('module', 'modules', 'payerParTranche','payerParTrancheExiste'));
+        return view('dashboard.module.edit', compact('module', 'modules', 'payerParTranche', 'payerParTrancheExiste'));
     }
 
     /*je*
@@ -97,19 +117,18 @@ class moduleController extends Controller
         ]);
 
         $module->update(['nom' => $request->nom,
-            'description'=>$request->description,
-            'prix'=>$request->prix]);
+            'description' => $request->description,
+            'prix' => $request->prix]);
 
         PayerParTranche::query()->where('modules_id', $module->id)->delete();
-        if (isset($request->tranches))
-        {
-            if ($request->tranches[0]['montant'] !== null ) {
+        if (isset($request->tranches)) {
+            if ($request->tranches[0]['montant'] !== null) {
                 foreach ($request->tranches as $key => $trancheData) {
                     $tranche = new PayerParTranche();
                     $tranche->montant = $trancheData['montant'];
                     $tranche->date_prevue = $trancheData['date'];
-                    $tranche->numero = $key+1;
-                    $tranche->nom = 'tranche '.$key+1;
+                    $tranche->numero = $key + 1;
+                    $tranche->nom = 'tranche ' . $key + 1;
                     $tranche->modules_id = $module->id;
                     $tranche->save();
                 }
