@@ -15,6 +15,11 @@ class Kernel extends ConsoleKernel
         // $schedule->command('inspire')->hourly();
     }
 
+    protected $commands = [
+        Commands\AddInsertByColumn::class,
+    ];
+
+
     /**
      * Register the commands for the application.
      */
