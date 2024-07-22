@@ -22,7 +22,6 @@ class Souscription extends Model
     }
 
 
-
     public function comptabilite()
     {
         return $this->hasOne(Comptabilite::class);
