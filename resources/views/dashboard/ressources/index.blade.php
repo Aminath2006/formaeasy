@@ -137,7 +137,7 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-bordered align-middle mb-0">
+                            <table id="ressource-table" class="table table-bordered align-middle mb-0">
 
                                 <thead>
                                     <tr>
@@ -198,3 +198,15 @@
 <!-- End Page-content -->
 
 @endsection
+
+@section('scripts')
+    <script>
+        $('#ressource-table').DataTable({
+            searching: false, // Désactiver la barre de recherche
+            lengthChange: false,
+            info: false,
+            paging: false,
+        });
+    </script>
+@endsection
+
