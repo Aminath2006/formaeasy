@@ -6,10 +6,10 @@ use App\Models\customize;
 use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Models\FormationModule;
-use App\Models\FormationModuleCours;
 use App\Models\Module;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Response;
 
 class CertificationController extends Controller
 {
@@ -28,11 +28,9 @@ class CertificationController extends Controller
         // Initialiser un tableau pour stocker les étudiants
         $etudiants = [];
         $formations = Formation::where('cloture', 0)->where('id', '!=', $curr_formation->id)->get();
-        if ($request['module-select'] === null) {
-            $modules = $curr_formation->modules;
-        } else {
-            $curr_module = Module::findOrFail($request['module-select']);
-            $formationModule = FormationModule::where('formation_id', $curr_formation->id)
+
+        $curr_module = Module::findOrFail($request['module-select']);
+        $formationModule = FormationModule::where('formation_id', $curr_formation->id)
                 ->where('module_id', $curr_module->id)
                 ->with('souscriptions.etudiant') // Charger les souscriptions et les étudiants associés
                 ->get();
@@ -46,7 +44,7 @@ class CertificationController extends Controller
                     $etudiants[] = $souscription->etudiant;
                 }
             }
-        }
+
         return view('dashboard.certification.index', compact('formations', 'curr_formation', 'modules', 'cours', 'curr_module', 'etudiants'));
 
     }
@@ -61,6 +59,35 @@ class CertificationController extends Controller
          $pdf = PDF::loadView('pdf.certificat', compact('formation', 'module', 'etudiant','appName'))
             ->setPaper('A4', 'landscape');
         return $pdf->download('certificat.pdf');
+
+    }
+
+    public function search_etudiant(Request $request)
+    {
+        $search = $request['search'];
+        $formationId = $request['formation_id'];
+        $moduleId = $request['module_id'];
+        $curr_formation = Formation::findOrFail($formationId);
+        $curr_module = Module::findorFail($moduleId);
+        $etudiants = [];
+
+        $formationModule = FormationModule::where('formation_id', $formationId)
+            ->where('module_id', $moduleId)
+            ->with(['souscriptions.etudiant']) // Charger les souscriptions et les étudiants associés
+            ->get();
+
+        foreach ($formationModule as $fm) {
+            foreach ($fm->souscriptions as $souscription) {
+                $etudiants[] = $souscription->etudiant;
+            }
+        }
+        if (isset($search)) {
+            $etudiants = array_filter($etudiants, function ($etudiant) use ($search) {
+                return stripos($etudiant->nom, $search) === 0 || stripos($etudiant->prenom, $search) === 0;
+            });
+        }
+        $html = view('dashboard.certification.etudiant-search-list', compact('curr_formation', 'curr_module', 'etudiants'))->render();
+        return Response::json(['html' => $html, 'success' => true]);
 
     }
 }

@@ -27,8 +27,8 @@
                         <div class="page-title-right">
                                 <ol class="breadcrumb m-0">
                                     <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                    <li class="breadcrumb-item active">Comptabilités</li>
-                                    <li class="breadcrumb-item active">D'aujourd'hui</li>
+                                    <li class="breadcrumb-item">Comptabilités</li>
+                                    <li class="breadcrumb-item active">Point Journalier</li>
                                 </ol>
                             </div>
 
@@ -40,12 +40,12 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Aujourd'hui</h4>
+                            <h4 class="card-title">Point Journalier</h4>
 
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-bordered align-middle mb-0">
+                                <table id="compte-table" class="table table-bordered align-middle mb-0">
 
                                     <thead>
                                     <tr>
@@ -94,3 +94,14 @@
 
 @endsection
 
+@section('scripts')
+    <script>
+        $(document).ready(function () {
+            $('#compte-table').DataTable({
+                language: {
+                }
+            });
+        });
+
+    </script>
+@endsection

@@ -57,7 +57,8 @@
                                         <div class="row">
                                             <div class="col-4">
                                                 <div class="form-group">
-                                                    <select class="form-control" name="formation-select">
+                                                    <select required class="form-control" id="formation-select"
+                                                            name="formation-select">
                                                         @if(isset($curr_formation))
                                                             <option
                                                                 value="{{$curr_formation->id}}">{{$curr_formation->nom}}</option>
@@ -74,7 +75,8 @@
                                             </div>
                                             <div class="col-4">
                                                 <div class="form-group">
-                                                    <select class="form-control" name="module-select">
+                                                    <select required class="form-control" id="module-select"
+                                                            name="module-select">
                                                         @if(isset($curr_module))
                                                             <option
                                                                 value="{{$curr_module->id}}">{{$curr_module->nom}}</option>
@@ -90,17 +92,27 @@
                                                     </select>
                                                 </div>
                                             </div>
-                                            <div class="col-4">
+                                            <div class="col-2">
                                                 <button class="btn btn-primary" title="Filtrer">Filtrer</button>
 
                                             </div>
+
                                         </div>
 
 
                                     </div>
                                 </div>
                             </form>
+                            <div class="form-group m-0">
+                                <div class="input-group">
+                                    <input type="text" id="search" name="search" class="form-control"
+                                           placeholder="Search ..."
+                                           aria-label="Search Result">
 
+                                    <button class="btn btn-primary" id="search-button" type="button"><i
+                                            class="mdi mdi-magnify"></i></button>
+                                </div>
+                            </div>
                             <div class="table-responsive">
                                 <table class="table table-bordered align-middle mb-0">
                                     <thead>
@@ -110,7 +122,7 @@
                                         <th>Action</th>
                                     </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody id="etudiant-list">
                                     @if(isset($etudiants))
                                         @foreach($etudiants as  $etudiant)
                                             <tr>
@@ -147,4 +159,65 @@
     </div>
     <!-- End Page-content -->
 
+@endsection
+
+@section('scripts')
+    <script>
+        $(document).ready(function () {
+            // Charger les modules lorsque la formation est sélectionnée
+            $('#formation-select').on('change', function () {
+                let formationId = $(this).val();
+                if (formationId) {
+                    $.ajax({
+                        type: 'GET',
+                        url: '{{ route("get-ajax-modules-formation", ":id") }}'.replace(':id', formationId),
+                        success: function (response) {
+                            if (response.success) {
+                                let moduleSelect = $('#module-select');
+                                moduleSelect.empty().append('<option value="">Sélectionner un module</option>');
+                                response.module.forEach(function (module) {
+                                    moduleSelect.append('<option value="' + module.id + '">' + module.nom + '</option>');
+                                });
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            console.error(error);
+                        }
+                    });
+                } else {
+                    $('#module-select').empty().append('<option value="">Sélectionner un module</option>');
+                }
+            });
+
+            $(`#search-button`).on('click', function () {
+                let search = $(`#search`).val();
+                let formation = $(`#formation-select`).val();
+                let module = $(`#module-select`).val();
+                if (search) {
+                    $.ajax({
+                        type: 'POST',
+                        url: '{{route('certification.search-etudiant-formation-module')}}',
+                        data: {
+                            'formation_id': formation,
+                            'module_id': module,
+                            'search': search,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                console.log(formation, search, module)
+
+                                $(`#etudiant-list`).empty().append(response.html);
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            console.error(error);
+                        }
+                    })
+                }
+            })
+
+        });
+
+    </script>
 @endsection

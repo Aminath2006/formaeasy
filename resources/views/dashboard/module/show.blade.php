@@ -61,7 +61,7 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table id="datatable-buttons" class=" table table-bordered align-middle mb-0">
+                            <table id="note-table" class=" table table-bordered align-middle mb-0">
                                 <thead>
                                     <tr>
                                         <th>N°</th>
@@ -255,8 +255,11 @@
         });
 
 
-
-
+        $('#note-table').DataTable({
+            language: {
+                url: '//cdn.datatables.net/plug-ins/2.1.0/i18n/fr-FR.json',
+            }
+        });
 
     });
 </script>

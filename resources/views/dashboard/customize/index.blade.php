@@ -98,7 +98,7 @@
                     <div class="col-6">
                         <div class="card">
                             <div class="card-body">
-                                <img id="img1" width="100%" alt="">
+                                <img src="" id="img1" width="100%" alt="">
                             </div>
                         </div>
                     </div>
@@ -267,7 +267,63 @@
 
             </div><!-- end row -->
 
+
+                <div class="row">
+                    <div class="col-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Changer Le Cachet</h4>
+                            </div>
+                            <div class="card-body">
+                                <img id="img1" width="100%" alt="">
+                            </div>
+                            <div class="car-footer">
+                                @error('cachet')
+                                <div class="my-4">
+                                    <span class="alert alert-danger">{{ $message }}</span>
+                                </div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Changer La Signature</h4>
+                            </div>
+                            <div class="card-body">
+                                <img src="/storage/customize/login_background/login-background.jpg" id="img2"
+                                     width="100%" alt="">
+                            </div>
+                            <div class="car-footer">
+                                @error('signature')
+                                <div class="my-4">
+                                    <span class="alert alert-danger">{{ $message }}</span>
+                                </div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex ">
+                        <div class="text-center">
+                            <form action="">
+                                <input value="" type="hidden" id="cacher" accept="image/*"
+                                       class="form-control @error('image') is-invalid @enderror"
+                                       name="cachet">
+                                <input value="" type="hidden" id="signature" accept="image/*"
+                                       class="form-control @error('image') is-invalid @enderror"
+                                       name="cachet">
+                                <div class="">
+                                    <button class="btn btn-primary" type="submit">Modifier</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+
         </div>
+    </div>
 
         <!-- container-fluid -->
 
@@ -303,4 +359,4 @@
 
 
             </script>
-@endsection
+        @endsection
