@@ -61,7 +61,7 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table id="note-table" class=" table table-bordered align-middle mb-0">
+                                <table class="cours-table table table-bordered align-middle mb-0">
                                     <thead>
                                     <tr>
                                         <th>N°</th>
@@ -84,7 +84,7 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-bordered align-middle mb-0">
+                                <table class=" cours-table table table-bordered align-middle mb-0">
                                     <thead>
                                     <tr>
                                         <th>N°</th>
@@ -108,6 +108,7 @@
 @section('scripts')
     <script>
         $(document).ready(function () {
+            var count = 0
 
             // recuperer la formation du module selctionnée
             function fetchFormation(moduleId) {
@@ -188,7 +189,15 @@
                         success: function (response) {
                             $('#moduleTableBody').empty();
                             $('#moduleTableBody').append(response.html);
-                            $('#note-table').DataTable({});
+                            if (count == 0) {
+                                $('.cours-table').DataTable({
+                                    language: {
+                                        url: "//cdn.datatables.net/plug-ins/1.10.24/i18n/French.json"
+                                    }
+                                });
+
+                                count = 1;
+                            }
                             getCoursAddByModule(formationId, moduleId);
                         },
                         error: function (xhr, status, error) {

@@ -66,7 +66,7 @@
                             <div class="row mb-2">
                                 <div class=""><strong>Sexe:</strong>
                                     {{ $etudiant->sexe == 'M' ? 'Masculin' : 'Féminin' }}</div>
-                            </div> 
+                            </div>
                             <div class="row mb-2">
                                 <div class=""><strong>Téléphone:</strong> {{ $etudiant->telephone }}</div>
                             </div>

@@ -8,8 +8,10 @@ use App\Models\Cours;
 use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Models\FormationModuleCours;
+use App\Models\Module;
 use App\Models\NoteEtudiant;
 use App\Models\Souscription;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 
@@ -18,8 +20,25 @@ class EtudiantController extends Controller
 
     public function index()
     {
-        $etudiants = Etudiant::orderBy('id', 'desc')->get();
-        return view('dashboard.etudiant.index', compact('etudiants'));
+        $etudiants = Etudiant::orderBy('id', 'desc')->paginate(12);
+        $q = null ;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            $etudiants = Etudiant::where('nom', 'LIKE', '%' . $q . '%')->paginate(12);
+
+        }
+        if (isset($_GEt['reset'])) {
+            $_GEt['search']=null;
+            return redirect()->route('etudiants.index');
+        }
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
+            $etudiants = Etudiant::where('nom', 'LIKE', '%' . $q . '%')->get();
+            $pdf = PDF::loadView('pdf.etudiantsList', compact('etudiants', 'q'))
+                ->setPaper('A4');
+            return $pdf->download('ListeEtudiant.pdf');
+        }
+        return view('dashboard.etudiant.index', compact('etudiants', 'q'));
     }
 
     public function create()

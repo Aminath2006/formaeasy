@@ -115,43 +115,48 @@
                             <div class="row d-flex align-items-center justify-content-between">
                                 <form class="app-search d-none d-lg-block">
 
-                                    <div class="col-md-4 d-flex">
-                                        <button class="btn btn-light waves-effect waves-light me-2"
-                                                title="Exporter"
-                                                type="submit"
-                                                name="print">
-                                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="row">
-
-
+                                    <div class="row">
+                                        <div class="col-6">
                                             <div class="row">
-                                                <div class="col-8">
-                                                    <div class="position-relative">
-                                                        <input type="text" name="search" @if(isset($q)) value = "{{$q}}"
-                                                               @endif
-                                                               class="form-control"
-                                                               placeholder="Search...">
-                                                        <button class="btn btn-primary" name="sort" type="submit"><i
-                                                                class="bx bx-search-alt align-middle"></i></button>
-                                                    </div>
-                                                </div>
 
-                                                <div class="col-2">
-                                                    <div class="row d-flex align-items-center justify-content-between">
-                                                        <div class="col-6">
-                                                            <button class="btn btn-primary"
-                                                                    title="Réinitialiser le Filtre" type="submit"
-                                                                    name="reset"><i
-                                                                    class="fa fa-sync-alt"> </i></button>
+
+                                                <div class="row">
+                                                    <div class="col-8">
+                                                        <div class="position-relative">
+                                                            <input type="text" name="search"
+                                                                   @if(isset($q)) value = "{{$q}}"
+                                                                   @endif
+                                                                   class="form-control"
+                                                                   placeholder="Search...">
+                                                            <button class="btn btn-primary" name="sort" type="submit"><i
+                                                                    class="bx bx-search-alt align-middle"></i></button>
                                                         </div>
+                                                    </div>
 
+                                                    <div class="col-2">
+                                                        <div
+                                                            class="row d-flex align-items-center justify-content-between">
+                                                            <div class="col-6">
+                                                                <button class="btn btn-primary"
+                                                                        title="Réinitialiser le Filtre" type="submit"
+                                                                        name="reset"><i
+                                                                        class="fa fa-sync-alt"> </i></button>
+                                                            </div>
+
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="col-6">
+                                            <button class="btn btn-light waves-effect waves-light me-2"
+                                                    title="Exporter"
+                                                    type="submit"
+                                                    name="print">
+                                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                            </button>
+                                        </div>
+
                                     </div>
                                 </form>
 
@@ -235,7 +240,8 @@
                                                 </td>
                                                 @if($formation->cloture == 1)
                                                     <td>
-                                                        <form action="{{route('formations.rapport', $formation->id)}}" method="post">
+                                                        <form action="{{route('formations.rapport', $formation->id)}}"
+                                                              method="post">
                                                             @csrf
                                                             <button class="btn btn-light waves-effect waves-light me-2"
                                                                     title="Exporter"
