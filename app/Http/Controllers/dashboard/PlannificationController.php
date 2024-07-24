@@ -30,14 +30,26 @@ class PlannificationController extends Controller
             'formation_id' => 'required|exists:formations,id',
         ]);
 
-        Plannification::create($request->all());
+        Plannification::create([
+            'nom' => $request['nom'],
+            'date_debut' => $request['date_debut'],
+            'date_fin' => $request['date_fin'],
+            'is_sous_plannification' => $request['is_sous_plannification'],
+            'sous_plannification_id' => $request['sous_plannification_id'],
+            'formation_id' => $request['formation_id'],
+        ]);
         $message = 'Plannification ajoutée avec succès.';
         return response()->json(['success' => true, 'message' => $message]);
     }
 
     public function show(Plannification $plannification)
     {
-        return view('dashboard.plannification.show', compact('plannification'));
+        $sous_plannifications = [];
+        foreach ($plannification->sous_plannification() as $sous_plannification) {
+            $sous_plannifications[] = $sous_plannification;
+        }
+        $html = view('dashboard.plannification.sousPlannification', compact('plannification', 'sous_plannifications'));
+        return response()->json(['html' => $html]);
     }
 
     public function edit(Plannification $plannification)
@@ -65,23 +77,26 @@ class PlannificationController extends Controller
 
     public function getPlannification($formation_id)
     {
-        $plannifications = Plannification::where('formation_id', $formation_id)->get();
+        $plannifications = Plannification::where('formation_id', $formation_id)->where('is_sous_plannification' , 0)->get();
         if ($plannifications->isEmpty()) {
             return response()->json(['html' => '<tr><td colspan="4">Aucune plannification trouvée pour cette formation.</td></tr>']);
         }
 
         $html = view('dashboard.plannification.listplannification', compact('plannifications'))->render();
-        return response()->json(['html' => $html]);
+        $html2 = view('dashboard.plannification.listplannificationformationselect', compact('plannifications'))->render();
+        return response()->json(['html' => $html, 'html2'=> $html2]);
     }
 
     public function getFormationInfo($formation_id)
     {
         $formationinfos = Formation::findOrFail($formation_id);
-        $plannifications = Plannification::where('formation_id', $formation_id)->get();
+        $plannifications = Plannification::where('formation_id', $formation_id)->where('is_sous_plannification' , 0)->get();
         $html = view('dashboard.plannification.listplannification', compact('plannifications'))->render();
+        $html2 = view('dashboard.plannification.listplannificationformationselect', compact('plannifications'))->render();
 
         return response()->json([
             'html' => $html,
+            'html2' => $html2,
             'formationinfos' => $formationinfos,
             'plannifications' => $plannifications
         ]);

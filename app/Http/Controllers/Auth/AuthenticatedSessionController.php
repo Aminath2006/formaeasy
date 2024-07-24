@@ -24,7 +24,9 @@ class AuthenticatedSessionController extends Controller
         foreach ($descriptions as $item) {
             $description[$item->id] = $item->description;
         }
-
+        if ($description == []) {
+            $description = null ;
+        }
         return view('auth.login', compact('description'));
     }
 

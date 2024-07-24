@@ -60,6 +60,7 @@
         .card-header {
             font-weight: bold;
         }
+
         .col-5, .col-3 {
             flex: 0 0 auto;
             width: 40%;
@@ -68,13 +69,21 @@
         .col-3 {
             width: 20%;
         }
+
+        .col-2 {
+            width: 5%;
+        }
     </style>
 </head>
 <body>
 
 <div>
-    <img src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png')))}}" class="image-left " alt="Logo">
-    <img src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('dashboard/images/users/avatar-1.jpg')))}}" class="image-right" alt="Avatar">
+    <img
+        src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png')))}}"
+        class="image-left " alt="Logo">
+    <img
+        src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('dashboard/images/users/avatar-1.jpg')))}}"
+        class="image-right" alt="Avatar">
 </div>
 
 <div class=" text-center">
@@ -89,7 +98,8 @@
             {{$formation->nom}} dispensée par <span><h5>{{$appName}}</h5></span>
         </p>
         <p>
-            En reconnaissance de l'achèvement de cette formation, ce certificat est délivré à <strong>{{$etudiant->nom . ' ' . $etudiant->prenom }}</strong> le
+            En reconnaissance de l'achèvement de cette formation, ce certificat est délivré à
+            <strong>{{$etudiant->nom . ' ' . $etudiant->prenom }}</strong> le
             {{date('Y-m-d')}}.
         </p>
     </div>
@@ -101,9 +111,15 @@
         </div>
     </div>
 </div>
+<div class="time-box">
+        <img
+            src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('dashboard/images/cachet.png')))}}"
+            alt="cacheet" class="cachet" >
+
+</div>
 
 
-    Le {{date('Y M D')}}
+Le {{date('Y M D')}}
 
 
 </body>

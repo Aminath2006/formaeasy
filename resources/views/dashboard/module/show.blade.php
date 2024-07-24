@@ -77,25 +77,29 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-5">
+                <div class="col-7">
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Cours ajoutés à la formation <span id="formation-name"></span></h4>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class=" cours-table table table-bordered align-middle mb-0">
+                                <table class=" cours-add-table table table-bordered align-middle mb-0">
                                     <thead>
                                     <tr>
                                         <th>N°</th>
                                         <th>Cours</th>
+                                        <th colspan="0">Coefficient</th>
+                                        <th colspan="0">Moyenne</th>
+                                        <th colspan="0">Action</th>
                                     </tr>
                                     </thead>
                                     <tbody id="cours-list">
                                     <!-- Cours ajoutés seront chargés ici dynamiquement -->
                                     </tbody>
                                 </table>
-                            </div> <!-- end table-responsive -->
+                            </div>
+                            <!-- end table-responsive -->
                         </div>
                     </div>
                 </div>
@@ -109,7 +113,8 @@
     <script>
         $(document).ready(function () {
             var count = 0
-
+            let coefficientEnEdition = null;
+            var coefficientFinal = [];
             // recuperer la formation du module selctionnée
             function fetchFormation(moduleId) {
                 if (moduleId) {
@@ -192,13 +197,13 @@
                             if (count == 0) {
                                 $('.cours-table').DataTable({
                                     language: {
-                                        url: "//cdn.datatables.net/plug-ins/1.10.24/i18n/French.json"
+
                                     }
                                 });
-
                                 count = 1;
                             }
                             getCoursAddByModule(formationId, moduleId);
+
                         },
                         error: function (xhr, status, error) {
                             console.error(error);
@@ -264,7 +269,65 @@
                 });
             });
 
+            $('body').on('click', '.btn-edit', function () {
+                let coefficientId = $(this).attr('data-id');
+
+
+                coefficientEnEdition = coefficientId;
+
+                let coefficient = $('#coefficient' + coefficientId);
+                let moyenne = $('#moyenne' + coefficientId);
+                let coefficientValue = coefficient.text().trim();
+                let moyenneValue = moyenne.text().trim();
+                let input_coefficient = '<input type="text" class="form-control" value="' + coefficientValue + '" id="inputCoefficient' + coefficientId + '">';
+                let input_moyenne = '<input type="text" class="form-control" value="' + moyenneValue + '" id="inputMoyenne' + coefficientId + '">';
+
+                coefficient.empty().append(input_coefficient);
+                moyenne.empty().append(input_moyenne);
+                $(this).addClass('d-none');
+                $(`.btn-save[data-id="${coefficientId}"]`).removeClass('d-none');
+
+                // Ajouter l'événement input pour valider en temps réel
+                $('#inputCoefficient' + coefficientId).on('input', function () {
+                    this.value = this.value.replace(/[^0-9]/g, ''); // Autoriser uniquement les chiffres et le signe moins
+                });
+                $('#inputMoyenne' + coefficientId).on('input', function () {
+                    this.value = this.value.replace(/[^0-9]/g, ''); // Autoriser uniquement les chiffres et le signe moins
+                });
+            });
+
+            $('body').on('click', '.btn-save', function () {
+                let coefficientId = $(this).attr('data-id');
+                let input_coefficient = $('#inputCoefficient' + coefficientId);
+                let input_moyenne = $('#inputMoyenne' + coefficientId);
+                let nouveauxCoefficient = input_coefficient.val().trim();
+                let nouvelleMoyenne = input_moyenne.val().trim();
+                $.ajax({
+                    type: 'POST',
+                    url: '{{route('update-coefficient')}}',
+                    data: {
+                        'coefficient_id': coefficientId,
+                        'coefficient': nouveauxCoefficient,
+                        'moyenne': nouvelleMoyenne,
+                        '_token': '{{csrf_token()}}',
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            $(`.btn-save[data-id="${coefficientId}"]`).addClass('d-none');
+                            $(`.btn-edit[data-id="${coefficientId}"]`).removeClass('d-none');
+                        }
+                    }
+                })
+
+                $('#coefficient' + coefficientId).text(nouveauxCoefficient);
+                $('#moyenne' + coefficientId).text(nouvelleMoyenne);
+
+            });
+
+
 
         });
+
+
     </script>
 @endsection

@@ -55,7 +55,7 @@ Route::middleware('auth')->group(function () {
     Route::get('formation/modules/cours', [FormationModuleCoursController::class, 'getCoursByModule'])->name('modules.cours');
     Route::post('/add/cours/module/formation', [FormationModuleCoursController::class, 'addCoursByModules'])->name('add-cours-by-modules');
     Route::get('/get-cours-Add-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_Add_by_module');
-
+    Route::post('/update-coefficient', [FormationModuleCoursController::class, 'updateCoefficient'])->name('update-coefficient');
     // CRUD formation
     Route::resource('formations', FormationController::class);
     // Cloturer formation

@@ -24,5 +24,11 @@ class UserSeeder extends Seeder
             'created_at'    => Carbon::now(),
             'updated_at'    => Carbon::now(),
         ]);
+        DB::table('customizes')->insert([
+            'login_background'         => "admin@gmail.com",
+            'appName'          => "HougniLab",
+            'logo'  => "HougniLab",
+
+        ]);
  }
 }

@@ -18,4 +18,9 @@ class Plannification extends Model
     {
         return $this->belongsTo(Formation::class);
     }
+
+    public function sous_plannification()
+    {
+        return $this->hasMany(Plannification::class, 'sous_plannification_id');
+    }
 }

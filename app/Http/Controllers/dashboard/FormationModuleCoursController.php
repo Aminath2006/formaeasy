@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Cours;
-use App\Models\Module;
-use App\Models\Formation;
-use Illuminate\Http\Request;
-use App\Models\FormationModule;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\coefficient;
+use App\Models\Cours;
+use App\Models\Formation;
+use App\Models\FormationModule;
 use App\Models\FormationModuleCours;
-use Illuminate\Support\Facades\Response;
+use App\Models\Module;
+use Illuminate\Http\Request;
 
 class FormationModuleCoursController extends Controller
 {
@@ -66,7 +65,6 @@ class FormationModuleCoursController extends Controller
     }
 
 
-
     public function addCoursByModules(Request $request)
     {
         $request->validate([
@@ -89,18 +87,22 @@ class FormationModuleCoursController extends Controller
 
         if ($formationModuleCours) {
             $formationModuleCours->delete();
+            $coefficient = Coefficient::where('formation_module_cours_id', $formationModuleCours->id);
+            $coefficient->delete();
             $message = 'Cours supprimé avec succès';
         } else {
-            FormationModuleCours::create([
+            $formationModuleCours = FormationModuleCours::create([
                 'formation_module_id' => $formationModule->id,
                 'cours_id' => $coursId,
+            ]);
+            Coefficient::create([
+                'formation_module_cours_id' => $formationModuleCours->id,
             ]);
             $message = 'Cours ajouté avec succès';
         }
 
         return response()->json(['message' => $message, 'success' => true]);
     }
-
 
 
     public function getCoursAddByModules(Request $request)
@@ -122,13 +124,49 @@ class FormationModuleCoursController extends Controller
         $data = FormationModuleCours::query()
             ->where('formation_module_id', $formation_module)
             ->get();
-
+        $coefficients = [];
         $coursAjoutes = [];
+        $allCoefficients = [];
         foreach ($data as $donne) {
-            $coursAjoutes[] = Cours::find($donne->cours_id);
+            $cours = Cours::find($donne->cours_id);
+            $coefficients = Coefficient::where('formation_module_cours_id', $donne->id)->first();
+            // Ajouter le coefficient à la liste des coefficients si ce n'est pas null
+            if ($coefficients) {
+                $allCoefficients[] = $coefficients;
+            }
+            $coursAjoutes[] = [
+                'cours' => $cours,
+                'coefficient' => $coefficients,
+            ];
+
+
         }
 
-        $html = view('dashboard.module.listeCoursAddByModule', compact('coursAjoutes'))->render();
-        return response()->json(['html' => $html, 'success' => true, 'coursAjoutes' => $coursAjoutes, 'data' => $data]);
+        $coef = [];
+        foreach ($allCoefficients as $coefficient) {
+            $coef[] = [
+                'id' => $coefficient->id,
+                'coefficient' => $coefficient->coefficient,
+                'moyenne' => $coefficient->moyenne,
+            ];
+        }
+
+        $html = view('dashboard.module.listeCoursAddByModule', compact('coursAjoutes', 'coef'))->render();
+        return response()->json(['html' => $html, 'success' => true, 'coursAjoutes' => $coursAjoutes, 'data' => $data, 'donnee' => $coef]);
+    }
+
+    public function updateCoefficient(Request $request)
+    {
+        $request->validate([
+            'coefficient' => 'required|numeric|min:1',
+            'moyenne' => 'required|numeric|min:8',
+            'coefficient_id' => 'required|exists:coefficients,id',
+        ]);
+        $coefficient = Coefficient::findOrFail($request->input('coefficient_id'));
+        $coefficient->coefficient = $request->input('coefficient');
+        $coefficient->moyenne = $request->input('moyenne');
+        $coefficient->save();
+
+        return response()->json(['success' => true]);
     }
 }

@@ -121,7 +121,7 @@
                                         <div class="testi-contain text-white">
                                             <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
-                                            <h4 class="mt-4 fw-medium lh-base text-white">"{{$description['1'] ? : "Ajouter une description" }}”
+                                            <h4 class="mt-4 fw-medium lh-base text-white">" @if(isset($description))  {{$description['1']}} @else "Ajouter une description”@endif
                                             </h4>
                                             <div class="mt-4 pt-3 pb-5">
                                                 <div class="d-flex align-items-start">
@@ -143,7 +143,7 @@
                                         <div class="testi-contain text-white">
                                             <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
-                                            <h4 class="mt-4 fw-medium lh-base text-white">“{{$description['2'] ? : "Ajouter une description"}}”</h4>
+                                            <h4 class="mt-4 fw-medium lh-base text-white">“@if(isset($description)){{$description['2']}} @else  Ajouter une description”@endif</h4>
                                             <div class="mt-4 pt-3 pb-5">
                                                 <div class="d-flex align-items-start">
                                                     <div class="flex-shrink-0">
@@ -164,7 +164,7 @@
                                         <div class="testi-contain text-white">
                                             <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
-                                            <h4 class="mt-4 fw-medium lh-base text-white">“{{$description['3'] ? : "Ajouter une description"}}”</h4>
+                                            <h4 class="mt-4 fw-medium lh-base text-white">“@if(isset($description)){{$description['3']}} @else Ajouter une description"@endif</h4>
                                             <div class="mt-4 pt-3 pb-5">
                                                 <div class="d-flex align-items-start">
                                                     <img src="images/users/avatar-3.jpg"
