@@ -154,7 +154,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="4" class="text-center">{{ $message }}</td>
+                                            <td colspan="4" class="text-center">Aucune donnée disponible</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

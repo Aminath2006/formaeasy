@@ -42,6 +42,33 @@
                             <h4 class="card-title">Liste des etudiants</h4>
                         </div>
                         <div class="card-body">
+                            <form  method="get">
+                                @csrf
+                            <div class="d-flex flex-row mb-2 ">
+                                    <div>
+                                        <label for="">Formation</label>
+                                        <Select class="form-select" id="formationSelect" name="formationid" required >
+                                            <option value="" >Selectionner période</option>
+                                            @foreach($formations as $formation)
+                                                <option value="{{$formation->id}}">{{$formation->nom}}</option>
+                                            @endforeach
+                                        </Select>
+                                    </div>
+                                    <div class="ms-2">
+                                        <label for="">Module</label>
+                                        <Select class="form-select" id="moduleSelect" name="moduleid" required  >
+                                            <option value="">Selectionner période</option>
+                                        </Select>
+                                    </div>
+                                    <div class="ms-2">
+                                        <label for="">Nom etudiant</label>
+                                        <input type="text" class="form-control" name="nom" >
+                                    </div>
+                                    <div class="d-flex justify-content-center ms-2  "  style="margin-top: 27px" >
+                                        <Button class="btn btn-info " name="filtre" style="height: 40px" > filtrer </Button>
+                                    </div>
+                            </div>
+                            </form>
                             <div class="table-responsive">
                                 <table class="table table-bordered align-middle mb-0">
 
@@ -56,7 +83,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @if ($etudiants->isEmpty())
+                                    @if (sizeof($etudiants) == 0)
                                         <tr>
                                             <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
                                         </tr>
@@ -69,12 +96,17 @@
                                                 <td>{{ $etudiant->email }}</td>
                                                 <td>{{ $etudiant->telephone }}</td>
                                                 <td>
-                                                    <span class="d-flex justify-content-between">
-                                                        <a href="{{ route('notes-etudiant', $etudiant->id) }}"
+                                                    <form action="{{route('generer-notes-etudiant')}}" method="get">
+                                                        @csrf
+                                                            <input type="hidden" name="formationidInput" value="{{$_GET['formationid']}}" >
+                                                             <input type="hidden" name="moduleidInput" value="{{$_GET['moduleid']}}" >
+                                                             <input type="hidden" name="etudiantId" value="{{$etudiant->id}}" >
+                                                        <button type="submit"
                                                            class="btn btn-info btn-sm" title="Voir plus">
                                                             <i class="fa fa-eye"></i>
-                                                        </a>
-                                                    </span>
+                                                        </button>
+
+                                                    </form>
                                                 </td>
                                             </tr>
                                         @endforeach

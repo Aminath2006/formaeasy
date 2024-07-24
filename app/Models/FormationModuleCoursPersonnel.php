@@ -13,7 +13,7 @@ class FormationModuleCoursPersonnel extends Model
     protected $guarded = [];
 
     public function formation_module_cours() {
-        return $this->belongsTo(FormationModuleCours::class);
+        return $this->belongsTo(FormationModuleCours::class,'form_mod_cours_id');
     }
 
     public function personnel () {

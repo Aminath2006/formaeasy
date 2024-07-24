@@ -77,7 +77,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-5">
+            <div class="col-7">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Cours ajoutés à la formation <span id="formation-name"></span></h4>
