@@ -15,7 +15,24 @@ class coursController extends Controller
     public function index()
     {
         $cours = Cours::all();
-        return view('dashboard.cours.index', compact('cours'));
+        $q = null ;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            $cours = Cours::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
+
+        }
+        if (isset($_GEt['reset'])) {
+            $_GEt['search']=null;
+            return redirect()->route('cours.index');
+        }
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
+            $cours = Cours::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
+            $pdf = PDF::loadView('pdf.coursList', compact('cours', 'q'))
+                ->setPaper('A4', 'landscape');
+            return $pdf->download('ListeCours.pdf');
+        }
+        return view('dashboard.cours.index', compact('cours', 'q'));
     }
 
     /**

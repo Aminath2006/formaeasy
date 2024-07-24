@@ -7,6 +7,7 @@ use App\Models\Comptabilite;
 use App\Models\Etudiant;
 use App\Models\Formation;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Auth;
 
 class ComptabiliteController extends Controller
 {
@@ -42,21 +43,21 @@ class ComptabiliteController extends Controller
     public function currentDayComptabilite()
     {
         $comptabilite = comptabilite::where('date_paiement', date('Y-m-d'))
-                                      ->with('etudiants')
-                                      ->with('detailComptabilite')
+            ->where('insert_by', Auth::user()->id)
+            ->with('etudiants')
+            ->with('detailComptabilite')
+            ->with('souscription.formation_module.formation')->with('souscription.formation_module.module')->get();
 
-            ->with('souscription.formation')->with('souscription.module')->get()   ;
-
-        $details =[] ;
+        $details = [];
         foreach ($comptabilite as $comp) {
             $details[] = [
                 'id' => $comp->etudiants->id,
                 'etudiant' => $comp->etudiants->nom,
                 'scolarité' => $comp->montant,
-                'somme payé' => $comp->detailComptabilite->first()->payer,
-                'somme restante' => $comp->detailComptabilite->first()->restante,
-                'formation' => $comp->souscription->formation->nom,
-                'module' => $comp->souscription->module->nom,
+                'somme payé' => $comp->detailComptabilite->first()->payer ?? 0,
+                'somme restante' => $comp->detailComptabilite->first()->restante ?? 0,
+                'formation' => $comp->souscription->formation_module->formation->nom,
+                'module' => $comp->souscription->formation_module->module->nom,
             ];
 
 
@@ -87,7 +88,7 @@ class ComptabiliteController extends Controller
                 $lastComptabilite = $etudiant->comptabilite
                     ->where('souscriptions_id', $souscription->id)
                     ->sortByDesc('created_at')
-                    ->first();
+                    ->last();
 
                 if ($lastComptabilite) {
                     $detailComptabilite = $lastComptabilite->detailComptabilite->first();
@@ -95,7 +96,7 @@ class ComptabiliteController extends Controller
                     // Ajouter les montants pour cette souscription
                     $totalScolarite += $lastComptabilite->montant ?? 0;
                     $totalPayer += $lastComptabilite->payer ?? 0;
-                    $totalRestant += $detailComptabilite->restante ?? 0;
+                    $totalRestant += $totalScolarite - $totalPayer ?? 0;
                 }
             }
 

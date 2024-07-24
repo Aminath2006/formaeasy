@@ -15,7 +15,7 @@ class CertificationController extends Controller
 {
     public function index()
     {
-        $formations = Formation::where('cloture', 0)->get();
+        $formations = Formation::where('cloture', 1)->get();
         return view('dashboard.certification.index', compact('formations'));
     }
 

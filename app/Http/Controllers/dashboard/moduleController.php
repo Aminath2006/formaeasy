@@ -17,7 +17,7 @@ class moduleController extends Controller
      */
     public function index()
     {
-        $modules = Module::paginate(8);
+        $modules = Module::paginate(5);
         $q = null ;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
