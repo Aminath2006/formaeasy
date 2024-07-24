@@ -49,7 +49,7 @@
 
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-bordered align-middle mb-0">
+                                <table id="etudiant-table" class="table table-bordered align-middle mb-0">
                                     <thead>
                                     <tr>
                                         <th>N°</th>
@@ -275,6 +275,14 @@
                 });
             });
 
+            $('#etudiant-table').DataTable({
+                searching: false, // Désactiver la barre de recherche
+                lengthChange: false,
+                info: false,
+                paging: false,
+            });
         });
     </script>
 @endsection
+
+

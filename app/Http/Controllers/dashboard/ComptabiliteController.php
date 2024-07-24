@@ -5,13 +5,38 @@ namespace App\Http\Controllers\dashboard;
 use App\Http\Controllers\Controller;
 use App\Models\Comptabilite;
 use App\Models\Etudiant;
+use App\Models\Formation;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ComptabiliteController extends Controller
 {
     public function show()
     {
         $details = $this->getComptabiliteDetails();
-        return view('dashboard.comptabiliter.show', compact('details'));
+        $q = null;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            // Filtrer les étudiants dont le nom contient la chaîne de recherche
+            $details = array_filter($details, function ($detail) use ($q) {
+                return strpos(strtolower($detail['etudiant']), strtolower($q)) !== false;
+            });
+
+        }
+        if (isset($_GEt['reset'])) {
+            $_GET['search'] = null;
+            return redirect()->route('module.index');
+        }
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
+            // Filtrer les étudiants dont le nom contient la chaîne de recherche
+            $details = array_filter($details, function ($detail) use ($q) {
+                return strpos(strtolower($detail['etudiant']), strtolower($q)) !== false;
+            });
+//            $pdf = PDF::loadView('pdf.formationList', compact('formations', 'q'))
+//                ->setPaper('A4');
+//            return $pdf->download('ListeFormations.pdf');
+        }
+        return view('dashboard.comptabiliter.show', compact('details', 'q'));
     }
 
     public function currentDayComptabilite()

@@ -100,7 +100,7 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-bordered align-middle mb-0">
+                                <table  id="module-table" class="table table-bordered align-middle mb-0">
 
                                     <thead>
                                         <tr>
@@ -147,7 +147,7 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-bordered align-middle mb-0">
+                                <table id="module-add-table" class="table table-bordered align-middle mb-0">
                                     <thead>
                                         <tr>
                                             <th>N°</th>
@@ -260,6 +260,10 @@
                     }
                 });
             }
+        });
+        $('#module-table').DataTable({
+        });
+        $('#module-add-table').DataTable({
         });
     </script>
 @endsection

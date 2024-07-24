@@ -90,7 +90,7 @@
                         <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Etudiants</a>
                         </li>
 
-                        <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Récapitulatif de la journée</a>
+                        <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Point Journalier</a>
                         </li>
 
 
@@ -127,8 +127,7 @@
                         <span data-key="t-icons">Certifications</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Nouvelle</a></li>
-                        </li>
+                        <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Creer</a></li>
                     </ul>
                 </li>
                 <li>

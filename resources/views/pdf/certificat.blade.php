@@ -4,24 +4,36 @@
     <meta charset="UTF-8">
     <title>Emploi du temps</title>
     <base href="{{ asset('dashboard') . '/' }}">
-    <link href="css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css"/>
-
     <style>
         /* Styles CSS pour le PDF */
         body {
             font-family: Arial, sans-serif;
             margin-top: 40px;
             width: 100%;
+            text-align: center;
+            position: relative; /* Nécessaire pour positionner les enfants absolus */
+        }
+
+        .image-left, .image-right {
+            position: absolute;
+            top: 0;
+            width: 20%;
+        }
+
+        .image-left {
+            left: 10%;
+        }
+
+        .image-right {
+            right: 10%;
         }
 
         .card-body {
             margin-top: 5%;
         }
 
-        .signature-box {
+        .signature-box, .time-box {
             position: fixed;
-            bottom: 10%; /* Distance par rapport au bas de la page */
-            right: 15%; /* Distance par rapport au côté droit de la page */
             border: 3px solid #000;
             padding: 10px;
             width: 30%;
@@ -29,33 +41,43 @@
             background-color: #fff;
             box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
             font-size: 14px;
-            /* autres styles pour la boîte de signature */
-        }
-        .time-box {
-            position: fixed;
-            bottom: 15%; /* Distance par rapport au bas de la page */
-            left: 20%; /* Distance par rapport au côté droit de la page */
-            padding: 10px;
-            background-color: #fff;
-            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
-            font-size: 14px;
-            /* autres styles pour la boîte de signature */
         }
 
+        .signature-box {
+            bottom: 10%;
+            right: 15%;
+        }
+
+        .time-box {
+            bottom: 15%;
+            left: 20%;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .card-header {
+            font-weight: bold;
+        }
+        .col-5, .col-3 {
+            flex: 0 0 auto;
+            width: 40%;
+        }
+
+        .col-3 {
+            width: 20%;
+        }
     </style>
 </head>
 <body>
 
-<div class="row justify-content-around">
-    <div class="col-5">
-        <img src="/storage/customize/logo/logo.png" width="40%" alt="">
-    </div>
-
-    <div class="col-3">
-        <img src="./images/users/avatar-1.jpg" width="40%" alt="">
-    </div>
+<div>
+    <img src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png')))}}" class="image-left " alt="Logo">
+    <img src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('dashboard/images/users/avatar-1.jpg')))}}" class="image-right" alt="Avatar">
 </div>
-<div class="text-center">
+
+<div class=" text-center">
     <h3>HOUGNILAB</h3>
     <h5>Le Laboratoire Du Numérique</h5>
     <h1>Certificat De Formation</h1>
@@ -64,7 +86,7 @@
     <div class="card-body">
         <p> Ce certificat atteste que M.\Mme.<strong>{{$etudiant->nom . ' ' . $etudiant->prenom }}</strong> a suivi avec
             succès la formation intitulée
-            {{$formation->nom}} dispensée par <span><h6>{{$appName}}</h6></span>
+            {{$formation->nom}} dispensée par <span><h5>{{$appName}}</h5></span>
         </p>
         <p>
             En reconnaissance de l'achèvement de cette formation, ce certificat est délivré à <strong>{{$etudiant->nom . ' ' . $etudiant->prenom }}</strong> le
@@ -80,12 +102,9 @@
     </div>
 </div>
 
-<div class="time-box">
-    <div class="card">
-        <div class="card-header">
-            Le {{date('Y-m-d')}}
-        </div>
-    </div>
-</div>
+
+    Le {{date('Y M D')}}
+
+
 </body>
 </html>
