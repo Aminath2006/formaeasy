@@ -111,7 +111,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/generer/liste/notes/enseignant', [NoteEtudiantController::class, 'genererNoteEnseignant'])->name('generer-liste-notes-enseignant');
     Route::get('/liste/notes/etudiant', [NoteEtudiantController::class, 'listeNoteEtudiant'])->name('liste-notes-etudiant');
     Route::get('/notes/etudint/{id}', [NoteEtudiantController::class, 'noteEtudiant'])->name('notes-etudiant');
-    Route::post('/generer/etudint', [NoteEtudiantController::class, 'genererNoteEtudiant'])->name('generer-notes-etudiant');
+    Route::get('/generer/note/etudint', [NoteEtudiantController::class, 'genererNoteEtudiant'])->name('generer-notes-etudiant');
 
     //modules -formation
     Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module');

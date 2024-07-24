@@ -32,9 +32,9 @@
                 <div class="row">
                     <div class="col-3">
                         <select name="module" class="form-control" id="module">
-                            <option value="">Choisir le module</option>
+                            <option value="">Choisir le cours</option>
                             @foreach ($modules as $module)
-                                <option value="{{ $module->id }}">{{ $module->cours->nom  }}-{{ $module->module->nom  }}-{{ $module->formation->nom  }} </option>
+                                <option value="{{ $module->id }}">{{ $module->formation_module_cours->cours->nom  }}-{{ $module->formation_module_cours->formation_module->module->nom  }}-{{ $module->formation_module_cours->formation_module->formation->nom  }} </option>
                             @endforeach
                         </select>
                     </div>

@@ -17,11 +17,11 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Note</h4>
+                        <h4 class="mb-sm-0 font-size-18">Note > {{$etudiantselect->nom}}  {{$etudiantselect->prenom}} </h4>
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">Note</li>
+                                <li class="breadcrumb-item active">Note </li>
                             </ol>
                         </div>
                     </div>
@@ -30,19 +30,13 @@
 
             <div class="mb-3">
                 <div class="row">
-                    <div class="col-3">
-                        <select name="module" class="form-control" id="module">
-                            <option value="">Choisir le cours</option>
-                            @foreach ($modules as $module)
-                                <option value="{{ $module->id }}">{{ $module->module->nom  }}-{{ $module->formation->nom  }} </option>
-                            @endforeach
-                        </select>
+                    <div class="">
+                        <div class="mt-2" >
+                            <p> <strong>Formation: </strong> {{$formation->nom}} <strong>Module: </strong>{{$module->nom}}  </p>
+                        </div>
+
                     </div>
 
-                    <div class="col-2">
-                        <button class="btn btn-primary" id="generer" type="button"><i
-                                class="fa fa-sync-alt mx-2"></i>Générer</button>
-                    </div>
                 </div>
             </div>
 
@@ -53,59 +47,52 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
+                            <table id="table-list" class="table table-editable table-bordered table-nowrap align-middle table-edits">
+                                <thead>
+                                <tr style="cursor: pointer;">
+                                    <th>Nom</th>
+                                    @foreach($typeNotes as $typeNote)
+                                        <th>{{ $typeNote->name  }}</th>
+                                    @endforeach
 
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach ($currentMoyen as $etudiant)
+                                    <tr>
+                                        <td>{{ $etudiant['nom'] }}</td>
+                                        @foreach($etudiant['note'] as $note)
+                                            <td><span>{{ $note['note'] }}</span></td>
+                                        @endforeach
+
+                                    </tr>
+                                @endforeach
+                                  <tfoot>
+                                     <tr>
+                                         <th colspan="{{ count($etudiant['note'])  }}" >
+                                             Moyenne générale
+                                         </th>
+                                         <th>
+                                             {{ $currentMoyenneGenerale == null ? '-' : $currentMoyenneGenerale['moyenne'] }}
+                                         </th>
+                                     </tr>
+                                     <tr>
+                                         <th colspan="{{ count($etudiant['note'])  }}" >
+                                             Rang
+                                         </th>
+                                         <th>
+                                             {{ $currentMoyenneGenerale == null ? '-' : $currentMoyenneGenerale['rang'] }}
+                                         </th>
+                                     </tr>
+                                  </tfoot>
+
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-@endsection
-
-@section('scripts')
-    <script>
-        $(document).ready(function() {
-            let noteEtudiants = [];
-            let typeNoteId = 0;
-
-
-            $('#generer').on('click', function() {
-                let moduleId = $('#module').val();
-
-                if (!moduleId ) {
-                    Toastify({
-                        text: 'Veuillez choisir le module, le cours et le type de note',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                    }).showToast();
-                } else {
-                    $.ajax({
-                        url: '{{ route('generer-notes-etudiant') }}',
-                        type: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                            module_id: moduleId,
-                        },
-                        success: function(response) {
-                            if (response) {
-                                $('.table-responsive').html(response.html);
-                                noteEtudiants = response.notes;
-                                $('.formDiv').removeClass('d-none');
-                            } else {
-                                $('.table-responsive').html(
-                                    '<div class="alert alert-danger">Aucune donnée n\'a été générée pour ces paramètres</div>'
-                                );
-                            }
-                        },
-                        error: function(xhr) {
-                            console.log(xhr.responseText);
-                        }
-                    });
-                }
-            });
-
-        });
-    </script>
 @endsection
 
