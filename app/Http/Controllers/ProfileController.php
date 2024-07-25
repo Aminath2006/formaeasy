@@ -21,13 +21,13 @@ class ProfileController extends Controller
     {
         $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
         $user = Auth::user();
-        return view('profile.profil_personnel.profil', compact('infopersonnel', 'user'));
+        return view('profile.profil_user.profil', compact('infopersonnel', 'user'));
     }
 
     public function edit_view()
     {
         $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
-        return view('profile.profil_personnel.profil_update', compact('infopersonnel'));
+        return view('profile.profil_user.profil_update', compact('infopersonnel'));
     }
 
     public function update_view_profile(Request $request)
@@ -66,7 +66,7 @@ class ProfileController extends Controller
     public function information()
     {
         $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
-        return view('profile.profil_personnel.update_information', compact('infopersonnel'));
+        return view('profile.profil_user.update_information', compact('infopersonnel'));
     }
 
     public function updateInformation(Request $request)

@@ -17,7 +17,7 @@ class PasswordController extends Controller
     {
         $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
         $user = Auth::user();
-        return view('profile.profil_personnel.update_password', compact('infopersonnel'));
+        return view('profile.profil_user.update_password', compact('infopersonnel'));
     }
     /**
      * Update the user's password.
