@@ -110,7 +110,14 @@
                     </ul>
                 </li>
                 <li>
-
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="file-text"></i>
+                        <span data-key="t-fichiers">Fichiers</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('fichiers.index') }}" data-key="t-formule-note">Télécharger uen fichier  </a></li>
+                         </li>
+                    </ul>
                 </li>
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
