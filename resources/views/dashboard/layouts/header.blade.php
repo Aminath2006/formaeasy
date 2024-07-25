@@ -5,7 +5,7 @@
             <div class="navbar-brand-box">
                 <a href="" class="logo logo-dark">
                     <span class="logo-sm">
-                        <img src="/storage/customize/logo/logo.jpg" alt="" height="24">
+                        <img src="" alt="" height="24">
                     </span>
                     <span class="logo-lg">
                         <img id="logoImage" src="" alt="" height="24"> <span

@@ -17,8 +17,10 @@
                 </form>
                </div>
                 <div class="col-6">
-                    <button type="submit"  data-id="{{ $plannification->id }}" class=" showModal btn btn-primary btn-sm" title="Voir Plus">
-                        <i class="fa fa-eye"></i>
+                    <button type="button" data-id="{{ $plannification->id }}"
+                            class="showModal btn btn-primary btn-sm" title="Voir Plus">
+                        <i data-id="{{ $plannification->id }}"  class="showModal fa fa-eye"></i>
+
                     </button>
                 </div>
             </div>

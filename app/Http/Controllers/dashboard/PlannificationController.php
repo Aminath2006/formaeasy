@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Formation;
-use Illuminate\Http\Request;
-use App\Models\Plannification;
 use App\Http\Controllers\Controller;
+use App\Models\Formation;
+use App\Models\Plannification;
+use Illuminate\Http\Request;
 
 class PlannificationController extends Controller
 {
@@ -42,13 +42,33 @@ class PlannificationController extends Controller
         return response()->json(['success' => true, 'message' => $message]);
     }
 
-    public function show(Plannification $plannification)
+    public function show($id)
     {
+
+    }
+
+    public function info(Plannification $plannification)
+    {
+        $plannification_id = $plannification->id;
+        $plannification = Plannification::find($plannification_id);
+
         $sous_plannifications = [];
-        foreach ($plannification->sous_plannification() as $sous_plannification) {
-            $sous_plannifications[] = $sous_plannification;
+        foreach ($plannification->sous_plannification as $sous_plannification) {
+            if ($sous_plannification->sous_plannification_id == $plannification->id) {
+                $sous_plannifications[] =
+                    [
+                        'id' => $sous_plannification->id,
+                        'nom' => $sous_plannification->nom,
+                        'date_debut' => $sous_plannification->date_debut,
+                        'date_fin' => $sous_plannification->date_fin,
+                        'formation_id' => $sous_plannification->formation_id,
+
+                    ];
+            }
+
+
         }
-        $html = view('dashboard.plannification.sousPlannification', compact('plannification', 'sous_plannifications'));
+        $html = view('dashboard.plannification.sousPlannification', compact('plannification', 'sous_plannifications'))->render();
         return response()->json(['html' => $html]);
     }
 
@@ -56,6 +76,32 @@ class PlannificationController extends Controller
     {
 
        //
+    }
+
+    public function editing(Request $request)
+    {
+        if ($request->input('sous_plannification_id' != null)) {
+            $plannification = Plannification::find($request->input('sous_plannification_id'));
+            $plannification->update([
+                'nom' => $request['nom'],
+                'date_debut' => $request['date_debut'],
+                'date_fin' => $request['date_fin'],
+            ]);
+
+        } else {
+            $grandPlannification = Plannification::find($request->input('plannification_id'));
+            $plannification = Plannification::create([
+                'nom' => $request['nom'],
+                'date_debut' => $request['date_debut'],
+                'date_fin' => $request['date_fin'],
+                'is_sous_plannification' => 1,
+                'sous_plannification_id' => $grandPlannification->id,
+                'formation_id' => $grandPlannification->formation_id,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Plannification Editer Avec Success');
+
     }
 
     public function update(Request $request, Plannification $plannification)
@@ -101,4 +147,6 @@ class PlannificationController extends Controller
             'plannifications' => $plannifications
         ]);
     }
+
+
 }

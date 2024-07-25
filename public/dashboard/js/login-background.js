@@ -23,7 +23,10 @@ document.addEventListener("DOMContentLoaded", function () {
         const src = `${directoryPath}login-background.${extensions[index]}`;
         checkImage(src, function (exists) {
             if (exists) {
-                img1.src = src;
+                if (img1) {
+                    img1.src = src;
+
+                }
             } else {
                 setLogoImage(index + 1);
             }

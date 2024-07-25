@@ -125,7 +125,7 @@
                 </li>
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
-                        <i data-feather="circle"></i>
+                        <i data-feather="triangle"></i>
                         <span data-key="t-icons">Certifications</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">

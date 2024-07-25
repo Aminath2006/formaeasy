@@ -3,6 +3,7 @@
 @section('title', 'Plannification')
 
 @section('content')
+
     <div class="page-content">
         <div class="container-fluid">
             <div class="alert alert-dismissible fade show d-none" id="alert" role="alert">
@@ -76,22 +77,20 @@
                                     <div class="mb-3">
                                         <label for="date_fin" class="form-label">Choisissez La Formation Contenant
                                             Celle-là</label>
-                                        <select id="plan_select" name="sous_plannification_id" class="form-control">
-                                            <option value="{{null}}">Sélectionner Une Plannification</option>
+                                        <select id="plan_select" name="sous_plannification_id" class="form-select">
+                                            <option data-data-debut="" data-data-fin="" value="{{null}}">Sélectionner
+                                                Une Plannification
+                                            </option>
                                         </select>
                                         <div class="alert alert-danger d-none my-2" id="error-date_fin"></div>
                                     </div>
                                 </div> <!-- end container -->
-                                <div class="d-flex justify-content-center">
-                                    <button class="btn btn-primary waves-effect waves-light" id="btn-submit"
-                                            type="submit">
-                                        <i class="fa fa-plus-circle" id="icon"></i> Ajouter
-                                    </button>
-                                </div>
+
                             </div>
                         </form> <!-- end form -->
                     </div>
                 </div>
+
                 <div class="col-8">
                     <div class="card">
                         <div class="card-header">
@@ -124,17 +123,10 @@
         </div> <!-- container-fluid -->
     </div>
     <!-- End Page-content -->
-    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    <div class="modal modal-lg" id="exampleModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
          aria-labelledby="staticBackdropLabel" aria-hidden="true" role="dialog">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Compte</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-
-                </div>
 
             </div>
         </div>
@@ -150,6 +142,7 @@
             $("#s_plan").change(function () {
                 if ($(this).is(":checked")) {
                     $("#plan_select").prop("disabled", false);
+
                     is_s_p = 1;
                 } else {
                     $("#plan_select").prop("disabled", true);
@@ -427,22 +420,106 @@
                 }
             });
 
-            function formShow(id) {
-                $.ajax({
-                    url: '{{ route('plannification.show', ':plannification') }}'.replace(':id', id ),
-                    type: 'GET',
-                    success: function (response) {
-                        $('.modal-body').append(response.html);
-                    }
-                });
+
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var planSelect = document.getElementById('plan_select');
+            var dateDebutInput = document.getElementById('date_debut');
+            var dateFinInput = document.getElementById('date_fin');
+
+            planSelect.addEventListener('change', function () {
+                var selectedOption = planSelect.options[planSelect.selectedIndex];
+                var dateDebutLimit = selectedOption.getAttribute('data-data-debut');
+                var dateFinLimit = selectedOption.getAttribute('data-data-fin');
+                dateDebutInput.setAttribute('min', dateDebutLimit);
+                dateDebutInput.setAttribute('max', dateFinLimit);
+                dateFinInput.setAttribute('min', dateDebutLimit);
+                dateFinInput.setAttribute('max', dateFinLimit);
+                console.log(dateFinLimit, dateDebutLimit);
+            });
+
+            function validateDate() {
+                var dateDebut = dateDebutInput.value;
+                var dateFin = dateFinInput.value;
+                var selectedOption = planSelect.options[planSelect.selectedIndex];
+                var dateDebutLimit = selectedOption.getAttribute('data-data-debut');
+                var dateFinLimit = selectedOption.getAttribute('data-data-fin');
+
+                if (dateDebut < dateDebutLimit || dateDebut > dateFinLimit) {
+                    alert('La date de début doit être comprise entre ' + dateDebutLimit + ' et ' + dateFinLimit);
+                    dateDebutInput.value = '';
+                }
+
+                if (dateFin < dateDebutLimit || dateFin > dateFinLimit) {
+                    alert('La date de fin doit être comprise entre ' + dateDebutLimit + ' et ' + dateFinLimit);
+                    dateFinInput.value = '';
+                }
             }
-            $('body').on('click', '.showModal', function () {
-                var id = $(this).data('id');
-                $('.modal-body').empty();
-                $('.modal').modal('show');
-                formShow(id);
+
+            dateDebutInput.addEventListener('change', validateDate);
+            dateFinInput.addEventListener('change', validateDate);
+
+            function formShow(id) {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', '{{ route('plannification.info','id') }}'.replace('id', id), true);
+                xhr.setRequestHeader('X-CSRF-TOKEN', '{{ csrf_token() }}'); // Inclure le jeton CSRF pour Laravel
+                // Créer une chaîne URL-encodée avec l'ID
+                var data = 'id=' + encodeURIComponent(id);
+                xhr.onload = function () {
+                    if (xhr.status === 200) {
+                        var response = JSON.parse(xhr.responseText);
+                        document.querySelector('.modal-content').innerHTML = response.html;
+                    } else {
+                        console.error('Erreur lors du chargement des données:', xhr.statusText);
+                    }
+                };
+                xhr.onerror = function () {
+                    console.error('Erreur de réseau.');
+                };
+                xhr.send(data); // Envoyer les données
+                console.log(data);
+            }
+
+            document.querySelector('body').addEventListener('click', function (event) {
+                if (event.target && event.target.classList.contains('showModal')) {
+                    var id = event.target.getAttribute('data-id');
+                    document.querySelector('.modal-content').innerHTML = '';
+                    var modal = new bootstrap.Modal(document.getElementById('exampleModal'), {
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                    modal.show();
+                    formShow(id);
+                }
+            });
+
+            document.querySelector('body').addEventListener('click', function (event) {
+                if (event.target && event.target.classList.contains('s_plannification_li')) {
+                    var id = event.target.getAttribute('data-id');
+                    var nom = event.target.getAttribute('data-nom');
+                    var date_debut = event.target.getAttribute('data-date-debut');
+                    var date_fin = event.target.getAttribute('data-date-fin');
+                    document.querySelector('#sous_plan_id').value = id;
+                    document.querySelector('#sous_plan_nom').value = nom;
+                    document.querySelector('#sous_plan_date_debut').value = date_debut;
+                    document.querySelector('#sous_plan_date_fin').value = date_fin;
+
+                    document.querySelector('#button-spam').innerHTML = 'Modifier' ;
+
+
+                }
+            });
+            document.querySelector('body').addEventListener('click', function (event) {
+                if (event.target && event.target.classList.contains('s_plannification_li_new')) {
+
+                    document.querySelector('#button-spam').innerHTML = 'Ajouter' ;
+                    document.querySelector('#sous_plan_id').value = null;
+
+
+                }
             });
         });
     </script>
-
 @endsection
