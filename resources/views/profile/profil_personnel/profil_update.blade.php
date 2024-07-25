@@ -1,12 +1,29 @@
 @extends('dashboard.layouts.master')
 
 @section('title', 'Image profile')
-
+@section('style')
+    <style>
+        .profile-img {
+            width: 250px;
+            height: 280px;
+            border: 5px solid #9d9d9d;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+@endsection
 @section('content')
     <div class="page-content">
 
         <div class="container-fluid">
-
+            @if (session('success') || session('error'))
+                <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                    role="alert">
+                    <i class="mdi mdi-check-all me-2"></i>
+                    {{ session('success') ?? session('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
             <!-- start page title -->
             <div class="row">
                 <div class="col-12">
@@ -35,7 +52,8 @@
                             <div class="row g-0">
                                 <div class="col-md-6 my-3 d-flex justify-content-center align-items-center">
                                     <img src="{{ asset('storage/enseignants/' . $infopersonnel->photo) }}"
-                                        alt="Profil de {{ $infopersonnel->nom }}" class="img-fluid rounded-circle d-block">
+                                        alt="Profil de {{ $infopersonnel->nom }}"
+                                        class="img-fluid profile-img rounded-circle d-block profile-img">
                                 </div>
                                 <div class="col-md-auto mx-2">
                                     <div class="card-body">
@@ -68,15 +86,22 @@
                                 <h5>Actions</h5>
                             </div>
                             <div class="card-body">
-                                <form action="{{ route('profile.update') }}" method="post">
+                                <form action="{{ route('profile.edit') }}" enctype="multipart/form-data" method="post">
                                     @csrf
                                     @method('PATCH')
                                     <div class="mb-3">
                                         <label for="photo" class="form-label">Photo</label>
-                                        <input type="file" class="form-control" id="photo" name="photo">
+                                        <input type="file" class="form-control @error('photo') is-invalid @enderror"
+                                            id="photo" name="photo">
                                     </div>
+                                    @error('photo')
+                                        <div class="alert alert-danger my-2">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
                                     <div class="mb-3">
-                                        <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>Mettre à jour</button>
+                                        <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>Mettre
+                                            à jour</button>
                                     </div>
                                 </form>
                             </div>
@@ -87,4 +112,3 @@
         </div>
     </div>
 @endSection
-
