@@ -51,6 +51,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
                 ->name('password.confirm');
+                
+    Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
 
     Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
 

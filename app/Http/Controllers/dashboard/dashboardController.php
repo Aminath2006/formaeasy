@@ -3,13 +3,15 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Cours;
-use App\Models\customize;
-use App\Models\description;
 use App\Models\Module;
 use App\Models\Etudiant;
+use App\Models\customize;
 use App\Models\Formation;
-use App\Http\Controllers\Controller;
+use App\Models\Personnel;
+use App\Models\description;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Storage;
 
@@ -22,8 +24,6 @@ class dashboardController extends Controller
         $moduleCount = Module::count();
         $inscritCount = Etudiant::count();
         $coursCount = Cours::count();
-
-
         return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount'));
     }
 

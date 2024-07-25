@@ -2,14 +2,21 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Personnel;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Validation\Rules\Password;
 
 class PasswordController extends Controller
 {
+    public function edit(){
+        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
+        $user = Auth::user();
+        return view('profile.profil_personnel.update_password', compact('infopersonnel'));
+    }
     /**
      * Update the user's password.
      */
@@ -24,6 +31,6 @@ class PasswordController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        return back()->with('status', 'password-updated');
+        return redirect()->route('profile.index')->with('status', 'Password update successful.');
     }
 }

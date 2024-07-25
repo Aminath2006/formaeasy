@@ -329,9 +329,6 @@
                 }
             });
 
-            });
-
-
             // Commented out for potential future use
             $(document).on('submit', '#deleteForm', function(e) {
                 e.preventDefault(); // Empêche le comportement par défaut du formulaire
@@ -356,19 +353,15 @@
                             setTimeout(function() {
                                 $('#alert').removeClass('d-flex').addClass('d-none');
                             }, 3000);
-                            }, 3000);
                             // Ajoutez ici d'autres actions après la suppression réussie
                             refreshTable(formation_id);
                         } else {
                             $('#alert').removeClass('d-none').addClass(['alert-danger',
                                 'd-flex'
                             ]).text(response.error);
-                                'd-flex'
-                            ]).text(response.error);
                             setTimeout(function() {
                                 $('#alert').removeClass('d-flex').addClass('d-none');
-                            }, 3000);
-                            }, 3000);
+                             }, 3000);
                         }
                     },
                     error: function(xhr) {

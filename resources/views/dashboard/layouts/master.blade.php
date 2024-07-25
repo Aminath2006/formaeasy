@@ -15,6 +15,8 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css"/>
 
+    <link href="libs/dropzone/min/dropzone.min.css" rel="stylesheet" type="text/css" />
+
     <!-- plugin css -->
     <link href="libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css" rel="stylesheet" type="text/css"/>
     <!-- DataTables -->
@@ -186,6 +188,9 @@
 <!-- Responsive examples -->
 <script src="libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
 <script src="libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+
+<script src="libs/dropzone/min/dropzone.min.js"></script>
 
 <!-- Datatable init js -->
 <script src="js/pages/datatables.init.js"></script>

@@ -213,14 +213,17 @@
                 <button type="button" class="btn header-item bg-soft-light border-start border-end"
                     id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true"
                     aria-expanded="false">
-                    <img class="rounded-circle header-profile-user" src="images/users/avatar-1.jpg"
+                    @php
+                        $personnelInfo = DB::table('personnels')->where('id', Auth::user()->personnel_id)->first();
+                    @endphp
+                    <img class="rounded-circle header-profile-user" src="{{ asset('storage/enseignants/' . $personnelInfo->photo) }}"
                         alt="Header Avatar">
                     <span class="d-none d-xl-inline-block ms-1 fw-medium">{{ Str::ucfirst(Auth::user()->name) }}</span>
                     <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
                 </button>
                 <div class="dropdown-menu dropdown-menu-end">
                     <!-- item-->
-                    <a class="dropdown-item" href="javascript:void(0)"><i
+                    <a class="dropdown-item" href="{{ route('profile.index') }}"><i
                             class="mdi mdi-face-profile font-size-16 align-middle me-1"></i> Profile</a>
                     <div class="dropdown-divider"></div>
                     <form action="{{ route('logout') }}" method="post">

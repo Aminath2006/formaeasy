@@ -2,25 +2,31 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ProfileUpdateRequest;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Personnel;
+use Illuminate\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\View\View;
+use App\Http\Requests\ProfileUpdateRequest;
 
 class ProfileController extends Controller
 {
     /**
      * Display the user's profile form.
      */
-    public function edit(Request $request): View
+    public function index()
     {
-        return view('profile.edit', [
-            'user' => $request->user(),
-        ]);
+        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
+        $user = Auth::user();
+        return view('profile.profil_personnel.profil', compact('infopersonnel', 'user'));
     }
 
+    public function edit_view()
+    {
+        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
+        return view('profile.profil_personnel.profil_update', compact('infopersonnel'));
+    }
     /**
      * Update the user's profile information.
      */
