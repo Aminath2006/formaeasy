@@ -57,7 +57,6 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-
                                         @forelse ($comptabiliters as $comptabiliter)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
@@ -106,7 +105,6 @@
                     <div class="loader-container">
                         <div class="loader"></div>
                     </div>
-
                 </div>
 
             </div>
