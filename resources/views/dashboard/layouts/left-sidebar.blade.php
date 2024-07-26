@@ -41,11 +41,18 @@
                     </a>
                 </li>
 
+
                 <!-- Epreuves associées aux cours -->
                 <li>
                     <a href="{{ Route('epreuves.index') }}">
                         <i data-feather="file-text"></i>
                         <span data-key="t-epreuves">Épreuves</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{route('ue.index')}}">
+                        <i data-feather="award"></i>
+                        <span data-key="t-ue">Unité d'Enseignement</span>
                     </a>
                 </li>
 

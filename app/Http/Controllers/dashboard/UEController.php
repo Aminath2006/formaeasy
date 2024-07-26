@@ -33,7 +33,7 @@ class UEController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nom'=>'required',
+            'nom' => 'required',
         ]);
 
         $ue = UE::create(
@@ -41,8 +41,11 @@ class UEController extends Controller
                 'nom' => $request['nom'],
             ]
         );
-
-        return response()->json(array('success' =>true, 'message' => 'UE Ajouter Avec Success'));
+        if ($ue) {
+            return response()->json(['success' => true, 'message' => 'UE ajouté Avec Success']);
+        } else {
+            return response()->json(['success' => false, 'message' => 'Echec de l\'ajout de l\'UE']);
+        }
 
     }
 
@@ -59,13 +62,13 @@ class UEController extends Controller
             $fmce = FormationModuleCoursUE::where('formation_module_cours_id', $fmc->id)->where('UE_id', $ue->id)->get();
             if ($fmce->isEmpty()) {
                 $coursName = $fmc->cours->nom;
-            $moduleName = $fmc->formation_module->module->nom;
-            $formationName = $fmc->formation_module->formation->nom;
-            $cours[] = [
-                'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
-                'cours_nom' => $coursName,
-                'id' => $fmc->id
-            ];
+                $moduleName = $fmc->formation_module->module->nom;
+                $formationName = $fmc->formation_module->formation->nom;
+                $cours[] = [
+                    'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+                    'cours_nom' => $coursName,
+                    'id' => $fmc->id
+                ];
             } else {
                 $coursName = $fmc->cours->nom;
                 $moduleName = $fmc->formation_module->module->nom;
@@ -77,8 +80,6 @@ class UEController extends Controller
                     'id' => $fmc->id,
                 ];
             };
-
-
         }
         return view('dashboard.ue.show', compact('ue', 'cours', 'tables'));
     }
@@ -110,12 +111,9 @@ class UEController extends Controller
                     'id' => $fmc->id,
                 ];
             };
-
-
         }
 
-        return response()->json(array('success' =>true, 'cours' => $cours, 'tables' => $tables));
-
+        return response()->json(array('success' => true, 'cours' => $cours, 'tables' => $tables));
     }
 
     public function addOrDeleteCoursUE(Request $request)
@@ -131,22 +129,17 @@ class UEController extends Controller
 
         $fmcue = FormationModuleCoursUE::where('UE_id', $ue_id)->where('formation_module_cours_id', $fmc_id)->first();
 
-        if (isset($fmcue))
-        {
+        if (isset($fmcue)) {
             $fmcue->delete();
 
-            return response()->json(array('success' =>true, 'message' => 'Cours Retire Avec Success'));
-        }
-        else
-        {
+            return response()->json(array('success' => true, 'message' => 'Cours Retire Avec Success'));
+        } else {
             $fmcue = FormationModuleCoursUE::create([
                 'UE_id' => $ue_id,
                 'formation_module_cours_id' => $fmc_id
             ]);
-            return response()->json(array('success' =>true, 'message' => 'Cours Ajouter Avec Success'));
-
+            return response()->json(array('success' => true, 'message' => 'Cours Ajouter Avec Success'));
         }
-
     }
 
     /**
