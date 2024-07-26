@@ -12,22 +12,23 @@
         @foreach($typeNotes as $typeNote)
             <th>{{ $typeNote->name  }}</th>
         @endforeach
+        <th>Rang</th>
+        <th>Mention</th>
 
     </tr>
     </thead>
     <tbody>
-    @foreach ($etudiantNotes as $etudiant)
+    @foreach ($etudiantNotes as $key=> $etudiant)
         <tr>
             <td>{{ $etudiant['id'] }}</td>
             <td>{{ $etudiant['nom'] }}</td>
             @foreach($etudiant['note'] as $note)
                 <td><span>{{ $note['note'] }}</span></td>
             @endforeach
-
+            <td><span>{{ $etudiant['rang'] ? $etudiant['rang']->rangs : '-' }}</span></td>
+            <td><span>{{ $etudiant['rang'] ? $etudiant['rang']->mention  : '-'}}</span></td>
         </tr>
     @endforeach
-
-
     </tbody>
 </table>
 

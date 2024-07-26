@@ -31,7 +31,7 @@
             <div class="mb-3">
                 <div class="row">
                     <div class="col-3">
-                        <select name="module" class="form-control" id="module">
+                        <select name="module" class="form-select" id="module">
                             <option value="">Choisir le cours</option>
                             @foreach ($modules as $module)
                                 <option value="{{ $module->id }}">{{ $module->formation_module_cours->cours->nom  }}-{{ $module->formation_module_cours->formation_module->module->nom  }}-{{ $module->formation_module_cours->formation_module->formation->nom  }} </option>
@@ -44,10 +44,18 @@
 {{--                        </select>--}}
 {{--                    </div>--}}
                     <div class="col-3">
-                        <select name="note_type" class="form-control" id="note_type">
+                        <select name="note_type" class="form-select" id="note_type">
                             <option value="">Choisir le type de note</option>
                             @foreach ($note_types as $note_type)
                                 <option value="{{ $note_type->id }}">{{ $note_type->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-3">
+                        <select name="note_type" class="form-select" id="bulletins_id">
+                            <option value="">Choisir le bulletin</option>
+                            @foreach ($bulletins as $bulletin)
+                                <option value="{{ $bulletin->id }}">{{ $bulletin->nom }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -79,6 +87,7 @@
                             <input type="hidden" id="noteEtudiantsinput" name="noteEtudiants"  >
                             <input type="hidden" id="courIdInput"  name="coursIdInput" >
                             <input type="hidden" id="typeNoteInput" name="typeNoteInput" >
+                            <input type="hidden" id="bulletinsIdInput" name="bulletinsIdInput">
                             <button class="btn btn-primary" id="saveChanges" type="submit">Save Changes</button>
                             <div>
                                 <p id="message" class="text-danger mt-2 " > </p>
@@ -99,6 +108,7 @@
             let typeNoteId
             let coursId
             let moduleId
+            let bulletins_id
             {{--function getCours(moduleId) {--}}
             {{--    if (moduleId ) {--}}
             {{--        $.ajax({--}}
@@ -138,10 +148,11 @@
                  moduleId = $('#module').val();
                  coursId = $('#cours').val();
                 typeNoteId = $('#note_type').val();
+                bulletins_id = $('#bulletins_id').val();
 
-                if (!moduleId  && !typeNoteId) {
+                if (!moduleId  && !typeNoteId && !bulletins_id ) {
                     Toastify({
-                        text: 'Veuillez choisir le module, le cours et le type de note',
+                        text: 'Veuillez choisir le module, le bulletin et le type de note',
                         duration: 3000,
                         close: true,
                         backgroundColor: "red",
@@ -154,7 +165,8 @@
                             _token: '{{ csrf_token() }}',
                             module_id: moduleId,
                             cours_id: coursId,
-                            note_type_id: typeNoteId
+                            note_type_id: typeNoteId,
+                            bulletins_id :bulletins_id
                         },
                         success: function(response) {
                             if (response) {
@@ -193,9 +205,23 @@
                 $(this).addClass('d-none');
                 $(`.btn-save[data-id="${etudiantId}"]`).removeClass('d-none');
 
-                // Ajouter l'événement input pour valider en temps réel
                 $('#inputNote' + etudiantId).on('input', function() {
-                    this.value = this.value.replace(/[^0-9-]/g, ''); // Autoriser uniquement les chiffres et le signe moins
+                    // Remplacer tout ce qui n'est pas un chiffre, un signe moins, ou un point
+                    let value = this.value.replace(/[^0-9.-]/g, '');
+
+                    // Assurer qu'il n'y a pas plus d'un point
+                    let parts = value.split('.');
+                    if (parts.length > 2) {
+                        value = parts[0] + '.' + parts.slice(1).join('');
+                    }
+
+                    // Assurer que le signe moins est au début seulement
+                    if (value.indexOf('-') > 0) {
+                        value = value.replace(/-/g, '');
+                    }
+
+                    // Réattribuer la valeur nettoyée au champ
+                    this.value = value;
                 });
             });
 
@@ -228,6 +254,7 @@
                 $('#noteEtudiantsinput').val(noteEtudiantsData);
                 $('#typeNoteInput').val(typeNoteId);
                 $('#courIdInput').val(coursId);
+                $('#bulletinsIdInput').val(bulletins_id);
                 if(etudiantEnEdition !== null)
                 {
                     e.preventDefault();

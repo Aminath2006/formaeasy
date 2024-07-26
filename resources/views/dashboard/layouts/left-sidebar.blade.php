@@ -67,7 +67,7 @@
                 <li>
                     <a href="{{ route('personnels.index') }}">
                         <i data-feather="user"></i>
-                        <span data-key="t-personnel">Personnels</span>
+                        <span data-key="t-personnel">Personnels</span>é
                     </a>
                 </li>
                 <li>
@@ -78,7 +78,6 @@
                             <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer note étudiants</a></li>
                             <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste notes enseignants</a></li>
                             <li><a href="{{ route('liste-notes-etudiant')}}" data-key="t-list-note-etudiants">Liste notes </a></li>
-
                         </ul>
                 </li>
 
@@ -167,6 +166,8 @@
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ Route('notes.index') }}" data-key="t-formule-note">Formule Note</a></li>
                         <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">Plannification</a>
+                        <li><a href="{{ route('bulletins.index')}}" data-key="t-list-note-etudiants"> Type bulletin </a></li>
+                        <li><a href="{{ route('critere-de-validation-formations.index')}}" data-key="t-list-note-etudiants">Critere de validation </a></li>
                         <li><a href="{{ Route('customize.create') }}" data-key="t-customize">Customizer</a>
                         </li>
                     </ul>

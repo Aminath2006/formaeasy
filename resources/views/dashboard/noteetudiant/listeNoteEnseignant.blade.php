@@ -31,7 +31,7 @@
             <div class="mb-3">
                 <div class="row">
                     <div class="col-3">
-                        <select name="module" class="form-control" id="module">
+                        <select name="module" class="form-select" id="module">
                             <option value="">Choisir le cours</option>
                             @foreach ($modules as $module)
                                 <option value="{{ $module->id }}">{{ $module->formation_module_cours->cours->nom  }}-{{ $module->formation_module_cours->formation_module->module->nom  }}-{{ $module->formation_module_cours->formation_module->formation->nom  }} </option>
@@ -39,10 +39,33 @@
                         </select>
                     </div>
 
-                    <div class="col-2">
-                        <button class="btn btn-primary" id="generer" type="button"><i
-                                class="fa fa-sync-alt mx-2"></i>Générer</button>
+                    <div class="col-3">
+                        <select name="bulletins_id" class="form-select" id="bulletins_id" >
+                            <option value="">Choisir le bulletin</option>
+                            @foreach ($bulletins as $bulletin)
+                                <option value="{{ $bulletin->id }}">{{ $bulletin->nom }}</option>
+                            @endforeach
+                        </select>
                     </div>
+
+
+
+                    <div class="col-3">
+                        <button class="btn btn-primary" id="generer" type="button">
+                            <i class="fa fa-sync-alt mx-2"></i>Générer</button>
+                    </div>
+
+                    <div class="col-3 d-flex justify-content-evenly">
+                        <button class="btn btn-primary" id="calcule-moyenne" type="button">Calculer les moyennes</button>
+                        <form action="{{route('exporter-note-cours-pdf')}}" method="post" id="exportForm" >
+                            @csrf
+                            <input type="hidden" class=""  id="module_idInput" name="module_idInput">
+                            <input type="hidden" class="" id="bulletins_idInput" name="bulletins_idInput">
+                            <input type="hidden" class="" id="moyenneInput" name="moyenneInput">
+
+                            <button class="btn btn-primary "  id="exporter" type="submit"><i class="fa fa-file-pdf me-2"></i>Exporter</button>
+                        </form>
+                        </div>
                 </div>
             </div>
 
@@ -52,6 +75,13 @@
                         <h4 class="card-title">Tableau de note</h4>
                     </div>
                     <div class="card-body">
+                        <div class="col-3 mb-2">
+                            <select name="bulletins_id" class="form-select" id="bulletins_id" >
+                                <option value="">filtrer</option>
+                                <option value="1">avec_moyenne</option>
+                                <option value="2">sans_moyenne</option>
+                            </select>
+                        </div>
                         <div class="table-responsive">
 
                         </div>
@@ -68,10 +98,9 @@
             let noteEtudiants = [];
             let typeNoteId = 0;
 
-
-            $('#generer').on('click', function() {
+            function genererListeNoteEtudiant() {
                 let moduleId = $('#module').val();
-
+                let bulletins_id = $('#bulletins_id').val();
                 if (!moduleId ) {
                     Toastify({
                         text: 'Veuillez choisir le module, le cours et le type de note',
@@ -86,6 +115,7 @@
                         data: {
                             _token: '{{ csrf_token() }}',
                             module_id: moduleId,
+                            bulletins_id: bulletins_id
                         },
                         success: function(response) {
                             if (response) {
@@ -103,6 +133,78 @@
                         }
                     });
                 }
+            }
+
+            $('#generer').on('click', function() {
+                genererListeNoteEtudiant();
+            });
+
+            $('#calcule-moyenne').on('click', function() {
+                let moduleId = $('#module').val();
+                let bulletins_id = $('#bulletins_id').val();
+                 if (!moduleId ) {
+                    Toastify({
+                        text: 'Veuillez choisir le module, le cours et le type de note',
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "red",
+                    }).showToast();
+                } else {
+                    $.ajax({
+                        url: '{{ route('calcule-moyenne-cours') }}',
+                        type: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            module_id: moduleId,
+                            bulletins_id: bulletins_id
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                Toastify({
+                                    text: response.message,
+                                    duration: 3000,
+                                    close: true,
+                                    backgroundColor: "green",
+                                }).showToast();
+                                genererListeNoteEtudiant();
+                            } else {
+                                Toastify({
+                                    text: response.message,
+                                    duration: 3000,
+                                    close: true,
+                                    backgroundColor: "red",
+                                }).showToast();
+                            }
+                        },
+                        error: function(xhr) {
+                            console.log(xhr.responseText);
+                        }
+                    });
+                }
+            });
+
+            $('#exporter').click(function() {
+
+                let moduleId = $('#module').val();
+                let bulletinsId = $('#bulletins_id').val();
+
+                if (moduleId && bulletinsId ) {
+
+                    $('#moyenneInput').val('');
+                    $('#module_idInput').val(moduleId)
+                    $('#bulletins_idInput').val(bulletinsId)
+
+                    $('#exportForm').submit();
+                } else {
+                    Toastify({
+                        text: 'Veuillez choisir le module, le cours et le type de note',
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "red",
+                    }).showToast();
+                }
+
+
             });
 
         });
