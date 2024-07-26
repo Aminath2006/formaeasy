@@ -223,6 +223,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/epreuves', [EpreuveController::class, 'store'])->name('epreuves.store');
     Route::get('/epreuves/edit', [EpreuveController::class, 'edit'])->name('epreuves.edit');
     Route::patch('/epreuves/edit', [EpreuveController::class, 'update']);
+    Route::get('/epreuves/listcours', [EpreuveController::class, 'getCours'])->name('epreuve.getcours');
 
     Route::resource('bulletins', BulletinController::class);
     Route::resource('critere-de-validation-formations', CritereValidationController::class);

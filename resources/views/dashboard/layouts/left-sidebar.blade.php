@@ -111,10 +111,14 @@
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="file-text"></i>
-                        <span data-key="t-fichiers">Fichiers</span>
+                        <span data-key="t-fichiers">Documents</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('fichiers.index') }}" data-key="t-formule-note">Télécharger uen fichier  </a></li>
+                        <li><a href="{{ Route('fichiers.index') }}" data-key="t-formule-note">Soumettre un fichier  </a></li>
+                         </li>
+                         <li><a href="{{ Route('epreuves.index') }}" data-key="t-epreuves">Epreuve  </a></li>
+                         </li>
+                         <li><a href="{{ Route('epreuves.edit') }}" data-key="t-epreuves">Soumettre une epreuve  </a></li>
                          </li>
                     </ul>
                 </li>

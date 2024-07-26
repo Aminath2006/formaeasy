@@ -108,115 +108,93 @@
                                 <div class="col">
                                     <h4 class="card-title">Liste des épreuve</h4>
                                 </div>
-
-
-                                <div class="col">
-                                    <form class=" app-search d-none d-lg-block">
-                                        <div class="row">
-                                            <div class="col-8">
-                                                <div class="position-relative">
-                                                    <input type="text" name="search"
-                                                        @if (isset($q)) value = "{{ $q }}" @endif
-                                                        class="form-control" placeholder="Search...">
-                                                    <button class="btn btn-primary" name="sort" type="submit"><i
-                                                            class="bx bx-search-alt align-middle"></i></button>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-2">
-                                                <div class="row d-flex align-items-center justify-content-between">
-                                                    <div class="col-6">
-                                                        <button class="btn btn-primary" title="Réinitialiser le Filtre"
-                                                            type="submit" name="reset"><i class="fa fa-sync-alt">
-                                                            </i></button>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </form>
+                                <div class="col my-3">
+                                    <select required class="form-select @error('cours') is-invalid @enderror" name="cours"
+                                        id="coursfilter">
+                                        <option value="">Selectionner un cours</option>
+                                        @foreach ($cours as $cour)
+                                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
+                                        @endforeach
+                                    </select>
+                                    <div class="alert alert-danger d-none" id="error-formation_id"></div>
                                 </div>
+                            </div>
 
+                            <div class="card-body">
 
+                                <div class="table-responsive">
+                                    <table id="epreuve-table" class="table table-bordered align-middle mb-0">
 
+                                        <thead>
+                                            <tr>
+                                                <th>N°</th>
+                                                <th>Nom de l'epreuve</th>
+                                                <th>Cours</th>
+                                                <th>Date d'ajout</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="epreuve-tbody">
+
+                                        </tbody>
+                                    </table>
+                                </div> <!-- end table-responsive-->
                             </div>
                         </div>
+                        <!-- end cardaa -->
+                    </div> <!-- end col -->
 
-                        <div class="card-body">
-
-                            <div class="table-responsive">
-                                <table id="epreuve-table" class="table table-bordered align-middle mb-0">
-
-                                    <thead>
-                                        <tr>
-                                            <th>N°</th>
-                                            <th>Nom de l'epreuve</th>
-                                            <th>Cours</th>
-                                            <th>Date d'ajout</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @if ($epreuves->isEmpty())
-                                            <tr>
-                                                <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
-                                            </tr>
-                                        @else
-                                            @foreach ($epreuves as $epreuve)
-                                                <tr>
-                                                    <td>{{ $loop->iteration }}</td>
-                                                    <td>{{ $epreuve->nom }}</td>
-                                                    <td>{{ $epreuve->cours->nom }}</td>
-                                                    <td>{{ $epreuve->date_limite }}</td>
-                                                    <td class="d-flex flex-row">
-                                                        @if ($epreuve->file)
-                                                            <span class="d-flex justify-content-between">
-                                                                <a target="blank"
-                                                                    href="{{ '/storage/' . $epreuve->file }}"
-                                                                    class="btn btn-info btn-sm" title="Voir plus">
-                                                                    <i class="fa fa-eye"></i>
-                                                                </a>
-                                                            </span>
-                                                            <span class="d-flex justify-content-between mx-2">
-                                                                <a download=""
-                                                                    href="{{ '/storage/' . $epreuve->file }}"
-                                                                    class="btn btn-light btn-sm"
-                                                                    title="Télécharger le epreuve">
-                                                                    <i class="fa fa-download"></i>
-                                                                </a>
-                                                            </span>
-                                                        @else
-                                                            Aucune Epreuve Uploader
-                                                        @endif
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        @endif
-                                    </tbody>
-                                </table>
-                            </div> <!-- end table-responsive-->
-                        </div>
-                    </div>
-                    <!-- end cardaa -->
-                </div> <!-- end col -->
-
-            </div> <!-- end row -->
+                </div> <!-- end row -->
+            </div>
         </div>
-    </div>
 
-@endsection
+    @endsection
 
-@section('scripts')
-    <script>
-        $('#epreuve-table').DataTable({
+    @section('scripts')
+        <script>
+            var table = $('#epreuve-table').DataTable({
 
-        });
+            });
 
-        // In your Javascript (external .js resource or <script> tag)
-        $(document).ready(function() {
-            $('#cours').select2();
-        });
-    </script>
+            // In your Javascript (external .js resource or <script> tag)
+            $(document).ready(function() {
+                $('#cours').select2();
+            });
+            $(document).ready(function() {
+                $('#coursfilter').select2();
+            });
 
+            $('#coursfilter').on('change', function() {
+                let cours_id = $('#coursfilter').val();
+                if (cours_id) {
+                    $.ajax({
+                        url: "{{ route('epreuve.getcours') }}",
+                        type: "GET",
+                        data: {
+                            fmc_id: cours_id
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                table.destroy();
+                                $('#epreuve-tbody').html(response.html);
+                                table = $('#epreuve-table').DataTable({
 
-@endsection
+                                });
+                            } else {
+                                $('#epreuve-tbody').html(
+                                    `<tr> <td colspan="7" class="text-center">Aucune donnée dans le tableau </td> </tr>`
+                                );
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            $('#epreuve-tbody').html('');
+                            console.error('Erreur lors de la recupération des epreuves :', error);
+                        }
+                    });
+                } else {
+                    $('#epreuve-tbody').html('');
+                }
+
+            });
+        </script>
+    @endsection
