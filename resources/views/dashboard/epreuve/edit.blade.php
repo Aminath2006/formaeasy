@@ -66,7 +66,7 @@
                                 <div class="col">
                                     <h4 class="card-title">Liste des épreuve</h4>
                                 </div>
-                                <div class="col my-3">
+                                <div class="col-5 my-3">
                                     <select required class="form-select @error('cours') is-invalid @enderror" name="cours"
                                         id="coursfilter">
                                         <option value="">Selectionner un cours</option>

@@ -21,14 +21,13 @@ class EtudiantController extends Controller
     public function index()
     {
         $etudiants = Etudiant::orderBy('id', 'desc')->paginate(12);
-        $q = null ;
+        $q = null;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
             $etudiants = Etudiant::where('nom', 'LIKE', '%' . $q . '%')->paginate(12);
-
         }
         if (isset($_GEt['reset'])) {
-            $_GEt['search']=null;
+            $_GEt['search'] = null;
             return redirect()->route('etudiants.index');
         }
         if (isset($_GET['print'])) {
@@ -52,7 +51,7 @@ class EtudiantController extends Controller
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'sexe' => 'required|string|in:M,F',
-             'telephone' => 'required|string|max:20',
+            'telephone' => 'required|string|max:20',
             'niveau_etude' => 'required|string|max:255',
             'pays' => 'required|string|max:255',
             'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validation du fichier photo
@@ -77,8 +76,6 @@ class EtudiantController extends Controller
     {
         $formations = Formation::all();
         $donneesRegroupes = $this->getFormations($etudiant);
-
-
         return view('dashboard.etudiant.show', compact('etudiant', 'formations', 'donneesRegroupes'));
     }
 
@@ -98,7 +95,6 @@ class EtudiantController extends Controller
             }
             $donneesRegroupes[$formationId][] = $donnee;
         }
-
         return $donneesRegroupes;
     }
 
@@ -200,7 +196,7 @@ class EtudiantController extends Controller
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'sexe' => 'required|string|in:M,F',
-             'pays' => 'required|string|max:255',
+            'pays' => 'required|string|max:255',
             'telephone' => 'required|string|max:20',
             'niveau_etude' => 'required|string|max:255',
         ]);
@@ -306,7 +302,6 @@ class EtudiantController extends Controller
             }
 
             $i++;
-
         }
 
 
