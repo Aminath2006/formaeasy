@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\BulletinController;
 use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\ComptabiliterController;
+use App\Http\Controllers\CritereValidationController;
 use App\Http\Controllers\dashboard\ComptabiliteController;
 use App\Http\Controllers\dashboard\coursController;
 use App\Http\Controllers\dashboard\dashboardController;
@@ -23,6 +25,7 @@ use App\Http\Controllers\GestionEmploieDuTemps;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SalleController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PdfNoteEtudiant;
 
 /*
 |--------------------------------------------------------------------------
@@ -112,6 +115,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/liste/notes/etudiant', [NoteEtudiantController::class, 'listeNoteEtudiant'])->name('liste-notes-etudiant');
     Route::get('/notes/etudint/{id}', [NoteEtudiantController::class, 'noteEtudiant'])->name('notes-etudiant');
     Route::get('/generer/note/etudint', [NoteEtudiantController::class, 'genererNoteEtudiant'])->name('generer-notes-etudiant');
+    Route::post('/calcule/moyenne/cours', [NoteEtudiantController::class, 'calculerMoyenneCours'])->name('calcule-moyenne-cours');
+    Route::post('/exporter/note/cours/pdf', [PdfNoteEtudiant::class,'generatePDF'])->name('exporter-note-cours-pdf');
 
     //modules -formation
     Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module');
@@ -198,6 +203,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/generate', 'generate')->name('generate');
         Route::post('/search-etudiant-formation-module', 'search_etudiant')->name('search-etudiant-formation-module');
     });
+
+    Route::resource('bulletins', BulletinController::class);
+    Route::resource('critere-de-validation-formations', CritereValidationController::class);
 
 });
 

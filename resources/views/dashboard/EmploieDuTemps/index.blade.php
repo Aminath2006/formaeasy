@@ -149,7 +149,7 @@
                     </div>
                     <div class="row mb-2" >
                        <div class="col-md-6" >
-                           <label for=""> Heur debut </label>
+                           <label for=""> Heure debut </label>
                            <input class="form-control heureDebut " type="time" min="07:00" max="21:00" >
                        </div>
                         <div class="col-md-6" >
