@@ -103,8 +103,45 @@
                 <div class="col-8">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Liste des épreuve</h4>
+
+                            <div class="row d-flex align-items-center justify-content-between">
+                                <div class="col">
+                                    <h4 class="card-title">Liste des épreuve</h4>
+                                </div>
+
+
+                                <div class="col">
+                                    <form class=" app-search d-none d-lg-block">
+                                        <div class="row">
+                                            <div class="col-8">
+                                                <div class="position-relative">
+                                                    <input type="text" name="search"
+                                                        @if (isset($q)) value = "{{ $q }}" @endif
+                                                        class="form-control" placeholder="Search...">
+                                                    <button class="btn btn-primary" name="sort" type="submit"><i
+                                                            class="bx bx-search-alt align-middle"></i></button>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-2">
+                                                <div class="row d-flex align-items-center justify-content-between">
+                                                    <div class="col-6">
+                                                        <button class="btn btn-primary" title="Réinitialiser le Filtre"
+                                                            type="submit" name="reset"><i class="fa fa-sync-alt">
+                                                            </i></button>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+
+
+
+                            </div>
                         </div>
+
                         <div class="card-body">
 
                             <div class="table-responsive">
@@ -130,23 +167,25 @@
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $epreuve->nom }}</td>
                                                     <td>{{ $epreuve->cours->nom }}</td>
-                                                    <td>{{ $epreuve->date_limite}}</td>
-                                                    <td class="d-flex justify-content-between">
+                                                    <td>{{ $epreuve->date_limite }}</td>
+                                                    <td class="d-flex flex-row">
                                                         @if ($epreuve->file)
                                                             <span class="d-flex justify-content-between">
-                                                                <a target="blank" href="{{ '/storage/' . $epreuve->file }}"
+                                                                <a target="blank"
+                                                                    href="{{ '/storage/' . $epreuve->file }}"
                                                                     class="btn btn-info btn-sm" title="Voir plus">
                                                                     <i class="fa fa-eye"></i>
                                                                 </a>
                                                             </span>
-                                                            <span class="d-flex justify-content-between">
-                                                                <a download="" href="{{ '/storage/' . $epreuve->file }}"
+                                                            <span class="d-flex justify-content-between mx-2">
+                                                                <a download=""
+                                                                    href="{{ '/storage/' . $epreuve->file }}"
                                                                     class="btn btn-light btn-sm"
                                                                     title="Télécharger le epreuve">
                                                                     <i class="fa fa-download"></i>
                                                                 </a>
                                                             </span>
-                                                            @else
+                                                        @else
                                                             Aucune Epreuve Uploader
                                                         @endif
                                                     </td>
@@ -172,6 +211,12 @@
         $('#epreuve-table').DataTable({
 
         });
+
+        // In your Javascript (external .js resource or <script> tag)
+        $(document).ready(function() {
+            $('#cours').select2();
+        });
     </script>
+
 
 @endsection
