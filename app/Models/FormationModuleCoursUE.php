@@ -20,4 +20,5 @@ class FormationModuleCoursUE extends Model
     public function UE(){
         return $this->hasOne(UE::class);
     }
+
 }

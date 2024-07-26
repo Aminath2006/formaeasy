@@ -20,12 +20,12 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Étudiants</h4>
+                        <h4 class="mb-sm-0 font-size-18">UE - Unités D'Enseignement</h4>
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">Étudiants</li>
+                                <li class="breadcrumb-item active">UE</li>
                             </ol>
                         </div>
 
@@ -38,8 +38,10 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header d-flex align-items-center justify-content-between">
-                            <button class="btn btn-success h4" type="button"> Facture en cours </button>
-                            <a class="btn btn-info h4" href="{{ route('solder-comptabilite-etudiants', $id ) }}"><i type="button"></i>Facture soldée</a>
+                            <button class="btn btn-success h4" type="button"><i type="button"
+                                                                                class="fa fa-plus-square btn-sm"></i>
+                            </button>
+
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
@@ -48,38 +50,22 @@
                                     <thead>
                                     <tr>
                                         <th>N°</th>
-                                        <th>Formation</th>
-                                        <th>Module</th>
-                                        <th>Scolarité</th>
-                                        <th>Montant payé</th>
-                                        <th>Montant restant</th>
-                                        <th>Actions</th>
+                                        <th>Nom</th>
+                                        <th>Action</th>
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @forelse ($comptabiliters as $comptabiliter)
+                                    @foreach($ues as $ue)
                                         <tr>
-                                            <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $comptabiliter->souscription->formation_module->formation->nom  }}</td>
-                                            <td>{{ $comptabiliter->souscription->formation_module->module->nom  }}</td>
-                                            <td>{{ $comptabiliter->montant }}</td>
-                                            <td>{{ $comptabiliter->payer }}</td>
-                                            <td>{{ $comptabiliter->montant - $comptabiliter->payer }}</td>
-                                            <td>
-                                                    <span class=" ">
-                                                        <button class="btn btn-success btn-sm ms-2 payer " data-id="{{$comptabiliter->id}}" data-bs-toggle="modal" data-bs-target="#staticBackdrop" >Payer</button>
-                                                        <button data-id="{{$comptabiliter->id}}" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
-                                                                class="btn btn-info btn-sm me-2 details "  title="Voir plus">
-                                                            <i class="fa fa-eye"></i>
-                                                        </button>
-                                                    </span>
+                                            <td class="text-center">{{$loop->iteration}}</td>
+                                            <td class="text-center">{{$ue->nom}}</td>
+                                            <td class="text-center">
+                                                <button  class=" showModal btn btn-dark h4" type="button"><i type="button"
+                                                                                                    class="fa fa-trash-alt btn-sm"></i>
+                                                </button>
                                             </td>
                                         </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="7" class="text-center">Aucune facture en cours</td>
-                                        </tr>
-                                    @endforelse
+                                    @endforeach
                                     </tbody>
                                 </table>
                             </div> <!-- end table-responsive-->
@@ -117,65 +103,6 @@
     <script>
 
 
-        function getcomptabiliter(comptabiliter) {
-
-            $.ajax({
-                type: 'GET',
-                url: '{{ route("get-comptabiliter", ":id") }}'.replace(':id', comptabiliter),
-                success: function(response) {
-                    console.log(response);
-                    $('.modal-body').empty();
-                    $('.modal-body').append(response.html);
-                    $('#titre-formation').text(response.formation)
-                },
-                error: function(xhr, status, error) {
-                    console.error(error);
-                }
-            });
-        }
-
-        function getDetailscomptabiliter(comptabiliter) {
-
-            $.ajax({
-                type: 'GET',
-                url: '{{ route("get-details-comptabiliter", ":id") }}'.replace(':id', comptabiliter),
-                success: function(response) {
-                    console.log(response);
-                    $('.modal-body').empty();
-                    $('.modal-body').append(response.html);
-                    $('#titre-formation').text(response.formation)
-                },
-                error: function(xhr, status, error) {
-                    console.error(error);
-                }
-            });
-        }
-
-        $('.payer').on('click',function (){
-            let comptabiliter = $(this).attr('data-id')
-            $('.modal-body').empty();
-            $('.modal-body').append('<div class="loader-container"> <div class="loader"></div></div>')
-            $('#titre-formation').text('')
-            getcomptabiliter(comptabiliter)
-        })
-
-        $('.details').on('click',function (){
-            let comptabiliter = $(this).attr('data-id')
-            $('.modal-body').empty();
-            $('.modal-body').append('<div class="loader-container"> <div class="loader"></div></div>')
-            $('#titre-formation').text('')
-            getDetailscomptabiliter(comptabiliter)
-        })
-
-        $(document).on('submit', 'form', function(event) {
-            var montantInsere = parseInt($('#montant-insere').val());
-            var montantRestant = parseInt($('#montant-restant').val());
-
-            if (montantInsere > montantRestant) {
-                alert("Le montant que vous avez inséré est supérieur au montant restant pour l'étudiant");
-                event.preventDefault();
-            }
-        });
 
     </script>
 
