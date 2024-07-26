@@ -2,13 +2,9 @@
 
 namespace App\Models;
 
-use App\Models\Module;
-use App\Models\Ressource;
-use App\Models\Souscription;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use OwenIt\Auditing\Auditable;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use OwenIt\Auditing\Auditable;
 use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 
 class Formation extends Model implements AuditableContract
@@ -18,7 +14,8 @@ class Formation extends Model implements AuditableContract
 
     public function modules()
     {
-        return $this->belongsToMany(Module::class);
+        return $this->belongsToMany(Module::class, 'formation_module')
+            ->withPivot('id'); // To access formation_module_id
     }
 
     public function souscriptions()
@@ -38,6 +35,11 @@ class Formation extends Model implements AuditableContract
     public function emploi_du_temps()
     {
        return $this->hasMany(EmploiDuTemps::class);
+    }
+
+    public function ues()
+    {
+        return $this->hasManyThrough(UE::class, FormationModuleCoursUE::class, 'formation_module_cours_id', 'id', 'id', 'UE_id');
     }
 
 }
