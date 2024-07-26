@@ -123,21 +123,23 @@
 
 <script>
     function getcomptabiliter(comptabiliter) {
-
         $.ajax({
             type: 'GET',
-            url: '{{ route('get-comptabiliter', ':id') }}'.replace(':id', comptabiliter),
-            success: function(response) {
-                console.log(response);
+            url: '{{ route('get-comptabiliter') }}', // URL sans paramètre
+            data: {
+                id: comptabiliter // Paramètre envoyé dans l'objet data
+            },
+            success: function(response) { 
                 $('.modal-body').empty();
                 $('.modal-body').append(response.html);
-                $('#titre-formation').text(response.formation)
+                $('#titre-formation').text(response.formation);
             },
             error: function(xhr, status, error) {
-                console.error(error);
+                console.error('Erreur lors de la récupération des données :', error);
             }
         });
     }
+
 
     function getDetailscomptabiliter(comptabiliter) {
 

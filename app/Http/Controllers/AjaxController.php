@@ -23,7 +23,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class AjaxController extends Controller
 {
-    public function listeModule( Request $request)
+    public function listeModule(Request $request)
     {
         $validateData = $request->validate([
             'formation_id' => 'required|exists:formations,id',
@@ -39,10 +39,8 @@ class AjaxController extends Controller
             ->with('formation_module.module')
             ->with('formation_module.formation')
             ->get();
-        foreach ($donnees as $donnee)
-        {
-            if ($donnee->formation_module->formation->id != $formationId)
-            {
+        foreach ($donnees as $donnee) {
+            if ($donnee->formation_module->formation->id != $formationId) {
                 $donnees->except($donnee->id);
             }
         }
@@ -58,11 +56,11 @@ class AjaxController extends Controller
         }
 
 
-            $html = view('dashboard.etudiant.listeModule', compact('modules'))->render();
-            return Response::json(['html' => $html, 'success' => true, 'modules'=>$modules,'data'=>$donnees]);
+        $html = view('dashboard.etudiant.listeModule', compact('modules'))->render();
+        return Response::json(['html' => $html, 'success' => true, 'modules' => $modules, 'data' => $donnees]);
     }
 
-    public function addEtudiantModule( Request $request)
+    public function addEtudiantModule(Request $request)
     {
         $aujourdHui = Carbon::now();
         $aujourdHuiFormate = $aujourdHui->format('Y-m-d H:i:s');
@@ -88,7 +86,7 @@ class AjaxController extends Controller
                 ]);
 
                 // Maintenant, créer la comptabilité associée à cette souscription
-                 Comptabilite::create([
+                Comptabilite::create([
                     'etudiants_id' => $etudiantId,
                     'montant' => $item['modules']['prix'],
                     'solder' => false,
@@ -96,7 +94,6 @@ class AjaxController extends Controller
                     'souscriptions_id' => $souscription->id,
                     'payer' => 0,
                 ]);
-
             }
         }
 
@@ -110,21 +107,22 @@ class AjaxController extends Controller
             ->orderByDesc('id')
             ->get();
 
-//        $donneesRegroupes=[];
-//
-//        foreach ($donnees as $donnee) {
-//            $formationId = $donnee['formation_id'];
-//            if (!isset($donneesRegroupes[$formationId])) {
-//                $donneesRegroupes[$formationId] = [];
-//            }
-//            $donneesRegroupes[$formationId][] = $donnee;
-//        }
+        //        $donneesRegroupes=[];
+        //
+        //        foreach ($donnees as $donnee) {
+        //            $formationId = $donnee['formation_id'];
+        //            if (!isset($donneesRegroupes[$formationId])) {
+        //                $donneesRegroupes[$formationId] = [];
+        //            }
+        //            $donneesRegroupes[$formationId][] = $donnee;
+        //        }
 
         $html = view('dashboard.etudiant.listeModuleEtudiant', compact('donnees'))->render();
-        return Response::json(['html' =>  $html, 'success' => true,'data'=>$donnees]);
+        return Response::json(['html' =>  $html, 'success' => true, 'data' => $donnees]);
     }
 
-    public function AjaxgetModuleFormation (Request $request) {
+    public function AjaxgetModuleFormation(Request $request)
+    {
         $validateData = $request->validate([
             'formation_id' => 'required|exists:formations,id',
             'modules_id' => 'required|exists:modules,id',
@@ -133,39 +131,39 @@ class AjaxController extends Controller
         $formationId = $request->input('formation_id');
         $moduleId = $request->input('modules_id');
 
-        $formation = Formation:: find($formationId);
-        $module= $formation->modules->firstWhere('id',$moduleId);
-        $data = ['formation'=>$formation, 'modules'=>$module];
+        $formation = Formation::find($formationId);
+        $module = $formation->modules->firstWhere('id', $moduleId);
+        $data = ['formation' => $formation, 'modules' => $module];
 
-        return Response::json(['success' => true,'data'=>$data,'formation'=>$formation]);
+        return Response::json(['success' => true, 'data' => $data, 'formation' => $formation]);
     }
 
-    public function getConptabiliter($id) {
-        $comptabilite= Comptabilite::find($id);
+    public function getConptabiliter($id)
+    {
+        $comptabilite = Comptabilite::find($id);
         $idmodule = $comptabilite->souscription->modules->id;
 
         $payerParTranche = PayerParTranche::query()->where('modules_id', $idmodule)->get();
-        $payerParTrancheExiste=false;
+        $payerParTrancheExiste = false;
         if (sizeof($payerParTranche) > 0) {
-            $payerParTrancheExiste=true;
+            $payerParTrancheExiste = true;
         }
 
-        $html = view('dashboard.comptabiliter.donneeFacture', compact('comptabilite','payerParTranche','payerParTrancheExiste'))->render();
+        $html = view('dashboard.comptabiliter.donneeFacture', compact('comptabilite', 'payerParTranche', 'payerParTrancheExiste'))->render();
 
-        return Response::json(['html' =>  $html, 'success' => true,'formation'=>$comptabilite->souscription->formation->nom .' module : '.$comptabilite->souscription->modules->nom  ]);
+        return Response::json(['html' =>  $html, 'success' => true, 'formation' => $comptabilite->souscription->formation->nom . ' module : ' . $comptabilite->souscription->modules->nom]);
     }
 
     public  function getDetailsComptabiliter($id)
     {
-        $detailsComptabiliter = DetailsComptabiliter::query()->where('comptabilite_id',$id)->get();
+        $detailsComptabiliter = DetailsComptabiliter::query()->where('comptabilite_id', $id)->get();
         $comptabilite = Comptabilite::find($id);
         $html = view('dashboard.comptabiliter.detailsFacture', compact('detailsComptabiliter'))->render();
 
-        return Response::json(['html' =>  $html, 'success' => true,'formation'=>$comptabilite->souscription->formation->nom .' module : '.$comptabilite->souscription->modules->nom]);
-
+        return Response::json(['html' =>  $html, 'success' => true, 'formation' => $comptabilite->souscription->formation->nom . ' module : ' . $comptabilite->souscription->modules->nom]);
     }
 
-    public function genererPdf ()
+    public function genererPdf()
     {
 
         $data = [
@@ -183,11 +181,10 @@ class AjaxController extends Controller
     public function getformationModule($id)
     {
         $module = Formation::find($id)->modules;
-        return Response::json(['module' => $module,'success' =>true]);
-
+        return Response::json(['module' => $module, 'success' => true]);
     }
 
-    public function coursFormationModule( Request $request )
+    public function coursFormationModule(Request $request)
     {
 
         $validation = $this->validate($request, [
@@ -209,27 +206,29 @@ class AjaxController extends Controller
             $cours[] = Cours::find($donne->cours_id);
         }
 
-        return Response::json(['cours' => $cours,'success' =>true]);
+        return Response::json(['cours' => $cours, 'success' => true]);
     }
 
-    public function getPeriode($id) {
+    public function getPeriode($id)
+    {
         $periode = Plannification::find($id);
-        return Response::json(['periode' => $periode,'success'=>true]);
+        return Response::json(['periode' => $periode, 'success' => true]);
     }
 
-    public function filterEmploisDuTemps (Request $request) {
+    public function filterEmploisDuTemps(Request $request)
+    {
 
         $query = EmploiDuTemps::query();
 
-        if ($request->input('formation_id') !== null ) {
+        if ($request->input('formation_id') !== null) {
             $query->where('formation_id', $request->input('formation_id'));
         }
 
-        if ($request->input('module_id') !== null ) {
+        if ($request->input('module_id') !== null) {
             $query->where('module_id', $request->input('module_id'));
         }
 
-        if ($request->input('periode_id') !== null ) {
+        if ($request->input('periode_id') !== null) {
             $query->where('plannification_id', $request->input('periode_id'));
         }
 
@@ -237,16 +236,16 @@ class AjaxController extends Controller
             $query->where('date_debut', '>=', $request->input('date_debut'));
         }
 
-        if ($request->input('date_fin') !== null ) {
+        if ($request->input('date_fin') !== null) {
             $query->where('date_fin', '<=', $request->input('date_fin'));
         }
 
-        $emploisDuTemps = $query-> with(['formations','modules','periode'])-> get();
+        $emploisDuTemps = $query->with(['formations', 'modules', 'periode'])->get();
 
 
 
         $html = view('dashboard.EmploieDuTemps.tableBody', compact('emploisDuTemps'))->render();
-        return Response::json(['html' =>  $html, 'success' => true,'data'=>$request->input('formation_id')]);
+        return Response::json(['html' =>  $html, 'success' => true, 'data' => $request->input('formation_id')]);
     }
 
     public function checkEmploiDuTemps(Request $request)
@@ -275,5 +274,4 @@ class AjaxController extends Controller
 
         return response()->json(['emplois_du_temps' => $emploisDuTemps]);
     }
-
 }
