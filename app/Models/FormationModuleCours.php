@@ -26,4 +26,8 @@ class FormationModuleCours extends Model
     public function cours(){
         return $this->belongsTo(Cours::class);
     }
+
+    public function formation_module_cours_UE(){
+        return $this->belongsTo(FormationModuleCoursUE::class);
+    }
 }

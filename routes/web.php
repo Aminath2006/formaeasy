@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\dashboard\UEController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\PdfNoteEtudiant;
@@ -227,6 +228,9 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('bulletins', BulletinController::class);
     Route::resource('critere-de-validation-formations', CritereValidationController::class);
+
+    Route::resource('/ue', UEController::class);
+
 
 });
 

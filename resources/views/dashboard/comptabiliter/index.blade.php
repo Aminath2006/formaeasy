@@ -90,7 +90,6 @@
                             </table>
                         </div> <!-- end table-responsive-->
                     </div>
-
                 </div>
 
             </div>
