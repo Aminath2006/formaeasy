@@ -9,4 +9,6 @@ use OwenIt\Auditing\Auditable;
 class Customize extends Model
 {
     use HasFactory;
+
+    protected $guarded = [];
 }

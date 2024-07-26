@@ -17,8 +17,9 @@
         <td colspan="5" class="text-center">Aucun étudiant n'est affecté à ce module</td>
     </tr>
 @endforelse
-
-
+<div class="d-flex justify-content-end my-3">
+    <button class="btn btn-primary" id="enregistrerPresence" type="button">Enregistrer</button>
+</div>
 @section('scripts')
     <script>
         $(document).ready(function() {

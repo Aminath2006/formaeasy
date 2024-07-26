@@ -18,6 +18,11 @@ class FormationModuleCours extends Model
         return $this->belongsTo(FormationModule::class, 'formation_module_id');
     }
 
+    public function fichiers()
+    {
+        return $this->hasMany(Fichier::class);
+    }
+
     public function cours(){
         return $this->belongsTo(Cours::class);
     }

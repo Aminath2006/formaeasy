@@ -32,18 +32,28 @@
                 <div class="row">
                     <div class="col-4">
                         <select name="module" class="form-control" id="module">
-                            <option value="">Choisir le module</option>
-                            @forelse ($modules as $module)
-                                <option value="{{ $module->module_id }}">{{ $module->module_nom }} ({{ $module->formation_nom }})</option>
-                            @empty
-                                <option value="">Aucun module ne vous avait été assignés</option>
-                            @endforelse
+                            <option value="" selected>Choisir le module</option>
+                            @foreach ($groupedModules as $formationNom => $modulesByFormation)
+                                @foreach ($modulesByFormation as $moduleNom => $moduleDetails)
+                                    <option value="{{ $moduleDetails->first()->module_id }}"
+                                        data-formation_id="{{ $moduleDetails->first()->formation_id }}">
+                                        Module "{{ $moduleNom }}" de la formation "{{ $formationNom }}"
+                                    </option>
+                                @endforeach
+                            @endforeach
+                            @if ($groupedModules->isEmpty())
+                                <option value="" disabled>Aucun module ne vous avait été assigné</option>
+                            @endif
                         </select>
                     </div>
                     <div class="col-4">
                         <select name="cours" class="form-control" id="cours">
                             <option value="">Choisir le cours</option>
                         </select>
+                    </div>
+                    <div class="col-4">
+                        <button class="btn btn-primary" id="genererListe"><i class="fa fa-sync-alt me-2"></i>Generer la
+                            liste</buttonc>
                     </div>
                 </div>
             </div>
@@ -70,9 +80,7 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="d-flex justify-content-end my-3">
-                            <button class="btn btn-primary" id="enregistrerPresence" type="button">Enregistrer</button>
-                        </div>
+
                     </div>
                 </div>
             </div>
@@ -81,6 +89,7 @@
 
     <input type="hidden" name="module_id" id="hidden_module_id">
     <input type="hidden" name="cours_id" id="hidden_cours_id">
+    <input type="hidden" name="formation_id" id="hidden_formation_id">
 @endsection
 
 @section('scripts')
@@ -96,14 +105,13 @@
                             'module_id': module_id
                         },
                         success: function(response) {
-                            console.log(response.moduleInfo);
-                            // if (response.success) {
-                            //     $('#listepresence').empty().append(response.html);
-                            // } else {
-                            //     $('#listepresence').empty().append(
-                            //         '<tr><td colspan="4" class="text-center">Aucun étudiant n\'est affecté à ce module</td></tr>'
-                            //     );
-                            // }
+                            if (response.success) {
+                                $('#listepresence').empty().append(response.html);
+                            } else {
+                                $('#listepresence').empty().append(
+                                    '<tr><td colspan="4" class="text-center">Aucun étudiant n\'est affecté à ce module</td></tr>'
+                                );
+                            }
                         },
                         error: function(xhr, status, error) {
                             console.error('Erreur lors de la sélection des cours:', error);
@@ -114,15 +122,16 @@
 
             $('#module').change(function() {
                 var module_id = $(this).val();
-                $('#hidden_module_id').val(module_id);
-                let user_id = $('#user_id').val();
+                var formation_id = $('#module option:selected').data('formation_id');
 
-                $('#cours').append('<option value="">Choisir le cours</option>');
+                $('#hidden_module_id').val(module_id);
+                $('#hidden_formation_id').val(formation_id);
+
                 $.ajax({
                     url: "{{ route('cours-By-Module-by-User') }}",
                     type: "GET",
                     data: {
-                        'module_id': $(this).val(),
+                        'module_id': module_id,
                     },
                     success: function(response) {
                         console.log(response.coursmodule);
@@ -138,7 +147,6 @@
                                 '<option value="">Aucun cours n\'est associé à ce module</option>'
                             );
                         }
-                        getEtudiantFromModule(module_id);
                     },
                     error: function(xhr, status, error) {
                         console.error('Erreur lors de la sélection des cours:', error);
@@ -147,8 +155,25 @@
             });
 
             $('#cours').change(function() {
+
                 var cours_id = $(this).val();
                 $('#hidden_cours_id').val(cours_id);
+            });
+
+            $('#genererListe').click(function() {
+                if (!$('#hidden_module_id').val() || !$('#hidden_cours_id').val()) {
+                    Toastify({
+                        text: 'Veuillez sélectionner le module et le cours avant de continuer',
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "orange",
+                    }).showToast();
+                    return;
+                } else {
+                    $('#listepresence').empty();
+                    getEtudiantFromModule($('#hidden_module_id').val());
+                }
+
             });
 
             $('#enregistrerPresence').click(function() {
@@ -163,14 +188,12 @@
                 });
 
                 var data = {
-                    'personnel_id': $('#personnel_id').val(),
+                    'formation_id': $('#hidden_formation_id').val(),
                     'module_id': $('#hidden_module_id').val(),
                     'cours_id': $('#hidden_cours_id').val(),
                     'etudiants': etudiants,
                     '_token': '{{ csrf_token() }}'
                 };
-
-                // console.log(data);
 
                 $.ajax({
                     url: "{{ route('presences.store') }}",
@@ -179,7 +202,7 @@
                     success: function(response) {
                         if (response.success) {
                             Toastify({
-                                text: 'Présences enregistrées avec succès',
+                                text: response.message,
                                 duration: 3000,
                                 close: true,
                                 backgroundColor: "green",
@@ -194,15 +217,11 @@
                         }
                     },
                     error: function(xhr, status, error) {
-                        Toastify({
-                            text: 'Erreur lors de l\'enregistrement',
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: "red",
-                        }).showToast();
+                        console.error('Erreur lors de l\'enregistrement des présences:', error);
                     }
                 });
             });
+
         });
     </script>
 @endsection

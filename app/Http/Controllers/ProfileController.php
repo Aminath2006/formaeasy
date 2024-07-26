@@ -2,23 +2,94 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ProfileUpdateRequest;
-use Illuminate\Http\RedirectResponse;
+use App\Models\User;
+use App\Models\Personnel;
+use Illuminate\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\View\View;
+use App\Http\Requests\ProfileUpdateRequest;
 
 class ProfileController extends Controller
 {
     /**
      * Display the user's profile form.
      */
-    public function edit(Request $request): View
+    public function index()
     {
-        return view('profile.edit', [
-            'user' => $request->user(),
+        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
+        $user = Auth::user();
+        return view('profile.profil_user.profil', compact('infopersonnel', 'user'));
+    }
+
+    public function edit_view()
+    {
+        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
+        return view('profile.profil_user.profil_update', compact('infopersonnel'));
+    }
+
+    public function update_view_profile(Request $request)
+    {
+        $validatedData = $request->validate([
+            'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
+
+        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->first();
+
+        if ($request->hasFile('photo')) {
+            // Suppression de l'ancienne image si elle existe
+            if ($infopersonnel->photo && Storage::exists('public/enseignants/' . $infopersonnel->photo)) {
+                Storage::delete('public/enseignants/' . $infopersonnel->photo);
+            }
+
+            $imagePath = $request->file('photo');
+            $name = time() . '_' . $imagePath->getClientOriginalName();
+            $imagePath->storeAs('public/enseignants', $name);
+            $validatedData['photo'] = $name;
+
+            // Mise à jour de la photo
+            $infopersonnel->update([
+                'photo' => $name
+            ]);
+        }
+
+        if ($infopersonnel) {
+            return redirect()->route('profile.index')->with('success', 'Photo mise à jour avec succès ');
+        } else {
+            return redirect()->back()->with('error', 'Erreur lors de la mise à jour de la photo.');
+        }
+     }
+
+
+    public function information()
+    {
+        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
+        return view('profile.profil_user.update_information', compact('infopersonnel'));
+    }
+
+    public function updateInformation(Request $request)
+    {
+        $request->validate([
+            'nom' => ['required', 'string', 'max:255'],
+            'prenom' => ['required', 'string', 'max:255']
+        ]);
+        $user_name_update = User::find(Auth::user()->id);
+        $user_name_update->update([
+            'name' => $request->nom . ' ' . $request->prenom
+        ]);
+
+        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id);
+        $infopersonnel->update([
+            'nom' => $request->nom,
+            'prenom' => $request->prenom
+        ]);
+        if ($user_name_update && $infopersonnel) {
+            return redirect()->route('profile.index')->with('success', 'Informations personnelles mis a jour avec succès ');
+        } else {
+            return redirect()->back()->with('error', 'Erreur lors de la mise à jour des informations personnelles');
+        }
     }
 
     /**

@@ -1,28 +1,30 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
-use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\SalleController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\GestionEmploieDuTemps;
 use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\ComptabiliterController;
-use App\Http\Controllers\dashboard\ComptabiliteController;
 use App\Http\Controllers\dashboard\coursController;
-use App\Http\Controllers\dashboard\dashboardController;
+use App\Http\Controllers\FormationModuleController;
+use App\Http\Controllers\dashboard\moduleController;
+use App\Http\Controllers\dashboard\EpreuveController;
+use App\Http\Controllers\dashboard\FichierController;
 use App\Http\Controllers\dashboard\EtudiantController;
+use App\Http\Controllers\dashboard\PresenceController;
+use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\dashboard\dashboardController;
 use App\Http\Controllers\dashboard\FormationController;
+use App\Http\Controllers\dashboard\PersonnelController;
+use App\Http\Controllers\dashboard\ressourceController;
+use App\Http\Controllers\dashboard\ComptabiliteController;
+use App\Http\Controllers\dashboard\NoteEtudiantController;
+use App\Http\Controllers\dashboard\Note_Formule_Controller;
+use App\Http\Controllers\dashboard\PlannificationController;
 use App\Http\Controllers\dashboard\FormationModuleCoursController;
 use App\Http\Controllers\dashboard\FormationModuleCoursPersonnelController;
-use App\Http\Controllers\dashboard\moduleController;
-use App\Http\Controllers\dashboard\Note_Formule_Controller;
-use App\Http\Controllers\dashboard\NoteEtudiantController;
-use App\Http\Controllers\dashboard\PersonnelController;
-use App\Http\Controllers\dashboard\PlannificationController;
-use App\Http\Controllers\dashboard\PresenceController;
-use App\Http\Controllers\dashboard\ressourceController;
-use App\Http\Controllers\FormationModuleController;
-use App\Http\Controllers\GestionEmploieDuTemps;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\SalleController;
-use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -45,7 +47,16 @@ Route::get('/login', function () {
 Route::get('/', [dashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'verified', 'active']);
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+
+    Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+
+    Route::get('/profil/view', [ProfileController::class, 'edit_view'])->name('profile.view');
+    Route::patch('/profile/edit', [ProfileController::class, 'update_view_profile'])->name('profile.edit');
+
+    Route::get('/profile/inforamtion/edit', [ProfileController::class, 'information'])->name('profile.information');
+    Route::put('/profile/information/edit', [ProfileController::class, 'updateInformation'])->name('information.update');
+
+
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
@@ -173,6 +184,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/descriptions', 'customize_descriptions')->name('descriptions.store');
         Route::get('/name', 'create_name_customization')->name('name.create');
         Route::post('/name', 'customize_name')->name('name.store');
+        Route::post('/signature_cachet', 'customize_s_c')->name('signature_cachet');
     });
 
 
@@ -194,12 +206,18 @@ Route::middleware('auth')->group(function () {
         Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
     });
 
-    Route::prefix('/certifications')->name('certification.')->controller(CertificationController::class)->group(function (){
+    Route::prefix('/certifications')->name('certification.')->controller(CertificationController::class)->group(function () {
         Route::get('/', 'index')->name('index');
         Route::post('/', 'filter')->name('filter');
         Route::post('/generate', 'generate')->name('generate');
         Route::post('/search-etudiant-formation-module', 'search_etudiant')->name('search-etudiant-formation-module');
     });
+
+    Route::resource('/fichiers', FichierController::class);
+    Route::get('/epreuves', [EpreuveController::class, 'index'])->name('epreuves.index');
+    Route::post('/epreuves', [EpreuveController::class, 'store'])->name('epreuves.store');
+    Route::get('/epreuves/edit', [EpreuveController::class, 'edit'])->name('epreuves.edit');
+    Route::patch('/epreuves/edit', [EpreuveController::class, 'update']);
 
 });
 
