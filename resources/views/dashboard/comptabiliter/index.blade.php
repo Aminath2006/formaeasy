@@ -122,24 +122,25 @@
 @section('scripts')
 
 <script>
-    function getcomptabiliter(comptabiliter) {
+    function getComptabiliter(comptabiliter) {
+        alert(comptabiliter)
         $.ajax({
             type: 'GET',
-            url: '{{ route('get-comptabiliter') }}', // URL sans paramètre
-            data: {
-                id: comptabiliter // Paramètre envoyé dans l'objet data
-            },
-            success: function(response) { 
-                $('.modal-body').empty();
-                $('.modal-body').append(response.html);
-                $('#titre-formation').text(response.formation);
+            url: '{{ route('get-comptabiliter', ':id') }}'.replace(':id', comptabiliter),
+            success: function(response) {
+                if (response.success) {
+                    $('.modal-body').empty();
+                    $('.modal-body').append(response.html);
+                    $('#titre-formation').text(response.formation);
+                } else {
+                    console.error(response.message);
+                }
             },
             error: function(xhr, status, error) {
-                console.error('Erreur lors de la récupération des données :', error);
+                console.error(error);
             }
         });
     }
-
 
     function getDetailscomptabiliter(comptabiliter) {
 
@@ -163,7 +164,7 @@
         $('.modal-body').empty();
         $('.modal-body').append('<div class="loader-container"> <div class="loader"></div></div>')
         $('#titre-formation').text('')
-        getcomptabiliter(comptabiliter)
+        getComptabiliter(comptabiliter)
     })
 
     $('.details').on('click', function() {
