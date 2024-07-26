@@ -53,11 +53,11 @@
                                 <div class="row mb-1">
                                     <div class="col-md-12">
                                         <label for="description" class="form-label">Description</label>
-                                        <textarea class="form-control @error('description') is-invalid @enderror"
+                                        <textarea class="form-control @error('Description') is-invalid @enderror"
                                             name="description" id="description"
-                                            placeholder="Description du module">{{ old('description', $cour->description) }}</textarea>
+                                            placeholder="Description du module">{{ old('Description', $cour->Description) }}</textarea>
 
-                                        @error('description')
+                                        @error('Description')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
                                             </div>
@@ -97,7 +97,7 @@
                                         <tr>
                                             <td>{{ ++$key }}</td>
                                             <td>{{ $cours->nom }}</td>
-                                            <td>{{ mb_substr($cours->description, 0, 30) . '...' }}</td>
+                                            <td>{{ mb_substr($cours->Description, 0, 30) . '...' }}</td>
                                             <td>
                                                 <span class="d-flex justify-content-between">
                                                     <a href="{{ route('cours.show', $cours->id) }}"

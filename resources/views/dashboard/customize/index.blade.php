@@ -138,10 +138,10 @@
                                 </thead>
                                 <tbody>
 
-                                @foreach($descriptions as $description)
+                                @foreach($descriptions as $Description)
                                     <tr>
-                                        <td>Description N° {{$description->id}}</td>
-                                        <td>{{ $description->description }} </td>
+                                        <td>Description N° {{$Description->id}}</td>
+                                        <td>{{ $Description->Description }} </td>
 
                                         <td>
                                                     <span class="d-flex justify-content-between">
@@ -149,7 +149,7 @@
                                                         <button type="button"
                                                                 class="btn btn-primary btn-sm waves-effect waves-light"
                                                                 data-bs-toggle="modal"
-                                                                data-bs-target="#staticBackdrop{{$description->id}}"
+                                                                data-bs-target="#staticBackdrop{{$Description->id}}"
                                                                 title="Modifier info. personnel">
                                                                                                             <i class="fa fa-edit"></i>
 
@@ -164,7 +164,7 @@
 
 
                                             <!-- Static Backdrop Modal -->
-                                            <div class="modal fade" id="staticBackdrop{{$description->id}}"
+                                            <div class="modal fade" id="staticBackdrop{{$Description->id}}"
                                                  data-bs-backdrop="static"
                                                  data-bs-keyboard="false" tabindex="-1" role="dialog"
                                                  aria-labelledby="staticBackdropLabel" aria-hidden="true">
@@ -172,7 +172,7 @@
                                                     <div class="modal-content">
                                                         <div class="modal-header">
                                                             <h5 class="modal-title" id="staticBackdropLabel">Description
-                                                                N°{{$description->id}}</h5>
+                                                                N°{{$Description->id}}</h5>
                                                             <button type="button" class="btn-close"
                                                                     data-bs-dismiss="modal"
                                                                     aria-label="Close"></button>
@@ -183,8 +183,8 @@
                                                                   method="post">
                                                                 @csrf
                                                                 <input type="hidden" name="id"
-                                                                       value="{{$description->id}}">
-                                                                <textarea class="form-control" name="description" id="{{$description->id}}" rows="8">{{$description->description}}</textarea>
+                                                                       value="{{$Description->id}}">
+                                                                <textarea class="form-control" name="description" id="{{$Description->id}}" rows="8">{{$Description->Description}}</textarea>
 
                                                                 <div class="modal-footer">
                                                                     <button type="button" class="btn btn-light"

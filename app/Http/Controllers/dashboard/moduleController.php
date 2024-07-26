@@ -53,13 +53,13 @@ class moduleController extends Controller
     {
         $request->validate([
             'nom' => 'required',
-            'description' => 'required',
+            'Description' => 'required',
             'prix' => 'required|numeric',
         ]);
 
         $module = Module::create([
             'nom' => $request->nom,
-            'description' => $request->description,
+            'Description' => $request->description,
             'prix' => $request->prix
         ]);
 
@@ -111,13 +111,13 @@ class moduleController extends Controller
     {
         $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'required|string',
+            'Description' => 'required|string',
             'prix' => 'required|numeric',
 
         ]);
 
         $module->update(['nom' => $request->nom,
-            'description' => $request->description,
+            'Description' => $request->description,
             'prix' => $request->prix]);
 
         PayerParTranche::query()->where('modules_id', $module->id)->delete();

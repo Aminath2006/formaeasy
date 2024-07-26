@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Cours;
-use App\Models\customize;
-use App\Models\description;
+use App\Models\Customize;
+use App\Models\Description;
 use App\Models\Module;
 use App\Models\Etudiant;
 use App\Models\Formation;
@@ -32,7 +32,7 @@ class dashboardController extends Controller
         $storagePath = storage_path('app/public/customize');
         $logo = glob($storagePath . '/logo/logo.*')[0];
         $background = glob($storagePath . '/login_background/login-background.*')[0];
-        $descriptions = description::all();
+        $descriptions = Description::all();
         $siteName = env('APP_NAME');
         return view('dashboard.customize.index', compact('logo', 'background', 'descriptions', 'siteName'));
     }
@@ -112,11 +112,11 @@ class dashboardController extends Controller
     public function customize_descriptions(Request $request)
     {
         $validatedData = $request->validate([
-            'description' => 'min:30',
+            'Description' => 'min:30',
         ]);
 
 
-        description::updateOrCreate(['id' => $request->input('id')], $validatedData);
+        Description::updateOrCreate(['id' => $request->input('id')], $validatedData);
 
 
         return redirect()->back()->with('success', 'Description Changed Successfully');

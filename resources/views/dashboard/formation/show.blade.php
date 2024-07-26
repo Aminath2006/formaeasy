@@ -35,7 +35,7 @@
                                     <div class=""><strong>Nom: </strong> {{ $formation->nom }}</div>
                                 </div>
                                 <div class="row mb-2">
-                                    <div class=""><strong>Description: </strong> {{ $formation->description }}
+                                    <div class=""><strong>Description: </strong> {{ $formation->Description }}
                                     </div>
                                 </div>
                                 <div class="row mb-2">
@@ -115,7 +115,7 @@
                                             <tr>
                                                 <td>{{ ++$key }}</td>
                                                 <td>{{ $module->nom }}</td>
-                                                <td>{{ mb_substr($module->description, 0, 30) . '...' }}</td>
+                                                <td>{{ mb_substr($module->Description, 0, 30) . '...' }}</td>
                                                 <td>
                                                     <button id="ligne1{{ $module->id }}"
                                                         data-module="{{ $module->id }}"

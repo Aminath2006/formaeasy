@@ -85,7 +85,7 @@
                             <tr>
                                 <td>{{ ++$key }}</td>
                                 <td>{{ $cour->nom }}</td>
-                                <td>{{ mb_substr($cour->description, 0, 30) . '...' }}</td>
+                                <td>{{ mb_substr($cour->Description, 0, 30) . '...' }}</td>
 
                             </tr>
                         @endforeach

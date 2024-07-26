@@ -45,14 +45,14 @@ class FormationController extends Controller
     {
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'nullable|string|max:255',
+            'Description' => 'nullable|string|max:255',
             'date_debut' => 'required|date',
             'date_fin' => 'required|date|after_or_equal:date_debut',
         ]);
 
         $formation = Formation::create([
             'nom' => $validatedData['nom'],
-            'description' => $validatedData['description'],
+            'Description' => $validatedData['Description'],
             'date_debut' => $validatedData['date_debut'],
             'date_fin' => $validatedData['date_fin'],
         ]);
@@ -94,14 +94,14 @@ class FormationController extends Controller
     {
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'nullable|string|max:255',
+            'Description' => 'nullable|string|max:255',
             'date_debut' => 'required|date',
             'date_fin' => 'required|date|after_or_equal:date_debut',
         ]);
 
         $formation->update([
             'nom' => $validatedData['nom'],
-            'description' => $validatedData['description'],
+            'Description' => $validatedData['Description'],
             'date_debut' => $validatedData['date_debut'],
             'date_fin' => $validatedData['date_fin'],
         ]);

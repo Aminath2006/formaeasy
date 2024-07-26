@@ -47,7 +47,7 @@
                             <div class="row mb-3">
                                 <div class="col-md-12">
                                     <strong>Description:</strong>
-                                    <p>{{ $ressource->description }}</p>
+                                    <p>{{ $ressource->Description }}</p>
                                 </div>
                             </div>
                             <div class="row mb-3">

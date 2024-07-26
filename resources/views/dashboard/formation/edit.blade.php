@@ -47,9 +47,9 @@
                                     </div>
                                     <div class="mb-2">
                                         <label for="description" class="form-label">Description</label>
-                                        <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description"
-                                            placeholder="Description de la formation">{{ old('description', $formation->description) }}</textarea>
-                                        @error('description')
+                                        <textarea class="form-control @error('Description') is-invalid @enderror" name="description" id="description"
+                                            placeholder="Description de la formation">{{ old('Description', $formation->Description) }}</textarea>
+                                        @error('Description')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
                                             </div>
@@ -79,7 +79,7 @@
                                             </div>
                                         @enderror
                                     </div>
-                                    
+
                                     <div class="d-flex flex-row align-items-center">
                                         <button class="btn btn-primary waves-effect waves-light" type="submit">
                                             <i class="fa fa-save"></i> Mettre à jour
@@ -117,7 +117,7 @@
                                                 <tr>
                                                     <td>{{ $formation->id }}</td>
                                                     <td>{{ $formation->nom }}</td>
-                                                    <td>{{ mb_substr($formation->description, 0, 25) . '...' }}</td>
+                                                    <td>{{ mb_substr($formation->Description, 0, 25) . '...' }}</td>
                                                      <td class="w-25">
                                                         @foreach ($formation->modules as $module)
                                                             <span class="badge bg-info">{{ $module->nom }}</span>

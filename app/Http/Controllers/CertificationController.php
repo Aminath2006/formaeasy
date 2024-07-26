@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\customize;
+use App\Models\Customize;
 use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Models\FormationModule;
@@ -54,7 +54,7 @@ class CertificationController extends Controller
         $formation = Formation::findOrFail($request['formation']);
         $module = Module::findOrFail($request['module']);
         $etudiant = Etudiant::findOrFail($request['etudiant']);
-        $appName = customize::all()->last();
+        $appName = Customize::all()->last();
         $appName = $appName->appName;
          $pdf = PDF::loadView('pdf.certificat', compact('formation', 'module', 'etudiant','appName'))
             ->setPaper('A4', 'landscape');

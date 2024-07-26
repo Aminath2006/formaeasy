@@ -22,7 +22,7 @@ class ressourceController extends Controller
     {
         $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'required|string',
+            'Description' => 'required|string',
             'prix' => 'required|numeric',
             'type' => 'required|in:financier,materiel',
             'formation_id' => 'required|exists:formations,id'
@@ -48,7 +48,7 @@ class ressourceController extends Controller
     {
         $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'required|string',
+            'Description' => 'required|string',
             'prix' => 'required|numeric',
             'type' => 'required|in:financier,materiel',
             'formation_id' => 'required|exists:formations,id'

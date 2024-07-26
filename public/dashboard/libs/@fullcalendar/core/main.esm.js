@@ -4397,7 +4397,7 @@ function expandRanges(daysOfWeek, startTime, framingRange, dateEnv) {
     var endMarker = framingRange.end;
     var instanceStarts = [];
     while (dayMarker < endMarker) {
-        var instanceStart 
+        var instanceStart
         // if everyday, or this particular day-of-week
         = void 0;
         // if everyday, or this particular day-of-week
@@ -5344,7 +5344,7 @@ var DateProfileGenerator = /** @class */ (function () {
     };
     // Builds a structure with info about the "current" range, the range that is
     // highlighted as being the current month for example.
-    // See build() for a description of `direction`.
+    // See build() for a Description of `direction`.
     // Guaranteed to have `range` and `unit` properties. `duration` is optional.
     DateProfileGenerator.prototype.buildCurrentRangeInfo = function (date, direction) {
         var _a = this, viewSpec = _a.viewSpec, dateEnv = _a.dateEnv;

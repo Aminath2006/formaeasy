@@ -2,7 +2,7 @@
     <tr>
         <td>{{ $loop->iteration }}</td>
         <td>{{ $ressource->nom }}</td>
-        <td>{{ $ressource->description }}</td>
+        <td>{{ $ressource->Description }}</td>
         <td>{{ $ressource->prix }}</td>
     </tr>
 @empty

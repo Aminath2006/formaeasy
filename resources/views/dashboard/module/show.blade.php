@@ -31,7 +31,7 @@
                             <b class="text-decoration-underline fs-5">Nom</b>
                             <p>{{ $module->nom }}</p>
                             <b class="text-decoration-underline fs-5">Description</b>
-                            <p>{{ $module->description }}</p>
+                            <p>{{ $module->Description }}</p>
                             <b class="text-decoration-underline fs-5">Prix</b>
                             <p>{{ $module->prix }}</p>
                             <a href="{{ route('modules.index') }}" class="btn btn-primary">Retour à la liste</a>

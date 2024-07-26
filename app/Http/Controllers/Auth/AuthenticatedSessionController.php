@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Models\customize;
-use App\Models\description;
+use App\Models\Customize;
+use App\Models\Description;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,7 +20,7 @@ class AuthenticatedSessionController extends Controller
     public function create(): View
     {
         $description = [];
-        $descriptions = description::all();
+        $descriptions = Description::all();
         foreach ($descriptions as $item) {
             $description[$item->id] = $item->description;
         }

@@ -86,7 +86,7 @@
                             <tr>
                                 <td>{{ ++$key }}</td>
                                 <td>{{ $module->nom }}</td>
-                                <td>{{ mb_substr($module->description, 0, 30) . '...' }}</td>
+                                <td>{{ mb_substr($module->Description, 0, 30) . '...' }}</td>
                                 <td>{{ $module->prix }}</td>
 
                             </tr>

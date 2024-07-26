@@ -8603,7 +8603,7 @@
    * 		return {color: feature.properties.color};
    * 	}
    * }).bindPopup(function (layer) {
-   * 	return layer.feature.properties.description;
+   * 	return layer.feature.properties.Description;
    * }).addTo(map);
    * ```
    */

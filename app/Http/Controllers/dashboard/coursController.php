@@ -42,7 +42,7 @@ class coursController extends Controller
     {
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'nullable|string'
+            'Description' => 'nullable|string'
         ]);
 
         Cours::create($validatedData);
@@ -78,7 +78,7 @@ class coursController extends Controller
     {
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'nullable|string'
+            'Description' => 'nullable|string'
         ]);
 
         $cour->update($validatedData);

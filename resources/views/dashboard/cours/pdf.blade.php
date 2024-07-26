@@ -31,7 +31,7 @@
                 <tr>
                     <td>{{ ++$key }}</td>
                     <td>{{ $cours->nom }}</td>
-                    <td>{{ $cours->description }}</td>
+                    <td>{{ $cours->Description }}</td>
                 </tr>
             @empty
                 <tr>

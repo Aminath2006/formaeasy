@@ -88,7 +88,7 @@
                             <tr>
                                 <td>{{ $formation->id }}</td>
                                 <td>{{ $formation->nom }}</td>
-                                <td>{{ mb_substr($formation->description, 0, 25) . '...' }}</td>
+                                <td>{{ mb_substr($formation->Description, 0, 25) . '...' }}</td>
                                 <td>{{ $formation->date_debut }}</td>
                                 <td>{{ $formation->date_fin }}</td>
                                 <td class="w-25">

@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\customize;
+use App\Models\Customize;
 
 class ApplicationSettingsService
 {
@@ -11,7 +11,7 @@ class ApplicationSettingsService
     public function __construct()
     {
         // Récupérer le dernier paramètre d'application
-        $this->latestSetting = customize::latest()->first();
+        $this->latestSetting = Customize::latest()->first();
     }
 
     public function getAppName()

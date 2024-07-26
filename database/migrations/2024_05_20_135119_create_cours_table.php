@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('cours', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
-            $table->text('description')->nullable(); 
+            $table->text('Description')->nullable();
             $table->timestamps();
         });
     }

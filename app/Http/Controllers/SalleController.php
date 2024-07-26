@@ -47,7 +47,7 @@ class SalleController extends Controller
     {
         $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'Description' => 'nullable|string',
         ]);
 
         $salle->update($request->all());
