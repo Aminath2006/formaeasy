@@ -229,7 +229,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('critere-de-validation-formations', CritereValidationController::class);
 
     Route::resource('/ue', UEController::class);
-    Route::post('/ue/addCours', [UEController::class, 'addOrDeleteCoursUE'])->name('ue.addCoursUE');
 
 
 });

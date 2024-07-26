@@ -12,7 +12,7 @@
                         <h4 class="mb-sm-0 font-size-18">Détails de L'UE</h4>
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="{{ route('ue.index') }}">UEs</a></li>
+                                <li class="breadcrumb-item"><a href="{{ route('modules.index') }}">UEs</a></li>
                                 <li class="breadcrumb-item active">Détails</li>
                             </ol>
                         </div>
@@ -20,78 +20,6 @@
                 </div>
             </div>
             <!-- end page title -->
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">UE: {{ $ue->nom }}</h4>
-                        </div>
-                        <input type="hidden" name="ue_id" id="ue_id" value="{{$ue->id}}">
-                    </div>
-                </div>
-            </div> <!-- end row -->
-            <label for="cours" class="form-label">Sélectionner Un Cours à Ajouter A cet UE</label>
-
-            <div class="row d-flex">
-
-                <div class="col-4">
-                    <select required class="form-select @error('cours') is-invalid @enderror"
-                            name="cours" id="cours">
-                        <option value="{{null}}">Selectionner un cours</option>
-                        @foreach ($cours as $cour)
-                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                        @endforeach
-                    </select>
-                    @error('cours')
-                    <div class="my-4">
-                        <span class="alert alert-danger">{{ $message }}</span>
-                    </div>
-                    @enderror
-                </div>
-                <div class="col-4">
-                    <button id="addFormBtn" type="submit" class="btn-primary btn btn-sm">Submit</button>
-                </div>
-            </div>
-            <div class="row d-flex justify-content-between">
-                <div class="col">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Cours ajoutés à l'ue <span id="formation-name"></span></h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class=" cours-add-table table table-bordered align-middle mb-0">
-                                    <thead>
-                                    <tr>
-                                        <th>Formations</th>
-                                        <th>Modules</th>
-                                        <th>Cours</th>
-                                        <th>Action</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody id="cours-list">
-                                    @foreach ($tables as $table)
-                                        <tr>
-                                            <td>{{$table['formation']}}</td>
-                                            <td>{{$table['module']}}</td>
-                                            <td>{{$table['cours']}}</td>
-                                            <td class="text-center">
-                                                <button data-id="{{$table['id']}}"
-                                                        title="Retirer Ce Cours De L'UE"
-                                                        class=" deleteFormBtn btn-sm btn btn-primary">
-                                                    <i
-                                                       class=" fa fa-trash-alt"></i></button>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                            <!-- end table-responsive -->
-                        </div>
-                    </div>
-                </div>
-            </div>
 
 
         </div> <!-- container-fluid -->
@@ -102,37 +30,218 @@
 @section('scripts')
     <script>
         $(document).ready(function () {
+            var count = 0
+            let coefficientEnEdition = null;
+            var coefficientFinal = [];
+            // recuperer la formation du module selctionnée
+            function fetchFormation(moduleId) {
+                if (moduleId) {
+                    $.ajax({
+                        url: '/modules/' + moduleId + '/formation',
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function (response) {
+                            if (response.success) {
+                                $('#formation').empty(); // Vider les formations existantes
+                                $('#formation').append(
+                                    '<option value="">Choisir une formation</option>');
+                                $.each(response.formations, function (index, formation) {
+                                    $('#formation').append(
+                                        '<option value="' + formation.id + '">' + formation
+                                            .nom + '</option>'
+                                    );
+                                });
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Erreur lors de la récupération de la formation.');
+                        }
+                    });
+                }
+            }
+
+            // Vérifier si le champ a déjà une valeur au chargement de la page
+            let initialModuleId = $('#module').val();
+            if (initialModuleId) {
+                fetchFormation(initialModuleId);
+            }
+
+            // Déclencher la fonction AJAX lors de la modification de la valeur du champ
+            $('#module').on('input', function () {
+                let moduleId = $(this).val();
+                fetchFormation(moduleId);
+            });
+
+            function getCoursAddByModule(formationId, moduleId) {
+                $.ajax({
+                    type: 'GET',
+                    url: '/get-cours-Add-by-module/',
+                    data: {
+                        moduleId: moduleId,
+                        formationId: formationId,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function (response) {
+                        $('#cours-list').empty();
+                        $('#cours-list').append(response.html);
+                        $.each(response.data, function (index, donnee) {
+                            $('#formation-name').text(donnee.formation.nom);
+                        });
 
 
-            function addOrDeleteCoursFromUE(fmc_id) {
-                let ue_id = $('#ue_id').val();
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Erreur lors de la récupération des cours:', error);
+                    }
+                });
+            }
+
+            $('#formation').change(function () {
+                let formationId = $(this).val();
+                let moduleId = $('#module').val();
+
+                if (moduleId && formationId) {
+                    $.ajax({
+                        type: 'GET',
+                        url: '/formation/modules/cours',
+                        data: {
+                            moduleId: moduleId,
+                            formationId: formationId,
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function (response) {
+                            $('#moduleTableBody').empty();
+                            $('#moduleTableBody').append(response.html);
+                            if (count == 0) {
+                                $('.cours-table').DataTable({
+                                    language: {
+
+                                    }
+                                });
+                                count = 1;
+                            }
+                            getCoursAddByModule(formationId, moduleId);
+
+                        },
+                        error: function (xhr, status, error) {
+                            console.error(error);
+                        }
+                    });
+                }
+            });
+
+            function updateButtonState(coursId, action) {
+                if (action === 'add') {
+                    $(`#ligne1${coursId}`).addClass('hiddenElement');
+                    $(`#ligne${coursId}`).removeClass('hiddenElement');
+                } else {
+                    $(`#ligne1${coursId}`).removeClass('hiddenElement');
+                    $(`#ligne${coursId}`).addClass('hiddenElement');
+                }
+            }
+
+            $('body').on('click', '.selectedcours', function () {
+                let coursId = $(this).data('cours');
+                let formationId = $('#formation').val();
+                let moduleId = $('#module').val();
+                let action = $(this).hasClass('btn-primary') ? 'add' : 'remove';
+
                 $.ajax({
                     type: 'POST',
-                    url: '{{route('ue.addCoursUE')}}',
+                    url: '/add/cours/module/formation',
                     data: {
-                        'ue_id': ue_id,
-                        'fmc_id': fmc_id,
+                        coursId: coursId,
+                        formationId: formationId,
+                        moduleId: moduleId,
+                        action: action,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            updateButtonState(coursId, action);
+                            getCoursAddByModule(formationId, moduleId);
+
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "green",
+                            }).showToast();
+                        } else {
+                            Toastify({
+                                text: "Une erreur s'est produite. Veuillez réessayer.",
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "red",
+                            }).showToast();
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        Toastify({
+                            text: "Une erreur s'est produite. Veuillez réessayer.",
+                            duration: 3000,
+                            close: true,
+                            backgroundColor: "red",
+                        }).showToast();
+                    }
+                });
+            });
+
+            $('body').on('click', '.btn-edit', function () {
+                let coefficientId = $(this).attr('data-id');
+
+
+                coefficientEnEdition = coefficientId;
+
+                let coefficient = $('#coefficient' + coefficientId);
+                let moyenne = $('#moyenne' + coefficientId);
+                let coefficientValue = coefficient.text().trim();
+                let moyenneValue = moyenne.text().trim();
+                let input_coefficient = '<input type="text" class="form-control" value="' + coefficientValue + '" id="inputCoefficient' + coefficientId + '">';
+                let input_moyenne = '<input type="text" class="form-control" value="' + moyenneValue + '" id="inputMoyenne' + coefficientId + '">';
+
+                coefficient.empty().append(input_coefficient);
+                moyenne.empty().append(input_moyenne);
+                $(this).addClass('d-none');
+                $(`.btn-save[data-id="${coefficientId}"]`).removeClass('d-none');
+
+                // Ajouter l'événement input pour valider en temps réel
+                $('#inputCoefficient' + coefficientId).on('input', function () {
+                    this.value = this.value.replace(/[^0-9]/g, ''); // Autoriser uniquement les chiffres et le signe moins
+                });
+                $('#inputMoyenne' + coefficientId).on('input', function () {
+                    this.value = this.value.replace(/[^0-9]/g, ''); // Autoriser uniquement les chiffres et le signe moins
+                });
+            });
+
+            $('body').on('click', '.btn-save', function () {
+                let coefficientId = $(this).attr('data-id');
+                let input_coefficient = $('#inputCoefficient' + coefficientId);
+                let input_moyenne = $('#inputMoyenne' + coefficientId);
+                let nouveauxCoefficient = input_coefficient.val().trim();
+                let nouvelleMoyenne = input_moyenne.val().trim();
+                $.ajax({
+                    type: 'POST',
+                    url: '{{route('update-coefficient')}}',
+                    data: {
+                        'coefficient_id': coefficientId,
+                        'coefficient': nouveauxCoefficient,
+                        'moyenne': nouvelleMoyenne,
                         '_token': '{{csrf_token()}}',
                     },
                     success: function (response) {
                         if (response.success) {
-                            console.log(response.message);
+                            $(`.btn-save[data-id="${coefficientId}"]`).addClass('d-none');
+                            $(`.btn-edit[data-id="${coefficientId}"]`).removeClass('d-none');
                         }
                     }
                 })
-            }
 
-            $('#addFormBtn').on('click', function () {
-                let fmc_id = $('#cours').val();
-                if (fmc_id !== null && fmc_id !== '') {
-                    addOrDeleteCoursFromUE(fmc_id)
-                }
+                $('#coefficient' + coefficientId).text(nouveauxCoefficient);
+                $('#moyenne' + coefficientId).text(nouvelleMoyenne);
+
             });
 
-            $('.deleteFormBtn').on('click', function () {
-                let fmc_id = $(this).data('id');
-                addOrDeleteCoursFromUE(fmc_id);
-            });
 
 
         });

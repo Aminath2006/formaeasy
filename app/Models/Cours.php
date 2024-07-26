@@ -24,9 +24,9 @@ class Cours extends Model implements AuditableContract
         return $this->belongsToMany(FormationModule::class, 'formation_module_cours', 'cours_id', 'formation_module_id');
     }
 
-      public function modules()
+    public function modules()
     {
-        return $this->belongsToMany(Module::class, 'formation_module_cours', 'formation_module_id', 'cours_id');
+        return $this->belongsToMany(Module::class);
     }
 
     public function enseignants()
@@ -42,10 +42,5 @@ class Cours extends Model implements AuditableContract
     public function presences()
     {
         return $this->hasMany(Presence::class);
-    }
-
-     public function ues()
-    {
-        return $this->hasManyThrough(UE::class, FormationModuleCoursUE::class, 'formation_module_cours_id', 'id', 'id', 'UE_id');
     }
 }
