@@ -50,7 +50,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="{{route('ue.index')}}">
+                    <a href="{{ route('ue.index') }}">
                         <i data-feather="award"></i>
                         <span data-key="t-ue">Unité d'Enseignement</span>
                     </a>
@@ -170,6 +170,13 @@
                         <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Liste Emploi
                                 du Temps</a></li>
                     </ul>
+                </li>
+
+                <li>
+                    <a href="{{ route('personnels.index') }}">
+                        <i data-feather="user"></i>
+                        <span data-key="t-personnel">Personnels</span>
+                    </a>
                 </li>
 
                 <!-- Gestion des utilisateurs -->

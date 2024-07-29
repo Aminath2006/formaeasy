@@ -3,8 +3,7 @@
 @section('title', 'epreuve')
 
 @section('style')
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
-
+ 
     <style>
         .select2-container--dark .select2-selection--single {
             background-color: #494c4b;
