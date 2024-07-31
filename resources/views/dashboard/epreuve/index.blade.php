@@ -158,10 +158,14 @@
 
             // In your Javascript (external .js resource or <script> tag)
             $(document).ready(function() {
-                $('#cours').select2();
+                $('#cours').select2({
+                    theme: "dark"
+                });
             });
             $(document).ready(function() {
-                $('#coursfilter').select2();
+                $('#coursfilter').select2({
+                    theme: "dark"
+                });
             });
 
             $('#coursfilter').on('change', function() {

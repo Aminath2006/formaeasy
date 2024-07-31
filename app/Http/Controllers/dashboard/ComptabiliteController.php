@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Comptabilite;
 use App\Models\Etudiant;
 use App\Models\Formation;
-use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ComptabiliteController extends Controller
@@ -37,7 +37,8 @@ class ComptabiliteController extends Controller
 //                ->setPaper('A4');
 //            return $pdf->download('ListeFormations.pdf');
         }
-        return view('dashboard.comptabiliter.show', compact('details', 'q'));
+        $formations = Formation::all();
+        return view('dashboard.comptabiliter.show', compact('details', 'q', 'formations'));
     }
 
     public function currentDayComptabilite()
@@ -66,6 +67,77 @@ class ComptabiliteController extends Controller
 
     }
 
+    public function filterdetail(Request $request)
+    {
+        $request->validate([
+            'formation_id' => 'required|exists:formations,id',
+            'module_id' => 'nullable|exists:modules,id',
+        ]);
+
+        $etudiants = Etudiant::with([
+            'souscription.formation_module.formation',
+            'souscription.formation_module.module',
+            'comptabilite.detailComptabilite'
+        ])->get();
+
+        $details = [];
+        foreach ($etudiants as $etudiant) {
+            $totalScolarite = 0;
+            $totalPayer = 0;
+            $totalRestant = 0;
+            foreach ($etudiant->souscription as $souscription) {
+                if ($souscription->formation_module->formation->id == $request['formation_id']) {
+                    if ($request->module_id != '') {
+                        if ($souscription->formation_module->module->id == $request['module_id']) {
+                            // Trouver la dernière comptabilité pour chaque souscription
+                            $lastComptabilite = $etudiant->comptabilite
+                                ->where('souscriptions_id', $souscription->id)
+                                ->sortByDesc('created_at')
+                                ->last();
+
+                            if ($lastComptabilite) {
+                                $detailComptabilite = $lastComptabilite->detailComptabilite->first();
+
+                                // Ajouter les montants pour cette souscription
+                                $totalScolarite += $lastComptabilite->montant ?? 0;
+                                $totalPayer += $lastComptabilite->payer ?? 0;
+                                $totalRestant += $totalScolarite - $totalPayer ?? 0;
+                            }
+                        }
+                    } else {
+                        // Trouver la dernière comptabilité pour chaque souscription
+                        $lastComptabilite = $etudiant->comptabilite
+                            ->where('souscriptions_id', $souscription->id)
+                            ->sortByDesc('created_at')
+                            ->last();
+
+                        if ($lastComptabilite) {
+                            $detailComptabilite = $lastComptabilite->detailComptabilite->first();
+
+                            // Ajouter les montants pour cette souscription
+                            $totalScolarite += $lastComptabilite->montant ?? 0;
+                            $totalPayer += $lastComptabilite->payer ?? 0;
+                            $totalRestant += $totalScolarite - $totalPayer ?? 0;
+                        };
+                    }
+                };
+            };
+
+            // Stocker les détails de l'étudiant
+            $details[] = [
+                'id' => $etudiant->id,
+                'etudiant' => $etudiant->nom, // Assurez-vous que le modèle Etudiant a une propriété 'nom'
+                'total_scolarite' => $totalScolarite,
+                'total_payer' => $totalPayer,
+                'total_restant' => $totalRestant,
+            ];
+
+        }
+        $html = view('dashboard.comptabiliter.detailsList', compact('details'))->render();
+        return response()->json(['html' => $html]);
+
+
+    }
     public function getComptabiliteDetails()
     {
         $etudiants = Etudiant::with([

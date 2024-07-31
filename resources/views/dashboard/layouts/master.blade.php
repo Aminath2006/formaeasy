@@ -111,6 +111,28 @@
     .programme-actions {
         margin-left: 10px;
     }
+
+
+    .select2-container--dark .select2-selection--single {
+        background-color: #333;
+        border: 1px solid #444;
+        color: #fff;
+    }
+
+    .select2-container--dark .select2-dropdown {
+        background-color: #333;
+        border: 1px solid #444;
+        color: #fff;
+    }
+
+    .select2-container--dark .select2-results__option {
+        background-color: #333;
+        color: #fff;
+    }
+
+    .select2-container--dark .select2-results__option--highlighted {
+        background-color: #444;
+    }
 </style>
 
 

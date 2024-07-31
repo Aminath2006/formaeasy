@@ -39,12 +39,25 @@
                 <div class="card">
                     <div class="card-header d-flex align-items-center justify-content-between">
                         <button class="btn btn-success h4" type="button"> Facture en cours </button>
+                        <div class="form-group">
+                            <select id="formation-select" class="form-select">
+                                <option value="{{null}}">Sélectionner Une Formation</option>
+                                @foreach($formations as $formation)
+                                    <option value="{{$formation->id}}">{{$formation->nom}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select id="module-select" class="form-select">
+                                <option value="{{null}}">Sélectionner Un Module</option>
+                            </select>
+                        </div>
                         <a class="btn btn-info h4" href="{{ route('solder-comptabilite-etudiants', $id) }}"><i
                                 type="button"></i>Facture soldée</a>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-bordered align-middle mb-0">
+                            <table class=" compte-table table table-bordered align-middle mb-0">
 
                                 <thead>
                                     <tr>
@@ -57,7 +70,7 @@
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="compte-body">
 
                                     @forelse ($comptabiliters as $comptabiliter)
                                         <tr>
@@ -91,7 +104,7 @@
                         </div> <!-- end table-responsive-->
                     </div>
                 </div>
-
+                <input type="hidden" name="etudiants_id" id="etudiants_id" value="{{$id}}">
             </div>
 
 
@@ -183,6 +196,68 @@
             alert("Le montant que vous avez inséré est supérieur au montant restant pour l'étudiant");
             event.preventDefault();
         }
+    });
+
+    var table = $('.compte-table').DataTable();
+
+    $(document).ready(function () {
+        // Changement de la formation sélectionnée
+        $('#formation-select').change(function () {
+            var formation_id = $(this).val();
+            var etudiants_id = $('#etudiants_id').val(); // Assurez-vous de récupérer la valeur ici
+            if (formation_id) {
+                $.ajax({
+                    url: "{{ route('get-modules-for-personnel', ':formation_id') }}".replace(':formation_id', formation_id),
+                    type: "GET",
+                    dataType: "json",
+                    success: function (response) {
+                        $('#module-select').empty();
+                        $('#module-select').append('<option value="">Choisir un module</option>');
+                        $.each(response.modules, function (key, module) {
+                            $('#module-select').append('<option value="' + module.id + '">' + module.nom + '</option>');
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Erreur lors de la récupération des modules:', error);
+                    }
+                });
+                getcomptabiliterformation(formation_id, etudiants_id);
+            }
+        });
+        $('#module-select').change(function () {
+            var formation_id = $('#formation-select').val();
+            var module_id = $(this).val();
+            var etudiants_id = $('#etudiants_id').val(); // Assurez-vous de récupérer la valeur ici
+            if (module_id && formation_id) {
+
+                getcomptabiliterformation(formation_id, etudiants_id, module_id);
+            }
+        });
+
+        function getcomptabiliterformation(formation_id, etudiants_id, module_id = null) {
+            $.ajax({
+                url: "{{ route('get-comptabiliter-formation') }}",
+                type: "POST",
+                data: {
+                    'formation_id': formation_id,
+                    'etudiants_id': etudiants_id,
+                    '_token': '{{csrf_token()}}',
+                    'solder': 0,
+                    'module_id': module_id
+                },
+                success: function (response) {
+                    table.destroy();
+                    $('#compte-body').empty();
+                    $('#compte-body').append(response.html);
+                    table = $('.compte-table').DataTable();
+
+                },
+                error: function (xhr, status, error) {
+                    console.error('Erreur lors de la récupération des modules:', error);
+                }
+            });
+        }
+
     });
 </script>
 
