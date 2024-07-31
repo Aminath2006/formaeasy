@@ -1,34 +1,37 @@
 <?php
 
-use App\Http\Controllers\dashboard\UEController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
-use App\Http\Controllers\PdfNoteEtudiant;
-use App\Http\Controllers\SalleController;
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\BulletinController;
-use App\Http\Controllers\GestionEmploieDuTemps;
 use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\ComptabiliterController;
-use App\Http\Controllers\dashboard\coursController;
-use App\Http\Controllers\FormationModuleController;
-use App\Http\Controllers\dashboard\moduleController;
 use App\Http\Controllers\CritereValidationController;
-use App\Http\Controllers\dashboard\EpreuveController;
-use App\Http\Controllers\dashboard\FichierController;
-use App\Http\Controllers\dashboard\EtudiantController;
-use App\Http\Controllers\dashboard\PresenceController;
-use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\dashboard\dashboardController;
-use App\Http\Controllers\dashboard\FormationController;
-use App\Http\Controllers\dashboard\PersonnelController;
-use App\Http\Controllers\dashboard\ressourceController;
 use App\Http\Controllers\dashboard\ComptabiliteController;
-use App\Http\Controllers\dashboard\NoteEtudiantController;
-use App\Http\Controllers\dashboard\Note_Formule_Controller;
-use App\Http\Controllers\dashboard\PlannificationController;
+use App\Http\Controllers\dashboard\coursController;
+use App\Http\Controllers\dashboard\dashboardController;
+use App\Http\Controllers\dashboard\EpreuveController;
+use App\Http\Controllers\dashboard\EtudiantController;
+use App\Http\Controllers\dashboard\FichierController;
+use App\Http\Controllers\dashboard\FormationController;
 use App\Http\Controllers\dashboard\FormationModuleCoursController;
 use App\Http\Controllers\dashboard\FormationModuleCoursPersonnelController;
+use App\Http\Controllers\dashboard\moduleController;
+use App\Http\Controllers\dashboard\Note_Formule_Controller;
+use App\Http\Controllers\dashboard\NoteEtudiantController;
+use App\Http\Controllers\dashboard\PersonnelController;
+use App\Http\Controllers\dashboard\PlannificationController;
+use App\Http\Controllers\dashboard\PresenceController;
+use App\Http\Controllers\dashboard\ressourceController;
+use App\Http\Controllers\dashboard\UEController;
+use App\Http\Controllers\EmargementController;
+use App\Http\Controllers\FormationModuleController;
+use App\Http\Controllers\GestionEmploieDuTemps;
+use App\Http\Controllers\PaiementController;
+use App\Http\Controllers\PaimentController;
+use App\Http\Controllers\PdfNoteEtudiant;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SalleController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -162,6 +165,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter');
     Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf');
     Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants');
+    Route::post('/comptabiliter/get-comptabiliter-formation', [ComptabiliterController::class, 'getcomptabiliterformation'])->name('get-comptabiliter-formation');
+    Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliteController::class, 'filterdetail'])->name('get-comptabiliter-details-formation');
 
     //gestion Emploie du temps
     Route::get('/gestion/emploie-du-temps', [GestionEmploieDuTemps::class, 'addEmploieDuTemps'])->name('gestion-emploie-du-temps');
@@ -235,6 +240,19 @@ Route::middleware('auth')->group(function () {
     Route::resource('/ue', UEController::class);
     Route::post('/ue/addCours', [UEController::class, 'addOrDeleteCoursUE'])->name('ue.addCoursUE');
 
+    Route::resource('/emargements', EmargementController::class);
+
+    Route::prefix('/emargements')->name('emargements.')->controller(EmargementController::class)->group(function () {
+        Route::get('/personnel/non-payer', 'nonPayer')->name('nonPayer');
+    });
+    Route::resource('/paiements', PaiementController::class);
+
+    Route::prefix('/paiements')->name('paiements.')->controller(PaiementController::class)->group(function () {
+        Route::get('/personnel/{personnel}', 'paiementPersonnel')->name('personnel');
+        Route::post('/personnel/{personnel}', 'store')->name('personnel.store');
+        Route::get('/paiements/en-attente', 'create_comfirme_paiement')->name('comfirmePaiements');
+        Route::post('/paiements/en-attente', 'comfirme_paiement')->name('comfirmePaiements');
+    });
 
 });
 

@@ -35,4 +35,9 @@ class FormationModuleCours extends Model
     {
         return $this->belongsToMany(UE::class, 'formation_module_cours_u_e_s', 'formation_module_cours_id', 'UE_id');
     }
+
+    public function emargements()
+    {
+        return $this->hasMany(Emargement::class,  'formation_module_cours_id');
+    }
 }

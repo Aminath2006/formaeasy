@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Etudiant;
 use App\Models\Comptabilite;
-use Illuminate\Http\Request;
 use App\Models\DetailsComptabiliter;
+use App\Models\Formation;
+use Illuminate\Http\Request;
 
 class ComptabiliterController extends Controller
 {
@@ -14,9 +14,50 @@ class ComptabiliterController extends Controller
         $comptabiliters = Comptabilite::with('souscription')
             ->where('etudiants_id', $id)
             ->where('solder', false)
-            ->get(); 
-        
-        return view('dashboard.comptabiliter.index', compact('comptabiliters', 'id'));
+            ->get();
+        $formations = Formation::all();
+        $html = view('dashboard.comptabiliter.comptabiliterList', compact('comptabiliters'))->render();
+        return view('dashboard.comptabiliter.index', compact('comptabiliters', 'id', 'formations', 'html'));
+    }
+
+    public function getcomptabiliterformation(Request $request)
+    {
+        $request->validate([
+            'formation_id' => 'required|exists:formations,id',
+            'etudiants_id' => 'required|exists:etudiants,id',
+            'module_id' => 'nullable|exists:modules,id',
+            'solder' => 'required',
+        ]);
+        if ($request->solder == 0) {
+            $comptabiliters = Comptabilite::with('souscription')
+                ->where('etudiants_id', $request->get('etudiants_id'))
+                ->where('solder', false)
+                ->with('souscription.formation_module.formation')
+                ->get();
+        } elseif ($request->solder == 1) {
+            $comptabiliters = Comptabilite::with('souscription')
+                ->where('etudiants_id', $request->get('etudiants_id'))
+                ->where('solder', true)
+                ->with('souscription.formation_module.formation')
+                ->get();
+        }
+
+        $comptes = collect();
+        foreach ($comptabiliters as $comptabiliter) {
+            if ($comptabiliter->souscription->formation_module->formation->id == $request->get('formation_id')) {
+                if (isset($request->module_id)) {
+                    if ($comptabiliter->souscription->formation_module->module->id == $request->get('module_id')) {
+                        $comptes->push($comptabiliter);
+                    }
+                } else {
+                    $comptes->push($comptabiliter);
+                }
+            }
+        }
+        $comptabiliters = $comptes;
+        $html = view('dashboard.comptabiliter.comptabiliterFilteredList', compact('comptabiliters'))->render();
+
+        return response()->json(['html' => $html, 'success' => true]);
     }
 
     public function saveComptabillite(Request $request)
@@ -54,6 +95,8 @@ class ComptabiliterController extends Controller
             ->where('etudiants_id', $id)
             ->where('solder', true)
             ->get();
-        return view('dashboard.comptabiliter.solder',compact('solders', 'id'));
+        $formations = Formation::all();
+
+        return view('dashboard.comptabiliter.solder',compact('solders', 'id', 'formations'));
     }
 }
