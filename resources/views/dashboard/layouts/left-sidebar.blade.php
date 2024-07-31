@@ -1,8 +1,6 @@
 <!-- ========== Left Sidebar Start ========== -->
 <div class="vertical-menu">
-
     <div data-simplebar class="h-100">
-
         <!--- Sidemenu -->
         <div id="sidebar-menu">
             <!-- Left Menu Start -->
@@ -16,15 +14,10 @@
                     </a>
                 </li>
 
-                <li class="menu-title mt-2" data-key="t-element">Elements</li>
+                <!-- Chronologie -->
+                <li class="menu-title mt-2" data-key="t-element">Chronologie</li>
 
-                <li>
-                    <a href="/modules" class="">
-                        <i data-feather="server"></i>
-                        <span data-key="t-modules">Modules</span>
-                    </a>
-                </li>
-
+                <!-- Formation (écoles, universités, centres de formation) -->
                 <li>
                     <a href="/formations">
                         <i data-feather="monitor"></i>
@@ -32,30 +25,67 @@
                     </a>
                 </li>
 
-
+                <!-- Modules au sein des formations -->
                 <li>
-                    <a href="/cours" class="">
+                    <a href="/modules">
+                        <i data-feather="server"></i>
+                        <span data-key="t-modules">Modules</span>
+                    </a>
+                </li>
+
+                <!-- Cours au sein des modules -->
+                <li>
+                    <a href="/cours">
                         <i data-feather="award"></i>
                         <span data-key="t-cours">Cours</span>
                     </a>
                 </li>
 
-                 <li>
+
+                <!-- Epreuves associées aux cours -->
+                <li>
+                    <a href="{{ Route('epreuves.index') }}">
+                        <i data-feather="file-text"></i>
+                        <span data-key="t-epreuves">Épreuves</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('ue.index') }}">
+                        <i data-feather="award"></i>
+                        <span data-key="t-ue">Unité d'Enseignement</span>
+                    </a>
+                </li>
+
+                <!-- Etudiants inscrits dans les formations -->
+                <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="user"></i>
-                        <span data-key="t-etudiant">Etudiants</span>
+                        <span data-key="t-etudiant">Étudiants</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('etudiants.index') }}" data-key="t-save-note-etudiant">Liste Etudiants</a>
+                        <li><a href="{{ Route('etudiants.index') }}" data-key="t-save-note-etudiant">Liste Étudiants</a>
                         </li>
-                        <li><a href="{{ Route('etudiant.show', ['etudiant'=>1]) }}" data-key="t-list-note-etudiants">Voir
-                                un Etudiant</a>
-                        <li><a href="{{ Route('etudiant.notes', ['etudiant'=>1]) }}" data-key="t-list-note-etudiants">Note
-                                Etudiant</a>
+                        <li><a href="{{ Route('etudiant.show', ['etudiant' => 1]) }}"
+                                data-key="t-list-note-etudiants">Voir un Étudiant</a></li>
+                        <li><a href="{{ Route('etudiant.notes', ['etudiant' => 1]) }}"
+                                data-key="t-list-note-etudiants">Notes Étudiant</a></li>
+                    </ul>
+                </li>
 
+                <!-- Présences des étudiants -->
+                <li>
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="circle"></i>
+                        <span data-key="t-icons">Présences</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('presence.index') }}" data-key="t-formule-note">Marquer Présence</a></li>
+                        <li><a href="{{ Route('voir-list-presence') }}" data-key="t-plannification">Liste Présence</a>
                         </li>
                     </ul>
                 </li>
+
+                <!-- Salles de classe ou de formation -->
                 <li>
                     <a href="{{ Route('salle.index') }}">
                         <i data-feather="briefcase"></i>
@@ -63,101 +93,107 @@
                     </a>
                 </li>
 
-
-                <li>
-                    <a href="{{ route('personnels.index') }}">
-                        <i data-feather="user"></i>
-                        <span data-key="t-personnel">Personnels</span>é
-                    </a>
-                </li>
+                <!-- Notes des étudiants -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="clipboard"></i>
                         <span data-key="t-notes">Notes</span></a>
-                        <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer note étudiants</a></li>
-                            <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste notes enseignants</a></li>
-                            <li><a href="{{ route('liste-notes-etudiant')}}" data-key="t-list-note-etudiants">Liste notes </a></li>
-                        </ul>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer Note
+                                Étudiants</a></li>
+                        <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste Notes
+                                Enseignants</a></li>
+                        <li><a href="{{ route('liste-notes-etudiant') }}" data-key="t-list-note-etudiants">Liste
+                                Notes</a></li>
+                    </ul>
                 </li>
 
-
+                <!-- Comptabilité liée aux étudiants et autres -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
-                        <i data-feather="user"></i>
+                        <i data-feather="bar-chart-2"></i>
                         <span data-key="t-tables">Comptabilité</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Etudiants</a>
-                        </li>
-
-                        <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Point Journalier</a>
-                        </li>
-
-
+                        <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Étudiants</a></li>
+                        <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Point
+                                Journalier</a></li>
                     </ul>
                 </li>
+
+                <!-- Ressources pour les cours et autres -->
                 <li>
-                    <a href="javascript: void(0);" class="">
+                    <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="package"></i>
                         <span data-key="t-tables">Ressources</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('ressources.index') }}" data-key="t-formule-note">Ajouer une ressource </a></li>
-                        <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">Ressources journaliers</a>
-                         </li>
+                        <li><a href="{{ Route('ressources.index') }}" data-key="t-formule-note">Ajouter une
+                                Ressource</a></li>
+                        <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">Ressources
+                                Journalières</a></li>
                     </ul>
                 </li>
+
+                <!-- Documents tels que fichiers et épreuves -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="file-text"></i>
-                        <span data-key="t-fichiers">Fichiers</span>
+                        <span data-key="t-fichiers">Documents</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('fichiers.index') }}" data-key="t-formule-note">Télécharger uen fichier  </a></li>
-                         </li>
-                    </ul>
-                </li>
-                <li>
-                    <a href="javascript: void(0);" class="has-arrow">
-                        <i data-feather="circle"></i>
-                        <span data-key="t-icons">Présences</span>
-                    </a>
-                    <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('presence.index') }}" data-key="t-formule-note">Marquer présence</a></li>
-                        <li><a href="{{ Route('voir-list-presence') }}" data-key="t-plannification">Liste présence</a>
+                        <li><a href="{{ Route('fichiers.index') }}" data-key="t-formule-note">Soumettre un Fichier</a>
                         </li>
+                        <li><a href="{{ Route('epreuves.index') }}" data-key="t-epreuves">Épreuve</a></li>
+                        <li><a href="{{ Route('epreuves.edit') }}" data-key="t-epreuves">Soumettre une Épreuve</a></li>
                     </ul>
                 </li>
+
+                <!-- Certifications pour les étudiants -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="triangle"></i>
                         <span data-key="t-icons">Certifications</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Creer</a></li>
+                        <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a></li>
                     </ul>
                 </li>
+
+                <!-- Emploi du temps des cours et formations -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="square"></i>
-                        <span data-key="t-emploi-du-temps">Emploi du temps</span>
+                        <span data-key="t-emploi-du-temps">Emploi du Temps</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Liste emploi du temps</a></li>
+                        <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Liste Emploi
+                                du Temps</a></li>
                     </ul>
                 </li>
+
+                <li>
+                    <a href="{{ route('personnels.index') }}">
+                        <i data-feather="user"></i>
+                        <span data-key="t-personnel">Personnels</span>
+                    </a>
+                </li>
+
+                <!-- Gestion des utilisateurs -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="users"></i>
                         <span data-key="t-utilisateur">Utilisateurs</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('user.create') }}" data-key="t-compte-personnel">Compte personnel</a>
-                            <li><a href="{{ Route('user.etudiant.create') }}" data-key="t-ajout-etudiant">Compte étudiant</a>
-                         </li>
+                        <li><a href="{{ Route('user.create') }}" data-key="t-compte-personnel">Compte Personnel</a>
+                        </li>
+                        <li><a href="{{ Route('user.etudiant.create') }}" data-key="t-ajout-etudiant">Compte
+                                Étudiant</a></li>
                     </ul>
                 </li>
+
+                <!-- Paramètres de l'application -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="settings"></i>
@@ -165,15 +201,16 @@
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ Route('notes.index') }}" data-key="t-formule-note">Formule Note</a></li>
-                        <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">Plannification</a>
-                        <li><a href="{{ route('bulletins.index')}}" data-key="t-list-note-etudiants"> Type bulletin </a></li>
-                        <li><a href="{{ route('critere-de-validation-formations.index')}}" data-key="t-list-note-etudiants">Critere de validation </a></li>
-                        <li><a href="{{ Route('customize.create') }}" data-key="t-customize">Customizer</a>
-                        </li>
+                        <li><a href="{{ Route('plannification.index') }}"
+                                data-key="t-plannification">Plannification</a></li>
+                        <li><a href="{{ route('bulletins.index') }}" data-key="t-list-note-etudiants">Type
+                                Bulletin</a></li>
+                        <li><a href="{{ route('critere-de-validation-formations.index') }}"
+                                data-key="t-list-note-etudiants">Critère de Validation</a></li>
+                        <li><a href="{{ Route('customize.create') }}" data-key="t-customize">Customizer</a></li>
                     </ul>
                 </li>
             </ul>
-
         </div>
         <!-- Sidebar -->
     </div>

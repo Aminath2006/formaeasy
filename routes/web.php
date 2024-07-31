@@ -93,6 +93,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/get-List-Module-By-Formation', [PresenceController::class, 'getModuleByFormation'])->name('get-List-Module-By-Formation');
     Route::get('/get-List-Etudiant-From-Module', [PresenceController::class, 'getListEtudiantFromModule'])->name('get-List-Etudiant-From-Module');
     Route::post('/presences', [PresenceController::class, 'store'])->name('presences.store');
+    Route::get('/get/formation', [PresenceController::class, 'formationGet'])->name('formation-get');
+    Route::get('/get/module', [PresenceController::class, 'moduleGet'])->name('module-get');
     Route::get('/presences/list', [PresenceController::class, 'voir_list_presence'])->name('voir-list-presence');
     Route::post('/filter-presences', [PresenceController::class, 'filterPresences'])->name('filter-presences');
 
@@ -156,6 +158,7 @@ Route::middleware('auth')->group(function () {
     //comptabiliter
     Route::get('/etudiants/{id}/comptabiliter', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant');
     Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant');
+    Route::get('/etudiants/get-comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter');
     Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter');
     Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf');
     Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants');
@@ -224,11 +227,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/epreuves', [EpreuveController::class, 'store'])->name('epreuves.store');
     Route::get('/epreuves/edit', [EpreuveController::class, 'edit'])->name('epreuves.edit');
     Route::patch('/epreuves/edit', [EpreuveController::class, 'update']);
+    Route::get('/epreuves/listcours', [EpreuveController::class, 'getCours'])->name('epreuve.getcours');
 
     Route::resource('bulletins', BulletinController::class);
     Route::resource('critere-de-validation-formations', CritereValidationController::class);
 
     Route::resource('/ue', UEController::class);
+    Route::post('/ue/addCours', [UEController::class, 'addOrDeleteCoursUE'])->name('ue.addCoursUE');
 
 
 });

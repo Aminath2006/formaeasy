@@ -44,7 +44,8 @@
                     </div>
                     <div class="card-body d-flex justify-content-between">
                         <div class="img-responsive overflow-auto w-auto" style="max-width: 81%; margin:auto">
-                            <img src="{{ asset('storage/images/' . $etudiant->photo) }}" alt="Photo de l'etudiant {{ $etudiant->nom }}" class="img-fluid">
+                            <img src="{{ asset('storage/images/' . $etudiant->photo) }}"
+                                alt="Photo de l'etudiant {{ $etudiant->nom }}" class="img-fluid">
                         </div>
                     </div>
                 </div>
@@ -93,7 +94,8 @@
                                 <ul>
                                     @foreach ($donneesFormation as $donnee)
                                         <li>
-                                            <span class="badge bg-info">{{ $donnee->formation_module->module->nom }}</span>
+                                            <span
+                                                class="badge bg-info">{{ $donnee->formation_module->module->nom }}</span>
                                         </li>
                                     @endforeach
                                 </ul>
@@ -288,16 +290,17 @@
 
     $('body').on('click', '.selectedModule', function() {
         let module = $(this).attr('data-module');
-        let formation = $('#select-formation').val();
+        let formation = $('#select-formation').val();   
+        console.log('Module:', module);
+        console.log('Formation:', formation);
 
         if ($(this).hasClass('btn-primary')) {
-
-            getModuleformation(module, formation)
-
+            console.log('Button is btn-primary');
+            getModuleformation(module, formation);
             $(this).removeClass('btn-primary').addClass('btn-danger');
             $(this).html('<i class="fa fa-minus"></i>');
         } else if ($(this).hasClass('btn-danger')) {
-
+            console.log('Button is btn-danger');
             let index = modulesSelectionnes.findIndex(item => item.modules.id === parseInt(module) && item
                 .formation.id === parseInt(formation));
             if (index !== -1) {
@@ -305,10 +308,10 @@
             }
             $(this).removeClass('btn-danger').addClass('btn-primary');
             $(this).html('<i class="fa fa-plus"></i>');
-            updateModulesSelectionnes()
+            updateModulesSelectionnes();
         }
-
     });
+
 
     getModulesEtudiant(etudiant);
 

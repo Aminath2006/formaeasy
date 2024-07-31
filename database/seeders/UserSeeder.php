@@ -30,5 +30,15 @@ class UserSeeder extends Seeder
             'logo'  => "HougniLab",
 
         ]);
- }
+        DB::table('personnels')->insert([
+            'nom' => 'John',
+            'prenom' => 'Doe',
+            'sexe' => 'M',
+            'phone' => '56565656',
+            'adresse' => 'Joe',
+            'photo' => '1719853823.png',
+            'created_at'    => Carbon::now(),
+            'updated_at'    => Carbon::now(),
+        ]);
+    }
 }

@@ -33,28 +33,24 @@ class EpreuveController extends Controller
                 'id' => $fmc->id
             ];
         }
-
-        $q = null;
-        if (isset($_GET['sort'])) {
-            $q = $_GET['search'];
-            $cours = Cours::where('nom', 'LIKE', '%' . $q . '%');
-            $formation_module_cours_personnel = [];
-            foreach ($cours as $cour) {
-                $fmcs = FormationModuleCours::where('cours_id', $cour->id);
-                foreach ($fmcs as $fmc) {
-                    $fmcp = FormationModuleCoursPersonnel::where('formation_module_cours_id', $fmc->id);
-                    foreach ($fmcp as $fmc_p) {
-                        $formation_module_cours_personnel[] = ['id' => $fmc_p->id];
-                    }
-                }
-            }
-        }
-        if (isset($_GEt['reset'])) {
-            $_GET['search'] = null;
-            return redirect()->route('module.index');
-        }
-
         return view('dashboard.epreuve.index', compact('epreuves', 'cours'));
+    }
+
+    public function getCours(Request $request)
+    {
+        $request->validate([
+            'fmc_id' => 'required|exists:formation_module_cours,id',
+        ]);
+        $formation_module_cours_id = $request->input('fmc_id');
+
+        $epreuves = Epreuve::where('formation_module_cours_id', $formation_module_cours_id)->get();
+        $html = view('dashboard.epreuve.listEpreuve', compact('epreuves'))->render();
+        // return response()->json(['formation_module_cours_id' => $formation_module_cours_id]); 
+        if ($epreuves->count() == 0) {
+            return response()->json(['success' => false]);
+        } 
+        
+        return response()->json(['html' => $html, 'success' => true]);
     }
 
     /**

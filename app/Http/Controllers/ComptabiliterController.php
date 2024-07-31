@@ -14,7 +14,8 @@ class ComptabiliterController extends Controller
         $comptabiliters = Comptabilite::with('souscription')
             ->where('etudiants_id', $id)
             ->where('solder', false)
-            ->get();
+            ->get(); 
+        
         return view('dashboard.comptabiliter.index', compact('comptabiliters', 'id'));
     }
 
