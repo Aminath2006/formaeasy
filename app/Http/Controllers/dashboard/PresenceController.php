@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Cours;
+use Exception;
 use App\Models\Module;
 use App\Models\Etudiant;
 use App\Models\Presence;
@@ -10,8 +10,9 @@ use App\Models\Formation;
 use App\Models\Personnel;
 use App\Models\Souscription;
 use Illuminate\Http\Request;
-use App\Models\PersonnelInfo;
 use App\Models\FormationModule;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Models\FormationModuleCours;
 use Illuminate\Support\Facades\Auth;
@@ -82,7 +83,7 @@ class PresenceController extends Controller
             }
             $message = 'Presence marquée avec succès';
             return response()->json(['success' => true, 'message' => $message]);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()]);
         }
     }
@@ -92,6 +93,17 @@ class PresenceController extends Controller
     public function show($id)
     {
         //
+    }
+
+
+    // PARTIE FILTRE DE L'ADMIN //
+
+
+    public function voir_list_presence()
+    {
+        $formations = Formation::all();
+        $personnels = Personnel::all();
+        return view('dashboard.presence.listpresence', compact('formations', 'personnels'));
     }
 
     public function formationGet(Request $request)
@@ -109,53 +121,299 @@ class PresenceController extends Controller
 
     public function moduleGet(Request $request)
     {
-        $data = $request->validate([
+        $request->validate([
             'module_id' => 'required|exists:modules,id',
+            'formation_id' => 'required|exists:formations,id',
         ]);
-        $module = Module::find($data['module_id']);
-        $cours = $module->cours; // get all cours
-        if ($cours->count() > 0) {
-            return response()->json(['success' => true, 'cours' => $cours]);
-        }
-    }
 
-    public function voir_list_presence()
-    {
-        $formations = Formation::all();
-        $personnels = Personnel::all();
-        return view('dashboard.presence.listpresence', compact('formations', 'personnels'));
+        $formation_module = FormationModule::where('module_id', $request->module_id)
+            ->where('formation_id', $request->formation_id)
+            ->first();
+
+        $fmcs = FormationModuleCours::where('formation_module_id', $formation_module->id)->with('cours')->get();
+        $cours = [];
+        foreach ($fmcs as $fmc) {
+            $cours[] = [
+                'id' => $fmc->cours->id,
+                'nom' => $fmc->cours->nom
+            ];
+        }
+        if ($cours > 0) {
+            return response()->json(['success' => true, 'cours' => $cours]);
+        } else {
+            return response()->json(['success' => false, 'cours' => []]);
+        }
     }
 
     public function filterPresences(Request $request)
     {
+        // Initialisation de la requête
+        $query = Presence::with([
+            'formationModuleCours' => function ($query) {
+                $query->with(['formation_module' => function ($query) {
+                    $query->with(['formation', 'module']);
+                }]);
+            },
+            'formationModuleCours.cours',
+            'etudiant',
+            'personnel'
+        ]);
 
-        $query = Presence::query();
-
+        // Filtrage par formation
         if ($request->filled('formation')) {
-            $query->where('formation_id', $request->formation);
+            $query->whereHas('formationModuleCours.formation_module.formation', function ($q) use ($request) {
+                $q->where('id', $request->formation);
+            });
         }
+
+        // Filtrage par module
         if ($request->filled('module')) {
-            $query->where('module_id', $request->module);
+            $query->whereHas('formationModuleCours.formation_module.module', function ($q) use ($request) {
+                $q->where('id', $request->module);
+            });
         }
+
+        // Filtrage par cours
         if ($request->filled('cours')) {
-            $query->where('cours_id', $request->cours);
+            $query->whereHas('formationModuleCours', function ($q) use ($request) {
+                $q->where('cours_id', $request->cours);
+            });
         }
+
+        // Filtrage par statut
         if ($request->filled('statut')) {
             $query->where('statut', $request->statut);
         }
+
+        // Filtrage par date
         if ($request->filled('date')) {
-            $query->whereDate('date', $request->date);
-        }
-        if ($request->filled('personnel')) {
-            $query->where('personnel_id', $request->personnel);
-        }
-        if ($request->filled('start_date') && $request->filled('end_date')) {
-            $query->whereBetween('date', [$request->start_date, $request->end_date]);
+            $query->whereDate('created_at', $request->date);
         }
 
+        // Filtrage par personnel
+        if ($request->filled('personnel')) {
+            $query->where('personnels_id', $request->personnel);
+        }
+
+        // Filtrage par plage de dates
+        if ($request->filled('start_date') && $request->filled('end_date')) {
+            $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+        }
+
+        // Filtrage par étudiant
+        if ($request->filled('etudiant')) {
+            $search = $request->etudiant;
+            $query->whereHas('etudiant', function ($q) use ($search) {
+                $q->where('nom', 'like', "%{$search}%")
+                    ->orWhere('prenom', 'like', "%{$search}%");
+            });
+        }
+
+        // Récupération des résultats
+        $presences = $query->paginate(5);
+
+        // Vérification si des résultats ont été trouvés
+        if ($presences->isEmpty()) {
+            return response()->json(['html' => '<tr><td colspan="8" class="text-center">Aucune présence trouvée</td></tr>', 'success' => false]);
+        }
+        // Rendu de la vue
+        $html = view('dashboard.presence.tableBody', compact('presences'))->render();
+
+        return response()->json(['html' => $html, 'success' => true]);
+    }
+
+
+    public function getPresencePdf(Request $request)
+    {
+        // Initialisation de la requête
+        $query = Presence::with([
+            'formationModuleCours' => function ($query) {
+                $query->with(['formation_module' => function ($query) {
+                    $query->with(['formation', 'module']);
+                }]);
+            },
+            'formationModuleCours.cours',
+            'etudiant',
+            'personnel'
+        ]);
+
+        // Filtrage par formation
+        if ($request->filled('formation')) {
+            $query->whereHas('formationModuleCours.formation_module.formation', function ($q) use ($request) {
+                $q->where('id', $request->formation);
+            });
+        }
+
+        // Filtrage par module
+        if ($request->filled('module')) {
+            $query->whereHas('formationModuleCours.formation_module.module', function ($q) use ($request) {
+                $q->where('id', $request->module);
+            });
+        }
+
+        // Filtrage par cours
+        if ($request->filled('cours')) {
+            $query->whereHas('formationModuleCours', function ($q) use ($request) {
+                $q->where('cours_id', $request->cours);
+            });
+        }
+
+        // Filtrage par statut
+        if ($request->filled('statut')) {
+            $query->where('statut', $request->statut);
+        }
+
+        // Filtrage par date
+        if ($request->filled('date')) {
+            $query->whereDate('created_at', $request->date);
+        }
+
+        // Filtrage par personnel
+        if ($request->filled('personnel')) {
+            $query->where('personnels_id', $request->personnel);
+        }
+
+        // Filtrage par plage de dates
+        if ($request->filled('start_date') && $request->filled('end_date')) {
+            $query->whereBetween('created_at', [$request->start_date, $request->end_date]);
+        }
+
+        // Filtrage par étudiant
+        if ($request->filled('etudiant')) {
+            $search = $request->etudiant;
+            $query->whereHas('etudiant', function ($q) use ($search) {
+                $q->where('nom', 'like', "%{$search}%")
+                    ->orWhere('prenom', 'like', "%{$search}%");
+            });
+        }
+
+        // Récupération des résultats
         $presences = $query->get();
 
-        $html = view('dashboard.presence.tableBody', compact('presences'))->render();
+        // Génération du PDF
+        $pdf = Pdf::loadView('pdf.presences', compact('presences'));
+
+        // Téléchargement du PDF
+        return $pdf->download('Liste_de_presence.pdf');
+    }
+    public function voir_list_presence_personnel()
+    {
+        $user_personnel_id = Auth::user()->personnel_id;
+        $formation_module_cours_personnels = FormationModuleCoursPersonnel::where('personnels_id', $user_personnel_id)
+            ->with(['formation_module_cours.formation_module.formation', 'formation_module_cours.formation_module.module', 'formation_module_cours.cours'])
+            ->get();
+
+        $formation_module_cours = [];
+        foreach ($formation_module_cours_personnels as $fmc_personnel) {
+            $fmc = $fmc_personnel->formation_module_cours;
+            $formation = $fmc->formation_module;
+            $formationName = $formation->formation->nom;
+            $moduleName = $formation->module->nom;
+            $coursName = $fmc->cours->nom;
+
+            // Grouper par module au sein de la formation
+            $formation_module_cours[] = [
+                'id' => $fmc->id,
+                'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+            ];
+        }
+        return view('dashboard.presence.listpresence_personnel', compact('formation_module_cours'));
+    }
+
+    public function filterPresences_personnel(Request $request)
+    {
+        // Récupération du personnel connecté
+        $currentPersonnelId = Auth::user()->personnel_id;
+
+        // Initialisation de la requête
+        $query = Presence::with([
+            'formationModuleCours',
+            'etudiant',
+        ]);
+
+        // Filtrage par formation_module_cours
+        if ($request->filled('formation_module_cours')) {
+            $query->where('formation_module_cours_id', $request->formation_module_cours);
+        }
+
+        // Filtrage par statut
+        if ($request->filled('statut')) {
+            $query->where('statut', $request->statut);
+        }
+
+        // Filtrage par date
+        if ($request->filled('date')) {
+            $query->whereDate('created_at', $request->date);
+        }
+        // Filtrage par etudiant
+        if ($request->filled('etudiant')) {
+            $search = $request->etudiant;
+            $query->whereHas('etudiant', function ($q) use ($search) {
+                $q->where('nom', 'like', "%{$search}%")
+                    ->orWhere('prenom', 'like', "%{$search}%");
+            });
+        }
+        // Filtrage par personnel connecté actuel
+        $query->where('personnels_id', $currentPersonnelId);
+
+        // Récupération des résultats
+        $presences = $query->paginate(5);
+
+        // Vérification si des résultats ont été trouvés
+        if ($presences->isEmpty()) {
+            return response()->json(['html' => '<tr><td colspan="5" class="text-center">Aucune présence trouvée</td></tr>', 'success' => false]);
+        }
+
+        // Rendu de la vue
+        $html = view('dashboard.presence.tableBody_personnel', compact('presences'))->render();
+
         return response()->json(['html' => $html, 'success' => true]);
+    }
+
+
+    public function getPresencePdf_personnel(Request $request)
+    {
+        // Récupération du personnel connecté
+        $currentPersonnelId = Auth::user()->personnel_id;
+
+        // Initialisation de la requête
+        $query = Presence::with([
+            'formationModuleCours',
+            'etudiant',
+        ]);
+
+        // Filtrage par formation_module_cours
+        if ($request->filled('formation_module_cours')) {
+            $query->where('formation_module_cours_id', $request->formation_module_cours);
+        }
+
+        // Filtrage par statut
+        if ($request->filled('statut')) {
+            $query->where('statut', $request->statut);
+        }
+
+        // Filtrage par date
+        if ($request->filled('date')) {
+            $query->whereDate('created_at', $request->date);
+        }
+
+        // Filtrage par etudiant
+        if ($request->filled('etudiant')) {
+            $search = $request->etudiant;
+            $query->whereHas('etudiant', function ($q) use ($search) {
+                $q->where('nom', 'like', "%{$search}%")
+                    ->orWhere('prenom', 'like', "%{$search}%");
+            });
+        }
+        // Filtrage par personnel connecté actuel
+        $query->where('personnels_id', $currentPersonnelId);
+
+        // Récupération des résultats
+        $presences = $query->get();
+
+        // Génération du PDF
+        $pdf = PDF::loadView('pdf.presences', compact('presences'));
+
+        return $pdf->download('Liste_de_presence.pdf');
     }
 }

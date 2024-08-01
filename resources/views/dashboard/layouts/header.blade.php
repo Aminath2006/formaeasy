@@ -214,10 +214,15 @@
                     id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true"
                     aria-expanded="false">
                     @php
-                        $personnelInfo = DB::table('personnels')->where('id', Auth::user()->personnel_id)->first();
+                        $personnelInfo = DB::table('personnels')
+                            ->where('id', Auth::user()->personnel_id)
+                            ->first();
                     @endphp
-                    <img class="rounded-circle header-profile-user" src="{{ asset('storage/enseignants/' . $personnelInfo->photo) }}"
+
+                    <img class="rounded-circle header-profile-user"
+                        src="@if (!$personnelInfo || !$personnelInfo->photo) images/users/avatar-user.png @else {{ asset('storage/enseignants/' . $personnelInfo->photo) }} @endif"
                         alt="Header Avatar">
+
                     <span class="d-none d-xl-inline-block ms-1 fw-medium">{{ Str::ucfirst(Auth::user()->name) }}</span>
                     <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>
                 </button>
@@ -228,8 +233,8 @@
                     <div class="dropdown-divider"></div>
                     <form action="{{ route('logout') }}" method="post">
                         @csrf
-                        <button class="dropdown-item"><i
-                                class="mdi mdi-logout font-size-16 align-middle me-1"></i> Logout</button>
+                        <button class="dropdown-item"><i class="mdi mdi-logout font-size-16 align-middle me-1"></i>
+                            Logout</button>
                     </form>
 
                 </div>
@@ -238,6 +243,3 @@
         </div>
     </div>
 </header>
-
-
-

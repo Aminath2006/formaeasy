@@ -46,4 +46,9 @@ class Etudiant extends Model implements AuditableContract
     {
         return $this->hasOne(User::class, 'etudiant_id');
     }
+
+    public function presences()
+    {
+        return $this->hasMany(Presence::class, 'etudiants_id');
+    }
 }

@@ -80,7 +80,8 @@
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ Route('presence.index') }}" data-key="t-formule-note">Marquer Présence</a></li>
-                        <li><a href="{{ Route('voir-list-presence') }}" data-key="t-plannification">Liste Présence</a>
+                        <li><a href="{{ Route('voir-list-presence') }}" data-key="t-list-presence">Liste Présence</a>
+                        <li><a href="{{ Route('voir-list-presence-personnel') }}" data-key="t-list-presence-personnel">Liste Présence personnel</a>
                         </li>
                     </ul>
                 </li>

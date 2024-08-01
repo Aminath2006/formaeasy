@@ -96,8 +96,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/get/formation', [PresenceController::class, 'formationGet'])->name('formation-get');
     Route::get('/get/module', [PresenceController::class, 'moduleGet'])->name('module-get');
     Route::get('/presences/list', [PresenceController::class, 'voir_list_presence'])->name('voir-list-presence');
+    Route::get('/presences/personnel/list', [PresenceController::class, 'voir_list_presence_personnel'])->name('voir-list-presence-personnel');
     Route::post('/filter-presences', [PresenceController::class, 'filterPresences'])->name('filter-presences');
-
+    Route::post('/filter-presences/personnel', [PresenceController::class, 'filterPresences_personnel'])->name('filter-presences-personnel');
+    Route::get('/get/presence/pdf', [PresenceController::class, 'getPresencePdf'])->name('download.presence.pdf');
+    Route::get('/get/presence_personnel/pdf', [PresenceController::class, 'getPresencePdf_personnel'])->name('download.presence_personnel.pdf');
 
     // CRUD ressource
     Route::resource('ressources', ressourceController::class);

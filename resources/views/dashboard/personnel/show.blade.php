@@ -10,12 +10,12 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Détails de l'personnel</h4>
+                        <h4 class="mb-sm-0 font-size-18">Détails du personnel</h4>
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="{{ route('personnels.index') }}">personnels</a></li>
-                                <li class="breadcrumb-item active">Détails de l'personnel</li>
+                                <li class="breadcrumb-item active">Détails du personnel</li>
                             </ol>
                         </div>
                     </div>
@@ -32,7 +32,7 @@
                         <div class="card-body d-flex justify-content-between">
                             <div class="img-responsive overflow-auto w-auto" style="max-width: 81%; margin:auto">
                                 <img src="{{ asset('storage/enseignants/' . $personnel->photo) }}"
-                                    alt="Image de l'personnel" class="img-fluid">
+                                    alt="Image du personnel" class="img-fluid">
                             </div>
                         </div>
                     </div>
@@ -56,7 +56,7 @@
                                         {{ $personnel->sexe == 'M' ? 'Masculin' : 'Féminin' }}</div>
                                 </div>
                                 <div class="row mb-2">
-                                    <div class=""><strong>Téléphone:</strong> {{ $personnel->telephone }}</div>
+                                    <div class=""><strong>Téléphone:</strong> {{ $personnel->phone }}</div>
                                 </div>
                                 <div class="row mb-2">
                                     <div class=""><strong>Adresse:</strong> {{ $personnel->adresse }}</div>
@@ -100,7 +100,6 @@
                                 @endforeach
                             @endif
 
-                            <!-- Modal Unique -->
                             <!-- Modal Unique -->
                             <div class="modal fade" id="coursModal" tabindex="-1" aria-labelledby="modalLabel"
                                 aria-hidden="true">
