@@ -62,10 +62,10 @@
                             <input type="hidden" class=""  id="module_idInput" name="module_idInput">
                             <input type="hidden" class="" id="bulletins_idInput" name="bulletins_idInput">
                             <input type="hidden" class="" id="moyenneInput" name="moyenneInput">
-
+                            <input type="hidden" name="filtreInput" id="filtreInput">
                             <button class="btn btn-primary "  id="exporter" type="submit"><i class="fa fa-file-pdf me-2"></i>Exporter</button>
                         </form>
-                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -76,10 +76,10 @@
                     </div>
                     <div class="card-body">
                         <div class="col-3 mb-2">
-                            <select name="bulletins_id" class="form-select" id="bulletins_id" >
-                                <option value="">filtrer</option>
-                                <option value="1">avec_moyenne</option>
-                                <option value="2">sans_moyenne</option>
+                            <select name="filtre" class="form-select" id="filtre" >
+                                <option value="">Tous</option>
+                                <option value="2">avec_moyenne</option>
+                                <option value="1">sans_moyenne</option>
                             </select>
                         </div>
                         <div class="table-responsive">
@@ -101,38 +101,42 @@
             function genererListeNoteEtudiant() {
                 let moduleId = $('#module').val();
                 let bulletins_id = $('#bulletins_id').val();
-                if (!moduleId ) {
+                let filtre = $('#filtre').val();
+
+                if (!moduleId) {
                     Toastify({
                         text: 'Veuillez choisir le module, le cours et le type de note',
                         duration: 3000,
                         close: true,
                         backgroundColor: "red",
                     }).showToast();
-                } else {
-                    $.ajax({
-                        url: '{{ route('generer-liste-notes-enseignant') }}',
-                        type: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                            module_id: moduleId,
-                            bulletins_id: bulletins_id
-                        },
-                        success: function(response) {
-                            if (response) {
-                                $('.table-responsive').html(response.html);
-                                noteEtudiants = response.notes;
-                                $('.formDiv').removeClass('d-none');
-                            } else {
-                                $('.table-responsive').html(
-                                    '<div class="alert alert-danger">Aucune donnée n\'a été générée pour ces paramètres</div>'
-                                );
-                            }
-                        },
-                        error: function(xhr) {
-                            console.log(xhr.responseText);
-                        }
-                    });
+                    return; // Ajout d'un return pour éviter l'exécution du code suivant en cas d'erreur
                 }
+
+                $.ajax({
+                    url: '{{ route('generer-liste-notes-enseignant') }}',
+                    type: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        module_id: moduleId,
+                        bulletins_id: bulletins_id,
+                        filtre: filtre
+                    },
+                    success: function(response) {
+                        if (response && response.html) {
+                            $('.table-responsive').html(response.html);
+                            noteEtudiants = response.notes || [];
+                            $('.formDiv').removeClass('d-none');
+                        } else {
+                            $('.table-responsive').html(
+                                '<div class="alert alert-danger">Aucune donnée n\'a été générée pour ces paramètres</div>'
+                            );
+                        }
+                    },
+                    error: function(xhr) {
+                        console.log(xhr.responseText);
+                    }
+                });
             }
 
             $('#generer').on('click', function() {
@@ -142,57 +146,61 @@
             $('#calcule-moyenne').on('click', function() {
                 let moduleId = $('#module').val();
                 let bulletins_id = $('#bulletins_id').val();
-                 if (!moduleId ) {
+                let filtre = $('#filtre').val();
+
+                if (!moduleId) {
                     Toastify({
                         text: 'Veuillez choisir le module, le cours et le type de note',
                         duration: 3000,
                         close: true,
                         backgroundColor: "red",
                     }).showToast();
-                } else {
-                    $.ajax({
-                        url: '{{ route('calcule-moyenne-cours') }}',
-                        type: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                            module_id: moduleId,
-                            bulletins_id: bulletins_id
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                Toastify({
-                                    text: response.message,
-                                    duration: 3000,
-                                    close: true,
-                                    backgroundColor: "green",
-                                }).showToast();
-                                genererListeNoteEtudiant();
-                            } else {
-                                Toastify({
-                                    text: response.message,
-                                    duration: 3000,
-                                    close: true,
-                                    backgroundColor: "red",
-                                }).showToast();
-                            }
-                        },
-                        error: function(xhr) {
-                            console.log(xhr.responseText);
-                        }
-                    });
+                    return; // Ajout d'un return pour éviter l'exécution du code suivant en cas d'erreur
                 }
+
+                $.ajax({
+                    url: '{{ route('calcule-moyenne-cours') }}',
+                    type: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        module_id: moduleId,
+                        bulletins_id: bulletins_id,
+                        filtre: filtre
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "green",
+                            }).showToast();
+                            genererListeNoteEtudiant();
+                        } else {
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "red",
+                            }).showToast();
+                        }
+                    },
+                    error: function(xhr) {
+                        console.log(xhr.responseText);
+                    }
+                });
             });
 
             $('#exporter').click(function() {
-
                 let moduleId = $('#module').val();
                 let bulletinsId = $('#bulletins_id').val();
+                let filtre = $('#filtre').val();
 
-                if (moduleId && bulletinsId ) {
-
+                if (moduleId && bulletinsId) {
                     $('#moyenneInput').val('');
-                    $('#module_idInput').val(moduleId)
-                    $('#bulletins_idInput').val(bulletinsId)
+                    $('#module_idInput').val(moduleId);
+                    $('#bulletins_idInput').val(bulletinsId);
+                    $('#filtreInput').val(filtre);
 
                     $('#exportForm').submit();
                 } else {
@@ -203,11 +211,14 @@
                         backgroundColor: "red",
                     }).showToast();
                 }
+            });
 
-
+            $('#filtre').change(function() {
+                genererListeNoteEtudiant();
             });
 
         });
     </script>
+
 @endsection
 

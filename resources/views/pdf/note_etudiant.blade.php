@@ -9,18 +9,19 @@
         body {
             font-family: Arial, sans-serif;
             line-height: 1.6;
-            margin: 5px;
+            /*margin: 10mm; /* Ajuster les marges pour l'impression */
         }
 
         .container {
-            max-width: 100%;
-            margin: 0 auto;
+            width: 100%;
+
         }
 
         .table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
+            table-layout: fixed; /* Fixer la disposition des colonnes */
         }
 
         .table th,
@@ -28,20 +29,30 @@
             border: 1px solid #ccc;
             padding: 8px;
             text-align: left;
+            overflow: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+            max-width: 150px; /* Limiter la largeur maximale des cellules */
         }
 
         .table th {
             background-color: #f2f2f2;
         }
 
-        .table td {
-            vertical-align: top;
-            /* Pour aligner verticalement le texte au sommet des cellules */
-        }
-
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
+        @media print {
+            .table {
+                page-break-inside: auto; /* Éviter les coupures de tableau en milieu de page */
+            }
+            .table thead {
+                display: table-header-group; /* Garder l'en-tête de table sur chaque page */
+            }
+            .table tbody {
+                display: table-row-group; /* Garder le corps de table sur chaque page */
+            }
+            .table tfoot {
+                display: table-footer-group; /* Garder le pied de table sur chaque page si nécessaire */
+            }
         }
     </style>
 </head>
@@ -50,33 +61,33 @@
     <div class="container">
         <h2>Fiche de note</h2>
 
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>N°</th>
-                    <th>Nom</th>
-                    @foreach ($typeNotes as $typeNote)
-                        <th>{{ $typeNote->name }}</th>
-                    @endforeach
-                    <th>Rang</th>
-                    <th>Mention</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($etudiantNotes as $etudiant)
-                    <tr>
-                        <td>{{ $etudiant['id'] }}</td>
-                        <td>{{ $etudiant['nom'] }}</td>
-                        @foreach ($etudiant['note'] as $note)
-                            <td>{{ $note['note'] }}</td>
-                        @endforeach
-                        <td>{{ $etudiant['rang'] ? $etudiant['rang']->rangs : '-' }}</td>
-                        <td>{{ $etudiant['rang'] ? $etudiant['rang']->mention : '-' }}</td>
-                    </tr>
+    <table class="table">
+        <thead>
+        <tr>
+            <th style="width: 50px;">N°</th>
+            <th style="width: 150px;">Nom</th>
+            @foreach($typeNotes as $typeNote)
+                <th style="width: 100px;">{{ $typeNote->name }}</th>
+            @endforeach
+            <th style="width: 80px;">Rang</th>
+            <th style="width: 100px;">Mention</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach ($etudiantNotes as $etudiant)
+            <tr>
+                <td>{{ $etudiant['id'] }}</td>
+                <td>{{ $etudiant['nom'] }}</td>
+                @foreach($etudiant['note'] as $note)
+                    <td>{{ $note['note'] }}</td>
                 @endforeach
-            </tbody>
-        </table>
-    </div>
+                <td>{{ $etudiant['rang'] ? $etudiant['rang']->rangs : '-' }}</td>
+                <td>{{ $etudiant['rang'] ? $etudiant['rang']->mention : '-' }}</td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table>
+</div>
 </body>
 
 </html>
