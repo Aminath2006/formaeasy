@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Emargement;
+use App\Models\FormationModuleCoursPersonnel;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class EmargementController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $emargements = Emargement::with('paiement')->paginate(12);
+        $formation_module_cours_personnels = FormationModuleCoursPersonnel::where('personnels_id', Auth::user()->personnel_id)
+            ->with(['formation_module_cours.formation_module.module', 'formation_module_cours.formation_module.formation', 'formation_module_cours.cours'])
+            ->get();
+
+        $cours = [];
+        foreach ($formation_module_cours_personnels as $fmc_personnel) {
+            $fmc = $fmc_personnel->formation_module_cours;
+            $coursName = $fmc->cours->nom;
+            $moduleName = $fmc->formation_module->module->nom;
+            $formationName = $fmc->formation_module->formation->nom;
+            $cours[] = [
+                'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+                'id' => $fmc->id
+            ];
+        }
+        return view('dashboard.emargement.index', compact('emargements', 'formation_module_cours_personnels', 'cours'));
+    }
+
+    public function nonPayer()
+    {
+        $startOfMonth = Carbon::now()->startOfMonth();
+        $endOfMonth = Carbon::now()->endOfMonth();
+
+        $emargements = Emargement::where('paid', 0)
+            ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
+            ->paginate(12);
+        $otherEmargements =  Emargement::where('paid', 0)
+            ->where('created_at', '<' ,  $startOfMonth)
+            ->paginate(12);
+
+
+
+        return view('dashboard.emargement.non-payer', compact('emargements', 'otherEmargements'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+//        $formation_module_cours = FormationModuleCours::all();
+//        $cours = [];
+//        $tables = [];
+//        foreach ($formation_module_cours as $fmc) {
+//            $fmce = FormationModuleCoursPersonnel::where('personnels_id', Auth::user()->personnel->id)->get();
+//            if ($fmce->isEmpty()) {
+//                $coursName = $fmc->cours->nom;
+//                $moduleName = $fmc->formation_module->module->nom;
+//                $formationName = $fmc->formation_module->formation->nom;
+//                $cours[] = [
+//                    'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+//                    'cours_nom' => $coursName,
+//                    'id' => $fmc->id
+//                ];
+//            }
+        return view('dashboard.emargement.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'duration' => 'required|regex:/^([0-9]{1,2}):([0-9]{2})$/',
+            'cours' => 'required|exists:formation_module_cours,id', // Vérifie que le cours existe dans la table formation_module_cours
+        ], [
+            'cours.required' => 'Le cours est obligatoire.',
+            'cours.exists' => 'Le cours sélectionné est invalide.',
+        ]);
+
+        $emargement = Emargement::create([
+            'duration' => $request['duration'],
+            'formation_module_cours_id' => $request['cours'],
+            'personnels_id' => Auth::user()->personnel_id,
+        ]);
+
+        return back()->with('success', 'Emargement Ajouter avec succes.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}

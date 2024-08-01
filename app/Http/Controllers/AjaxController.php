@@ -140,9 +140,8 @@ class AjaxController extends Controller
 
     public function getConptabiliter($id)
     {
-        $comptabilite = Comptabilite::find($id);
-        $idmodule = $comptabilite->souscription->modules->id;
-
+        $comptabilite = Comptabilite::find($id)->with('souscription.formation_module.module')->first();
+        $idmodule = $comptabilite->souscription->formation_module->module->id;
         $payerParTranche = PayerParTranche::query()->where('modules_id', $idmodule)->get();
         $payerParTrancheExiste = false;
         if (sizeof($payerParTranche) > 0) {
@@ -151,7 +150,7 @@ class AjaxController extends Controller
 
         $html = view('dashboard.comptabiliter.donneeFacture', compact('comptabilite', 'payerParTranche', 'payerParTrancheExiste'))->render();
 
-        return Response::json(['html' =>  $html, 'success' => true, 'formation' => $comptabilite->souscription->formation->nom . ' module : ' . $comptabilite->souscription->modules->nom]);
+        return Response::json(['html' =>  $html, 'success' => true, 'formation' => $comptabilite->souscription->formation_module->formation->nom . ' module : ' . $comptabilite->souscription->formation_module->module->nom]);
     }
 
     public  function getDetailsComptabiliter($id)
@@ -160,7 +159,7 @@ class AjaxController extends Controller
         $comptabilite = Comptabilite::find($id);
         $html = view('dashboard.comptabiliter.detailsFacture', compact('detailsComptabiliter'))->render();
 
-        return Response::json(['html' =>  $html, 'success' => true, 'formation' => $comptabilite->souscription->formation->nom . ' module : ' . $comptabilite->souscription->modules->nom]);
+        return Response::json(['html' =>  $html, 'success' => true, 'formation' => $comptabilite->souscription->formation_module->formation->nom . ' module : ' . $comptabilite->souscription->formation_module->module->nom]);
     }
 
     public function genererPdf()

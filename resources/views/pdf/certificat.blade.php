@@ -33,7 +33,6 @@
         }
 
         .signature-box, .time-box {
-            position: fixed;
             border: 3px solid #000;
             padding: 10px;
             width: 30%;
@@ -44,13 +43,20 @@
         }
 
         .signature-box {
+            position: absolute;
+
+            left: 5%;
             bottom: 10%;
-            right: 15%;
+
         }
 
         .time-box {
-            bottom: 15%;
-            left: 20%;
+            position: absolute;
+            right: 10%;
+            bottom: 5%;
+            border: none;
+
+            height: 20vh;
         }
 
         .text-center {
@@ -72,6 +78,12 @@
 
         .col-2 {
             width: 5%;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
         }
     </style>
 </head>
@@ -104,20 +116,22 @@
         </p>
     </div>
 </div>
-<div class="signature-box">
+<div class="row">
+    <div class="signature-box">
     <div class="card">
         <div class="card-header">
             Signature
         </div>
     </div>
 </div>
-<div class="time-box">
+    <div class="">
         <img
             src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('dashboard/images/cachet.png')))}}"
-            alt="cacheet" class="cachet" >
+            alt="cacheet" class="cachet time-box">
+
+    </div>
 
 </div>
-
 
 Le {{date('Y M D')}}
 

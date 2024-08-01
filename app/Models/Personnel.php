@@ -37,4 +37,9 @@ class Personnel extends Model implements AuditableContract
     {
         return $this->hasOne(User::class, 'personnel_id');
     }
+
+    public function emargements()
+    {
+        return $this->hasMany(Emargement::class, 'personnel_id');
+    }
 }

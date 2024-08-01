@@ -150,6 +150,34 @@
                     </ul>
                 </li>
 
+                <!-- Emargements Des Cours Par Un Proffesseur -->
+                <li>
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="check-square"></i>
+                        <span data-key="t-fichiers">Emargement</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('emargements.index') }}" data-key="t-formule-note">Liste Emargements</a>
+                        </li>
+                        <li><a href="{{ Route('emargements.nonPayer') }}" data-key="t-formule-note">Emargements Non Payé</a></li>
+                    </ul>
+                </li>
+
+
+                <!-- Paiements -->
+                <li>
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="dollar-sign"></i>
+                        <span data-key="t-icons">Paiements</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('paiements.index') }}" data-key="t-formule-note">Effectuer Un Paiement</a>
+                        </li>
+                        <li><a href="{{ Route('paiements.comfirmePaiements') }}" data-key="t-formule-note">Paiement Non
+                                Comfirmés</a></li>
+                    </ul>
+                </li>
+
                 <!-- Certifications pour les étudiants -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">

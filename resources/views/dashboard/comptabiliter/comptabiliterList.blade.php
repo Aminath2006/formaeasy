@@ -1,0 +1,27 @@
+@forelse ($comptabiliters as $comptabiliter)
+    <tr>
+        <td>{{ $loop->iteration }}</td>
+        <td>{{ $comptabiliter->souscription->formation_module->formation->nom }}
+        </td>
+        <td>{{ $comptabiliter->souscription->formation_module->module->nom }}</td>
+        <td>{{ $comptabiliter->montant }}</td>
+        <td>{{ $comptabiliter->payer }}</td>
+        <td>{{ $comptabiliter->montant - $comptabiliter->payer }}</td>
+        <td>
+                                                <span class="">
+                                                    <button class="btn btn-success btn-sm ms-2 payer "
+                                                            data-id="{{ $comptabiliter->id }}" data-bs-toggle="modal"
+                                                            data-bs-target="#staticBackdrop">Payer</button>
+                                                    <button data-id="{{ $comptabiliter->id }}" data-bs-toggle="modal"
+                                                            data-bs-target="#staticBackdrop"
+                                                            class="btn btn-info btn-sm me-2 details " title="Voir plus">
+                                                        <i class="fa fa-eye"></i>
+                                                    </button>
+                                                </span>
+        </td>
+    </tr>
+@empty
+    <tr>
+        <td colspan="7" class="text-center">Aucune facture en cours</td>
+    </tr>
+@endforelse
