@@ -108,6 +108,20 @@
                     </ul>
                 </li>
 
+                <li>
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="clipboard"></i>
+                        <span data-key="t-notes">Notes lmd</span></a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ route('save-noteetudiant-lmd') }}" data-key="t-save-note-etudiant">Enregistrer Note
+                                Étudiants</a></li>
+                        <li><a href="{{ route('liste-notes-enseignant-lmd') }}" data-key="t-list-note-etudiants">Liste Notes
+                                Enseignants</a></li>
+                        <li><a href="{{ route('liste-notes-etudiant-lmd') }}" data-key="t-list-note-etudiants">Liste
+                                Notes</a></li>
+                    </ul>
+                </li>
+
                 <!-- Comptabilité liée aux étudiants et autres -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">

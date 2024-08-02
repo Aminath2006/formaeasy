@@ -26,6 +26,7 @@ use App\Http\Controllers\dashboard\UEController;
 use App\Http\Controllers\EmargementController;
 use App\Http\Controllers\FormationModuleController;
 use App\Http\Controllers\GestionEmploieDuTemps;
+use App\Http\Controllers\NoteEtudiantLMD;
 use App\Http\Controllers\PaiementController;
 use App\Http\Controllers\PaimentController;
 use App\Http\Controllers\PdfNoteEtudiant;
@@ -136,6 +137,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/generer/note/etudint', [NoteEtudiantController::class, 'genererNoteEtudiant'])->name('generer-notes-etudiant');
     Route::post('/calcule/moyenne/cours', [NoteEtudiantController::class, 'calculerMoyenneCours'])->name('calcule-moyenne-cours');
     Route::post('/exporter/note/cours/pdf', [PdfNoteEtudiant::class,'generatePDF'])->name('exporter-note-cours-pdf');
+
+    //note lmd
+    Route::get('/liste/notes/recap/lmd', [NoteEtudiantLMD::class, 'listNotePourUnEnseignant'])->name('liste-notes-enseignant-lmd');
+    Route::post('/generer/liste/notes/enseignant/lmd', [NoteEtudiantLMD::class, 'tableNotePourUnEnseignant'])->name('generer-liste-notes-enseignant-lmd');
+    Route::post('/notes/generate-full-table/lmd', [NoteEtudiantLMD::class, 'recupererNoteEtudiantTable'])->name('recuperer-note-etudiant-table-lmd');
+    Route::get('/etudiants-notes-save/lmd', [NoteEtudiantLMD::class, 'index'])->name('save-noteetudiant-lmd');
+    Route::post('/notes/add/lmd', [NoteEtudiantLMD::class, 'saveNotes'])->name('notes-add-lmd');
+    Route::post('/calcule/moyenne/cours/lmd', [NoteEtudiantLMD::class, 'calculerMoyenneCours'])->name('calcule-moyenne-cours-lmd');
+    Route::get('/liste/notes/etudiant/lmd', [NoteEtudiantLMD::class, 'listeNoteEtudiant'])->name('liste-notes-etudiant-lmd');
 
     //modules -formation
     Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module');
