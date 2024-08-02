@@ -173,8 +173,7 @@
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ Route('paiements.index') }}" data-key="t-formule-note">Effectuer Un Paiement</a>
                         </li>
-                        <li><a href="{{ Route('paiements.comfirmePaiements') }}" data-key="t-formule-note">Paiement Non
-                                Comfirmés</a></li>
+                        <li><a href="{{ Route('paiements.comfirmePaiements') }}" data-key="t-formule-note">Paiement En Attente</a></li>
                     </ul>
                 </li>
 

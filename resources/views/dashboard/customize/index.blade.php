@@ -167,7 +167,7 @@
         </div>
 
         <div class="row">
-            <div class="col-4">
+            <div class="col-2">
                 <div class="card">
                     <div class="card-header">
                         <h5>Modifier le nom de la platforme</h5>
@@ -214,7 +214,51 @@
                     </div>
                 </div>
             </div><!-- end row -->
+            <div class="col-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Modifier le Prix Par Unité D'Heure</h5>
+                    </div>
 
+                    <div class="card-body">
+                        <span><b>Nom Actuel:</b> {{ $prixPH }} </span>
+                    </div>
+                    <div class="d-flex justify-content-start m-3">
+                        <button class="btn btn-primary waves-effect waves-light" data-bs-toggle="modal"
+                                data-bs-target="#staticBackdropprixPH" title="Modifier info. personnel"
+                                type="submit"><i class="fa fa-edit me-1"></i>Modifier
+                        </button>
+                    </div>
+                    <!-- Static Backdrop Modal -->
+                    <div class="modal fade" id="staticBackdropprixPH" data-bs-backdrop="static"
+                        data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="staticBackdropLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="staticBackdropLabel">Modifier le Prix Par Unité D'heure</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <form action="{{ route('customize.prixPH.store') }}" method="post">
+                                    @csrf
+                                    <div class="modal-body">
+                                        <input type="number" min="1.00" class="form-control" name="prix_par_heure"
+                                            value="{{ $prixPH }}">
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close
+                                        </button>
+                                        <button type="submit" class="btn btn-primary">
+                                            Modifier
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="col-8">
                 <div class="card">
                     <div class="card-header">

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Emargement;
+use App\Models\Formation;
 use App\Models\Paiement;
 use App\Models\Personnel;
 use Illuminate\Http\Request;
@@ -15,9 +16,55 @@ class PaiementController extends Controller
      */
     public function index()
     {
-        $personnels = Personnel::all();
+        $personnels = Personnel::with('emargements')->get();
+        $data = [];
+        $formations = Formation::all();
+        foreach ($personnels as $personnel) {
+            $montant = 0;
+            foreach ($personnel->emargements as $emargement) {
+                if ($emargement->paid == 0) {
+                    $montant += $emargement->montant;
+                }
+            }
+            $data[] = [
+                'nom' => $personnel->nom,
+                'tel' => $personnel->phone,
+                'adresse' => $personnel->adresse,
+                'montant' => $montant,
+                'id' => $personnel->id,
+            ];
+        }
+        return view('dashboard.paiement.index', compact('data', 'formations'));
+    }
 
-        return view('dashboard.paiement.index', compact('personnels'));
+    public function filter(Request $request)
+    {
+        $request->validate([
+            'formation_id'=> 'required|exists:formations,id',
+            'module_id'=> 'nullable|exists:modules,id',
+        ]);
+
+        $personnels = Personnel::with('emargements')->get();
+        $data = [];
+        $formation = Formation::findOrFail($request->formation_id);
+
+        foreach ($personnels as $personnel) {
+            $montant = 0;
+            foreach ($personnel->emargements as $emargement) {
+                if ($emargement->paid == 0 && $emargement->formation_module_cours->formation_id == $formation->id ) {
+                    $montant += $emargement->montant;
+                }
+            }
+            $data[] = [
+                'nom' => $personnel->nom,
+                'tel' => $personnel->phone,
+                'adresse' => $personnel->adresse,
+                'montant' => $montant,
+                'id' => $personnel->id,
+            ];
+        }
+        $html = view('dashboard.paiement.filter', compact('data'));
+
     }
 
     /**
@@ -52,7 +99,7 @@ class PaiementController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-                'emargements_id' => 'required|exists:emargements,id',
+                'emargements_id' => 'required',
             ]
             , [
                 'emargement_id.required' => 'Le nom est obligatoire.',
@@ -60,12 +107,17 @@ class PaiementController extends Controller
 
 
             ]);
-        $paiement = new Paiement();
-        $paiement->emargements_id = $request->get('emargements_id');
-        $emargement  = Emargement::findOrFail($request['emargements_id']);
-        $emargement->paid = 1;
-        $emargement->save();
-        $paiement->save();
+        $checked_list = $request['emargements_id'];
+        $lists = explode(",", $checked_list);
+        foreach ($lists as $list) {
+            $emargement  = Emargement::findOrFail($list);
+            $paiement = new Paiement();
+            $paiement->emargements_id = $emargement->id;
+            $emargement->paid = 1;
+            $emargement->save();
+            $paiement->save();
+        }
+
 
         return redirect()->back()->with('success', 'Paiement Éffectué avec success. En Attente De comfirmation du Personnel');
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Customize;
 use App\Models\Emargement;
 use App\Models\FormationModuleCoursPersonnel;
 use Carbon\Carbon;
@@ -87,12 +88,23 @@ class EmargementController extends Controller
             'cours.exists' => 'Le cours sélectionné est invalide.',
         ]);
 
+        $customize = Customize::all()->last();
+        if (!isset($customize)) {
+            return back()->with('error', 'Veuillez Voir L\administrateur Système Pour Qu\'il Configure L\'option prix par Unitée D\Heure' );
+        }
+
+        $duree = $request['duration'];
+        $dure = Carbon::parse($duree)->format('H');
+        $minute = Carbon::parse($duree)->format('i');
+        $minuteToHour = $minute / 60;
+        $dure += $minuteToHour;
+        $montant = $dure * $customize->prix_par_heure;
         $emargement = Emargement::create([
-            'duration' => $request['duration'],
+            'duration' => $duree,
+            'montant' => $montant,
             'formation_module_cours_id' => $request['cours'],
             'personnels_id' => Auth::user()->personnel_id,
         ]);
-
         return back()->with('success', 'Emargement Ajouter avec succes.');
     }
 
