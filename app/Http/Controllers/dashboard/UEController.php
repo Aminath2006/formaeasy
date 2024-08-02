@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\Bulletins;
 use App\Models\FormationModuleCours;
 use App\Models\FormationModuleCoursUE;
 use App\Models\UE;
@@ -15,8 +16,9 @@ class UEController extends Controller
      */
     public function index()
     {
-        $ues = UE::all();
-        return view('dashboard.ue.index', compact('ues'));
+        $ues = UE::with('bulletin')->get();
+        $bulletins = Bulletins::all();
+        return view('dashboard.ue.index', compact('ues', 'bulletins'));
     }
 
     /**
@@ -34,19 +36,20 @@ class UEController extends Controller
     {
         $request->validate([
             'nom' => 'required',
+            'bulletin_id' => 'required|exists:bulletins,id'
         ]);
 
         $ue = UE::create(
             [
                 'nom' => $request['nom'],
+                'bulletins_id' => $request['bulletin_id'],
             ]
         );
         if ($ue) {
-            return response()->json(['success' => true, 'message' => 'UE ajouté Avec Success']);
+            return redirect()->back()->with('success', 'UE ajouté Avec Success');
         } else {
-            return response()->json(['success' => false, 'message' => 'Echec de l\'ajout de l\'UE']);
+            return redirect()->back()->with('error', 'Echec de l\'ajout de l\'UE');
         }
-
     }
 
     /**
