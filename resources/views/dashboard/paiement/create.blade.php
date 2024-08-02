@@ -45,8 +45,12 @@
                     <div class="card">
                         <div class="card-header">
                             <div class="row d-flex justify-content-between">
-                                <div class="col-4">
+                                <div class="col-11">
                                     <h4 class="card-title">Liste des Emargements Non Payées</h4>
+                                </div>
+                                <div class="col">
+                                    <button type="" id="select-all" class="btn btn-sm btn-primary ">Tout Sélectionner
+                                    </button>
                                 </div>
 
                             </div>
@@ -65,6 +69,7 @@
                                     </tr>
                                     </thead>
                                     <tbody>
+
                                     @if ($emargements->isEmpty())
                                         <tr>
                                             <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
@@ -77,13 +82,8 @@
                                                 <td>{{ $emargement->duration }}</td>
                                                 <td>{{ $emargement->created_at }}</td>
                                                 <td class="text-center">
-                                                    <form action="" method="POST">
-                                                        @csrf
-                                                        <input type="hidden" value="{{$emargement->id}}"
-                                                               name="emargements_id">
-                                                        <button type="submit" class="btn btn-sm btn-primary">Payer
-                                                        </button>
-                                                    </form>
+                                                    <input type="checkbox" class="form-check-input checked"
+                                                           name="{{$emargement->id}}" id="checked-{{$emargement->id}}">
                                                 </td>
 
 
@@ -96,104 +96,34 @@
                                         @endforeach
                                     @endif
                                     </tbody>
-                                </table>
-                            </div> <!-- end table-responsive-->
-                        </div>
-                    </div>
-                    <!-- end cardaa -->
-                </div> <!-- end col -->
-
-            </div> <!-- end row -->
-            <div class="row">
-
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="row d-flex justify-content-between">
-                                <div class="col-4">
-                                    <h4 class="card-title">Liste des Paiements Non Comfirmées</h4>
-                                </div>
-
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table id="personnel-table" class="table table-bordered align-middle mb-0">
-
-                                    <thead>
+                                    <tfoot>
                                     <tr class="text-center">
-                                        <th>N°</th>
-                                        <th>Emargement N°</th>
-                                        <th>En Attente Depuis Le</th>
+                                        <td colspan="2.5">
+                                            <div class=""><h4>Somme Total</h4></div>
+                                        </td>
+                                        <td colspan="2.5">
+                                            <div class=""><h4>Montant Sélectionner</h4></div>
+                                        </td>
+                                        <td rowspan="2">
+                                            <form action="" method="post">
+                                                @csrf
+                                                <input type="hidden" name="emargements_id" id="list-checked" value="Z">
+                                                <button type="submit" id="submit-btn" class="btn btn-primary btn-sm ">
+                                                    Payer
+                                                </button>
+                                            </form>
+
+                                        </td>
                                     </tr>
-                                    </thead>
-                                    <tbody>
-                                    @if ($paiementEnAttente == [])
-                                        <tr>
-                                            <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
-                                        </tr>
-                                    @else
-                                        @foreach ($paiementEnAttente as $paiement)
-                                            <tr class="text-center">
-                                                <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $paiement->emargement->id }}</td>
-                                                <td>
-                                                    {{ Carbon::parse($paiement->created_at)->isoFormat('LLLL') }}
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    @endif
-                                    </tbody>
-                                </table>
-                            </div> <!-- end table-responsive-->
-                        </div>
-
-                    </div>
-                    <!-- end cardaa -->
-                </div> <!-- end col -->
-
-            </div> <!-- end row -->
-            <div class="row">
-
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="row d-flex justify-content-between">
-                                <div class="col-4">
-                                    <h4 class="card-title">Liste des Paiements Comfirmées</h4>
-                                </div>
-
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table id="personnel-table" class="table table-bordered align-middle mb-0">
-
-                                    <thead>
                                     <tr class="text-center">
-                                        <th>N°</th>
-                                        <th>Emargement N°</th>
-                                        <th>Comfirmer Depuis Le</th>
+                                        <td colspan="2.5">
+                                            <div class=""><h6>Somme Total</h6></div>
+                                        </td>
+                                        <td colspan="2.5">
+                                            <div class=""><h6>Montant Sélectionner</h6></div>
+                                        </td>
                                     </tr>
-                                    </thead>
-                                    <tbody>
-                                    @if ($paiementComfirmer == [])
-                                        <tr>
-                                            <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
-                                        </tr>
-                                    @else
-                                        @foreach ($paiementComfirmer as $paiement)
-                                            <tr class="text-center">
-                                                <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $paiement->emargement->id }}</td>
-                                                <td>
-                                                    {{ Carbon::parse($paiement->updated_at)->isoFormat('LLLL') }}
-                                                </td>
-
-                                            </tr>
-                                        @endforeach
-                                    @endif
-                                    </tbody>
+                                    </tfoot>
                                 </table>
                             </div> <!-- end table-responsive-->
                         </div>
@@ -201,7 +131,6 @@
                     <!-- end cardaa -->
                 </div> <!-- end col -->
 
-            </div> <!-- end row -->
         </div>
         <!-- End Page-content -->
 
@@ -210,6 +139,34 @@
         @section('scripts')
             <script>
 
+                $(document).ready(function () {
+                    var buttons = document.getElementsByClassName('checked');
+                    $('#select-all').on('click', function (e) {
+
+                        var i = 1;
+                        while (i <= buttons.length) {
+                            buttons[i - 1].checked = true;
+                            i++;
+                        }
+                    })
+
+                    $('#submit-btn').on('click', function (e) {
+                        var i = 1;
+                        var checkeds = [];
+
+                        while (i <= buttons.length) {
+                            if (buttons[i - 1].checked) {
+                                console.log(buttons[i - 1].name);
+                                checkeds.push([buttons[i - 1].name] ) ;
+                            }
+                            i++;
+                        }
+                        console.log(checkeds);
+                        var  input = document.getElementById('list-checked');
+                        input.value = checkeds ;
+                        console.log(input.value);
+                    })
+                });
             </script>
 @endsection
 

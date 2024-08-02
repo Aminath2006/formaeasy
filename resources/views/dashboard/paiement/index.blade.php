@@ -33,13 +33,36 @@
             </div>
         </div>
         <!-- end page title -->
-
+            <div class="col-">
+                <div class="col-12 mb-3">
+                    <div class="row">
+                        <div class="col-6">
+                            <select name="formation" class="form-select text-center" id="formation">
+                                <option value="">Choisir une formation</option>
+                                @foreach ($formations as $formation)
+                                    <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <select name="module" class="form-select text-center" id="moduleName">
+                                <option value="">Choisir un module</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
         <div class="row">
             <!-- end col -->
             <div class="col-12">
+
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste des personnels</h4>
+                        <div class="row">
+                            <div class="col-">
+                                <h4 class="card-title">Liste des personnels</h4>
+                            </div>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
@@ -49,36 +72,37 @@
                                     <tr>
                                         <th>N°</th>
                                         <th>Nom complet</th>
-                                        <th>Sexe</th>
-                                         <th>Téléphone</th>
                                         <th>Adresse</th>
+                                         <th>Téléphone</th>
+                                        <th>Somme Dûe</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @if ($personnels->isEmpty())
+                                @if ($data == [])
                                         <tr>
                                             <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
                                         </tr>
                                     @else
-                                        @foreach ($personnels as $personnel)
+                                    @foreach ($data as $personnel)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $personnel->nom }} {{ $personnel->prenom }}</td>
-                                                <td>
-                                                    @if ($personnel->sexe == 'M')
-                                                        Masculin
-                                                    @else
-                                                        Féminin
-                                                    @endif
-                                                </td>
-                                                 <td>{{ $personnel->phone }}</td>
-                                                <td>{{ $personnel->adresse }}</td>
+                                                <td>{{ $personnel['nom'] }} </td>
+                                                <td>{{ $personnel['tel'] }}</td>
+                                                <td>{{ $personnel['adresse'] }}</td>
+                                                <td>{{ $personnel['montant'] }}</td>
                                                 <td class="text-center" >
                                                     <span class="text-center">
-                                                        <a  href="{{ route('paiements.personnel', $personnel->id) }}"
+                                                        <a href="{{ route('paiements.personnel', $personnel['id']) }}"
                                                             class="btn btn-info btn-sm" title="Voir plus">
                                                             <i class="fa fa-eye"></i>
+                                                        </a>
+
+                                                    </span>
+                                                    <span class="text-center">
+                                                        <a href="{{ route('paiements.personnel', $personnel['id']) }}"
+                                                           class="btn btn-info btn-sm" title="Voir plus">
+                                                            <i class="dollar-sign"></i>
                                                         </a>
 
                                                     </span>
@@ -108,6 +132,70 @@
             info: false,
             paging: false,
         });
+
+        $(document).ready(function () {
+            // Changement de la formation sélectionnée
+            $('#formation').change(function () {
+                var formation_id = $(this).val();
+                if (formation_id) {
+                    $.ajax({
+                        url: "{{ route('get-modules-for-personnel', ':formation_id') }}".replace(
+                            ':formation_id', formation_id),
+                        type: "GET",
+                        dataType: "json",
+                        success: function (response) {
+                            $('#moduleName').empty();
+                            $('#moduleName').append(
+                                '<option value="">Choisir un module</option>');
+                            $.each(response.modules, function (key, module) {
+                                $('#moduleName').append('<option value="' + module.id +
+                                    '">' + module.nom + '</option>');
+                            });
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Erreur lors de la récupération des modules:', error);
+                        }
+                    });
+                } else {
+                    $('#moduleName').empty();
+                    $('#moduleName').append('<option value="">Veuillez choisir une formation</option>');
+                }
+            });
+
+
+            // Changement du module sélectionné
+            $('#moduleName').change(function () {
+                var module_id = $(this).val();
+                var formation_id = $('#formation').val();
+
+                if (module_id && formation_id && personnel_id) {
+                    $.ajax({
+                        url: "{{ route('get-cours-by-modules-for-personnel') }}",
+                        type: "POST",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            formationId: formation_id,
+                            moduleId: module_id,
+                            personnelId: personnel_id
+                        },
+                        dataType: "json",
+                        success: function (response) {
+                            if (response.success) {
+
+                            } else {
+
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Erreur lors de la sélection des cours:', error);
+                        }
+                    });
+                }
+            });
+
+
+        });
+
     </script>
 @endsection
 

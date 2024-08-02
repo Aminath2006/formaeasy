@@ -2,16 +2,14 @@
 
 namespace App\Http\Controllers\dashboard;
 
+use App\Http\Controllers\Controller;
 use App\Models\Cours;
 use App\Models\Customize;
 use App\Models\Description;
-use App\Models\Module;
 use App\Models\Etudiant;
 use App\Models\Formation;
-use App\Http\Controllers\Controller;
+use App\Models\Module;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Storage;
 
 class dashboardController extends Controller
 {
@@ -22,7 +20,6 @@ class dashboardController extends Controller
         $moduleCount = Module::count();
         $inscritCount = Etudiant::count();
         $coursCount = Cours::count();
-
 
         return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount'));
     }
@@ -35,13 +32,18 @@ class dashboardController extends Controller
         $customize = Customize::all()->last();
         if (!isset($customize)) {
             $siteName = 'Aucun nom choisi';
+            $prixPH = 0;
+
         } else {
             $siteName = $customize->appName;
+            $prixPH = $customize->prix_par_heure;
+
         }
         $logo = glob($storagePath . '/logo/logo.*')[0];
         $background = glob($storagePath . '/login_background/login-background.*')[0];
 
-        return view('dashboard.customize.index', compact('logo', 'background', 'descriptions', 'siteName', 'customize'));
+
+        return view('dashboard.customize.index', compact('logo', 'background', 'descriptions', 'siteName', 'customize', 'prixPH'));
     }
 
     public function customize(Request $request)
@@ -159,25 +161,6 @@ class dashboardController extends Controller
         return redirect()->back()->with('success', 'Nom du site mis à jour avec succès');
     }
 
-    protected function setEnv($key, $value)
-    {
-        $path = base_path('.env');
-
-        if (file_exists($path)) {
-            file_put_contents(
-                $path,
-                str_replace(
-                    $key . '=' . env($key),
-                    $key . '=' . $value,
-                    file_get_contents($path)
-                )
-            );
-
-            // Recharger les variables d'environnement
-            Artisan::call('config:clear');
-            Artisan::call('config:cache');
-        }
-    }
 
     public function signature_cachet(Request $request)
     {
@@ -252,5 +235,20 @@ class dashboardController extends Controller
         $customize->save();
 
         return redirect()->back()->with('success', 'Images Uploaded Successfully');
+    }
+
+    public function prix_par_heure(Request $request)
+    {
+        $request->validate([
+            'prix_par_heure' => 'required|numeric|min:1',
+        ]);
+        $customize = Customize::all()->last();
+        if (!isset($customize)) {
+            $customize = new Customize();
+        }
+        $customize->prix_par_heure = $request->prix_par_heure;
+        $customize->save();
+        return redirect()->back()->with('success', 'Prix Par Heure Modifier Avec Success');
+
     }
 }
