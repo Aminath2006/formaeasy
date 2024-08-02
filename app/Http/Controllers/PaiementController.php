@@ -65,6 +65,8 @@ class PaiementController extends Controller
         }
         $html = view('dashboard.paiement.filter', compact('data'));
 
+        return response()->json(['html'=> $html, 'success'=> true]);
+
     }
 
     /**
