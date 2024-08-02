@@ -86,7 +86,8 @@ class PersonnelController extends Controller
      */
     public function edit(Personnel $personnel)
     {
-        return view('dashboard.personnel.edit', compact('personnel'));
+        $personnels = Personnel::all();
+        return view('dashboard.personnel.edit', compact('personnel', 'personnels'));
     }
 
     /**

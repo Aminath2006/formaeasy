@@ -27,6 +27,9 @@ class FormationModule extends Model
         return $this->hasMany(Souscription::class, 'formation_module_id');
     }
 
-
+     public function cours()
+    {
+        return $this->hasMany(Cours::class, 'formation_module_id');
+    }   
 
 }

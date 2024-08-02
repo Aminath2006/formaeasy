@@ -2,6 +2,37 @@
 
 @section('title', 'Présences')
 
+@section('style')
+
+    <style>
+        .select2-container--dark .select2-selection--single {
+            background-color: #494c4b;
+            border: 1px solid #313533;
+            color: #fff;
+        }
+
+        .select2-container--dark .select2-dropdown {
+            background-color: #313533;
+            border: 1px solid #313533;
+            color: #fff;
+        }
+
+        .select2-container--dark .select2-results__option {
+            background-color: #313533;
+            color: #fff;
+        }
+
+        .select2-container--dark .select2-results__option--highlighted {
+            background-color: #313533;
+        }
+
+        .select2-selection__arrow {
+            background-color: #f1f6f3;
+
+        }
+    </style>
+@endsection
+
 @section('content')
     <div class="page-content">
         <div class="container-fluid">
@@ -28,41 +59,25 @@
                 </div>
             </div>
 
-            <div class="mb-3">
-                <div class="row">
-                    <div class="col-4">
-                        <select name="module" class="form-control" id="module">
-                            <option value="" selected>Choisir le module</option>
-                            @foreach ($groupedModules as $formationNom => $modulesByFormation)
-                                @foreach ($modulesByFormation as $moduleNom => $moduleDetails)
-                                    <option value="{{ $moduleDetails->first()->module_id }}"
-                                        data-formation_id="{{ $moduleDetails->first()->formation_id }}">
-                                        Module "{{ $moduleNom }}" de la formation "{{ $formationNom }}"
-                                    </option>
-                                @endforeach
-                            @endforeach
-                            @if ($groupedModules->isEmpty())
-                                <option value="" disabled>Aucun module ne vous avait été assigné</option>
-                            @endif
-                        </select>
-                    </div>
-                    <div class="col-4">
-                        <select name="cours" class="form-control" id="cours">
-                            <option value="">Choisir le cours</option>
-                        </select>
-                    </div>
-                    <div class="col-4">
-                        <button class="btn btn-primary" id="genererListe"><i class="fa fa-sync-alt me-2"></i>Generer la
-                            liste</buttonc>
-                    </div>
-                </div>
-            </div>
-
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste de présences</h4>
-
+                        <div class="row">
+                            <div class="col-md">
+                                <h4 class="card-title">Liste de présences</h4>
+                            </div>
+                            <div class="col-md">
+                                <select name="fmc_id" class="form-select" id="fomation_module_cours">
+                                    <option value="" selected>Choisir le module</option>
+                                    @forelse ($formation_module_cours as $fmc)
+                                        <option value="{{ $fmc['fm_id'] }}" data-fmc-id="{{ $fmc['id'] }}">
+                                            {{ $fmc['nom'] }}</option>
+                                    @empty
+                                        <option value="" disabled>Aucun module ne vous a été assigné</option>
+                                    @endforelse
+                                </select>
+                            </div>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
@@ -80,29 +95,34 @@
                                 </tbody>
                             </table>
                         </div>
-
+                        <div class="d-flex justify-content-end my-3">
+                            <button class="btn btn-primary" id="enregistrerPresence" type="button">Enregistrer</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <input type="hidden" name="module_id" id="hidden_module_id">
-    <input type="hidden" name="cours_id" id="hidden_cours_id">
-    <input type="hidden" name="formation_id" id="hidden_formation_id">
 @endsection
 
 @section('scripts')
     <script>
         $(document).ready(function() {
+            var formation_module;
+            var fmc ;
+            // Initialize Select2 if needed
+            // $('#fomation_module_cours').select2({
+            //     theme: "dark"
+            // });
 
-            function getEtudiantFromModule(module_id) {
-                if (module_id) {
+            function getEtudiantFromModule(fm_id) {
+                if (fm_id) {
                     $.ajax({
                         url: "{{ route('get-List-Etudiant-From-Module') }}",
                         type: "GET",
                         data: {
-                            'module_id': module_id
+                            'formation_module_id': fm_id
                         },
                         success: function(response) {
                             if (response.success) {
@@ -120,63 +140,31 @@
                 }
             }
 
-            $('#module').change(function() {
-                var module_id = $(this).val();
-                var formation_id = $('#module option:selected').data('formation_id');
+            $('#fomation_module_cours').change(function() {
 
-                $('#hidden_module_id').val(module_id);
-                $('#hidden_formation_id').val(formation_id);
+                var fm_id = $(this).val(); // Corrected to get the selected value
 
-                $.ajax({
-                    url: "{{ route('cours-By-Module-by-User') }}",
-                    type: "GET",
-                    data: {
-                        'module_id': module_id,
-                    },
-                    success: function(response) {
-                        console.log(response.coursmodule);
-                        if (response.success) {
-                            $('#cours').empty().append(
-                                '<option value="">Selectionner le cours</option>');
-                            $.each(response.cours, function(key, cours) {
-                                $('#cours').append('<option value="' + cours.id + '">' +
-                                    cours.nom + '</option>');
-                            });
-                        } else {
-                            $('#cours').empty().append(
-                                '<option value="">Aucun cours n\'est associé à ce module</option>'
-                            );
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error('Erreur lors de la sélection des cours:', error);
-                    }
-                });
+                formation_module = fm_id;
+
+                var formation_module_cours_id = $(this).find('option:selected').data('fmc-id');
+
+                fmc = formation_module_cours_id;
+
+                getEtudiantFromModule(fm_id);
             });
 
-            $('#cours').change(function() {
+            $('#enregistrerPresence').click(function() {
 
-                var cours_id = $(this).val();
-                $('#hidden_cours_id').val(cours_id);
-            });
-
-            $('#genererListe').click(function() {
-                if (!$('#hidden_module_id').val() || !$('#hidden_cours_id').val()) {
+                if (formation_module === '') {
                     Toastify({
-                        text: 'Veuillez sélectionner le module et le cours avant de continuer',
+                        text: 'Veuillez sélectionner un cours',
                         duration: 3000,
                         close: true,
                         backgroundColor: "orange",
                     }).showToast();
                     return;
-                } else {
-                    $('#listepresence').empty();
-                    getEtudiantFromModule($('#hidden_module_id').val());
                 }
 
-            });
-
-            $('#enregistrerPresence').click(function() {
                 var etudiants = [];
                 $('#listepresence tr').each(function() {
                     var etudiantId = $(this).find('.statut-check').data('etudiant-id');
@@ -188,9 +176,7 @@
                 });
 
                 var data = {
-                    'formation_id': $('#hidden_formation_id').val(),
-                    'module_id': $('#hidden_module_id').val(),
-                    'cours_id': $('#hidden_cours_id').val(),
+                    'formation_module_cours_id': fmc,
                     'etudiants': etudiants,
                     '_token': '{{ csrf_token() }}'
                 };
@@ -221,7 +207,6 @@
                     }
                 });
             });
-
         });
     </script>
 @endsection

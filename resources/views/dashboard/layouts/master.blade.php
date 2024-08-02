@@ -14,6 +14,7 @@
     <link rel="shortcut icon" id="favicon" href="">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
 
     <link href="libs/dropzone/min/dropzone.min.css" rel="stylesheet" type="text/css" />
 

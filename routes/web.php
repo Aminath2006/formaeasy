@@ -96,6 +96,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/get-List-Module-By-Formation', [PresenceController::class, 'getModuleByFormation'])->name('get-List-Module-By-Formation');
     Route::get('/get-List-Etudiant-From-Module', [PresenceController::class, 'getListEtudiantFromModule'])->name('get-List-Etudiant-From-Module');
     Route::post('/presences', [PresenceController::class, 'store'])->name('presences.store');
+    Route::get('/get/formation', [PresenceController::class, 'formationGet'])->name('formation-get');
+    Route::get('/get/module', [PresenceController::class, 'moduleGet'])->name('module-get');
     Route::get('/presences/list', [PresenceController::class, 'voir_list_presence'])->name('voir-list-presence');
     Route::post('/filter-presences', [PresenceController::class, 'filterPresences'])->name('filter-presences');
 

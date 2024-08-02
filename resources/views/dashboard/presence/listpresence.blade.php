@@ -30,38 +30,98 @@
 
             <div class="mb-3">
                 <div class="row">
-                    <div class="col-3">
-                        <select name="formation" class="form-control" id="formation">
-                            <option value="">Choisir la formation</option>
-                            @foreach ($formations as $formation)
+                    <!-- Module de Formation -->
+                    <div class="col-md-4">
+                        <label for="formation">Formation</label>
+                        <select name="formation" id="formation" class="form-select">
+                            <option value="" selected>Veuillez choisir une formation</option>
+                            @forelse ($formations as $formation)
                                 <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
-                            @endforeach
+                            @empty
+                                <option value="">Aucune formation ajouté</option>
+                            @endforelse
                         </select>
                     </div>
-                    <div class="col-3">
-                        <select name="module" class="form-control" id="module">
-                            <option value="">Choisir le module</option>
+                    <!-- Module -->
+                    <div class="col-md-4">
+                        <label for="module">Module</label>
+                        <select name="module" id="module" class="form-select">
+                            <option value="">Tous les modules</option>
                         </select>
                     </div>
-                    <div class="col-3">
-                        <select name="cours" class="form-control" id="cours">
-                            <option value="">Choisir le cours</option>
+                    <!-- Cours -->
+                    <div class="col-md-4">
+                        <label for="cours">Cours</label>
+                        <select name="cours" id="cours" class="form-select">
+                            <option value="">Tous les cours</option>
                         </select>
                     </div>
-                    <div class="col-3">
-                        <select name="statut" class="form-control" id="statut">
-                            <option value="">Présent ou Absent</option>
+                    <div class="col-md-4">
+                        <label for="statut">Statut</label>
+                        <select name="statut" id="statut" class="form-select">
+                            <option value="">Tous les statuts</option>
                             <option value="1">Présent</option>
                             <option value="0">Absent</option>
                         </select>
                     </div>
+
+
+                    <!-- Date de Présence -->
+                    <div class="col-md-4">
+                        <label for="date">Date</label>
+                        <input type="date" name="date" id="date" class="form-control">
+                    </div>
+                    <!-- Personnel/Professeur -->
+                    <div class="col-md-4">
+                        <label for="personnel">Personnel/Professeur</label>
+                        <select name="personnel" id="personnel" class="form-select">
+                            <option value="">Tous les personnels</option>
+                            @forelse ($personnels as $personnel)
+                                <option value="{{ $personnel->id }}">{{ $personnel->nom }} {{ $personnel->prenom }}
+                                </option>
+                            @empty
+                                <option value="">Aucun personnel ajouté</option>
+                            @endforelse
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 my-3">
+                        <input type="checkbox" name="autorisation" class="form-check-input" id="autorisation">
+                        <label for="autorisation" class="form-check-label">Effectuer un filtrage par période</label>
+                    </div>
                 </div>
+                <!-- Période -->
+                <div class="row d-none my-2" id="periode">
+                    <div class="col-md-5">
+                        <label for="start_date">Date de Début</label>
+                        <input type="date" name="start_date" id="start_date" class="form-control">
+                    </div>
+                    <div class="col-md-5 mx-5">
+                        <label for="end_date">Date de Fin</label>
+                        <input type="date" name="end_date" id="end_date" class="form-control">
+                    </div>
+                    <div class="col-md">
+                        <br>
+                        <button type="submit" class="btn btn-primary my-2"><strong><i
+                                    class="bx bx-filter-alt me-2"></i>Filtrer</strong></button>
+                    </div>
+                </div>
+
+
             </div>
 
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste de présences</h4>
+                        <div class="row">
+                            <div class="col-md">
+                                <h4 class="card-title">Liste de présences</h4>
+                            </div>
+                            <div class="col-md">
+                                <input type="text" id="search" class="form-control"
+                                    placeholder="Taper pour rechercher un étudiant" onfocus="this.value='' ">
+                            </div>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
@@ -85,12 +145,7 @@
                 </div>
             </div>
         </div>
-    </div>
-
-    <input type="hidden" name="user_id" id="user_id" value="{{ Auth::user()->id }}">
-    <input type="hidden" name="personnel_id" id="personnel_id" value="{{ Auth::user()->personnel_id }}">
-    <input type="hidden" name="module_id" id="hidden_module_id">
-    <input type="hidden" name="cours_id" id="hidden_cours_id">
+    </div> <!-- container-fluid -->
 @endsection
 
 
@@ -98,100 +153,119 @@
 @section('scripts')
     <script>
         $(document).ready(function() {
-            function getModuleByFormation(formation_id) {
-                if (formation_id) {
+
+            function filterPresences() {
+                var formation = $('#formation').val();
+                var module = $('#module').val();
+                var cours = $('#cours').val();
+                var statut = $('#statut').val();
+                var date = $('#date').val();
+                var personnel = $('#personnel').val(); 
+                var start_date = $('#start_date').val();
+                var end_date = $('#end_date').val();
+
+                $.ajax({
+                    url: "{{ route('presences.index') }}",
+                    type: "GET",
+                    data: {
+                        formation: formation,
+                        module: module,
+                        cours: cours,
+                        statut: statut,
+                        date: date,
+                        personnel: personnel, 
+                        start_date: start_date,
+                        end_date: end_date
+                    },
+                    success: function(data) {
+                        // Update the presence list with the filtered data
+                        $('#presence-list').html(data);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Erreur lors du filtrage des présences:', error);
+                    }
+                });
+            }
+
+            $('#autorisation').change(function() {
+                if ($(this).is(':checked')) {
+                    $('#periode').removeClass('d-none').slideDown();
+                } else {
+                    $('#periode').slideUp(function() {
+                        $(this).addClass('d-none');
+                    });
+                }
+            });
+
+            // Filtrage par formation
+            $('#formation').change(function() {
+                var formationId = $(this).val();
+                if (formationId) {
                     $.ajax({
-                        url: "{{ route('get-List-Module-By-Formation') }}",
+                        url: "{{ route('formation-get') }}",
                         type: "GET",
                         data: {
-                            'formation_id': formation_id
+                            formation_id: formationId
                         },
                         success: function(response) {
                             if (response.success) {
-                                $('#module').empty().append(
-                                    '<option value="">Choisir le module</option>');
+                                $('#module').empty();
+                                $('#module').append(
+                                    '<option value="">Filtrer par module</option>');
                                 $.each(response.modules, function(key, module) {
-                                    $('#module').append('<option value="' + module.id + '">' +
-                                        module.nom + '</option>');
+                                    $('#module').append('<option value="' + module.id +
+                                        '">' + module.nom + '</option>');
                                 });
                             } else {
-                                $('#module').empty().append(
-                                    'Aucun module n\'est disponible pour cette formation');
+                                $('#module').empty();
+                                $('#module').append(
+                                    '<option value="">Aucun module pour cette formation</option>'
+                                    );
                             }
-                        },
-                        error: function(xhr, status, error) {
-                            console.error('Erreur lors de la sélection des cours:', error);
                         }
                     });
                 }
-            }
+            })
 
-            $('#formation').change(function() {
-                var formation_id = $(this).val();
-                getModuleByFormation(formation_id);
-            });
-
-
-            $('#module').change(function() {
-                var module_id = $(this).val();
-                $('#hidden_module_id').val(module_id);
-                let user_id = $('#user_id').val();
-                $('#cours').append('<option value="">Choisir le cours</option>');
-
-                $.ajax({
-                    url: "{{ route('cours-By-Module-by-User') }}",
-                    type: "GET",
-                    data: {
-                        'module_id': $(this).val(),
-                        'user_id': user_id
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            $('#cours').empty().append(
-                                '<option value="">Choisir le cours</option>');
-                            $.each(response.cours, function(key, cours) {
-                                $('#cours').append('<option value="' + cours.id + '">' +
-                                    cours.nom + '</option>');
-                            });
-                        } else {
-                            $('#cours').empty().append(
-                                '<option value="">Aucun cours n\'est associé à ce module</option>'
-                            );
+            $('body').on('change', '#module', function() {
+                var moduleId = $(this).val();
+                if (moduleId) {
+                    $.ajax({
+                        url: "{{ route('module-get') }}",
+                        type: "GET",
+                        data: {
+                            module_id: moduleId
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#cours').empty();
+                                $('#cours').append(
+                                    '<option value="">Filtrer par cours</option>');
+                                $.each(response.cours, function(key, cour) {
+                                    $('#cours').append('<option value="' + cour.id +
+                                        '">' + cour.nom + '</option>');
+                                });
+                            } else {
+                                $('#cours').empty();
+                                $('#cours').append(
+                                    '<option value="">Aucun cours pour cette module</option>'
+                                    );
+                            }
                         }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error('Erreur lors de la sélection des cours:', error);
-                    }
-                });
+                    });
+                }
+            })
+
+            // Filtrage instantané
+            $('#formation, #module, #cours, #personnels_id, #date, #statut').change(function() {
+                fetchPresences();
             });
 
-            function fetchModules() {
-                let moduleId = $('#module').val();
-                let coursId = $('#cours').val();
-                let statut = $('#statut').val();
-
-                $.ajax({
-                    type: 'POST',
-                    url: '{{ route('filter-presences') }}',
-                    data: {
-                        module_id: moduleId,
-                        cours_id: coursId,
-                        statut: statut,
-                        _token: '{{ csrf_token() }}'
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            $('#listepresence').empty().append(response.html);
-                        }
-                    }
-                });
-            }
-
-            $('#module, #cours, #statut').on('change', function() {
-                fetchModules();
+            // Filtrage par période avec bouton
+            $('#filter-period').click(function() {
+                fetchPresences();
             });
 
-        })
+        });
     </script>
-
 @endsection
