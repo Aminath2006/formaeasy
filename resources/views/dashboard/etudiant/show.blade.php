@@ -88,7 +88,7 @@
                         <h4 class="card-title">Liste des formations </h4>
                     </div>
                     <div class="card-body">
-                        <div class=" ">
+                        <div class="">
                             @foreach ($donneesRegroupes as $formationId => $donneesFormation)
                                 <p>{{ $donneesFormation[0]->formation_module->formation->nom }}</p>
                                 <ul>
@@ -258,12 +258,28 @@
 
     function updateModulesSelectionnes() {
         $('#module-add').empty();
-        modulesSelectionnes.forEach(function(module, index) {
+        modulesSelectionnes.forEach(function (module, index) {
+            let formationName;
+            let moduleName;
+            let modulePrice;
+
+            // Check if the module object has a 'formation_module' property
+            if (module.formation_module) {
+                formationName = module.formation_module.formation.nom;
+                moduleName = module.formation_module.module.nom;
+                modulePrice = module.formation_module.module.prix;
+            } else {
+                // Otherwise, assume it has 'formation' and 'modules' properties directly
+                formationName = module.formation.nom;
+                moduleName = module.modules.nom;
+                modulePrice = module.modules.prix;
+            }
+
             $('#module-add').append(`
             <tr>
                 <td>${index + 1}</td>
-                <td>${module.formation.nom}</td>
-                <td>${module.modules.nom} ${module.modules.prix} </td>
+                <td>${formationName}</td>
+                <td>${moduleName} ${modulePrice}</td>
             </tr>
         `);
         });
@@ -274,8 +290,18 @@
 
     function calculerCoutTotalFormations() {
         let coutTotal = 0;
-        modulesSelectionnes.forEach(function(item) {
-            coutTotal += parseFloat(item.modules.prix);
+        modulesSelectionnes.forEach(function (item) {
+            let modulePrice;
+
+            // Check if the module object has a 'formation_module' property
+            if (item.formation_module) {
+                modulePrice = parseFloat(item.formation_module.module.prix);
+            } else {
+                // Otherwise, assume it has 'modules' property directly
+                modulePrice = parseFloat(item.modules.prix);
+            }
+
+            coutTotal += modulePrice;
         });
         return coutTotal.toLocaleString('fr-FR', {
             minimumFractionDigits: 2,
@@ -290,7 +316,7 @@
 
     $('body').on('click', '.selectedModule', function() {
         let module = $(this).attr('data-module');
-        let formation = $('#select-formation').val();   
+        let formation = $('#select-formation').val();
         console.log('Module:', module);
         console.log('Formation:', formation);
 

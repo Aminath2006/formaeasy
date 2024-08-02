@@ -45,7 +45,7 @@
                         @csrf
                         <div class="card-body">
                             <div class="container">
-                                <div class="row mb-1">
+                                <div class="row mb-3">
                                     <div class="col-md-12">
                                         <label for="nom" class="form-label">Nom</label>
                                         <input type="text" name="nom" id="nom"
@@ -59,10 +59,10 @@
                                     </div>
 
                                 </div>
-                                <div class="row mb-1">
+                                <div class="row mb-3j">
                                     <div class="col-md-12">
                                         <label for="bulletin" class="form-label">Sélectionner Un Bulletin</label>
-                                        <select type="text" class="form-control @error('prenom') is-invalid @enderror"
+                                        <select type="text" class="form-select @error('prenom') is-invalid @enderror"
                                                 name="bulletin_id" id="bulletin-select">
                                                 <option>Sélectionner Un Bulletin</option>
                                                 @foreach($bulletins as $bulletin)
@@ -91,31 +91,42 @@
                         <h4 class="card-title">Liste des UEs</h4>
                     </div>
                     <div class="card-body">
+                        <div class="row mb-1">
+                            <div class="col-md-12 mb-3">
+                                <label for="bulletin" class="form-label">Filtrer Par Bulletin</label>
+                                <select type="text" class="form-select @error('bulletin_id') is-invalid @enderror"
+                                        name="bulletin_id" id="bulletin-filter">
+                                    <option value="all">Tout Les Bulletins</option>
+                                    @foreach($bulletins as $bulletin)
+                                        <option value="{{$bulletin->id}}">{{$bulletin->nom}}</option>
+                                    @endforeach
+                                </select>
 
+                            </div>
+                        </div>
                         <div class="table-responsive">
-                            <table class="text-center table table-bordered align-middle mb-0">
+                            <table id="ue-table" class="text-center table table-bordered align-middle mb-0">
                                 <thead>
                                     <tr>
                                         <th>N°</th>
                                         <th>Nom</th>
-                                        <th>Action</th>
                                         <th>Bulletin</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="ue-body">
                                     @foreach ($ues as $ue)
                                         <tr>
                                             <td class="text-center">{{ $loop->iteration }}</td>
                                             <td class="text-center">{{ $ue->nom }}</td>
                                             <td class="text-center">{{ $ue->bulletin->nom }}</td>
-                                            <td class="d-flex justify-content-around">
+                                            <td class="text-center ">
                                                 <a href="{{ route('ue.show', $ue->id) }}" class="btn btn-primary btn-sm">
                                                     <i class="fa fa-eye"></i>
                                                 </a>
-                                                <form action="" method="POST" class="d-inline">
-                                                    <input type="hidden" name="ue_id" value="{{$ue->id}}">
+                                                <form action="{{route('ue.destroy', $ue->id)}}" method="GET" class="d-inline">
                                                     @csrf
-                                                    <button class="btn btn-sm btn-danger" type="submit"><i class="fa fa-trash"></i></button>
+                                                    <button class="btn btn-sm btn-danger ms-3" type="submit"><i class="fa fa-trash"></i></button>
                                                 </form>
                                             </td>
                                         </tr>
@@ -151,14 +162,50 @@
             }
         }
 
-        $('#bulletin-select').select2({
-            theme: "dark",
-        })
 
         $('#nom').on('input', function() {
             validateInput();
         });
 
+        $('#ue-table').DataTable({
+
+        });
+
+        $('#bulletin-filter').on('change', function (e) {
+            var filter = $(this).val();
+            $.ajax({
+                type: "POST",
+                url: '{{route('ue.filter')}}',
+                data: {
+                    '_token': '{{csrf_token()}}',
+                    'bulletin_id': filter,
+                },
+                success: function (response) {
+                    if (response.success) {
+                        $('#ue-body').empty().append(response.html);
+                        setTimeout(function () {
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "green",
+                            }).showToast();
+                        }, 1000); // Message affiché après le rechargement
+                    } else {
+                        Toastify({
+                            text: response.message,
+                            duration: 3000,
+                            close: true,
+                            backgroundColor: "red",
+                        }).showToast();
+                    }
+                },
+                error: function (data) {
+                    console.log('Error:', data);
+                }
+            });
+
+        })
     });
 </script>
 @endsection

@@ -9,7 +9,7 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Détails de L'UE</h4>
+                        <h4 class="mb-sm-0 font-size-18">Détails de L'UE: {{ $ue->nom }}</h4>
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="{{ route('ue.index') }}">UEs</a></li>
@@ -21,41 +21,8 @@
             </div>
             <!-- End Page Title -->
 
-            <div class="row">
-                <!-- UE Details Card -->
-                <div class="col-6">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title my-2">UE: {{ $ue->nom }}</h4>
-                        </div>
                         <input type="hidden" name="ue_id" id="ue_id" value="{{ $ue->id }}">
-                    </div>
-                </div>
 
-                <!-- Add Course to UE Card -->
-                <div class="col-6">
-                    <div class="card">
-                        <div class="card-body d-flex justify-content-between">
-                            <div class="me-2">
-                                 <select required class="form-select @error('cours') is-invalid @enderror" name="cours"
-                                    id="cours">
-                                    <option value="">Sélectionner un cours à ajouter à l'UE</option>
-                                    @foreach ($cours as $cour)
-                                        <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                                    @endforeach
-                                </select>
-                                @error('cours')
-                                    <div class="my-1">
-                                        <span class="alert alert-danger">{{ $message }}</span>
-                                    </div>
-                                @enderror
-                            </div>
-                            <div class="d-flex align-items-end">
-                                <button id="addFormBtn" type="button" class="btn btn-primary">Ajouter</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
 
 
@@ -69,6 +36,26 @@
                             <h4 class="card-title">Cours ajoutés à l'UE <span id="formation-name"></span></h4>
                         </div>
                         <div class="card-body">
+                            <div class="d-flex ">
+                                <div class="mb-3">
+                                    <select required class="form-select @error('cours') is-invalid @enderror"
+                                            name="cours"
+                                            id="cours">
+                                        <option value="">Sélectionner un cours à ajouter à l'UE</option>
+                                        @foreach ($cours as $cour)
+                                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('cours')
+                                    <div class="my-1">
+                                        <span class="alert alert-danger">{{ $message }}</span>
+                                    </div>
+                                    @enderror
+                                </div>
+                                <div class="d-flex  mb-3 align-items-end">
+                                    <button id="addFormBtn" type="button" class="btn btn-primary">Ajouter</button>
+                                </div>
+                            </div>
                             <div class="table-responsive">
                                 <table class="table table-bordered align-middle mb-0">
                                     <thead>

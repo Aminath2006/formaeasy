@@ -145,6 +145,26 @@ class UEController extends Controller
         }
     }
 
+    public function filter(Request $request)
+    {
+        $request->validate([
+            'bulletin_id' => 'required',
+        ]);
+
+        $bulletin_id = $request['bulletin_id'];
+
+        if ($bulletin_id == 'all') {
+            $ues = UE::with('bulletin')->get();
+        }
+        else{
+            $ues = UE::where('bulletins_id', $bulletin_id)->with('bulletin')->get();
+        }
+
+        $html = view('dashboard.ue.filter', compact('ues'))->render();
+
+        return response()->json(array('success' => true, 'html' => $html,'message' => 'Filtre Appliqué Avec Success'));
+
+    }
     /**
      * Show the form for editing the specified resource.
      */
@@ -166,6 +186,8 @@ class UEController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $ue = UE::findOrFail($id);
+        $ue->delete();
+        return redirect()->route('ue.index');
     }
 }

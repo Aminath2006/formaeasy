@@ -6,19 +6,16 @@ use App\Models\Comptabilite;
 use App\Models\Cours;
 use App\Models\DetailsComptabiliter;
 use App\Models\EmploiDuTemps;
-use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Models\FormationModule;
 use App\Models\FormationModuleCours;
-use App\Models\Module;
 use App\Models\PayerParTranche;
 use App\Models\Plannification;
 use App\Models\Souscription;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
-use Barryvdh\DomPDF\Facade\Pdf;
-
 
 
 class AjaxController extends Controller
@@ -70,8 +67,26 @@ class AjaxController extends Controller
         $message = 'module ajouté avec succès';
 
         foreach ($tabformation as $item) {
+            $formationId = null;
+            $moduleId = null;
+            $modulePrice = null;
+
+            // Check if the module object has a 'formation_module' property
+            if (isset($item['formation_module'])) {
+                $formationId = $item['formation_module']['formation']['id'];
+                $moduleId = $item['formation_module']['module']['id'];
+                $modulePrice = $item['formation_module']['module']['prix'];
+            } else {
+                // Otherwise, assume it has 'formation' and 'modules' properties directly
+                $formationId = $item['formation']['id'];
+                $moduleId = $item['modules']['id'];
+                $modulePrice = $item['modules']['prix'];
+            }
+
             // Vérifier si la souscription existe déjà
-            $formaton_module = FormationModule::where('formation_id', '=', $item['formation']['id'])->where('module_id', '=', $item['modules']['id'])->first();
+            $formaton_module = FormationModule::where('formation_id', $formationId)
+                ->where('module_id', $moduleId)
+                ->first();
             $souscriptionExistante = Souscription::where('etudiants_id', $etudiantId)
                 ->where('formation_module_id', $formaton_module->id)
                 ->where('etat', true)
@@ -88,7 +103,7 @@ class AjaxController extends Controller
                 // Maintenant, créer la comptabilité associée à cette souscription
                 Comptabilite::create([
                     'etudiants_id' => $etudiantId,
-                    'montant' => $item['modules']['prix'],
+                    'montant' => $modulePrice,
                     'solder' => false,
                     'date_paiement' => $aujourdHuiFormate,
                     'souscriptions_id' => $souscription->id,

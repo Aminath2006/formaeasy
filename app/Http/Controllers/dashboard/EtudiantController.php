@@ -3,12 +3,9 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
-use App\Models\Comptabilite;
-use App\Models\Cours;
 use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Models\FormationModuleCours;
-use App\Models\Module;
 use App\Models\NoteEtudiant;
 use App\Models\Souscription;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -87,9 +84,10 @@ class EtudiantController extends Controller
             ->with('formation_module.module')
             ->orderByDesc('id')
             ->get();
+
         $donneesRegroupes = [];
         foreach ($donnees as $donnee) {
-            $formationId = $donnee['formation_id'];
+            $formationId = $donnee->formation_module->formation->id; // Access the formation id through the relationship
             if (!isset($donneesRegroupes[$formationId])) {
                 $donneesRegroupes[$formationId] = [];
             }
@@ -97,7 +95,6 @@ class EtudiantController extends Controller
         }
         return $donneesRegroupes;
     }
-
     public function etudiant_show(Etudiant $etudiant)
     {
         $formations = Formation::all();
@@ -215,7 +212,7 @@ class EtudiantController extends Controller
     }
 
 
-    public function showNotes(Etudiant $etudiant)
+    public function Notes(Etudiant $etudiant)
     {
         $donneesRegroupes = $this->getFormations($etudiant);
         return view('dashboard.etudiant.etudiant_view.notes', compact('donneesRegroupes', 'etudiant'));

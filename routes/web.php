@@ -240,6 +240,7 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('/ue', UEController::class);
     Route::post('/ue/addCours', [UEController::class, 'addOrDeleteCoursUE'])->name('ue.addCoursUE');
+    Route::post('/ue/filter', [UEController::class, 'filter'])->name('ue.filter');
 
     Route::resource('/emargements', EmargementController::class);
 
