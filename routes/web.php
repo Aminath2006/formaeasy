@@ -254,6 +254,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/paiements/en-attente', 'create_comfirme_paiement')->name('comfirmePaiements');
         Route::post('/paiements/en-attente', 'comfirme_paiement')->name('comfirmePaiements');
         Route::post('/paiements/filter', 'filter')->name('filter');
+        Route::post('/paiements/filter-by-periode', 'filterByPeriode')->name('filterByPeriode');
     });
 
 });

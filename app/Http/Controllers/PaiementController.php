@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Emargement;
 use App\Models\Formation;
+use App\Models\FormationModuleCoursPersonnel;
 use App\Models\Paiement;
 use App\Models\Personnel;
 use Illuminate\Http\Request;
@@ -18,52 +19,61 @@ class PaiementController extends Controller
     {
         $personnels = Personnel::with('emargements')->get();
         $data = [];
+        $q = null;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            $etudiants = Personnel::where('nom', 'LIKE', '%' . $q . '%')->get();
+        }
+        if (isset($_GEt['reset'])) {
+            $_GEt['search'] = null;
+            return redirect()->route('paiments.index');
+        }
+
         $formations = Formation::all();
         foreach ($personnels as $personnel) {
             $montant = 0;
+            $totalMinutes = 0; // Variable pour stocker le total des minutes
+
             foreach ($personnel->emargements as $emargement) {
                 if ($emargement->paid == 0) {
                     $montant += $emargement->montant;
+                    $totalMinutes += $this->convertToMinutes($emargement->duration); // Ajoutez les heures converties en minutes
                 }
             }
+
+            // Convertir le total des minutes en heures et minutes pour l'affichage
+            $totalHours = floor($totalMinutes / 60);
+            $remainingMinutes = $totalMinutes % 60;
+
             $data[] = [
                 'nom' => $personnel->nom,
                 'tel' => $personnel->phone,
                 'adresse' => $personnel->adresse,
                 'montant' => $montant,
+                'heures' => sprintf('%02d:%02d', $totalHours, $remainingMinutes), // Formatage en HH:MM
                 'id' => $personnel->id,
             ];
         }
+
         return view('dashboard.paiement.index', compact('data', 'formations'));
+    }
+
+    public function convertToMinutes($time)
+    {
+        list($hours, $minutes) = explode(':', $time);
+        return ($hours * 60) + $minutes;
     }
 
     public function filter(Request $request)
     {
         $request->validate([
-            'formation_id'=> 'required|exists:formations,id',
-            'module_id'=> 'nullable|exists:modules,id',
+            'fmc_id' => 'required|exists:formation_module_cours,id',
+            'personnel_id' => 'required|exists:personnels,id',
         ]);
+        $emargements = Emargement::where('personnels_id', $request['personnel_id'])->where('formation_module_cours_id', $request['fmc_id'])->where('paid', 0)->get();
 
-        $personnels = Personnel::with('emargements')->get();
-        $data = [];
-        $formation = Formation::findOrFail($request->formation_id);
 
-        foreach ($personnels as $personnel) {
-            $montant = 0;
-            foreach ($personnel->emargements as $emargement) {
-                if ($emargement->paid == 0 && $emargement->formation_module_cours->formation_id == $formation->id ) {
-                    $montant += $emargement->montant;
-                }
-            }
-            $data[] = [
-                'nom' => $personnel->nom,
-                'tel' => $personnel->phone,
-                'adresse' => $personnel->adresse,
-                'montant' => $montant,
-                'id' => $personnel->id,
-            ];
-        }
-        $html = view('dashboard.paiement.filter', compact('data'));
+        $html = view('dashboard.paiement.filter', compact('emargements'))->render();
 
         return response()->json(['html'=> $html, 'success'=> true]);
 
@@ -82,17 +92,27 @@ class PaiementController extends Controller
 
         $emargements = Emargement::where('personnels_id', $personnel->id)->where('paid', 0)->get();
         $paiements = Paiement::with('emargement')->get();
-        $paiementComfirmer = [];
-        $paiementEnAttente = [];
-        foreach ($paiements as $paiement) {
-            if ($paiement->status == 1 ) {
-                $paiementComfirmer[] = $paiement;
-            } else {
-                $paiementEnAttente[] = $paiement;
-            }
+        $formation_module_cours_personnels = FormationModuleCoursPersonnel::with(['formation_module_cours.formation_module.module', 'formation_module_cours.formation_module.formation', 'formation_module_cours.cours'])
+            ->get();
+
+        $cours = [];
+        foreach ($formation_module_cours_personnels as $fmc_personnel) {
+            $fmc = $fmc_personnel->formation_module_cours;
+            $coursName = $fmc->cours->nom;
+            $moduleName = $fmc->formation_module->module->nom;
+            $formationName = $fmc->formation_module->formation->nom;
+            $cours[] = [
+                'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+                'id' => $fmc->id
+            ];
+        }
+        $somme_total = null;
+
+        foreach ($emargements as $emargement) {
+            $somme_total += $emargement->montant;
         }
 
-        return view('dashboard.paiement.create', compact('personnel', 'emargements', 'paiements', 'paiementComfirmer', 'paiementEnAttente'));
+        return view('dashboard.paiement.create', compact('personnel', 'emargements', 'paiements', 'cours', 'somme_total'));
     }
 
     /**
@@ -155,6 +175,42 @@ class PaiementController extends Controller
         return redirect()->back()->with('success',   'Paiement Comfirmer Avec Success');
     }
 
+    public function filterByPeriode(Request $request)
+    {
+        $request->validate([
+            'date-debut' => 'required|date',
+            'date-fin' => 'required|date',
+            'personnel_id' => 'required|exists:personnels,id',
+        ]);
+
+        $emargements = Emargement::where('personnels_id', $request['personnel_id'])->where('created_at', '>=', $request['date-debut'])->where('created_at', '<=', $request['date-fin'])->where('paid', 0)->get();
+        $paiements = Paiement::with('emargement')->get();
+        $formation_module_cours_personnels = FormationModuleCoursPersonnel::with(['formation_module_cours.formation_module.module', 'formation_module_cours.formation_module.formation', 'formation_module_cours.cours'])
+            ->get();
+
+        $cours = [];
+        foreach ($formation_module_cours_personnels as $fmc_personnel) {
+            $fmc = $fmc_personnel->formation_module_cours;
+            $coursName = $fmc->cours->nom;
+            $moduleName = $fmc->formation_module->module->nom;
+            $formationName = $fmc->formation_module->formation->nom;
+            $cours[] = [
+                'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+                'id' => $fmc->id
+            ];
+        }
+        $somme_total = null;
+
+        foreach ($emargements as $emargement) {
+            $somme_total += $emargement->montant;
+        }
+
+        $personnel = Personnel::findOrFail($request['personnel_id']);
+
+        return view('dashboard.paiement.create', compact('personnel', 'emargements', 'paiements', 'cours', 'somme_total'));
+
+
+    }
     /**
      * Display the specified resource.
      */
