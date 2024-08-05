@@ -2,9 +2,9 @@
 @foreach ($donnees as $key => $donnee)
     <tr>
         <td>{{++$key }}</td>
-        <td> {{ $donnee->formation->nom }}</td>
+        <td> {{ $donnee->formation_module->formation->nom }}</td>
         <td>
-            {{ $donnee->modules->nom }}  {{$donnee->modules->prix }} FCFA
+            {{ $donnee->formation_module->module->nom }}  {{$donnee->formation_module->module->prix }} FCFA
         </td>
         <td>
             <span><button   class="btn btn-primary btn-sm selectedModule  " title="lancer la formation">

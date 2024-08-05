@@ -245,6 +245,7 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('/ue', UEController::class);
     Route::post('/ue/addCours', [UEController::class, 'addOrDeleteCoursUE'])->name('ue.addCoursUE');
+    Route::post('/ue/filter', [UEController::class, 'filter'])->name('ue.filter');
 
     Route::resource('/emargements', EmargementController::class);
 
@@ -258,6 +259,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/personnel/{personnel}', 'store')->name('personnel.store');
         Route::get('/paiements/en-attente', 'create_comfirme_paiement')->name('comfirmePaiements');
         Route::post('/paiements/en-attente', 'comfirme_paiement')->name('comfirmePaiements');
+        Route::post('/paiements/filter', 'filter')->name('filter');
+        Route::post('/paiements/filter-by-periode', 'filterByPeriode')->name('filterByPeriode');
     });
 
     // Permissions and  Roles

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\Bulletins;
+use App\Models\FormationModule;
 use App\Models\FormationModuleCours;
 use App\Models\FormationModuleCoursUE;
 use App\Models\UE;
@@ -15,8 +17,17 @@ class UEController extends Controller
      */
     public function index()
     {
-        $ues = UE::all();
-        return view('dashboard.ue.index', compact('ues'));
+        $ues = UE::with('bulletin')->with('formation_module')->get();
+        $bulletins = Bulletins::all();
+        $formation_modules = FormationModule::all();
+        $formations_modules = [];
+        foreach ($formation_modules as $formation_module) {
+            $formations_modules [] = [
+                'id' => $formation_module->id,
+                'name' => $formation_module->formation->nom . ' || ' . $formation_module->module->nom,
+            ];
+        }
+        return view('dashboard.ue.index', compact('ues', 'bulletins', 'formations_modules'));
     }
 
     /**
@@ -34,19 +45,22 @@ class UEController extends Controller
     {
         $request->validate([
             'nom' => 'required',
+            'bulletin_id' => 'required|exists:bulletins,id',
+            'formation_module_id' => 'required|exists:formation_module,id',
         ]);
 
         $ue = UE::create(
             [
                 'nom' => $request['nom'],
+                'bulletins_id' => $request['bulletin_id'],
+                'formation_modules_id' => $request['formation_module_id'],
             ]
         );
         if ($ue) {
-            return response()->json(['success' => true, 'message' => 'UE ajouté Avec Success']);
+            return redirect()->back()->with('success', 'UE ajouté Avec Success');
         } else {
-            return response()->json(['success' => false, 'message' => 'Echec de l\'ajout de l\'UE']);
+            return redirect()->back()->with('error', 'Echec de l\'ajout de l\'UE');
         }
-
     }
 
     /**
@@ -55,7 +69,7 @@ class UEController extends Controller
     public function show(UE $ue)
     {
 
-        $formation_module_cours = FormationModuleCours::all();
+        $formation_module_cours = FormationModuleCours::with('formation_module')->where('formation_module_id', $ue->formation_modules_id)->get();
         $cours = [];
         $tables = [];
         foreach ($formation_module_cours as $fmc) {
@@ -76,6 +90,7 @@ class UEController extends Controller
                 $tables[] = [
                     'formation' => $formationName,
                     'cours' => $coursName,
+                    'cours_id' => $fmc->cours->id,
                     'module' => $moduleName,
                     'id' => $fmc->id,
                 ];
@@ -142,6 +157,37 @@ class UEController extends Controller
         }
     }
 
+    public function filter(Request $request)
+    {
+        $request->validate([
+            'bulletin_id' => 'required',
+            'formation_module_id' => 'required',
+        ]);
+
+        $bulletin_id = $request['bulletin_id'];
+        $formation_module_id = $request['formation_module_id'];
+
+        if ($bulletin_id == 'all') {
+            if ($formation_module_id == 'all') {
+                $ues = UE::with('bulletin')->with('formation_module')->get();
+            } else {
+                $ues = UE::with('bulletin')->where('formation_modules_id', $formation_module_id)->with('formation_module')->get();
+            }
+
+        } else {
+            if ($formation_module_id == 'all') {
+                $ues = UE::where('bulletins_id', $bulletin_id)->with('bulletin')->with('formation_module')->get();
+            } else {
+                $ues = UE::where('bulletins_id', $bulletin_id)->with('bulletin')->with('formation_module')->where('formation_modules_id', $formation_module_id)->get();
+            }
+        }
+
+        $html = view('dashboard.ue.filter', compact('ues'))->render();
+
+        return response()->json(array('success' => true, 'html' => $html, 'message' => 'Filtre Appliqué Avec Success'));
+
+    }
+
     /**
      * Show the form for editing the specified resource.
      */
@@ -161,8 +207,9 @@ class UEController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(UE $ue)
     {
-        //
+        $ue->delete();
+        return redirect()->route('ue.index')->with('success', 'UE Supprimé Avec Success');
     }
 }
