@@ -5,6 +5,9 @@
     <base href="{{ asset('dashboard') . '/' }}">
     <meta charset="utf-8"/>
     <title>Dashboard | HougniLab | @yield('title') </title>
+    @notifyCss
+
+    {{--    <link rel="stylesheet" type="text/css" href="css/notify.css"/>--}}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="Premium Multipurpose Admin & Dashboard Template" name="description"/>
     <meta content="Themesbrand" name="author"/>
@@ -14,9 +17,9 @@
     <link rel="shortcut icon" id="favicon" href="">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css"/>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet"/>
 
-    <link href="libs/dropzone/min/dropzone.min.css" rel="stylesheet" type="text/css" />
+    <link href="libs/dropzone/min/dropzone.min.css" rel="stylesheet" type="text/css"/>
 
     <!-- plugin css -->
     <link href="libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css" rel="stylesheet" type="text/css"/>
@@ -48,8 +51,8 @@
           crossorigin="anonymous" referrerpolicy="no-referrer"/>
     <link rel="stylesheet" href="select/virtual-select.min.css">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
-
     @yield('style')
+
 </head>
 
 <style>
@@ -58,6 +61,10 @@
         justify-content: center;
         align-items: center;
         /* Ajustez la hauteur selon vos besoins */
+    }
+
+    .notify {
+        z-index: 9999;
     }
 
     .loader {
@@ -155,7 +162,7 @@
     <div class="main-content">
 
         @yield('content')
-
+        @include('notify::components.notify')
 
         @include('dashboard.layouts.footer')
 
@@ -227,7 +234,6 @@
 
 <script src="select/virtual-select.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
 @yield('scripts')
 
 <script src="js/logo.js"></script>
@@ -268,6 +274,7 @@
     });
 
 </script>
+@notifyJs
 </body>
 
 </html>

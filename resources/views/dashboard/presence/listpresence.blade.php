@@ -160,12 +160,12 @@
                 var cours = $('#cours').val();
                 var statut = $('#statut').val();
                 var date = $('#date').val();
-                var personnel = $('#personnel').val(); 
+                var personnel = $('#personnel').val();
                 var start_date = $('#start_date').val();
                 var end_date = $('#end_date').val();
 
                 $.ajax({
-                    url: "{{ route('presences.index') }}",
+                    url: "{{ route('presence.index') }}",
                     type: "GET",
                     data: {
                         formation: formation,
@@ -173,7 +173,7 @@
                         cours: cours,
                         statut: statut,
                         date: date,
-                        personnel: personnel, 
+                        personnel: personnel,
                         start_date: start_date,
                         end_date: end_date
                     },

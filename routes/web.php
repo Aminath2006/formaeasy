@@ -15,6 +15,7 @@ use App\Http\Controllers\dashboard\FichierController;
 use App\Http\Controllers\dashboard\FormationController;
 use App\Http\Controllers\dashboard\FormationModuleCoursController;
 use App\Http\Controllers\dashboard\FormationModuleCoursPersonnelController;
+use App\Http\Controllers\dashboard\JourController;
 use App\Http\Controllers\dashboard\moduleController;
 use App\Http\Controllers\dashboard\Note_Formule_Controller;
 use App\Http\Controllers\dashboard\NoteEtudiantController;
@@ -110,7 +111,7 @@ Route::middleware('auth')->group(function () {
 
     // CRUD plannification
     Route::resource('plannification', PlannificationController::class);
-    Route::get('plannification/info/{plannification}', [PlannificationController::class, 'info'] )->name('plannification.info');
+    Route::get('plannification/info/{plannification}', [PlannificationController::class, 'info'])->name('plannification.info');
     Route::put('/plannifications/edit/', [PlannificationController::class, 'edit'])->name('plannifications.edit');
     Route::post('/plannifications/editing', [PlannificationController::class, 'editing'])->name('plannification.editing');
     Route::delete('/plannifications/{id}/destroy', [PlannificationController::class, 'destroy'])->name('plannifications.destroy');
@@ -135,7 +136,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/notes/etudint/{id}', [NoteEtudiantController::class, 'noteEtudiant'])->name('notes-etudiant');
     Route::get('/generer/note/etudint', [NoteEtudiantController::class, 'genererNoteEtudiant'])->name('generer-notes-etudiant');
     Route::post('/calcule/moyenne/cours', [NoteEtudiantController::class, 'calculerMoyenneCours'])->name('calcule-moyenne-cours');
-    Route::post('/exporter/note/cours/pdf', [PdfNoteEtudiant::class,'generatePDF'])->name('exporter-note-cours-pdf');
+    Route::post('/exporter/note/cours/pdf', [PdfNoteEtudiant::class, 'generatePDF'])->name('exporter-note-cours-pdf');
 
     //modules -formation
     Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module');
@@ -212,7 +213,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/modules/formation/cours', 'getcours')->name('get-module-formation-cours');
         Route::get('/notes', 'showNotes')->name('notes');
         Route::get('/compte', 'showComptabilte')->name('comptabilité');
-        Route::post('get-notes-cours',  'getNotes')->name('get-notes-cour');
+        Route::post('get-notes-cours', 'getNotes')->name('get-notes-cour');
     });
 
     Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
@@ -256,6 +257,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/paiements/en-attente', 'comfirme_paiement')->name('comfirmePaiements');
         Route::post('/paiements/filter', 'filter')->name('filter');
         Route::post('/paiements/filter-by-periode', 'filterByPeriode')->name('filterByPeriode');
+    });
+
+
+    Route::prefix('/jours')->name('jours.')->controller(JourController::class)->group(function (){
+       Route::get('',  'index')->name('index');
+       Route::post('/store',  'store')->name('store');
     });
 
 });

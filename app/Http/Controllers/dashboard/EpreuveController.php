@@ -45,11 +45,11 @@ class EpreuveController extends Controller
 
         $epreuves = Epreuve::where('formation_module_cours_id', $formation_module_cours_id)->get();
         $html = view('dashboard.epreuve.listEpreuve', compact('epreuves'))->render();
-        // return response()->json(['formation_module_cours_id' => $formation_module_cours_id]); 
+        // return response()->json(['formation_module_cours_id' => $formation_module_cours_id]);
         if ($epreuves->count() == 0) {
             return response()->json(['success' => false]);
-        } 
-        
+        }
+
         return response()->json(['html' => $html, 'success' => true]);
     }
 
@@ -63,7 +63,8 @@ class EpreuveController extends Controller
 
     /**
      * Store a newly created resource in storage.
-     */ public function store(Request $request)
+     */
+    public function store(Request $request)
     {
 
         // Validation des données
@@ -84,8 +85,11 @@ class EpreuveController extends Controller
         $epreuve->date_limite = $request->input('date_limite');
         $epreuve->formation_module_cours_id = $request->input('cours');
         $epreuve->save();
-        return redirect()->route('epreuves.index')->with('success', 'Fichier ajoutée avec succès.');
+        notify()->success('Fichier ajoutée avec succès.', 'Succès');
+
+        return redirect()->route('epreuves.index');
     }
+
     /**
      * Display the specified resource.
      */
@@ -135,9 +139,13 @@ class EpreuveController extends Controller
             $epreuve->file = $filePath;
 
             $epreuve->save();
-            return redirect()->route('epreuves.edit')->with('success', 'Fichier ajoutée avec succès.');
+            notify()->success('Fichier ajoutée avec succès.', 'Succès');
+
+            return redirect()->route('epreuves.edit');
         }
-        return back()->with('error', 'Il y a eu un problème lors du téléchargement du fichier.');
+        notify()->error('Il y a eu un problème lors du téléchargement du fichier.', 'Erreur De Téléchargement');
+
+        return back();
     }
 
     /**

@@ -1,0 +1,9 @@
+/* Styles pour les notifications */
+.notify-container .notify {
+    z-index: 9999;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    max-width: 300px;
+    /* Autres styles */
+}

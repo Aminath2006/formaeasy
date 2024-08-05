@@ -15,14 +15,14 @@ class coursController extends Controller
     public function index()
     {
         $cours = Cours::all();
-        $q = null ;
+        $q = null;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
             $cours = Cours::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
 
         }
         if (isset($_GEt['reset'])) {
-            $_GEt['search']=null;
+            $_GEt['search'] = null;
             return redirect()->route('cours.index');
         }
         if (isset($_GET['print'])) {
@@ -46,8 +46,8 @@ class coursController extends Controller
         ]);
 
         Cours::create($validatedData);
-
-        return redirect()->route('cours.index')->with('success', 'Cours ajouté avec succès.');
+        notify()->success('Cours Ajouter Avec Succès', 'Succès',);
+        return redirect()->route('cours.index');
     }
 
     /**
@@ -83,6 +83,8 @@ class coursController extends Controller
 
         $cour->update($validatedData);
 
+        notify()->success('Cours Ajouter Avec Succès', 'Succès');
+
         return redirect()->route('cours.index')->with('success', 'Cours mis à jour avec succès.');
     }
 
@@ -92,6 +94,8 @@ class coursController extends Controller
     public function destroy(Cours $cour)
     {
         $cour->delete();
+
+        notify()->error('Cours Supprimer', 'Suppression');
 
         return redirect()->route('cours.index')->with('success', 'Cours supprimé avec succès.');
     }
@@ -106,6 +110,7 @@ class coursController extends Controller
         }
         return view('dashboard.cours.index', compact('cours', 'message'));
     }
+
     public function exportPdf()
     {
         $cours = Cours::all();
