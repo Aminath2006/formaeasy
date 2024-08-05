@@ -21,83 +21,90 @@
             </div>
             <!-- End Page Title -->
 
-                        <input type="hidden" name="ue_id" id="ue_id" value="{{ $ue->id }}">
+            <input type="hidden" name="ue_id" id="ue_id" value="{{ $ue->id }}">
 
-            </div>
+        </div>
 
 
-            <!-- End Add Course to UE -->
+        <!-- End Add Course to UE -->
 
-            <!-- Start Added Courses Table -->
-            <div class="row d-flex justify-content-between mt-4">
-                <div class="col">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Cours ajoutés à l'UE <span id="formation-name"></span></h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="d-flex ">
-                                <div class="mb-3">
-                                    <select required class="form-select @error('cours') is-invalid @enderror"
-                                            name="cours"
-                                            id="cours">
-                                        <option value="">Sélectionner un cours à ajouter à l'UE</option>
-                                        @foreach ($cours as $cour)
-                                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('cours')
-                                    <div class="my-1">
-                                        <span class="alert alert-danger">{{ $message }}</span>
-                                    </div>
-                                    @enderror
+        <!-- Start Added Courses Table -->
+        <div class="row d-flex justify-content-between mt-4">
+            <div class="col">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Cours ajoutés à l'UE <span id="formation-name"></span></h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex ">
+                            <div class="mb-3">
+                                <select required class="form-select @error('cours') is-invalid @enderror"
+                                        name="cours"
+                                        id="cours">
+                                    <option value="">Sélectionner un cours à ajouter à l'UE</option>
+                                    @foreach ($cours as $cour)
+                                        <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
+                                    @endforeach
+                                </select>
+                                @error('cours')
+                                <div class="my-1">
+                                    <span class="alert alert-danger">{{ $message }}</span>
                                 </div>
-                                <div class="d-flex  mb-3 align-items-end">
-                                    <button id="addFormBtn" type="button" class="btn btn-primary">Ajouter</button>
-                                </div>
+                                @enderror
                             </div>
-                            <div class="table-responsive">
-                                <table class="table table-bordered align-middle mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th>Formations</th>
-                                            <th>Modules</th>
-                                            <th>Cours</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="cours-list">
-                                        @foreach ($tables as $table)
-                                            <tr>
-                                                <td>{{ $table['formation'] }}</td>
-                                                <td>{{ $table['module'] }}</td>
-                                                <td>{{ $table['cours'] }}</td>
-                                                <td class="text-center">
-                                                    <button data-id="{{ $table['id'] }}" title="Retirer ce cours de l'UE"
-                                                        class="deleteFormBtn btn btn-danger btn-sm">
-                                                        <i class="fa fa-trash-alt"></i>
-                                                    </button>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
+                            <div class="d-flex  mb-3 align-items-end">
+                                <button id="addFormBtn" type="button" class="btn btn-primary">Ajouter</button>
                             </div>
-                            <!-- End Table Responsive -->
                         </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead>
+                                <tr>
+                                    <th>Formations</th>
+                                    <th>Modules</th>
+                                    <th>Cours</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody id="cours-list">
+                                @foreach ($tables as $table)
+                                    <tr>
+                                        <td>{{ $table['formation'] }}</td>
+                                        <td>{{ $table['module'] }}</td>
+                                        <td>{{ $table['cours'] }}</td>
+                                        <td class="text-center ">
+                                                    <span class="mx-2">
+                                                        <a href="{{ route('cours.show', $table['cours_id']) }}"
+                                                           class="btn btn-info btn-sm" title="Voir plus">
+                                                        <i class="fa fa-eye"></i>
+                                                    </a>
+                                                    </span>
+                                            <button data-id="{{ $table['id'] }}" title="Retirer ce cours de l'UE"
+                                                    class="deleteFormBtn btn btn-danger btn-sm">
+                                                <i class="fa fa-trash-alt"></i>
+                                            </button>
+
+                                        </td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- End Table Responsive -->
                     </div>
                 </div>
             </div>
-            <!-- End Added Courses Table -->
+        </div>
+        <!-- End Added Courses Table -->
 
-        </div> <!-- End container-fluid -->
+    </div> <!-- End container-fluid -->
     </div>
     <!-- End Page-content -->
 @endsection
 
 @section('scripts')
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
 
             function addOrDeleteCoursFromUE(fmc_id) {
                 let ue_id = $('#ue_id').val();
@@ -109,10 +116,10 @@
                         'fmc_id': fmc_id,
                         '_token': '{{ csrf_token() }}',
                     },
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
                             location.reload();
-                            setTimeout(function() {
+                            setTimeout(function () {
                                     Toastify({
                                         text: response.message,
                                         duration: 3000,
@@ -134,14 +141,14 @@
                 });
             }
 
-            $('#addFormBtn').on('click', function() {
+            $('#addFormBtn').on('click', function () {
                 let fmc_id = $('#cours').val();
                 if (fmc_id) {
                     addOrDeleteCoursFromUE(fmc_id);
                 }
             });
 
-            $('.deleteFormBtn').on('click', function() {
+            $('.deleteFormBtn').on('click', function () {
                 let fmc_id = $(this).data('id');
                 addOrDeleteCoursFromUE(fmc_id);
             });
