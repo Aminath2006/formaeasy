@@ -100,7 +100,7 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table  id="module-table" class="table table-bordered align-middle mb-0">
+                                <table id="module-table" class="table table-bordered align-middle mb-0">
 
                                     <thead>
                                         <tr>
@@ -252,7 +252,7 @@
                         type: type_ressource, // Assurez-vous que type_ressource contient la valeur attendue
                     },
                     success: function(response) {
-                         $('#ressource').empty();
+                        $('#ressource').empty();
                         $('#ressource').append(response.html);
                     },
                     error: function(xhr, status, error) {
@@ -261,9 +261,7 @@
                 });
             }
         });
-        $('#module-table').DataTable({
-        });
-        $('#module-add-table').DataTable({
-        });
+        $('#module-table').DataTable({});
+        $('#module-add-table').DataTable({});
     </script>
 @endsection

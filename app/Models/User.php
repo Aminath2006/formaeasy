@@ -53,4 +53,9 @@ class User extends Authenticatable implements AuditableContract
     {
         return $this->hasOne(Etudiant::class);
     }
+
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class);
+    }
 }

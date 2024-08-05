@@ -119,6 +119,7 @@
                                                             <i class="fa fa-lock"></i>
                                                         </button>
                                                     @endif
+                                                    <a class="btn btn-primary btn-sm" href="" type="button"><i class="fa fa-eye"></i></a>
                                                 </td>
                                             </tr>
                                         @endforeach

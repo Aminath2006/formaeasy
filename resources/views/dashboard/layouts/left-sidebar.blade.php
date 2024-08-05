@@ -229,6 +229,7 @@
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ Route('notes.index') }}" data-key="t-formule-note">Formule Note</a></li>
+                        <li><a href="{{ Route('roles.index') }}" data-key="t-roles">Rôles</a></li>
                         <li><a href="{{ Route('plannification.index') }}"
                                 data-key="t-plannification">Plannification</a></li>
                         <li><a href="{{ route('bulletins.index') }}" data-key="t-list-note-etudiants">Type

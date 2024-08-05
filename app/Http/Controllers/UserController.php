@@ -42,4 +42,6 @@ class UserController extends Controller
 
         return str_shuffle($password);
     }
+
+
 }

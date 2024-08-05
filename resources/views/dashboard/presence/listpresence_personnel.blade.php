@@ -94,27 +94,23 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <div class="row align-items-center">
-                            <div class="col-md">
-                                <h4 class="card-title">Liste de présences</h4>
-                            </div>
-                            <div class="col-md-5 d-none justify-content-end" id="search-box">
-                                <form id="search-form">
-                                    <div class="input-group">
-                                        <input type="text" name="search" id="search" class="form-control"
-                                            placeholder="Rechercher un étudiant">
-                                        <button class="btn btn-primary" type="submit">
-                                            <i class="bx bx-search-alt align-middle"></i>
-                                        </button>
-                                    </div>
-                                </form>
-                                <button id="download" class="btn btn-light mx-2">
-                                    <i class="bi bi-file-earmark-pdf-fill"></i>
-                                </button>
-                            </div>
-                        </div>
+                        <h4 class="card-title">Liste de présences</h4>
                     </div>
                     <div class="card-body">
+                        <div class="col-md d-none justify-content-end my-2" id="search-box">
+                            <form id="search-form">
+                                <div class="input-group">
+                                    <input type="text" name="search" id="search" class="form-control"
+                                        placeholder="Rechercher un étudiant">
+                                    <button class="btn btn-primary" type="submit">
+                                        <i class="bx bx-search-alt align-middle"></i>
+                                    </button>
+                                </div>
+                            </form>
+                            <button id="download" class="btn btn-light mx-2">
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </button>
+                        </div>
                         <div class="table-responsive">
                             <table class="table table-bordered align-middle mb-0" id="presence-table">
                                 <thead>

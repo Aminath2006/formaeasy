@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
 use App\Models\Cours;
-use App\Models\Customize;
-use App\Models\Description;
-use App\Models\Etudiant;
-use App\Models\Formation;
 use App\Models\Module;
+use App\Models\Etudiant;
+use App\Models\Customize;
+use App\Models\Formation;
+use App\Models\Description;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class dashboardController extends Controller
 {
@@ -23,6 +25,7 @@ class dashboardController extends Controller
 
         return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount'));
     }
+
 
     public function create_customization()
     {

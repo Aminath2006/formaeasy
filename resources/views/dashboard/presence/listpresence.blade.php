@@ -110,280 +110,277 @@
                 <div class="card">
                     <div class="card-header">
                         <div class="row align-items-center">
-                            <div class="col-md">
-                                <h4 class="card-title">Liste de présences</h4>
-                            </div>
-                            <div class="col-md-5 d-none justify-content-end" id="search-box">
-                                <form id="search-form">
-                                    <div class="input-group">
-                                        <input type="text" name="search" id="search" class="form-control"
-                                            placeholder="Rechercher un étudiant">
-                                        <button class="btn btn-primary" type="submit">
-                                            <i class="bx bx-search-alt align-middle"></i>
-                                        </button>
-                                    </div>
-                                </form>
-                                <button id="download" class="btn btn-light mx-2">
-                                    <i class="bi bi-file-earmark-pdf-fill"></i>
-                                </button>
-                            </div>
+                            <h4 class="card-title">Liste de présences</h4>
                         </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-bordered align-middle mb-0" id="presence-table">
-                                <thead>
-                                    <tr>
-                                        <th>N°</th>
-                                        <th>Formation</th>
-                                        <th>Module</th>
-                                        <th>Cours</th>
-                                        <th>Etudiant</th>
-                                        <th>Sexe</th>
-                                        <th>Date</th>
-                                        <th>Statut</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="listepresence">
-                                    <!-- Les étudiants seront injectés ici via AJAX -->
-                                </tbody>
-                            </table>
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+                                <div class="col-md d-none justify-content-end my-2" id="search-box">
+                                    <form id="search-form">
+                                        <div class="input-group">
+                                            <input type="text" name="search" id="search" class="form-control"
+                                                placeholder="Rechercher un étudiant">
+                                            <button class="btn btn-primary" type="submit">
+                                                <i class="bx bx-search-alt align-middle"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                    <button id="download" class="btn btn-light mx-2">
+                                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                                    </button>
+                                </div>
+                                <table class="table table-bordered align-middle mb-0" id="presence-table">
+                                    <thead>
+                                        <tr>
+                                            <th>N°</th>
+                                            <th>Formation</th>
+                                            <th>Module</th>
+                                            <th>Cours</th>
+                                            <th>Etudiant</th>
+                                            <th>Sexe</th>
+                                            <th>Date</th>
+                                            <th>Statut</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="listepresence">
+                                        <!-- Les étudiants seront injectés ici via AJAX -->
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <input type="hidden" name="formation_hidden" id="formation_hidden">
-@endsection
+        <input type="hidden" name="formation_hidden" id="formation_hidden">
+    @endsection
 
-@section('scripts')
-    <script>
-        $(document).ready(function() {
+    @section('scripts')
+        <script>
+            $(document).ready(function() {
 
-            var search;
+                var search;
 
-            // Filtrer les lignes du tableau à chaque frappe dans le champ de recherche
-            $('#search-form').on('submit', function(e) {
-                e.preventDefault();
-                fetchPresences();
-            });
-
-            $('#download').on('click', function(e) {
-                e.preventDefault();
-
-                // Récupération des valeurs des champs du formulaire
-                var formation = $('#formation').val();
-                var module = $('#module').val();
-                var cours = $('#cours').val();
-                var statut = $('#statut').val();
-                var date = $('#date').val();
-                var personnel = $('#personnel').val();
-                var start_date = $('#start_date').val();
-                var end_date = $('#end_date').val();
-                var etudiant = search;
-                // Création d'un formulaire dynamique
-                var form = $('<form>', {
-                    'action': "{{ route('download.presence.pdf') }}", // URL de votre fonction
-                    'method': 'GET'
-                });
-
-                // Ajout du token CSRF
-                form.append($('<input>', {
-                    'type': 'hidden',
-                    'name': '_token',
-                    'value': "{{ csrf_token() }}"
-                }));
-
-                // Ajout des champs de données
-                form.append($('<input>', {
-                    'type': 'hidden',
-                    'name': 'formation',
-                    'value': formation
-                }));
-                form.append($('<input>', {
-                    'type': 'hidden',
-                    'name': 'module',
-                    'value': module
-                }));
-                form.append($('<input>', {
-                    'type': 'hidden',
-                    'name': 'cours',
-                    'value': cours
-                }));
-                form.append($('<input>', {
-                    'type': 'hidden',
-                    'name': 'statut',
-                    'value': statut
-                }));
-                form.append($('<input>', {
-                    'type': 'hidden',
-                    'name': 'date',
-                    'value': date
-                }));
-                form.append($('<input>', {
-                    'type': 'hidden',
-                    'name': 'personnel',
-                    'value': personnel
-                }));
-                form.append($('<input>', {
-                    'type': 'hidden',
-                    'name': 'start_date',
-                    'value': start_date
-                }));
-                form.append($('<input>', {
-                    'type': 'hidden',
-                    'name': 'end_date',
-                    'value': end_date
-                }));
-                form.append($('<input>', {
-                    'type': 'hidden',
-                    'name': 'etudiant',
-                    'value': etudiant
-                }));
-
-                // Ajout du formulaire au corps du document et soumission
-                form.appendTo('body').submit();
-            });
-
-
-            $('#autorisation').change(function() {
-                if ($(this).is(':checked')) {
-                    $('#periode').removeClass('d-none').slideDown();
-                } else {
-                    $('#periode').slideUp(function() {
-                        $(this).addClass('d-none');
-                        $('#start_date').val('');
-                        $('#end_date').val('');
-                    });
-                }
-            });
-
-            $('#formation').change(function() {
-                var formationId = $(this).val();
-                $('#formation_hidden').val(formationId);
-
-                if (formationId) {
-                    $.ajax({
-                        url: "{{ route('formation-get') }}",
-                        type: "GET",
-                        data: {
-                            formation_id: formationId
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                $('#module').empty().append(
-                                    '<option value="">Filtrer par module</option>');
-                                $('#cours').empty().append(
-                                    '<option value="">Choisir un module</option>');
-                                $.each(response.modules, function(key, module) {
-                                    $('#module').append('<option value="' + module.id +
-                                        '">' + module.nom + '</option>');
-                                });
-                            } else {
-                                $('#module').empty().append(
-                                    '<option value="">Aucun module pour cette formation</option>'
-                                );
-                            }
-                        }
-                    });
-                }
-            });
-
-            $('#module').change(function() {
-                var moduleId = $(this).val();
-                var formationId = $('#formation_hidden').val();
-                if (moduleId) {
-                    $.ajax({
-                        url: "{{ route('module-get') }}",
-                        type: "GET",
-                        data: {
-                            formation_id: formationId,
-                            module_id: moduleId
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                $('#cours').empty().append(
-                                    '<option value="">Filtrer par cours</option>');
-                                $.each(response.cours, function(key, cours) {
-                                    $('#cours').append('<option value="' + cours.id +
-                                        '">' + cours.nom + '</option>');
-                                });
-                            } else {
-                                $('#cours').empty().append(
-                                    '<option value="">Aucun cours pour cetmodule</option>');
-                            }
-                        }
-                    });
-                }
-            });
-
-            function fetchPresences(url = "{{ route('filter-presences') }}") {
-                var formation = $('#formation').val();
-                var module = $('#module').val();
-                var cours = $('#cours').val();
-                var statut = $('#statut').val();
-                var date = $('#date').val();
-                var personnel = $('#personnel').val();
-                var start_date = $('#start_date').val();
-                var end_date = $('#end_date').val();
-                var etudiant = $('#search').val();
-                search = etudiant;
-                
-                $('#listepresence').empty();
-                if (!formation) {
-                    $('#search-box').addClass('d-none');
-                    Toastify({
-                        text: 'Veuillez choisir une formation',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: '#c6a70c',
-                    }).showToast();
-                    return;
-                } else {
-                    $.ajax({
-                        url: url,
-                        type: "POST",
-                        data: {
-                            _token: "{{ csrf_token() }}",
-                            formation: formation,
-                            module: module,
-                            cours: cours,
-                            statut: statut,
-                            date: date,
-                            personnel: personnel,
-                            start_date: start_date,
-                            end_date: end_date,
-                            etudiant: etudiant
-                        },
-                        success: function(response) {
-                            $('#listepresence').html(response.html);
-                            $('#search').val('');
-                            if (response.success) {
-                                $('#search-box').removeClass('d-none').addClass('d-flex');
-                            }
-                            bindPaginationLinks();
-                        },
-                        error: function(xhr, status, error) {
-                            console.error('Erreur lors du filtrage des présences:', error);
-                        }
-                    });
-                }
-            }
-
-            function bindPaginationLinks() {
-                $('#listepresence').on('click', '.pagination a', function(e) {
+                // Filtrer les lignes du tableau à chaque frappe dans le champ de recherche
+                $('#search-form').on('submit', function(e) {
                     e.preventDefault();
-                    var url = $(this).attr('href');
-                    fetchPresences(url);
+                    fetchPresences();
                 });
-            }
 
-            $('#filter').click(function() {
-                fetchPresences();
+                $('#download').on('click', function(e) {
+                    e.preventDefault();
+
+                    // Récupération des valeurs des champs du formulaire
+                    var formation = $('#formation').val();
+                    var module = $('#module').val();
+                    var cours = $('#cours').val();
+                    var statut = $('#statut').val();
+                    var date = $('#date').val();
+                    var personnel = $('#personnel').val();
+                    var start_date = $('#start_date').val();
+                    var end_date = $('#end_date').val();
+                    var etudiant = search;
+                    // Création d'un formulaire dynamique
+                    var form = $('<form>', {
+                        'action': "{{ route('download.presence.pdf') }}", // URL de votre fonction
+                        'method': 'GET'
+                    });
+
+                    // Ajout du token CSRF
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': '_token',
+                        'value': "{{ csrf_token() }}"
+                    }));
+
+                    // Ajout des champs de données
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': 'formation',
+                        'value': formation
+                    }));
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': 'module',
+                        'value': module
+                    }));
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': 'cours',
+                        'value': cours
+                    }));
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': 'statut',
+                        'value': statut
+                    }));
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': 'date',
+                        'value': date
+                    }));
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': 'personnel',
+                        'value': personnel
+                    }));
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': 'start_date',
+                        'value': start_date
+                    }));
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': 'end_date',
+                        'value': end_date
+                    }));
+                    form.append($('<input>', {
+                        'type': 'hidden',
+                        'name': 'etudiant',
+                        'value': etudiant
+                    }));
+
+                    // Ajout du formulaire au corps du document et soumission
+                    form.appendTo('body').submit();
+                });
+
+                $('#autorisation').change(function() {
+                    if ($(this).is(':checked')) {
+                        $('#periode').removeClass('d-none').slideDown();
+                    } else {
+                        $('#periode').slideUp(function() {
+                            $(this).addClass('d-none');
+                            $('#start_date').val('');
+                            $('#end_date').val('');
+                        });
+                    }
+                });
+
+                $('#formation').change(function() {
+                    var formationId = $(this).val();
+                    $('#formation_hidden').val(formationId);
+
+                    if (formationId) {
+                        $.ajax({
+                            url: "{{ route('formation-get') }}",
+                            type: "GET",
+                            data: {
+                                formation_id: formationId
+                            },
+                            success: function(response) {
+                                if (response.success) {
+                                    $('#module').empty().append(
+                                        '<option value="">Filtrer par module</option>');
+                                    $('#cours').empty().append(
+                                        '<option value="">Choisir un module</option>');
+                                    $.each(response.modules, function(key, module) {
+                                        $('#module').append('<option value="' + module.id +
+                                            '">' + module.nom + '</option>');
+                                    });
+                                } else {
+                                    $('#module').empty().append(
+                                        '<option value="">Aucun module pour cette formation</option>'
+                                    );
+                                }
+                            }
+                        });
+                    }
+                });
+
+                $('#module').change(function() {
+                    var moduleId = $(this).val();
+                    var formationId = $('#formation_hidden').val();
+                    if (moduleId) {
+                        $.ajax({
+                            url: "{{ route('module-get') }}",
+                            type: "GET",
+                            data: {
+                                formation_id: formationId,
+                                module_id: moduleId
+                            },
+                            success: function(response) {
+                                if (response.success) {
+                                    $('#cours').empty().append(
+                                        '<option value="">Filtrer par cours</option>');
+                                    $.each(response.cours, function(key, cours) {
+                                        $('#cours').append('<option value="' + cours.id +
+                                            '">' + cours.nom + '</option>');
+                                    });
+                                } else {
+                                    $('#cours').empty().append(
+                                        '<option value="">Aucun cours pour cetmodule</option>');
+                                }
+                            }
+                        });
+                    }
+                });
+
+                function fetchPresences(url = "{{ route('filter-presences') }}") {
+                    var formation = $('#formation').val();
+                    var module = $('#module').val();
+                    var cours = $('#cours').val();
+                    var statut = $('#statut').val();
+                    var date = $('#date').val();
+                    var personnel = $('#personnel').val();
+                    var start_date = $('#start_date').val();
+                    var end_date = $('#end_date').val();
+                    var etudiant = $('#search').val();
+                    search = etudiant;
+
+                    $('#listepresence').empty();
+                    if (!formation) {
+                        $('#search-box').addClass('d-none');
+                        Toastify({
+                            text: 'Veuillez choisir une formation',
+                            duration: 3000,
+                            close: true,
+                            backgroundColor: '#c6a70c',
+                        }).showToast();
+                        return;
+                    } else {
+                        $.ajax({
+                            url: url,
+                            type: "POST",
+                            data: {
+                                _token: "{{ csrf_token() }}",
+                                formation: formation,
+                                module: module,
+                                cours: cours,
+                                statut: statut,
+                                date: date,
+                                personnel: personnel,
+                                start_date: start_date,
+                                end_date: end_date,
+                                etudiant: etudiant
+                            },
+                            success: function(response) {
+                                $('#listepresence').html(response.html);
+                                $('#search').val('');
+                                if (response.success) {
+                                    $('#search-box').removeClass('d-none').addClass('d-flex');
+                                }
+                                bindPaginationLinks();
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('Erreur lors du filtrage des présences:', error);
+                            }
+                        });
+                    }
+                }
+
+                function bindPaginationLinks() {
+                    $('#listepresence').on('click', '.pagination a', function(e) {
+                        e.preventDefault();
+                        var url = $(this).attr('href');
+                        fetchPresences(url);
+                    });
+                }
+
+                $('#filter').click(function() {
+                    fetchPresences();
+                });
+
+                bindPaginationLinks(); // Initial call to bind the pagination links
             });
-
-            bindPaginationLinks(); // Initial call to bind the pagination links
-        });
-    </script>
-@endsection
+        </script>
+    @endsection
