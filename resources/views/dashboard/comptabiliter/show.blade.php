@@ -34,21 +34,21 @@
                     </div>
                 </div>
             </div>
-                <div class="row mb-2">
-                    <div class="col-3">
-                                <select id="formation-select" class="form-select">
-                                    <option value="{{null}}">Sélectionner Une Formation</option>
-                                    @foreach($formations as $formation)
-                                        <option value="{{$formation->id}}">{{$formation->nom}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-3">
-                                <select id="module-select" class="form-select">
-                                    <option value="{{null}}">Sélectionner Un Module</option>
-                                </select>
-                            </div>
-                </div>
+{{--                <div class="row mb-2">--}}
+{{--                    <div class="col-3">--}}
+{{--                                <select id="formation-select" class="form-select">--}}
+{{--                                    <option value="{{null}}">Sélectionner Une Formation</option>--}}
+{{--                                    @foreach($formations as $formation)--}}
+{{--                                        <option value="{{$formation->id}}">{{$formation->nom}}</option>--}}
+{{--                                    @endforeach--}}
+{{--                                </select>--}}
+{{--                            </div>--}}
+{{--                            <div class="col-3">--}}
+{{--                                <select id="module-select" class="form-select">--}}
+{{--                                    <option value="{{null}}">Sélectionner Un Module</option>--}}
+{{--                                </select>--}}
+{{--                            </div>--}}
+{{--                </div>--}}
             <!-- end page title -->
             <div class="row">
                 <div class="col-12">
