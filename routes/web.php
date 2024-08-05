@@ -4,6 +4,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\PdfNoteEtudiant;
 use App\Http\Controllers\SalleController;
 use App\Http\Controllers\PaimentController;
@@ -185,15 +186,19 @@ Route::middleware('auth')->group(function () {
     Route::post('/check-emploi-du-temps', [AjaxController::class, 'checkEmploiDuTemps'])->name('check-emploi-du-temps');
 
     Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
+        Route::get('/personnel/list', 'list')->name('list');
+        Route::get('/view_user/{id}', 'show_user')->name('detail');
         Route::get('/personnel/create', 'create')->name('create');
-        Route::post('/store', 'store')->name('store');
+        Route::post('/personnel/store', 'storePersonnel')->name('personnel.store');
         Route::get('/etudiant/create', 'etudiantstore')->name('etudiant.create');
-        Route::get('/formedit', 'editform')->name('editform');
-        Route::put('/', 'update')->name('update');
-        Route::get('/formadd', 'addform')->name('addform');
-        Route::get('/search', 'search')->name('search');
-        Route::get('personnelData', 'sendPersonnelData')->name('persoData');
-        Route::post('/status/compte', 'status')->name('status-compte');
+        Route::get('/etudiant/list', 'etudiantlist')->name('etudiant.list');
+    //     Route::get('/formedit', 'editform')->name('editform');
+    //     Route::put('/', 'update')->name('update');
+    //     Route::get('/formadd', 'addform')->name('addform');
+    //     Route::get('/search', 'search')->name('search');
+    //     Route::get('personnelData', 'sendPersonnelData')->name('persoData');
+    //     Route::post('/status/compte', 'status')->name('status-compte');
+        Route::get('/get/role/{id}', 'getRoles')->name('get-roles');
     });
 
     Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->group(function () {
@@ -267,6 +272,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('/roles', RoleController::class);
     Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
     Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
+
+    Route::post('users/{user}/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
 });
 
 require __DIR__ . '/auth.php';

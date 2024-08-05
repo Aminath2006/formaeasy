@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
+use Illuminate\Support\Facades\Validator;
+
 
 class RoleController extends Controller
 {
@@ -14,10 +16,28 @@ class RoleController extends Controller
         return view('dashboard.role.index', compact('roles'));
     }
 
+
     public function store(Request $request)
     {
-        $role = Role::create(['name' => $request->input('name')]);
-        return redirect()->route('roles.index');
+        // Validate the request
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|unique:roles,name|max:255',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->route('roles.index')
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        try {
+            // Create the role
+            $role = Role::create(['name' => $request->input('name')]);
+            return redirect()->route('roles.index')->with('success', 'Role created successfully.');
+        } catch (\Exception $e) {
+            // Log the error or handle it as needed
+            return redirect()->route('roles.index')->with('error', 'An error occurred while creating the role.');
+        }
     }
 
     public function show(Role $role)
