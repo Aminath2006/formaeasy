@@ -1,6 +1,5 @@
 @extends('dashboard.layouts.master')
 
-
 @section('content')
 
     @section('title', 'UE')
@@ -51,7 +50,6 @@
                                         <th>N°</th>
                                         <th>Nom</th>
                                         <th>Ouvrable</th>
-                                        <th>Heures D'Ouverture</th>
                                         <th>Action</th>
                                     </tr>
                                     </thead>
@@ -61,7 +59,6 @@
                                             <td class="text-center">{{ $loop->iteration }}</td>
                                             <td class="text-center">{{ $jour->nom }}</td>
                                             <td class="text-center">{{ $jour->ouvrable ? 'OUI' : 'NON' }}</td>
-                                            <td class="text-center">{{ $jour->ouvrable ? $jour->ouvert .' À '. $jour->fermer : 'Non Définis' }}</td>
                                             <td class=" text-center">
                                                 @if($jour->ouvrable)
                                                     <form action="{{route('jours.store')}}" method="post"
