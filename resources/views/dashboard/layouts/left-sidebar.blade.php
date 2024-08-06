@@ -230,12 +230,12 @@
                         <li>
                             <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Liste des utilisateurs</a>
                             <ul class="sub-menu mm-collapse" aria-expanded="true">
-                                <li><a href="{{ Route('user.list') }}" data-key="t-personnel">Personnel</a></li>
-                                <li><a href="{{ Route('user.etudiant.list') }}" data-key="t-etudiant">Etudiant</a></li>
+                                <li><a href="{{ Route('user.list-personnel') }}" data-key="t-personnel">Personnel</a></li>
+                                <li><a href="{{ Route('user.list-etudiant') }}" data-key="t-etudiant">Etudiant</a></li>
                             </ul>
                         </li>
                     </ul>
-                </li> 
+                </li>
 
                 <!-- Paramètres de l'application -->
                 <li>

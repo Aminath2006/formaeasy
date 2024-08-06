@@ -14,9 +14,7 @@ use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 class Etudiant extends Model implements AuditableContract
 {
     use HasFactory, Auditable;
-    protected $guarded = [
-
-    ];
+    protected $guarded = [];
 
     public function souscription()
     {
@@ -30,7 +28,7 @@ class Etudiant extends Model implements AuditableContract
 
     public function comptabilite()
     {
-        return $this->hasMany(Comptabilite::class,'etudiants_id');
+        return $this->hasMany(Comptabilite::class, 'etudiants_id');
     }
 
     public function formations()
@@ -44,11 +42,12 @@ class Etudiant extends Model implements AuditableContract
 
     public function user()
     {
-        return $this->hasOne(User::class, 'etudiant_id');
+        return $this->hasOne(User::class);
     }
 
     public function presences()
     {
         return $this->hasMany(Presence::class, 'etudiants_id');
     }
+ 
 }

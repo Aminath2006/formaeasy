@@ -9,17 +9,30 @@ use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
-    public function toggleRole(Request $request, $userId)
+    /**
+     * Toggle the role for a user.
+     *
+     * @param Request $request
+     * @param int $userId
+     * @return \Illuminate\Http\JsonResponse
+     */
+
+    public function toggleRole(Request $request)
     {
-        $user = User::findOrFail($userId);
-        $roleId = $request->input('role');
+        $request->validate([
+            'user_id' => 'required|exists:users,id',
+            'role' => 'required|exists:roles,id',
+        ]);
+        
+        $user = User::findOrFail($request->user_id);
+        $roleId = $request->role;
         $role = Role::findOrFail($roleId);
 
-        if ($user->roles->contains($role)) {
-            $user->roles()->detach($role);
+        if ($user->hasRole($role)) {
+            $user->removeRole($role);
             $exists = false;
         } else {
-            $user->roles()->attach($role);
+            $user->assignRole($role);
             $exists = true;
         }
 
@@ -29,40 +42,42 @@ class UserController extends Controller
         ]);
     }
 
-//      public function addAccount(Personnel $personnel, Request $request)
-//     {
-//         $request->validate([
-//             'email' => 'unique',
-//         ]);
 
-//         $password = $this->generateComplexPassword(10);
-//         $user_data = [
-//             'name' => $personnel->nom.' '. $personnel->prenom ,
-//             'password' => bcrypt($password),
-//         ];
-//         User::create($user_data);
 
-//     }
+    //      public function addAccount(Personnel $personnel, Request $request)
+    //     {
+    //         $request->validate([
+    //             'email' => 'unique',
+    //         ]);
 
-//    private function generateComplexPassword($length)
-//     {
-//         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-//         $numbers = '0123456789';
-//         $specialCharacters = '!@#$%^&*()-_=+<>?';
+    //         $password = $this->generateComplexPassword(10);
+    //         $user_data = [
+    //             'name' => $personnel->nom.' '. $personnel->prenom ,
+    //             'password' => bcrypt($password),
+    //         ];
+    //         User::create($user_data);
 
-//         $allCharacters = $characters . $numbers . $specialCharacters;
+    //     }
 
-//         $password = '';
-//         $password .= $characters[random_int(0, strlen($characters) - 1)];
-//         $password .= $numbers[random_int(0, strlen($numbers) - 1)];
-//         $password .= $specialCharacters[random_int(0, strlen($specialCharacters) - 1)];
+    //    private function generateComplexPassword($length)
+    //     {
+    //         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    //         $numbers = '0123456789';
+    //         $specialCharacters = '!@#$%^&*()-_=+<>?';
 
-//         for ($i = 3; $i < $length; $i++) {
-//             $password .= $allCharacters[random_int(0, strlen($allCharacters) - 1)];
-//         }
+    //         $allCharacters = $characters . $numbers . $specialCharacters;
 
-//         return str_shuffle($password);
-//     }
+    //         $password = '';
+    //         $password .= $characters[random_int(0, strlen($characters) - 1)];
+    //         $password .= $numbers[random_int(0, strlen($numbers) - 1)];
+    //         $password .= $specialCharacters[random_int(0, strlen($specialCharacters) - 1)];
+
+    //         for ($i = 3; $i < $length; $i++) {
+    //             $password .= $allCharacters[random_int(0, strlen($allCharacters) - 1)];
+    //         }
+
+    //         return str_shuffle($password);
+    //     }
 
 
 }

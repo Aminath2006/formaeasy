@@ -2,17 +2,18 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Mail\Contact;
 use App\Models\Etudiant;
 use App\Models\Personnel;
-use App\Models\User;
+use Illuminate\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
-use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\MailionException;
 
 class RegisteredUserController extends Controller
 {
@@ -21,19 +22,39 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        $allpersonnels = Personnel::with('user')->orderBy('id', 'desc')->get();
-        $users = User::all();
-        $personnels = [];
-        foreach ($allpersonnels as $allpersonnel) {
-            $personnels_id = $allpersonnel->id;
-            foreach ($users as $user) {
-                if ($user->id != $personnels_id) {
-                    $personnels[] = $allpersonnel;
-                }
-            }
-        }
+        $personnels = Personnel::doesntHave('user')->get();
         // dd($personnels);
         return view('dashboard.user.personnel.addAccount', compact('personnels'));
+    }
+
+    public function search(Request $request)
+    {
+        if ($request->ajax()) {
+            if ($request->type == 'personnel') {
+                $personnels = Personnel::whereDoesntHave('user')
+                    ->where(function ($query) use ($request) {
+                        $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
+                            ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%')
+                            ->orWhere('sexe', 'LIKE', '%' . $request->search . '%')
+                            ->orWhere('phone', 'LIKE', '%' . $request->search . '%');
+                    })
+                    ->get();
+
+                $html = view('dashboard.user.personnel.search', compact('personnels'))->render();
+            } elseif ($request->type == 'etudiant') {
+                $etudiants = Etudiant::whereDoesntHave('user')
+                    ->where(function ($query) use ($request) {
+                        $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
+                            ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%')
+                            ->orWhere('sexe', 'LIKE', '%' . $request->search . '%');
+                    })
+                    ->get();
+
+                $html = view('dashboard.user.etudiant.search', compact('etudiants'))->render();
+            }
+
+            return response()->json(['html' => $html]);
+        }
     }
 
     public function sendPersonnelData(Request $request)
@@ -42,56 +63,40 @@ class RegisteredUserController extends Controller
         return response()->json(['personnels' => $personnels]);
     }
 
-
-    public function search(Request $request)
+    public function show_user($id): View
     {
-        if ($request->ajax()) {
-            if ($request->type == 'personnel') {
+        // Récupérer le personnel par son ID
+        $personnel = Personnel::with('user')->findOrFail($id);
 
-                $personnels = Personnel::whereDoesntHave('user')
-                    ->where(function ($query) use ($request) {
-                        $query->where('nom', 'LIKE', '%' . $request->search . '%')
-                            ->orWhere('prenom', 'LIKE', '%' . $request->search . '%')
-                            ->orWhere('sexe', 'LIKE', '%' . $request->search . '%')
-                            ->orWhere('phone', 'LIKE', '%' . $request->search . '%');
-                    })
-                    ->get();
-                $html = view('dashboard.user.personnel.search', compact('personnels'))->render();
-            } elseif ($request->type == 'etudiant') {
-                $etudiants = Etudiant::whereDoesntHave('user')
-                    ->where(function ($query) use ($request) {
-                        $query->where('nom', 'LIKE', '%' . $request->search . '%')
-                            ->orWhere('prenom', 'LIKE', '%' . $request->search . '%')
-                            ->orWhere('sexe', 'LIKE', '%' . $request->search . '%');
-                    })
-                    ->get();
-                $html = view('dashboard.user.etudiant.search', compact('etudiants'))->render();
-            }
-            return response()->json(['html' => $html]);
-        }
+        // Récupérer l'utilisateur associé au personnel
+        $user = User::where('personnel_id', $personnel->id)->with('roles')->first();
+
+        // Récupérer tous les rôles
+        $roles = Role::all();
+
+        return view('dashboard.user.personnel.user_compte_detail', compact('personnel', 'user', 'roles'));
     }
 
     /**
      * Handle an incoming registration request.
      *
-     * @throws ValidationException
-     */
-    public function storePersonnel(Request $request)
+     * **/
+    public function storeUser(Request $request)
     {
         $request->validate([
             'email' => 'required|unique:users|email|max:255',
             'type' => 'required|string',
-            'personnel' => 'required|integer'
+            'user' => 'required|integer'
         ]);
 
         $etudiantId = null;
         $personnelId = null;
 
         if ($request->type === 'personnel') {
-            $data = Personnel::findOrFail($request->personnel);
+            $data = Personnel::findOrFail($request->user);
             $personnelId = $data->id;
         } elseif ($request->type === 'etudiant') {
-            $data = Etudiant::findOrFail($request->personnel);
+            $data = Etudiant::findOrFail($request->user);
             $etudiantId = $data->id;
         } else {
             return redirect()->back()->withErrors(['type' => 'Invalid type specified']);
@@ -119,16 +124,18 @@ class RegisteredUserController extends Controller
         return redirect()->back()->with('success', 'Compte créé avec succès pour ' . $data->nom . ' ' . $data->prenom);
     }
 
-    public function update(Request $request)
+    public function updateUser(Request $request)
     {
         $request->validate([
-            'email' => 'required|email|max:255|unique:users,email',
+            'email' => 'required|unique:users|email|max:255',
+            'type' => 'required|string',
+            'user' => 'required|integer'
         ]);
-        if ($request->type == 'personnel') {
 
-            $data = Personnel::find($request->input('personnel'));;
+        if ($request->type == 'personnel') {
+            $data = Personnel::find($request->user);;
         } elseif ($request->type == 'etudiant') {
-            $data = Etudiant::findOrFail($request->input('personnel'));
+            $data = Etudiant::findOrFail($request->user);
         }
         $user = $data->user;
 
@@ -151,41 +158,7 @@ class RegisteredUserController extends Controller
         return redirect()->back()->with('success', 'Informations du compte mises à jour avec succès.');
     }
 
-    public function addform(Request $request)
-    {
-
-        if ($request->type == 'personnel') {
-            $account = Personnel::findOrFail($request->id);
-            $account->type = 'personnel';
-        } elseif ($request->type == 'etudiant') {
-            $account = Etudiant::findOrFail($request->id);
-            $account->type = 'etudiant';
-        }
-
-        $html = view('dashboard.user.personnel.formaddAccount', compact('account'))->render();
-
-        return response()->json(['html' => $html]);
-    }
-
-    public
-    function editform(Request $request)
-    {
-        if ($request->type == 'personnel') {
-            $account = Personnel::findOrFail($request->id);
-            $account->type = 'personnel';
-        } elseif ($request->type == 'etudiant') {
-            $account = Etudiant::findOrFail($request->id);
-            $account->type = 'etudiant';
-        }
-
-        $html = view('dashboard.user.personnel.formeditAccount', compact('account'))->render();
-
-        return response()->json(['html' => $html]);
-    }
-
-
-    public
-    function status(Request $request)
+    public function status(Request $request)
     {
         if ($request->type == 'personnel') {
             $request->validate([
@@ -214,9 +187,7 @@ class RegisteredUserController extends Controller
         return response()->json(['success' => true, 'is_active' => $user->is_active, 'message' => 'Statut du compte mis à jour avec succès.']);
     }
 
-
-    private
-    function generateComplexPassword()
+    private function generateComplexPassword()
     {
         $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $numbers = '0123456789';
@@ -234,54 +205,84 @@ class RegisteredUserController extends Controller
 
         return str_shuffle($password);
     }
-    public function etudiantstore(): View
+
+    public function etudiant_create(): View
     {
-        $alletudiants = Etudiant::with('user')->orderBy('id', 'desc')->get();
-        $users = User::all();
-        $etudiants = [];
-        foreach ($alletudiants as $alletudiant) {
-            $etudiant_id = $alletudiant->id;
-            foreach ($users as $user) {
-                if ($user->id != $etudiant_id) {
-                    $etudiants[] = $alletudiant;
-                }
-            }
-        }
-        // dd($etudiants);
+        $etudiants = Etudiant::doesntHave('user')->get();
         return view('dashboard.user.etudiant.addAccount', compact('etudiants'));
     }
 
-    public function show_user($id): View
+    public function show_user_etudiant($id): View
     {
-        // Récupérer le personnel par son ID
-        $personnel = Personnel::with('user')->findOrFail($id);
-
-        // Récupérer l'utilisateur associé au personnel
-        $user = User::where('personnel_id', $personnel->id)->with('roles')->first();
+        // Récupérer l'étudiant par son ID
+        $etudiant = Etudiant::with('user')->findOrFail($id);
+        // Récupérer l'utilisateur associé à l'étudiant
+        $user = User::where('etudiant_id', $etudiant)->with('roles')->first();
 
         // Récupérer tous les rôles
         $roles = Role::all();
-        $roles = Role::all();
-        return view('dashboard.user.user_compte_detail', compact('personnel', 'user', 'roles'));
+
+        return view('dashboard.user.etudiant.user_compte_detail', compact('etudiant', 'user', 'roles'));
     }
 
-    /**
-     * Toggle the role for a user.
-     *
-     * @param Request $request
-     * @param int $userId
-     * @return \Illuminate\Http\JsonResponse
-     */
-   
     /**
      * Get the roles associated with a user.
      *
      * @param int $userId
      * @return \Illuminate\Http\JsonResponse
      */
-    public function getRoles($userId)
+    public function getRoles(Request $request, $userId)
     {
-        $user = User::with('roles')->findOrFail($userId);
+        if ($request->type == 'etudiant') {
+            $user = User::where('etudiant_id', $userId)->with('roles')->findOrFail($userId);
+        } elseif ($request->type == 'personnel') {
+            $user = User::where('personnel_id', $userId)->with('roles')->findOrFail($userId);
+        }
         return response()->json($user->roles);
+    }
+
+
+    public function listUserPersonnel()
+    {
+        $personnels = Personnel::whereHas('user')->get();
+        return view('dashboard.user.personnel.list_user', compact('personnels'));
+    }
+
+    public function listUserEtudiant()
+    {
+        $etudiants = Etudiant::whereHas('user')->get();
+        return view('dashboard.user.etudiant.list_user', compact('etudiants'));
+    }
+
+    public function searchlist(Request $request)
+    {
+        if ($request->ajax()) {
+            if ($request->type == 'personnel') {
+                $personnels = Personnel::whereHas('user', function ($query) use ($request) {
+                    $query->where('email', 'LIKE', '%' . $request->search . '%');
+                })
+                    ->where(function ($query) use ($request) {
+                        $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
+                            ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%')
+                            ->orWhere('phone', 'LIKE', '%' . $request->search . '%');
+                    })
+                    ->get();
+
+                $html = view('dashboard.user.personnel.searchlist', compact('personnels'))->render();
+            } elseif ($request->type == 'etudiant') {
+                $etudiants = Etudiant::whereHas('user', function ($query) use ($request) {
+                    $query->where('email', 'LIKE', '%' . $request->search . '%');
+                })
+                    ->where(function ($query) use ($request) {
+                        $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
+                            ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%');
+                    })
+                    ->get();
+
+                $html = view('dashboard.user.etudiant.searchlist    ', compact('etudiants'))->render();
+            }
+
+            return response()->json(['html' => $html]);
+        }
     }
 }

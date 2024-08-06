@@ -186,19 +186,31 @@ Route::middleware('auth')->group(function () {
     Route::post('/check-emploi-du-temps', [AjaxController::class, 'checkEmploiDuTemps'])->name('check-emploi-du-temps');
 
     Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
+
+        //personnel user route
         Route::get('/personnel/list', 'list')->name('list');
         Route::get('/view_user/{id}', 'show_user')->name('detail');
         Route::get('/personnel/create', 'create')->name('create');
-        Route::post('/personnel/store', 'storePersonnel')->name('personnel.store');
-        Route::get('/etudiant/create', 'etudiantstore')->name('etudiant.create');
+
+        //personnel or etudiant user store and update and more common action route
+        Route::post('/user/store', 'storeUser')->name('account.store.update');
+        Route::put('/user/store', 'updateUser')->name('account.store.update');
+        Route::get('/search', 'search')->name('search');
+        Route::get('/search/list', 'searchlist')->name('searchlist');
+
+        //etudiant user route
+        Route::get('/etudiant/create', 'etudiant_create')->name('etudiant.create');
         Route::get('/etudiant/list', 'etudiantlist')->name('etudiant.list');
-    //     Route::get('/formedit', 'editform')->name('editform');
-    //     Route::put('/', 'update')->name('update');
-    //     Route::get('/formadd', 'addform')->name('addform');
-    //     Route::get('/search', 'search')->name('search');
-    //     Route::get('personnelData', 'sendPersonnelData')->name('persoData');
-    //     Route::post('/status/compte', 'status')->name('status-compte');
+        Route::get('/view_user/{id}/etudiant', 'show_user_etudiant')->name('detail-etudiant');
+
+        // mail and role for user route
+        Route::get('personnelData', 'sendPersonnelData')->name('persoData');
+        Route::post('/status/compte', 'status')->name('status-compte');
         Route::get('/get/role/{id}', 'getRoles')->name('get-roles');
+
+        Route::get('/listuser/personnel', 'listUserPersonnel')->name('list-personnel');
+        Route::get('/listuser/etudiant', 'listUserEtudiant')->name('list-etudiant');
+
     });
 
     Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->group(function () {
@@ -226,7 +238,6 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
-
         Route::get('/', 'show')->name('show');
         Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
     });
@@ -272,8 +283,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('/roles', RoleController::class);
     Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
     Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
-
-    Route::post('users/{user}/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
+    Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
 });
 
 require __DIR__ . '/auth.php';

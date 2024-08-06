@@ -10,10 +10,10 @@
             <th>{{ $personnel->sexe }}</th>
             <td>{{ $personnel->phone }}</td>
             <td>
-                <button type="button" class="btn btn-primary btn-sm waves-effect waves-light addaccount"
-                    data-id="{{ $personnel->id }}">
+                <a href="{{ route('user.detail', $personnel->id) }}"
+                    class="btn btn-primary btn-sm waves-effect waves-light" data-id="{{ $personnel->id }}">
                     <i class="fa fa-plus-circle"></i>
-                </button>
+                </a>
             </td>
         </tr>
     @endforeach
