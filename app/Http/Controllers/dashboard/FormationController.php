@@ -58,7 +58,9 @@ class FormationController extends Controller
         ]);
         $formation->modules()->attach($request->input('modules'));
 
-        return redirect()->route('formations.index')->with('success', 'Formation ajoutée avec succès.');
+        notify()->success('Formation ajoutée avec succès.', 'Succès');
+
+        return redirect()->route('formations.index');
     }
 
     /**
@@ -106,8 +108,9 @@ class FormationController extends Controller
             'date_fin' => $validatedData['date_fin'],
         ]);
         $formation->modules()->sync($request->input('modules'));
+        notify()->success('Formation mise à jour avec succès', 'Succès');
 
-        return redirect()->route('formations.index')->with('success', 'Formation mise à jour avec succès.');
+        return redirect()->route('formations.index');
     }
 
 
@@ -119,7 +122,9 @@ class FormationController extends Controller
         $formation = Formation::findOrFail($id);
         $formation->delete();
 
-        return redirect()->route('formations.index')->with('success', 'Formation supprimée avec succès.');
+        notify()->success('Formation mise à jour avec succès', 'Succès');
+
+        return redirect()->route('formations.index');
     }
 
 
@@ -137,6 +142,7 @@ class FormationController extends Controller
 
         }
         $formation->save();
+        notify()->success('La formation \' ' . $formation->nom . '\' a été ' . $state . ' avec success', 'Succès');
 
         return redirect()->back()->with('success', 'La formation \' ' . $formation->nom . '\' a été ' . $state . ' avec success');
     }

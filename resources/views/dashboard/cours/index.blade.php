@@ -155,7 +155,7 @@
                                             <td>{{ ++$key }}</td>
                                             <td>{{ $cours->nom }}</td>
                                             <td class="scrollable-{{ $cours->id }}"
-                                                data-full-text="{{ $cours->Description }}">{{ mb_substr($cours->Description, 0, 30) . '...' }}</td>
+                                                data-full-text="{{ $cours->description }}">{{ mb_substr($cours->description, 0, 30) . '...' }}</td>
                                             <td>
                                                 <span class="d-flex justify-content-between">
                                                     <a href="{{ route('cours.show', $cours->id) }}"

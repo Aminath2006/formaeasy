@@ -159,7 +159,7 @@
                                         <tr>
                                             <td class="text-center">{{ $loop->iteration }}</td>
                                             <td class="text-center">{{ $ue->nom }}</td>
-                                            <td class="text-center">{{ $ue->bulletin->nom }}</td>
+                                            <td class="text-center">{{ $ue->bulletin ? $ue->bulletin->nom : 'Non Defnis'}}</td>
                                             <td class="text-center">{{ $ue->formation_module->formation->nom . ' || '.  $ue->formation_module->module->nom }}</td>
                                             <td class="text-center ">
                                                 <a href="{{ route('ue.show', $ue->id) }}"

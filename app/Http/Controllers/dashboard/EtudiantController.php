@@ -64,8 +64,9 @@ class EtudiantController extends Controller
 
         // Création de l'étudiant avec les données validées
         Etudiant::create($validatedData);
+        notify()->success('Étudiant ajouté avec succès', 'Succès');
 
-        return redirect()->route('etudiants.index')->with('success', 'Étudiant ajouté avec succès.');
+        return redirect()->route('etudiants.index');
     }
 
 
@@ -95,6 +96,7 @@ class EtudiantController extends Controller
         }
         return $donneesRegroupes;
     }
+
     public function etudiant_show(Etudiant $etudiant)
     {
         $formations = Formation::all();
@@ -115,8 +117,6 @@ class EtudiantController extends Controller
         list($details, $reste) = $this->getComptabiliteDetails($etudiant);
         return view('dashboard.etudiant.etudiant_view.show', compact('etudiant', 'formations', 'donneesRegroupes', 'details', 'reste'));
     }
-
-
 
 
     public function getModules(Request $request)
@@ -199,16 +199,18 @@ class EtudiantController extends Controller
         ]);
 
         $etudiant->update($validatedData);
+        notify()->success('Étudiant mis à jour avec succès', 'Succès');
 
-        return redirect()->route('etudiants.index')->with('success', 'Étudiant mis à jour avec succès.');
+        return redirect()->route('etudiants.index');
     }
 
 
     public function destroy(Etudiant $etudiant)
     {
         $etudiant->delete();
+        notify()->warning('Etudiant Supprimer', 'Suppression');
 
-        return redirect()->route('etudiants.index')->with('success', 'Étudiant supprimé avec succès.');
+        return redirect()->route('etudiants.index');
     }
 
 

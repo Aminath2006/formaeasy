@@ -121,8 +121,9 @@ class dashboardController extends Controller
         }
 
         $customize->save();
+        notify()->success('Images Uploaded Successfully', 'Succès');
 
-        return redirect()->back()->with('success', 'Images Uploaded Successfully');
+        return redirect()->back();
     }
 
     public function create_descriptions_customization()
@@ -139,8 +140,9 @@ class dashboardController extends Controller
 
         Description::updateOrCreate(['id' => $request->input('id')], $validatedData);
 
+        notify()->success('Description Changed Successfully', 'Succès');
 
-        return redirect()->back()->with('success', 'Description Changed Successfully');
+        return redirect()->back();
 
     }
 
@@ -161,7 +163,9 @@ class dashboardController extends Controller
         }
         $customize->appName = $request['site_name'];
         $customize->save();
-        return redirect()->back()->with('success', 'Nom du site mis à jour avec succès');
+        notify()->success('Nom du site mis à jour avec succès', 'Succès');
+
+        return redirect()->back();
     }
 
 
@@ -236,8 +240,9 @@ class dashboardController extends Controller
         }
 
         $customize->save();
+        notify()->success('Images Uploaded Successfully', 'Succès');
 
-        return redirect()->back()->with('success', 'Images Uploaded Successfully');
+        return redirect()->back();
     }
 
     public function prix_par_heure(Request $request)
@@ -251,7 +256,9 @@ class dashboardController extends Controller
         }
         $customize->prix_par_heure = $request->prix_par_heure;
         $customize->save();
-        return redirect()->back()->with('success', 'Prix Par Heure Modifier Avec Success');
+                notify()->success('Prix Par Heure Modifier Avec Success', 'Succès');
+
+        return redirect()->back();
 
     }
 }

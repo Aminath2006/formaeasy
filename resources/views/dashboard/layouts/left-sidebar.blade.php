@@ -65,10 +65,6 @@
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ Route('etudiants.index') }}" data-key="t-save-note-etudiant">Liste Étudiants</a>
                         </li>
-                        <li><a href="{{ Route('etudiant.show', ['etudiant' => 1]) }}"
-                                data-key="t-list-note-etudiants">Voir un Étudiant</a></li>
-                        <li><a href="{{ Route('etudiant.notes', ['etudiant' => 1]) }}"
-                                data-key="t-list-note-etudiants">Notes Étudiant</a></li>
                     </ul>
                 </li>
 

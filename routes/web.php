@@ -234,7 +234,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/modules/formation/cours', 'getcours')->name('get-module-formation-cours');
         Route::get('/notes', 'showNotes')->name('notes');
         Route::get('/compte', 'showComptabilte')->name('comptabilité');
-        Route::post('get-notes-cours',  'getNotes')->name('get-notes-cour');
+        Route::post('get-notes-cours', 'getNotes')->name('get-notes-cour');
     });
 
     Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
@@ -279,11 +279,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/paiements/filter-by-periode', 'filterByPeriode')->name('filterByPeriode');
     });
 
-    // Permissions and  Roles
-    Route::resource('/roles', RoleController::class);
-    Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
-    Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
-    Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
 });
 
 require __DIR__ . '/auth.php';

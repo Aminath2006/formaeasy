@@ -73,7 +73,9 @@ class FichierController extends Controller
             $fichier->formation_module_cours_id = $request->input('cours');
             $fichier->save();
 
-            return redirect()->route('fichiers.index')->with('success', 'Fichier ajoutée avec succès.');
+            notify()->success('Cours Ajouter Avec Succès', 'Succès');
+
+            return redirect()->route('fichiers.index');
         }
 
         return back()->with('error', 'Il y a eu un problème lors du téléchargement du fichier.');
