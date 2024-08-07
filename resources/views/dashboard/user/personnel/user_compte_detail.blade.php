@@ -5,7 +5,6 @@
 @section('content')
     <div class="page-content">
         <div class="container-fluid">
-            <!-- start page title -->
             @if (session('success') || session('error'))
                 <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
                     role="alert">
@@ -14,20 +13,20 @@
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
+
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
                         <h4 class="mb-sm-0 font-size-18">Détails de l'utilisateur</h4>
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="{{ Route('user.create') }}">Utilisateurs</a></li>
+                                <li class="breadcrumb-item"><a href="{{ route('user.create') }}">Utilisateurs</a></li>
                                 <li class="breadcrumb-item active">Détails</li>
                             </ol>
                         </div>
                     </div>
                 </div>
             </div>
-            <!-- end page title -->
 
             <div class="row">
                 <div class="col-md">
@@ -44,7 +43,6 @@
                                 @endif
                                 <div class="row">
                                     <input type="hidden" class="form-control" name="user" value="{{ $personnel->id }}">
-                                    <input type="hidden" class="form-control" name="type" value="personnel">
 
                                     <div class="col-md-4">
                                         <label for="nom" class="form-label">Nom d'utilisateur</label>
@@ -80,7 +78,7 @@
                                             </div>
                                         @enderror
                                     </div>
-                                </div> <!-- end row -->
+                                </div>
 
                                 <div class="d-flex justify-content-start my-2">
                                     <button class="btn btn-primary waves-effect waves-light" type="submit">
@@ -94,37 +92,36 @@
                                     </button>
                                 </div>
                             </form>
-
                         </div>
                     </div>
-                </div> <!-- end col -->
+                </div>
             </div>
             @if ($user)
-               @include('dashboard.user.role')
+                @include('dashboard.user.role')
             @endif
         </div>
-        <!-- End Page-content -->
     </div>
 @endsection
 
 @section('scripts')
     <script>
         $(document).ready(function() {
+            // Récupérer le type d'utilisateur depuis le champ caché
+            var userType = $('#user-type').val();
 
+            // Fonction pour récupérer les rôles associés
             function getRoles(userId) {
                 $.ajax({
                     type: 'GET',
                     url: '{{ route('user.get-roles', ':id') }}'.replace(':id', userId),
-                    data:{
+                    data: {
                         _token: '{{ csrf_token() }}',
-                        type : 'personnel'
-                    }
+                        type: userType
+                    },
                     success: function(response) {
-                        // Effacer le contenu actuel du tableau
                         $('#role_table').empty();
-                        // Vérifier si des rôles ont été renvoyés
+
                         if (response.length > 0) {
-                            // Parcourir les rôles et les ajouter au tableau
                             $.each(response, function(index, role) {
                                 $('#role_table').append(
                                     '<tr><td>' + (index + 1) + '</td><td>' + role.name +
@@ -132,22 +129,21 @@
                                 );
                             });
                         } else {
-                            // Ajouter une ligne pour indiquer qu'aucun rôle n'est associé
                             $('#role_table').append(
                                 '<tr><td colspan="2" class="text-center">Aucun rôle associé</td></tr>'
                             );
                         }
                     },
                     error: function(xhr, status, error) {
-                        console.error(error); // Afficher l'erreur dans la console
+                        console.error(error);
                     }
                 });
             }
 
-            $('body').on('click', '.statuscompte', function() {
+            // Gestion des actions sur les boutons Ajouter/Retirer rôle
+            $('body').on('click', '.toggle-role', function() {
                 var roleId = $(this).data('role');
-                var userId = $('#user').val();
-                console.log(userId);
+                var userId = {{ $user->id }};
 
                 $.ajax({
                     url: "{{ route('users.toggle-role') }}",
@@ -178,6 +174,10 @@
                     }
                 });
             });
+
+            @if ($user)
+                getRoles({{ $user->id }});
+            @endif
         });
     </script>
 @endsection

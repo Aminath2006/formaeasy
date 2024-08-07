@@ -70,10 +70,25 @@ class RegisteredUserController extends Controller
 
         // Récupérer l'utilisateur associé au personnel
         $user = User::where('personnel_id', $personnel->id)->with('roles')->first();
+         // Ajouter un attribut `type` à l'objet `$user`
+         if ($user) {
+            $user->type = 'personnel'; // Ajouter l'attribut `type`
+        }
 
-        // Récupérer tous les rôles
         $roles = Role::all();
+        // Récupérer les rôles associés à l'utilisateur
+        $userRoles = $user ? $user->roles->pluck('id')->toArray() : [];
 
+        // Ajouter un attribut `existe` à chaque rôle
+        foreach ($roles as $role) {
+            $role->existe = false;
+            foreach ($userRoles as $userRoleId) {
+                if ($role->id == $userRoleId) {
+                    $role->existe = true;
+                    break; // Sortir de la boucle une fois que nous avons trouvé une correspondance
+                }
+            }
+        }
         return view('dashboard.user.personnel.user_compte_detail', compact('personnel', 'user', 'roles'));
     }
 
@@ -216,14 +231,34 @@ class RegisteredUserController extends Controller
     {
         // Récupérer l'étudiant par son ID
         $etudiant = Etudiant::with('user')->findOrFail($id);
-        // Récupérer l'utilisateur associé à l'étudiant
-        $user = User::where('etudiant_id', $etudiant)->with('roles')->first();
 
+        // Récupérer l'utilisateur associé à l'étudiant
+        $user = User::with('roles')->where('etudiant_id', $etudiant->id)->first();
+        // Ajouter un attribut `type` à l'objet `$user`
+        if ($user) {
+            $user->type = 'etudiant'; // Ajouter l'attribut `type`
+        }
         // Récupérer tous les rôles
         $roles = Role::all();
+        // Récupérer les rôles associés à l'utilisateur
+        $userRoles = $user ? $user->roles->pluck('id')->toArray() : [];
+
+        // Ajouter un attribut `existe` à chaque rôle
+        foreach ($roles as $role) {
+            $role->existe = false;
+            foreach ($userRoles as $userRoleId) {
+                if ($role->id == $userRoleId) {
+                    $role->existe = true;
+                    break; // Sortir de la boucle une fois que nous avons trouvé une correspondance
+                }
+            }
+        }
+        // Déboguer les rôles pour vérifier l'ajout de l'attribut `existe`
 
         return view('dashboard.user.etudiant.user_compte_detail', compact('etudiant', 'user', 'roles'));
     }
+
+
 
     /**
      * Get the roles associated with a user.
@@ -233,14 +268,15 @@ class RegisteredUserController extends Controller
      */
     public function getRoles(Request $request, $userId)
     {
-        if ($request->type == 'etudiant') {
-            $user = User::where('etudiant_id', $userId)->with('roles')->findOrFail($userId);
-        } elseif ($request->type == 'personnel') {
-            $user = User::where('personnel_id', $userId)->with('roles')->findOrFail($userId);
+        // Vous pouvez adapter la logique en fonction de la manière dont le type d'utilisateur affecte les rôles
+        if ($request->type === 'etudiant') {
+            $user = User::with('roles')->findOrFail($userId);
+        } elseif ($request->type === 'personnel') {
+            $user = User::with('roles')->findOrFail($userId);
         }
+
         return response()->json($user->roles);
     }
-
 
     public function listUserPersonnel()
     {

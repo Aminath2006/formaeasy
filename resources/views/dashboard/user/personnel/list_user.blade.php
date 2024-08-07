@@ -1,5 +1,5 @@
 @extends('dashboard.layouts.master')
-@section('title', 'personnels')
+@section('title', 'Personnels')
 @section('content')
     <div class="page-content">
         <div class="container-fluid">
@@ -17,15 +17,14 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">personnels</h4>
+                        <h4 class="mb-sm-0 font-size-18">Personnels</h4>
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">personnels</li>
+                                <li class="breadcrumb-item active">Personnels</li>
                             </ol>
                         </div>
-
                     </div>
                 </div>
             </div>
@@ -37,7 +36,7 @@
                         <div class="card-header">
                             <div class="row d-flex align-items-center justify-content-between">
                                 <div class="col-3">
-                                    <h4 class="card-title">Liste des personnels utilisateurs </h4>
+                                    <h4 class="card-title">Liste des personnels utilisateurs</h4>
                                 </div>
                                 <div class="col-3">
                                     <input type="text" id="search" class="form-control" placeholder="Search Users..."
@@ -55,13 +54,14 @@
                                             <th>Nom complet</th>
                                             <th>Email</th>
                                             <th>Téléphone</th>
+                                            <th>Status</th>
                                             <th>Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody id="list-personnel">
                                         @if ($personnels->count() == 0)
                                             <tr>
-                                                <td colspan="5" class="text-center">Aucune donnée dans le tableau</td>
+                                                <td colspan="6" class="text-center">Aucune donnée dans le tableau</td>
                                             </tr>
                                         @else
                                             @foreach ($personnels as $personnel)
@@ -70,13 +70,20 @@
                                                     <td>{{ $personnel->nom }} {{ $personnel->prenom }}</td>
                                                     <td>{{ $personnel->user->email }}</td>
                                                     <td>{{ $personnel->phone }}</td>
+                                                    <td class="status{{ $personnel->id }}">
+                                                        @if ($personnel->user->is_active == 1)
+                                                            <span class="badge h4 bg-success">Actif</span>
+                                                        @else
+                                                            <span class="badge h4 bg-danger">Inactif</span>
+                                                        @endif
+                                                    </td>
                                                     <td>
                                                         <a href="{{ route('user.detail', $personnel->id) }}"
                                                             class="btn btn-primary btn-sm waves-effect waves-light addaccount"
                                                             data-id="{{ $personnel->id }}">
                                                             <i class="fa fa-edit"></i>
                                                         </a>
-                                                        <button type="button" title="Desactiver le compte"
+                                                        <button type="button" title="Désactiver le compte"
                                                             id="active{{ $personnel->id }}"
                                                             data-personnel="{{ $personnel->id }}"
                                                             class="btn btn-success btn-sm statuscompte @if ($personnel->user->is_active == 1) hiddenElement @endif">
@@ -110,30 +117,87 @@
     <script>
         var type = 'personnel';
         $(document).ready(function() {
-            $("#search").on("change", function() {
-                // On recupère la valeur saisie par l'utilisateur dans le champ de recherche
-                $query = $(this).val();
-                // On envoie une requête Ajax GET vers l'URL de recherche avec la valeur saisie comme paramêtre
+            $("#search").on("keyup", function() {
+                var query = $(this).val();
                 $.ajax({
-                    url: "{{ route('user.search') }}",
+                    url: "{{ route('user.searchlist') }}",
                     type: 'GET',
                     data: {
-                        'search': $query,
-                        'type': type
+                        search: query,
+                        type: type
                     },
-
                     success: function(response) {
-                        $('#list-personnel').empty();
-                        $('#list-personnel').append(response.html);
+                        $('#list-personnel').empty().append(response.html);
+                    },
+                    error: function(xhr, status, error) {
+                        Toastify({
+                            text: "Une erreur s'est produite lors de la recherche.",
+                            duration: 3000,
+                            close: true,
+                            backgroundColor: "red",
+                        }).showToast();
                     }
                 });
             });
 
             $('#personnel-table').DataTable({
-                searching: false, // Désactiver la barre de recherche
+                searching: false,
                 lengthChange: false,
                 info: false,
                 paging: false,
+            });
+
+            $('body').on('click', '.statuscompte', function() {
+                var personnelId = $(this).data('personnel');
+                var $this = $(this);
+                var action = $this.hasClass('btn-success') ? 'remove' : 'add';
+
+                $.ajax({
+                    type: 'POST',
+                    url: "{{ route('user.status-compte') }}",
+                    data: {
+                        personnel_id: personnelId,
+                        type: type,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            if (response.is_active) {
+                                $(`#active${personnelId}`).addClass('hiddenElement');
+                                $(`#desactive${personnelId}`).removeClass('hiddenElement');
+                                $(`.status${personnelId}`).html(
+                                    '<span class="badge h4 bg-success">Actif</span>');
+                            } else {
+                                $(`#active${personnelId}`).removeClass('hiddenElement');
+                                $(`#desactive${personnelId}`).addClass('hiddenElement');
+                                $(`.status${personnelId}`).html(
+                                    '<span class="badge h4 bg-danger">Inactif</span>');
+                            }
+
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "green",
+                            }).showToast();
+                        } else {
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "red",
+                            }).showToast();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        Toastify({
+                            text: "Une erreur s'est produite. Veuillez réessayer.",
+                            duration: 3000,
+                            close: true,
+                            backgroundColor: "red",
+                        }).showToast();
+                    }
+                });
             });
         });
     </script>

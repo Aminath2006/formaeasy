@@ -17,7 +17,7 @@
                 @endif
             </td>
             <td>
-                <a href="{{ route('user.detail-personnel', $personnel->id) }}"
+                <a href="{{ route('user.detail', $personnel->id) }}"
                     class="btn btn-primary btn-sm waves-effect waves-light addaccount" data-id="{{ $personnel->id }}">
                     <i class="fa fa-edit"></i>
                 </a>

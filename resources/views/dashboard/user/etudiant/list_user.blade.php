@@ -129,7 +129,6 @@
                         'search': $query,
                         'type': type
                     },
-
                     success: function(response) {
                         $('#list-etudiant').empty();
                         $('#list-etudiant').append(response.html);
@@ -145,7 +144,7 @@
             });
 
 
-                $('body').on('click', '.statuscompte', function() {
+            $('body').on('click', '.statuscompte', function() {
                 var etudiant_id = $(this).data('etudiant');
                 var $this = $(this);
                 var action = $this.hasClass('btn-success') ? 'remove' : 'add';
