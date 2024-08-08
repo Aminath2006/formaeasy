@@ -1,40 +1,39 @@
 <?php
 
-use App\Models\User;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\PdfNoteEtudiant;
-use App\Http\Controllers\SalleController;
-use App\Http\Controllers\PaimentController;
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\BulletinController;
-use App\Http\Controllers\PaiementController;
-use App\Http\Controllers\EmargementController;
-use App\Http\Controllers\GestionEmploieDuTemps;
-use App\Http\Controllers\dashboard\UEController;
 use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\ComptabiliterController;
-use App\Http\Controllers\dashboard\coursController;
-use App\Http\Controllers\FormationModuleController;
-use App\Http\Controllers\dashboard\moduleController;
 use App\Http\Controllers\CritereValidationController;
-use App\Http\Controllers\dashboard\EpreuveController;
-use App\Http\Controllers\dashboard\FichierController;
-use App\Http\Controllers\dashboard\EtudiantController;
-use App\Http\Controllers\dashboard\PresenceController;
-use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\dashboard\dashboardController;
-use App\Http\Controllers\dashboard\FormationController;
-use App\Http\Controllers\dashboard\PersonnelController;
-use App\Http\Controllers\dashboard\ressourceController;
 use App\Http\Controllers\dashboard\ComptabiliteController;
-use App\Http\Controllers\dashboard\NoteEtudiantController;
-use App\Http\Controllers\dashboard\Note_Formule_Controller;
-use App\Http\Controllers\dashboard\PlannificationController;
+use App\Http\Controllers\dashboard\coursController;
+use App\Http\Controllers\dashboard\dashboardController;
+use App\Http\Controllers\dashboard\EpreuveController;
+use App\Http\Controllers\dashboard\EtudiantController;
+use App\Http\Controllers\dashboard\FichierController;
+use App\Http\Controllers\dashboard\FormationController;
 use App\Http\Controllers\dashboard\FormationModuleCoursController;
 use App\Http\Controllers\dashboard\FormationModuleCoursPersonnelController;
+use App\Http\Controllers\dashboard\JourController;
+use App\Http\Controllers\dashboard\moduleController;
+use App\Http\Controllers\dashboard\Note_Formule_Controller;
+use App\Http\Controllers\dashboard\NoteEtudiantController;
+use App\Http\Controllers\dashboard\PersonnelController;
+use App\Http\Controllers\dashboard\PlannificationController;
+use App\Http\Controllers\dashboard\PresenceController;
+use App\Http\Controllers\dashboard\ressourceController;
+use App\Http\Controllers\dashboard\UEController;
+use App\Http\Controllers\EmargementController;
+use App\Http\Controllers\FormationModuleController;
+use App\Http\Controllers\GestionEmploieDuTemps;
+use App\Http\Controllers\PaiementController;
+use App\Http\Controllers\PaimentController;
+use App\Http\Controllers\PdfNoteEtudiant;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\SalleController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -71,148 +70,144 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // CRUD Module
-    Route::resource('modules', ModuleController::class);
-    Route::get('/modules/{moduleId}/formation', [FormationModuleCoursController::class, 'getFormationByModule'])->name('get-formation-by-module');
-    Route::get('formation/modules/cours', [FormationModuleCoursController::class, 'getCoursByModule'])->name('modules.cours');
-    Route::post('/add/cours/module/formation', [FormationModuleCoursController::class, 'addCoursByModules'])->name('add-cours-by-modules');
-    Route::get('/get-cours-Add-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_Add_by_module');
-    Route::post('/update-coefficient', [FormationModuleCoursController::class, 'updateCoefficient'])->name('update-coefficient');
+    Route::resource('modules', ModuleController::class)->middleware(['permission:ajouter-module'])->middleware(['permission:modifier-module'])->middleware(['permission:supprimer-module']);
+    Route::get('/modules/{moduleId}/formation', [FormationModuleCoursController::class, 'getFormationByModule'])->name('get-formation-by-module')->middleware(['permission:modifier-module']);
+    Route::get('formation/modules/cours', [FormationModuleCoursController::class, 'getCoursByModule'])->name('modules.cours')->middleware(['permission:modifier-module']);
+    Route::post('/add/cours/module/formation', [FormationModuleCoursController::class, 'addCoursByModules'])->name('add-cours-by-modules')->middleware(['permission:modifier-module']);
+    Route::get('/get-cours-Add-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_Add_by_module')->middleware(['permission:modifier-module']);
+    Route::post('/update-coefficient', [FormationModuleCoursController::class, 'updateCoefficient'])->name('update-coefficient')->middleware(['permission:modifier-module']);
     // CRUD formation
-    Route::resource('formations', FormationController::class);
+    Route::resource('formations', FormationController::class)->middleware(['permission:ajouter-formation'])->middleware(['permission:modifier-formation'])->middleware(['permission:supprimer-formation']);
     // Cloturer formation
 
-    Route::post('formations/{formation}/cloture', [FormationController::class, 'handleCloture'])->name('formations.cloture');
+    Route::post('formations/{formation}/cloture', [FormationController::class, 'handleCloture'])->name('formations.cloture')->middleware(['permission:modifier-formation']);
 
-    Route::post('formations/{formation}/rapport', [FormationController::class, 'rapport'])->name('formations.rapport');
+    Route::post('formations/{formation}/rapport', [FormationController::class, 'rapport'])->name('formations.rapport')->middleware(['permission:modifier-formation']);
 
     // CRUD Cours
-    Route::resource('cours', coursController::class);
-    Route::get('/cours/search/filtre', [coursController::class, 'cours_search'])->name('cours.search');
-    Route::get('/cours/export-pdf', [coursController::class, 'Cours_exportPdf'])->name('cours.export.pdf');
+    Route::resource('cours', coursController::class)->middleware(['permission:ajouter-cours'])->middleware(['permission:modifier-cours'])->middleware(['permission:supprimer-cours']);
+    Route::get('/cours/search/filtre', [coursController::class, 'cours_search'])->name('cours.search')->middleware(['permission:modifier-cours']);
+    Route::get('/cours/export-pdf', [coursController::class, 'Cours_exportPdf'])->name('cours.export.pdf')->middleware(['permission:modifier-cours']);
 
     // CRUD Classe
-    Route::resource('salle', SalleController::class);
+    Route::resource('salle', SalleController::class)->middleware(['permission:ajouter-salle'])->middleware(['permission:modifier-salle'])->middleware(['permission:supprimer-salle']);
 
     // CRUD presence
-    Route::resource('presence', PresenceController::class);
-    Route::get('/cours-By-Module-by-User', [PresenceController::class, 'coursByModulebyUser'])->name('cours-By-Module-by-User');
-    Route::get('/get-List-Module-By-Formation', [PresenceController::class, 'getModuleByFormation'])->name('get-List-Module-By-Formation');
-    Route::get('/get-List-Etudiant-From-Module', [PresenceController::class, 'getListEtudiantFromModule'])->name('get-List-Etudiant-From-Module');
-    Route::post('/presences', [PresenceController::class, 'store'])->name('presences.store');
-    Route::get('/get/formation', [PresenceController::class, 'formationGet'])->name('formation-get');
-    Route::get('/get/module', [PresenceController::class, 'moduleGet'])->name('module-get');
-    Route::get('/presences/list', [PresenceController::class, 'voir_list_presence'])->name('voir-list-presence');
+    Route::resource('presence', PresenceController::class)->middleware(['permission:ajouter-presence'])->middleware(['permission:modifier-presence'])->middleware(['permission:supprimer-presence']);
+    Route::get('/cours-By-Module-by-User', [PresenceController::class, 'coursByModulebyUser'])->name('cours-By-Module-by-User')->middleware(['permission:voir-presence']);
+    Route::get('/get-List-Module-By-Formation', [PresenceController::class, 'getModuleByFormation'])->name('get-List-Module-By-Formation')->middleware(['permission:voir-presence']);
+    Route::get('/get-List-Etudiant-From-Module', [PresenceController::class, 'getListEtudiantFromModule'])->name('get-List-Etudiant-From-Module')->middleware(['permission:voir-presence']);
+    Route::post('/presences', [PresenceController::class, 'store'])->name('presences.store')->middleware(['permission:ajouter-presence']);
+    Route::get('/get/formation', [PresenceController::class, 'formationGet'])->name('formation-get')->middleware(['permission:voir-presence']);
+    Route::get('/get/module', [PresenceController::class, 'moduleGet'])->name('module-get')->middleware(['permission:voir-presence']);
+    Route::get('/presences/list', [PresenceController::class, 'voir_list_presence'])->name('voir-list-presence')->middleware(['permission:voir-presence']);
+    Route::post('/filter-presences', [PresenceController::class, 'filterPresences'])->name('filter-presences')->middleware(['permission:voir-presence']);
     Route::get('/presences/personnel/list', [PresenceController::class, 'voir_list_presence_personnel'])->name('voir-list-presence-personnel');
-    Route::post('/filter-presences', [PresenceController::class, 'filterPresences'])->name('filter-presences');
     Route::post('/filter-presences/personnel', [PresenceController::class, 'filterPresences_personnel'])->name('filter-presences-personnel');
     Route::get('/get/presence/pdf', [PresenceController::class, 'getPresencePdf'])->name('download.presence.pdf');
     Route::get('/get/presence_personnel/pdf', [PresenceController::class, 'getPresencePdf_personnel'])->name('download.presence_personnel.pdf');
 
+
     // CRUD ressource
-    Route::resource('ressources', ressourceController::class);
-    Route::get('/get-ressources-by-type-for-formation', [ressourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation');
-    Route::get('/ressource/journalier', [ressourceController::class, 'ressourceJournalier'])->name('ressource.create');
-    Route::get('/ressource/journalier/get', [ressourceController::class, 'getRessourceJournalier'])->name('get.ressource.journalier');
+    Route::resource('ressources', ressourceController::class)->middleware(['permission:ajouter-ressource'])->middleware(['permission:modifier-ressource'])->middleware(['permission:supprimer-ressource']);
+    Route::get('/get-ressources-by-type-for-formation', [ressourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation')->middleware(['permission:ajouter-ressource']);
+    Route::get('/ressource/journalier', [ressourceController::class, 'ressourceJournalier'])->name('ressource.create')->middleware(['permission:ajouter-ressource']);
+    Route::get('/ressource/journalier/get', [ressourceController::class, 'getRessourceJournalier'])->name('get.ressource.journalier')->middleware(['permission:ajouter-ressource']);
 
     // CRUD plannification
-    Route::resource('plannification', PlannificationController::class);
-    Route::get('plannification/info/{plannification}', [PlannificationController::class, 'info'])->name('plannification.info');
-    Route::put('/plannifications/edit/', [PlannificationController::class, 'edit'])->name('plannifications.edit');
-    Route::post('/plannifications/editing', [PlannificationController::class, 'editing'])->name('plannification.editing');
-    Route::delete('/plannifications/{id}/destroy', [PlannificationController::class, 'destroy'])->name('plannifications.destroy');
-    Route::get('/formations/{formation_id}/info', [PlannificationController::class, 'getFormationInfo'])->name('get-formation-info');
-    Route::get('/plannification-by-formation/{formation_id}', [PlannificationController::class, 'getPlannification'])->name('get-plannifications');
+    Route::resource('plannification', PlannificationController::class)->middleware(['permission:ajouter-plannification'])->middleware(['permission:modifier-plannification'])->middleware(['permission:supprimer-plannification']);
+    Route::get('plannification/info/{plannification}', [PlannificationController::class, 'info'])->name('plannification.info')->middleware(['permission:ajouter-plannification']);
+    Route::put('/plannifications/edit/', [PlannificationController::class, 'edit'])->name('plannifications.edit')->middleware(['permission:modifier-plannification']);
+    Route::post('/plannifications/editing', [PlannificationController::class, 'editing'])->name('plannification.editing')->middleware(['permission:modifier-plannification']);
+    Route::delete('/plannifications/{id}/destroy', [PlannificationController::class, 'destroy'])->name('plannifications.destroy')->middleware(['permission:supprimer-plannification']);
+    Route::get('/formations/{formation_id}/info', [PlannificationController::class, 'getFormationInfo'])->name('get-formation-info')->middleware(['permission:ajouter-plannification']);
+    Route::get('/plannification-by-formation/{formation_id}', [PlannificationController::class, 'getPlannification'])->name('get-plannifications')->middleware(['permission:ajouter-plannification']);
 
     // CRUD Note formule
-    Route::resource('notes', Note_Formule_Controller::class);
-    Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note');
-    Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note');
-    Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule');
+    Route::resource('notes', Note_Formule_Controller::class)->middleware(['permission:ajouter-note']);
+    Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note')->middleware(['permission:ajouter-note']);
+    Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note')->middleware(['permission:ajouter-note']);
+    Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule')->middleware(['permission:ajouter-note']);
 
     //CRUD Note
-    Route::get('/etudiants-notes-save', [NoteEtudiantController::class, 'index'])->name('noteetudiant.index');
-    Route::get('etudiants_notes', [NoteEtudiantController::class, 'list'])->name('noteetudiant.list');
-    Route::post('get_cours_by_module_notes', [NoteEtudiantController::class, 'getCoursByModuleForNotes'])->name('get_cours_by_module_notes');
-    Route::post('/notes/generate-full-table', [NoteEtudiantController::class, 'generateFullTable'])->name('notes.generateFullTable');
-    Route::post('/notes/add', [NoteEtudiantController::class, 'saveNotes'])->name('notes-add');
-    Route::get('/liste/notes/recap', [NoteEtudiantController::class, 'listNoteEnseignant'])->name('liste-notes-enseignant');
-    Route::post('/generer/liste/notes/enseignant', [NoteEtudiantController::class, 'genererNoteEnseignant'])->name('generer-liste-notes-enseignant');
-    Route::get('/liste/notes/etudiant', [NoteEtudiantController::class, 'listeNoteEtudiant'])->name('liste-notes-etudiant');
+    Route::get('/etudiants-notes-save', [NoteEtudiantController::class, 'index'])->name('noteetudiant.index')->middleware(['permission:ajouter-note']);
+    Route::get('etudiants_notes', [NoteEtudiantController::class, 'list'])->name('noteetudiant.list')->middleware(['permission:ajouter-note']);
+    Route::post('get_cours_by_module_notes', [NoteEtudiantController::class, 'getCoursByModuleForNotes'])->name('get_cours_by_module_notes')->middleware(['permission:ajouter-note']);
+    Route::post('/notes/generate-full-table', [NoteEtudiantController::class, 'generateFullTable'])->name('notes.generateFullTable')->middleware(['permission:ajouter-note']);
+    Route::post('/notes/add', [NoteEtudiantController::class, 'saveNotes'])->name('notes-add')->middleware(['permission:ajouter-note']);
+    Route::get('/liste/notes/recap', [NoteEtudiantController::class, 'listNoteEnseignant'])->name('liste-notes-enseignant')->middleware(['permission:ajouter-note']);
+    Route::post('/generer/liste/notes/enseignant', [NoteEtudiantController::class, 'genererNoteEnseignant'])->name('generer-liste-notes-enseignant')->middleware(['permission:ajouter-note']);
+    Route::get('/liste/notes/etudiant', [NoteEtudiantController::class, 'listeNoteEtudiant'])->name('liste-notes-etudiant')->middleware(['permission:ajouter-note']);
     Route::get('/notes/etudint/{id}', [NoteEtudiantController::class, 'noteEtudiant'])->name('notes-etudiant');
-    Route::get('/generer/note/etudint', [NoteEtudiantController::class, 'genererNoteEtudiant'])->name('generer-notes-etudiant');
-    Route::post('/calcule/moyenne/cours', [NoteEtudiantController::class, 'calculerMoyenneCours'])->name('calcule-moyenne-cours');
-    Route::post('/exporter/note/cours/pdf', [PdfNoteEtudiant::class, 'generatePDF'])->name('exporter-note-cours-pdf');
+    Route::get('/generer/note/etudint', [NoteEtudiantController::class, 'genererNoteEtudiant'])->name('generer-notes-etudiant')->middleware(['permission:ajouter-note']);
+    Route::post('/calcule/moyenne/cours', [NoteEtudiantController::class, 'calculerMoyenneCours'])->name('calcule-moyenne-cours')->middleware(['permission:ajouter-note']);
+    Route::post('/exporter/note/cours/pdf', [PdfNoteEtudiant::class, 'generatePDF'])->name('exporter-note-cours-pdf')->middleware(['permission:ajouter-note']);
 
     //modules -formation
-    Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module');
-    Route::post('/dissocier-module', [FormationModuleController::class, 'dissocierModule'])->name('dissocier-module');
-    Route::get('/formation/{id}/modules', [FormationModuleController::class, 'getModules'])->name('get-modules');
+    Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module')->middleware(['permission:modifier-modifier-formation']);
+    Route::post('/dissocier-module', [FormationModuleController::class, 'dissocierModule'])->name('dissocier-module')->middleware(['permission:modifier-modifier-formation']);
+    Route::get('/formation/{id}/modules', [FormationModuleController::class, 'getModules'])->name('get-modules')->middleware(['permission:modifier-modifier-formation']);
 
     // CRUD Etudiant
-    Route::resource('etudiants', EtudiantController::class);
-    Route::post('/add/module/etudiant', [AjaxController::class, 'addEtudiantModule'])->name('add-etudiant-module');
-    Route::post('/modules/formation', [AjaxController::class, 'listeModule'])->name('get-modules-formation');
-    Route::post('/ajax/modules/formation', [AjaxController::class, 'AjaxgetModuleFormation'])->name('ajax-get-modules-formation');
-    Route::get('/etudiant/modules/formation/{id}', [AjaxController::class, 'getEtudiantModule'])->name('get-etudiant-modules-formation');
-    Route::get('/comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter');
+    Route::resource('etudiants', EtudiantController::class)->middleware(['permission:modifier-etudiant'])->middleware(['permission:ajouter-etudiant'])->middleware(['permission:supprimer-etudiant']);
+    Route::post('/add/module/etudiant', [AjaxController::class, 'addEtudiantModule'])->name('add-etudiant-module')->middleware(['permission:modifier-etudiant']);
+    Route::post('/modules/formation', [AjaxController::class, 'listeModule'])->name('get-modules-formation')->middleware(['permission:modifier-etudiant']);
+    Route::post('/ajax/modules/formation', [AjaxController::class, 'AjaxgetModuleFormation'])->name('ajax-get-modules-formation')->middleware(['permission:modifier-etudiant']);
+    Route::get('/etudiant/modules/formation/{id}', [AjaxController::class, 'getEtudiantModule'])->name('get-etudiant-modules-formation')->middleware(['permission:modifier-etudiant']);
+    Route::get('/comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter')->middleware(['permission:modifier-etudiant']);
 
 
     // CRUD Personnel
-    Route::resource('personnels', PersonnelController::class);
-    Route::get('/personnels/{id}/modules', [FormationModuleCoursPersonnelController::class, 'getModulesForPersonnel'])->name('get-modules-for-personnel');
-    Route::post('/personnels/cours', [FormationModuleCoursPersonnelController::class, 'getCoursByModulesforPersonnel'])->name('get-cours-by-modules-for-personnel');
-    Route::post('/personnels/add/cours', [FormationModuleCoursPersonnelController::class, 'addCoursByModulesforPersonnel'])->name('add-cours-by-modules-for-personnel');
-    Route::POST('/personnelmigrationss/get/cours', [FormationModuleCoursPersonnelController::class, 'getCoursAddByModulesforPersonnel'])->name('get-cours-add-by-modules-for-personnel');
+    Route::resource('personnels', PersonnelController::class)->middleware(['permission:ajouter-personnel'])->middleware(['permission:modifier-personnel'])->middleware(['permission:supprimer-personnel']);
+    Route::get('/personnels/{id}/modules', [FormationModuleCoursPersonnelController::class, 'getModulesForPersonnel'])->name('get-modules-for-personnel')->middleware(['permission:modifier-personnel']);
+    Route::post('/personnels/cours', [FormationModuleCoursPersonnelController::class, 'getCoursByModulesforPersonnel'])->name('get-cours-by-modules-for-personnel')->middleware(['permission:modifier-personnel']);
+    Route::post('/personnels/add/cours', [FormationModuleCoursPersonnelController::class, 'addCoursByModulesforPersonnel'])->name('add-cours-by-modules-for-personnel')->middleware(['permission:modifier-personnel']);
+    Route::POST('/personnelmigrationss/get/cours', [FormationModuleCoursPersonnelController::class, 'getCoursAddByModulesforPersonnel'])->name('get-cours-add-by-modules-for-personnel')->middleware(['permission:modifier-personnel']);
 
     //comptabiliter
-    Route::get('/etudiants/{id}/comptabiliter', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant');
-    Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant');
-    Route::get('/etudiants/get-comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter');
-    Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter');
-    Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf');
-    Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants');
-    Route::post('/comptabiliter/get-comptabiliter-formation', [ComptabiliterController::class, 'getcomptabiliterformation'])->name('get-comptabiliter-formation');
-    Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliteController::class, 'filterdetail'])->name('get-comptabiliter-details-formation');
+    Route::get('/etudiants/{id}/comptabiliter', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant')->middleware(['permission:comptabiliter']);
+    Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant')->middleware(['permission:comptabiliter']);
+    Route::get('/etudiants/get-comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter')->middleware(['permission:comptabiliter']);
+    Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter')->middleware(['permission:comptabiliter']);
+    Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf')->middleware(['permission:comptabiliter']);
+    Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants')->middleware(['permission:comptabiliter']);
+    Route::post('/comptabiliter/get-comptabiliter-formation', [ComptabiliterController::class, 'getcomptabiliterformation'])->name('get-comptabiliter-formation')->middleware(['permission:comptabiliter']);
+    Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliteController::class, 'filterdetail'])->name('get-comptabiliter-details-formation')->middleware(['permission:comptabiliter']);
 
     //gestion Emploie du temps
-    Route::get('/gestion/emploie-du-temps', [GestionEmploieDuTemps::class, 'addEmploieDuTemps'])->name('gestion-emploie-du-temps');
+    Route::get('/gestion/emploie-du-temps', [GestionEmploieDuTemps::class, 'addEmploieDuTemps'])->name('gestion-emploie-du-temps')->middleware(['permission:modier-emploie-du-temps']);
     Route::get('/ajax/formation/modules/{id}', [AjaxController::class, 'getformationModule'])->name('get-ajax-modules-formation');
     Route::post('/ajax/cours/module/formation', [AjaxController::class, 'coursFormationModule'])->name('get-ajax-cours-modules-formation');
     Route::get('/ajax/get-planification/{id}', [AjaxController::class, 'getPeriode'])->name('get-ajax-planification');
-    Route::post('/add/emploie-du-temps', [GestionEmploieDuTemps::class, 'ajoutEmploieDutemps'])->name('add-emploie-du-temps');
-    Route::get('/liste/emploie-du-temps', [GestionEmploieDuTemps::class, 'listeProgrammes'])->name('liste-emploie-du-temps');
-    Route::get('/pdf/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'generatePDF'])->name('pdf-emploie-du-temps');
-    Route::post('/filter-emplois-du-temps', [AjaxController::class, 'filterEmploisDuTemps'])->name('filter-emplois-du-temps');
-    Route::post('/check-emploi-du-temps', [AjaxController::class, 'checkEmploiDuTemps'])->name('check-emploi-du-temps');
+    Route::post('/add/emploie-du-temps', [GestionEmploieDuTemps::class, 'ajoutEmploieDutemps'])->name('add-emploie-du-temps')->middleware(['permission:ajouter-emploie-du-temps']);
+    Route::get('/liste/emploie-du-temps', [GestionEmploieDuTemps::class, 'listeProgrammes'])->name('liste-emploie-du-temps')->middleware(['permission:voir-emploie-du-temps']);
+    Route::get('/pdf/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'generatePDF'])->name('pdf-emploie-du-temps')->middleware(['permission:voir-emploie-du-temps']);
+    Route::post('/filter-emplois-du-temps', [AjaxController::class, 'filterEmploisDuTemps'])->name('filter-emplois-du-temps')->middleware(['permission:voir-emplois-du-temps']);
+    Route::post('/check-emploi-du-temps', [AjaxController::class, 'checkEmploiDuTemps'])->name('check-emploi-du-temps')->middleware(['permission:voir-emplois-du-temps']);
 
     Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
-
-        //personnel user route
+        Route::get('/personnel/create', 'create')->name('create')->middleware(['permission:ajouter-utilisateur']);
+        Route::post('/store', 'store')->name('store')->middleware(['permission:ajouter-utilisateur']);
+        Route::get('/etudiant/create', 'etudiantstore')->name('etudiant.create')->middleware(['permission:ajouter-utilisateur']);
+        Route::get('/formedit', 'editform')->name('editform')->middleware(['permission:midifier-utilisateur']);
+        Route::put('/', 'update')->name('update')->middleware(['permission:modifier-utilisateur']);
+        Route::get('/formadd', 'addform')->name('addform')->middleware(['permission:ajouter-utilisateur']);
+        Route::get('/search', 'search')->name('search')->middleware(['permission:ajouter-utilisateur']);
+        Route::get('personnelData', 'sendPersonnelData')->name('persoData')->middleware(['permission:ajouter-utilisateur']);
+        Route::post('/status/compte', 'status')->name('status-compte')->middleware(['permission:ajouter-utilisateur']);
         Route::get('/personnel/list', 'list')->name('list');
         Route::get('/view_user/{id}', 'show_user')->name('detail');
-        Route::get('/personnel/create', 'create')->name('create');
-
         //personnel or etudiant user store and update and more common action route
         Route::post('/user/store', 'storeUser')->name('account.store.update');
         Route::put('/user/store', 'updateUser')->name('account.store.update');
         Route::get('/search', 'search')->name('search');
         Route::get('/search/list', 'searchlist')->name('searchlist');
-
-        //etudiant user route
-        Route::get('/etudiant/create', 'etudiant_create')->name('etudiant.create');
-        Route::get('/etudiant/list', 'etudiantlist')->name('etudiant.list');
-        Route::get('/view_user/{id}/etudiant', 'show_user_etudiant')->name('detail-etudiant');
-
-        // mail and role for user route
-        Route::get('personnelData', 'sendPersonnelData')->name('persoData');
-        Route::post('/status/compte', 'status')->name('status-compte');
         Route::get('/get/role/{id}', 'getRoles')->name('get-roles');
-
         Route::get('/listuser/personnel', 'listUserPersonnel')->name('list-personnel');
         Route::get('/listuser/etudiant', 'listUserEtudiant')->name('list-etudiant');
     });
 
-    Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->group(function () {
+    Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->middleware(['permission:customizer'])->group(function () {
         Route::get('/', 'create_customization')->name('create');
         Route::post('/', 'customize')->name('store');
         Route::get('/descriptions', 'create_descriptions_customization')->name('descriptions.create');
@@ -226,7 +221,7 @@ Route::middleware('auth')->group(function () {
 
     //    Etudiants
 
-    Route::prefix('/etudiants/{etudiant}')->name('etudiant.')->controller(EtudiantController::class)->group(function () {
+    Route::prefix('/etudiants/{etudiant}')->name('etudiant.')->controller(EtudiantController::class)->middleware(['permission:modifier-etudiant'])->group(function () {
         Route::get('/show', 'etudiant_show')->name('show');
         Route::post('/modules/formation', 'listeModule')->name('get-modules-formations');
         Route::post('/modules/formation/notes', 'listeModuleForNotes')->name('get-modules-formation-notes');
@@ -237,37 +232,39 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
+
         Route::get('/', 'show')->name('show');
         Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
     });
 
-    Route::prefix('/certifications')->name('certification.')->controller(CertificationController::class)->group(function () {
+    Route::prefix('/certifications')->name('certification.')->middleware(['permission:certification'])->controller(CertificationController::class)->group(function () {
         Route::get('/', 'index')->name('index');
         Route::post('/', 'filter')->name('filter');
         Route::post('/generate', 'generate')->name('generate');
         Route::post('/search-etudiant-formation-module', 'search_etudiant')->name('search-etudiant-formation-module');
     });
 
-    Route::resource('/fichiers', FichierController::class);
-    Route::get('/epreuves', [EpreuveController::class, 'index'])->name('epreuves.index');
-    Route::post('/epreuves', [EpreuveController::class, 'store'])->name('epreuves.store');
-    Route::get('/epreuves/edit', [EpreuveController::class, 'edit'])->name('epreuves.edit');
-    Route::patch('/epreuves/edit', [EpreuveController::class, 'update']);
-    Route::get('/epreuves/listcours', [EpreuveController::class, 'getCours'])->name('epreuve.getcours');
+    Route::resource('/fichiers', FichierController::class)->middleware(['permission:fichier']);
+    Route::get('/epreuves', [EpreuveController::class, 'index'])->name('epreuves.index')->middleware(['permission:epreuve']);
+    Route::post('/epreuves', [EpreuveController::class, 'store'])->name('epreuves.store')->middleware(['permission:epreuve']);
+    Route::get('/epreuves/edit', [EpreuveController::class, 'edit'])->name('epreuves.edit')->middleware(['permission:epreuve']);
+    Route::patch('/epreuves/edit', [EpreuveController::class, 'update'])->middleware(['permission:epreuve']);
+    Route::get('/epreuves/listcours', [EpreuveController::class, 'getCours'])->name('epreuve.getcours')->middleware(['permission:epreuve']);
 
-    Route::resource('bulletins', BulletinController::class);
-    Route::resource('critere-de-validation-formations', CritereValidationController::class);
+    Route::resource('bulletins', BulletinController::class)->middleware(['permission:bulletin']);
+    Route::resource('critere-de-validation-formations', CritereValidationController::class)->middleware(['permission:critere']);
 
-    Route::resource('/ue', UEController::class);
-    Route::post('/ue/addCours', [UEController::class, 'addOrDeleteCoursUE'])->name('ue.addCoursUE');
+    Route::resource('/ue', UEController::class)->middleware(['permission:ajouter-ue']);
+    Route::post('/ue/addCours', [UEController::class, 'addOrDeleteCoursUE'])->name('ue.addCoursUE')->middleware(['permission:modifier-ue']);
     Route::post('/ue/filter', [UEController::class, 'filter'])->name('ue.filter');
 
-    Route::resource('/emargements', EmargementController::class);
+    Route::resource('/emargements', EmargementController::class)->middleware(['permission:emargement']);
 
     Route::prefix('/emargements')->name('emargements.')->controller(EmargementController::class)->group(function () {
         Route::get('/personnel/non-payer', 'nonPayer')->name('nonPayer');
     });
     Route::resource('/paiements', PaiementController::class);
+    Route::resource('/roles', RoleController::class);
 
     Route::prefix('/paiements')->name('paiements.')->controller(PaiementController::class)->group(function () {
         Route::get('/personnel/{personnel}', 'paiementPersonnel')->name('personnel');

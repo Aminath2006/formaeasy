@@ -57,9 +57,13 @@ class UEController extends Controller
             ]
         );
         if ($ue) {
-            return redirect()->back()->with('success', 'UE ajouté Avec Success');
+            notify()->success('UE ajouté Avec Success', 'Succès');
+
+            return redirect()->back();
         } else {
-            return redirect()->back()->with('error', 'Echec de l\'ajout de l\'UE');
+            notify()->error('Echec de l\'ajout de l\'UE', 'Succès');
+
+            return redirect()->back();
         }
     }
 
@@ -210,6 +214,8 @@ class UEController extends Controller
     public function destroy(UE $ue)
     {
         $ue->delete();
-        return redirect()->route('ue.index')->with('success', 'UE Supprimé Avec Success');
+                notify()->warning('UE Supprimé Avec Success', 'Suppression');
+
+        return redirect()->route('ue.index');
     }
 }

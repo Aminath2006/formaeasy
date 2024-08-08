@@ -19,7 +19,8 @@ class EmailVerificationNotificationController extends Controller
         }
 
         $request->user()->sendEmailVerificationNotification();
+        notify()->info('verification-link-sent', 'status');
 
-        return back()->with('status', 'verification-link-sent');
+        return back();
     }
 }

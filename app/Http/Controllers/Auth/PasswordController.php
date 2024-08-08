@@ -57,9 +57,13 @@ class PasswordController extends Controller
         }
         // Mettre à jour le mot de passe de l'utilisateur
         if ($user) {
-            return redirect()->route('profile.index')->with('success', 'Mot de passe mis à jour avec succès.');
+                    notify()->success('Mot de passe mis à jour avec succès.', 'Mot De Passe');
+
+            return redirect()->route('profile.index');
         } else {
-            return back()->with('error', 'Echec de la mise à jour du mot de passe.');
+                    notify()->error('Echec de la mise à jour du mot de passe.', 'Erreur');
+
+            return back();
         }
     }
 }

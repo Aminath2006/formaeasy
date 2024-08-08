@@ -25,6 +25,12 @@ use Ramsey\Uuid\Type\Integer;
 
 class NoteEtudiantController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('permission:ajouter-note')->only(['create', 'store']);
+    }
+
     public function index()
     {
         $modules = FormationModuleCoursPersonnel::query()->
@@ -271,8 +277,10 @@ class NoteEtudiantController extends Controller
             }
 
         }
+                notify()->success('note ajouté avec succès.', 'Succès');
 
-        return redirect()->route('liste-notes-enseignant')->with('success', 'note ajouté avec succès.');
+
+        return redirect()->route('liste-notes-enseignant');
     }
 
     public function listeNoteEtudiant(Request $request)

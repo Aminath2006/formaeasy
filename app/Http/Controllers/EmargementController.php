@@ -43,10 +43,9 @@ class EmargementController extends Controller
         $emargements = Emargement::where('paid', 0)
             ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
             ->paginate(12);
-        $otherEmargements =  Emargement::where('paid', 0)
-            ->where('created_at', '<' ,  $startOfMonth)
+        $otherEmargements = Emargement::where('paid', 0)
+            ->where('created_at', '<', $startOfMonth)
             ->paginate(12);
-
 
 
         return view('dashboard.emargement.non-payer', compact('emargements', 'otherEmargements'));
@@ -90,7 +89,9 @@ class EmargementController extends Controller
 
         $customize = Customize::all()->last();
         if (!isset($customize)) {
-            return back()->with('error', 'Veuillez Voir L\administrateur Système Pour Qu\'il Configure L\'option prix par Unitée D\Heure' );
+            notify()->error('Veuillez Voir L\administrateur Système Pour Qu\'il Configure L\'option prix par Unitée D\Heure', 'Erreur');
+
+            return back();
         }
 
         $duree = $request['duration'];
@@ -105,7 +106,9 @@ class EmargementController extends Controller
             'formation_module_cours_id' => $request['cours'],
             'personnels_id' => Auth::user()->personnel_id,
         ]);
-        return back()->with('success', 'Emargement Ajouter avec succes.');
+        notify()->success('Emargement Ajouter avec succes.', 'Succès');
+
+        return back();
     }
 
     /**

@@ -21,7 +21,8 @@ class CategorieController extends Controller
                 'nom' => $nom,
             ]);
         }
+        notify()->success('Categorie(s) ajoutées avec succès.', 'Succès');
 
-        return redirect()->back()->with('success', 'Categorie(s) ajoutées avec succès.');
+        return redirect()->back();
     }
 }

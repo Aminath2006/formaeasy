@@ -85,8 +85,9 @@ class ComptabiliterController extends Controller
                 ->route('get-comptabilite-etudiant', ['id' => $comptabilite->etudiants_id])
                 ->with('success', 'paiement éffectué avec  succes.');
         }
+        notify()->error('Error: Comptabilite not found or unable to update.', 'erreur');
 
-        return redirect()->back()->with('error', 'Error: Comptabilite not found or unable to update.');
+        return redirect()->back();
     }
 
     public function solderComptabilite($id)
@@ -97,6 +98,6 @@ class ComptabiliterController extends Controller
             ->get();
         $formations = Formation::all();
 
-        return view('dashboard.comptabiliter.solder',compact('solders', 'id', 'formations'));
+        return view('dashboard.comptabiliter.solder', compact('solders', 'id', 'formations'));
     }
 }

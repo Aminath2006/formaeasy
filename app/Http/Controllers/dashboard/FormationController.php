@@ -11,6 +11,14 @@ use Illuminate\Support\Facades\DB;
 
 class FormationController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('permission:ajouter-formation')->only(['create', 'store', 'index', 'show']);
+        $this->middleware('permission:modifier-formation')->only(['edit', 'update']);
+        $this->middleware('permission:supprimer-formation')->only('destroy');
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -75,7 +83,7 @@ class FormationController extends Controller
             $module->existe = $formation->modules->contains('id', $module->id);
         }
         $listemodulesFormation = $formation->modules;
-
+        session()->flash('notify_success', ['message' => 'Opération réussie', 'title' => 'Succès']);
         return view('dashboard.formation.show', compact('formation', 'modules', 'listemodulesFormation', 'formationRessources'));
     }
 
@@ -144,7 +152,7 @@ class FormationController extends Controller
         $formation->save();
         notify()->success('La formation \' ' . $formation->nom . '\' a été ' . $state . ' avec success', 'Succès');
 
-        return redirect()->back()->with('success', 'La formation \' ' . $formation->nom . '\' a été ' . $state . ' avec success');
+        return redirect()->back();
     }
 
     public function rapport(Formation $formation)

@@ -75,7 +75,7 @@ class PaiementController extends Controller
 
         $html = view('dashboard.paiement.filter', compact('emargements'))->render();
 
-        return response()->json(['html'=> $html, 'success'=> true]);
+        return response()->json(['html' => $html, 'success' => true]);
 
     }
 
@@ -132,7 +132,7 @@ class PaiementController extends Controller
         $checked_list = $request['emargements_id'];
         $lists = explode(",", $checked_list);
         foreach ($lists as $list) {
-            $emargement  = Emargement::findOrFail($list);
+            $emargement = Emargement::findOrFail($list);
             $paiement = new Paiement();
             $paiement->emargements_id = $emargement->id;
             $emargement->paid = 1;
@@ -140,8 +140,9 @@ class PaiementController extends Controller
             $paiement->save();
         }
 
+        notify()->success('Paiement Éffectué avec success. En Attente De comfirmation du Personnel', 'Succès');
 
-        return redirect()->back()->with('success', 'Paiement Éffectué avec success. En Attente De comfirmation du Personnel');
+        return redirect()->back();
     }
 
     public function create_comfirme_paiement()
@@ -160,19 +161,20 @@ class PaiementController extends Controller
     public function comfirme_paiement(Request $request)
     {
         $request->validate([
-            'paiement_id'=> 'required|exists:paiements,id',
+            'paiement_id' => 'required|exists:paiements,id',
         ],
-        [
-            'paiement_id.required' => 'Le Paiement est obligatoire.',
-            'paiement_id.exists' => 'Le Paiment n\'existe pas' ,
-        ]);
+            [
+                'paiement_id.required' => 'Le Paiement est obligatoire.',
+                'paiement_id.exists' => 'Le Paiment n\'existe pas',
+            ]);
 
-        $paiement =  Paiement::findOrFail($request['paiement_id']);
+        $paiement = Paiement::findOrFail($request['paiement_id']);
 
         $paiement->status = 1;
         $paiement->save();
+        notify()->success('Paiement Comfirmer Avec Success', 'Succès');
 
-        return redirect()->back()->with('success',   'Paiement Comfirmer Avec Success');
+        return redirect()->back();
     }
 
     public function filterByPeriode(Request $request)
@@ -211,6 +213,7 @@ class PaiementController extends Controller
 
 
     }
+
     /**
      * Display the specified resource.
      */

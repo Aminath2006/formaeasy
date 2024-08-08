@@ -20,8 +20,9 @@ class DatabaseSeeder extends Seeder
         // ]);
 
         $this->call(UserSeeder::class);
-        $this->call(PermissionsSeeder::class);
+        $this->call(PermissionsTableSeeder::class);
         $this->call(DescriptionSeeder::class);
+        $this->call(JoursTableSeeder::class);
         $this->call(UESSeeder::class);
     }
 }

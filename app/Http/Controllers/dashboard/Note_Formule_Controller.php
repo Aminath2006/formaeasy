@@ -8,6 +8,12 @@ use App\Http\Controllers\Controller;
 
 class Note_Formule_Controller extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('permission:ajouter-note');
+    }
+
     public function index()
     {
         $notes = Note_Formule::all();
@@ -29,8 +35,9 @@ class Note_Formule_Controller extends Controller
         $validatedData['slug'] = trim($request->name);
 
         Note_Formule::create($validatedData);
+        notify()->success('Note created successfully.', 'Succès');
 
-        return redirect()->route('notes.index')->with('success', 'Note created successfully.');
+        return redirect()->route('notes.index');
     }
 
     public function getNote(Request $request)
@@ -53,6 +60,7 @@ class Note_Formule_Controller extends Controller
     {
         // return view('dashboard.note_formule.edit', compact('note'));
     }
+
     public function show(Note_Formule $note)
     {
         return view('dashboard.note_formule.show', compact('note'));
@@ -66,13 +74,17 @@ class Note_Formule_Controller extends Controller
 
         $note->update($request->all());
 
-        return redirect()->route('notes.index')->with('success', 'Formule note updated successfully.');
+        notify()->success('Formule note updated successfully.', 'Succès');
+
+        return redirect()->route('notes.index');
     }
 
     public function destroy(Note_Formule $note)
     {
         $note->delete();
-        return redirect()->route('notes.index')->with('success', 'Formule note deleted successfully.');
+        notify()->success('Formule note deleted successfully.', 'Succès');
+
+        return redirect()->route('notes.index');
     }
 
     public function testeFormule()
@@ -101,6 +113,8 @@ class Note_Formule_Controller extends Controller
         $resultat = null;
         eval("\$resultat = $formule;");
 
-        return redirect()->route('teste-formule-note')->with('success', $resultat);
+        notify()->success($resultat, 'Succès');
+
+        return redirect()->route('teste-formule-note');
     }
 }

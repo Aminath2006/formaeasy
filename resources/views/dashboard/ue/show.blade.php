@@ -120,39 +120,36 @@
                         if (response.success) {
                             location.reload();
                             setTimeout(function () {
-                                    Toastify({
-                                        text: response.message,
-                                        duration: 3000,
-                                        close: true,
-                                        backgroundColor: "green",
-                                    }).showToast();
-                                },
-                                5000
-                            ); // Afficher après 1 seconde pour donner le temps à la page de se recharger
-                        } else {
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
+                                showNotification('success', 'Succès', response.message);
+
+
+                            )
+                                ; // Afficher après 1 seconde pour donner le temps à la page de se recharger
+                            }
+                        else
+                            {
+                                showNotification('error', 'Erreur', response.message);
+
+                            }
                         }
-                    }
-                });
+                    });
             }
 
-            $('#addFormBtn').on('click', function () {
-                let fmc_id = $('#cours').val();
-                if (fmc_id) {
+                $('#addFormBtn').on('click', function () {
+                    let fmc_id = $('#cours').val();
+                    if (fmc_id) {
+                        addOrDeleteCoursFromUE(fmc_id);
+                    }
+                });
+
+                $('.deleteFormBtn').on('click', function () {
+                    let fmc_id = $(this).data('id');
                     addOrDeleteCoursFromUE(fmc_id);
-                }
-            });
+                });
 
-            $('.deleteFormBtn').on('click', function () {
-                let fmc_id = $(this).data('id');
-                addOrDeleteCoursFromUE(fmc_id);
-            });
+            }
 
-        });
+        )
+            ;
     </script>
 @endsection

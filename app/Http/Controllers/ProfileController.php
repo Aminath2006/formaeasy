@@ -56,11 +56,15 @@ class ProfileController extends Controller
         }
 
         if ($infopersonnel) {
-            return redirect()->route('profile.index')->with('success', 'Photo mise à jour avec succès ');
+            notify()->success('Photo mise à jour avec succès ', 'Succès');
+
+            return redirect()->route('profile.index');
         } else {
-            return redirect()->back()->with('error', 'Erreur lors de la mise à jour de la photo.');
+            notify()->error('Erreur lors de la mise à jour de la photo.', 'Suppression');
+
+            return redirect()->back();
         }
-     }
+    }
 
 
     public function information()
@@ -86,9 +90,13 @@ class ProfileController extends Controller
             'prenom' => $request->prenom
         ]);
         if ($user_name_update && $infopersonnel) {
-            return redirect()->route('profile.index')->with('success', 'Informations personnelles mis a jour avec succès ');
+            notify()->success('Informations personnelles mis a jour avec succès ', 'Succès');
+
+            return redirect()->route('profile.index');
         } else {
-            return redirect()->back()->with('error', 'Erreur lors de la mise à jour des informations personnelles');
+            notify()->error('Erreur lors de la mise à jour des informations personnelles', 'Suppression');
+
+            return redirect()->back();
         }
     }
 
@@ -104,8 +112,9 @@ class ProfileController extends Controller
         }
 
         $request->user()->save();
+        notify()->success('profile-updated', 'Succès');
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.edit');
     }
 
     /**

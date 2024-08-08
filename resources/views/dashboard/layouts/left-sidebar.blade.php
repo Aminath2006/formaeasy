@@ -18,45 +18,52 @@
                 <li class="menu-title mt-2" data-key="t-element">Chronologie</li>
 
                 <!-- Formation (écoles, universités, centres de formation) -->
-                <li>
+                @can('ajouter-formation')
+                    <li>
                     <a href="/formations">
                         <i data-feather="monitor"></i>
                         <span data-key="t-formations">Formations</span>
                     </a>
                 </li>
-
-                <!-- Modules au sein des formations -->
+                @endcan
+                @can('ajouter-module')
+                    <!-- Modules au sein des formations -->
                 <li>
                     <a href="/modules">
                         <i data-feather="server"></i>
                         <span data-key="t-modules">Modules</span>
                     </a>
                 </li>
-
-                <!-- Cours au sein des modules -->
+                @endcan
+                @can('ajouter-cours')
+                    <!-- Cours au sein des modules -->
                 <li>
                     <a href="/cours">
                         <i data-feather="award"></i>
                         <span data-key="t-cours">Cours</span>
                     </a>
                 </li>
-
-
-                <!-- Epreuves associées aux cours -->
+                @endcan
+                @can('epreuve')
+                    <!-- Epreuves associées aux cours -->
                 <li>
                     <a href="{{ Route('epreuves.index') }}">
                         <i data-feather="file-text"></i>
                         <span data-key="t-epreuves">Épreuves</span>
                     </a>
                 </li>
-                <li>
+                @endcan
+
+                @can('ajouter-ue')
+                    <li>
                     <a href="{{ route('ue.index') }}">
                         <i data-feather="award"></i>
                         <span data-key="t-ue">Unité d'Enseignement</span>
                     </a>
                 </li>
-
-                <!-- Etudiants inscrits dans les formations -->
+                @endcan
+                @can('ajouter-etudiant')
+                    <!-- Etudiants inscrits dans les formations -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="user"></i>
@@ -67,31 +74,39 @@
                         </li>
                     </ul>
                 </li>
-
-                <!-- Présences des étudiants -->
+                @endcan
+                @can('voir-presence')
+                    <!-- Présences des étudiants -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="circle"></i>
                         <span data-key="t-icons">Présences</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        @can('ajouter-presence')
                         <li><a href="{{ Route('presence.index') }}" data-key="t-formule-note">Marquer Présence</a></li>
-                        <li><a href="{{ Route('voir-list-presence') }}" data-key="t-list-presence">Liste Présence</a>
-                        <li><a href="{{ Route('voir-list-presence-personnel') }}"
-                                data-key="t-list-presence-personnel">Liste Présence personnel</a>
+                            <li><a href="{{ Route('voir-list-presence') }}" data-key="t-list-presence">Liste
+                                    Présence</a>
+                            <li><a href="{{ Route('voir-list-presence-personnel') }}"
+                                   data-key="t-list-presence-personnel">Liste Présence personnel</a>
+                        @endcan
+                        <li><a href="{{ Route('voir-list-presence') }}" data-key="t-plannification">Liste Présence</a>
                         </li>
                     </ul>
                 </li>
-
-                <!-- Salles de classe ou de formation -->
+                @endcan
+                @can('ajouter-salle')
+                    <!-- Salles de classe ou de formation -->
                 <li>
                     <a href="{{ Route('salle.index') }}">
                         <i data-feather="briefcase"></i>
                         <span data-key="t-salle">Salles</span>
                     </a>
                 </li>
+                @endcan
 
-                <!-- Notes des étudiants -->
+                @can('ajouter-note')
+                    <!-- Notes des étudiants -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="clipboard"></i>
@@ -107,7 +122,9 @@
                     </ul>
                 </li>
 
-                <!-- Comptabilité liée aux étudiants et autres -->
+                @endcan
+                @can('comptabiliter')
+                    <!-- Comptabilité liée aux étudiants et autres -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="bar-chart-2"></i>
@@ -119,8 +136,9 @@
                                 Journalier</a></li>
                     </ul>
                 </li>
-
-                <!-- Ressources pour les cours et autres -->
+                @endcan
+                @can('ajouter-ressource')
+                    <!-- Ressources pour les cours et autres -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="package"></i>
@@ -133,8 +151,9 @@
                                 Journalières</a></li>
                     </ul>
                 </li>
-
-                <!-- Documents tels que fichiers et épreuves -->
+                @endcan
+                @can('fichier')
+                    <!-- Documents tels que fichiers et épreuves -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="file-text"></i>
@@ -148,7 +167,10 @@
                     </ul>
                 </li>
 
-                <!-- Emargements Des Cours Par Un Proffesseur -->
+                @endcan
+
+                @can('emarger')
+                    <!-- Emargements Des Cours Par Un Proffesseur -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="check-square"></i>
@@ -162,9 +184,9 @@
                                 Payé</a></li>
                     </ul>
                 </li>
-
-
-                <!-- Paiements -->
+                @endcan
+                @can('paiement')
+                    <!-- Paiements -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="dollar-sign"></i>
@@ -178,19 +200,24 @@
                                 En Attente</a></li>
                     </ul>
                 </li>
+                @endcan
 
-                <!-- Certifications pour les étudiants -->
-                <li>
-                    <a href="javascript: void(0);" class="has-arrow">
-                        <i data-feather="triangle"></i>
-                        <span data-key="t-icons">Certifications</span>
+                @can('ajouter-personnel')
+                    <li>
+                        <a href="{{ route('personnels.index') }}">
+                            <i data-feather="user"></i>
+                            <span data-key="t-personnel">Personnels</span>
                     </a>
-                    <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a></li>
-                    </ul>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a></li>
+                        </ul>
                 </li>
+                @endcan
 
-                <!-- Emploi du temps des cours et formations -->
+                @can('ajouter-personnel')
+                @endcan
+                @can('voir-emploie-du-temps')
+                    <!-- Emploi du temps des cours et formations -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="square"></i>
@@ -201,15 +228,10 @@
                                 du Temps</a></li>
                     </ul>
                 </li>
+                @endcan
 
-                <li>
-                    <a href="{{ route('personnels.index') }}">
-                        <i data-feather="user"></i>
-                        <span data-key="t-personnel">Personnels</span>
-                    </a>
-                </li>
-
-                <!-- Gestion des utilisateurs -->
+                @can('ajouter-utilisateur')
+                    <!-- Gestion des utilisateurs -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="users"></i>
@@ -217,40 +239,104 @@
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li>
-                            <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Ajouter un utilisateur</a>
+                            <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Ajouter un
+                                utilisateur</a>
                             <ul class="sub-menu mm-collapse" aria-expanded="true">
                                 <li><a href="{{ Route('user.create') }}" data-key="t-personnel">Personnel</a></li>
-                                <li><a href="{{ Route('user.etudiant.create') }}" data-key="t-etudiant">Etudiant</a></li>
+                                <li><a href="{{ Route('user.etudiant.create') }}" data-key="t-etudiant">Etudiant</a>
+                                </li>
                             </ul>
                         </li>
                         <li>
-                            <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Liste des utilisateurs</a>
+                            <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Liste des
+                                utilisateurs</a>
                             <ul class="sub-menu mm-collapse" aria-expanded="true">
-                                <li><a href="{{ Route('user.list-personnel') }}" data-key="t-personnel">Personnel</a></li>
+                                <li><a href="{{ Route('user.list-personnel') }}" data-key="t-personnel">Personnel</a>
+                                </li>
                                 <li><a href="{{ Route('user.list-etudiant') }}" data-key="t-etudiant">Etudiant</a></li>
                             </ul>
                         </li>
                     </ul>
                 </li>
-
+                @endcan
                 <!-- Paramètres de l'application -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
                         <i data-feather="settings"></i>
                         <span data-key="t-parametre">Paramètres</span>
                     </a>
+
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
+
+                        @can('ajouter-plannification')
+                            <li><a href="{{ Route('plannification.index') }}"
+                                   data-key="t-plannification">Plannification</a></li>
+                        @endcan
+                        @can('ajouter-bulletin')
+                            <li><a href="{{ route('bulletins.index') }}" data-key="t-list-note-etudiants">Type
+                                    Bulletin</a></li>
+                        @endcan
                         <li><a href="{{ Route('notes.index') }}" data-key="t-formule-note">Formule Note</a></li>
-                        <li><a href="{{ Route('roles.index') }}" data-key="t-roles">Rôles</a></li>
-                        <li><a href="{{ Route('plannification.index') }}"
-                                data-key="t-plannification">Plannification</a></li>
-                        <li><a href="{{ route('bulletins.index') }}" data-key="t-list-note-etudiants">Type
-                                Bulletin</a></li>
-                        <li><a href="{{ route('critere-de-validation-formations.index') }}"
-                                data-key="t-list-note-etudiants">Critère de Validation</a></li>
-                        <li><a href="{{ Route('customize.create') }}" data-key="t-customize">Customizer</a></li>
+
+
+                        @can('critere')
+                            <li><a href="{{ route('critere-de-validation-formations.index') }}"
+                                   data-key="t-list-note-etudiants">Critère de Validation</a></li>
+
+                        @endcan
+
+                        @can('customizer')
+                                <li><a href="{{ Route('roles.index') }}" data-key="t-roles">Rôles</a></li>
+
+                                <li><a href="{{ Route('customize.create') }}" data-key="t-customize">Customizer</a></li>
+
+                        @endcan
                     </ul>
                 </li>
+                @can('certification')
+                    <!-- Certifications pour les étudiants -->
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow">
+                            <i data-feather="triangle"></i>
+                            <span data-key="t-icons">Certifications</span>
+                        </a>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endcan
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             </ul>
         </div>
         <!-- Sidebar -->

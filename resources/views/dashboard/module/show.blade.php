@@ -115,6 +115,7 @@
             var count = 0
             let coefficientEnEdition = null;
             var coefficientFinal = [];
+
             // recuperer la formation du module selctionnée
             function fetchFormation(moduleId) {
                 if (moduleId) {
@@ -196,9 +197,7 @@
                             $('#moduleTableBody').append(response.html);
                             if (count == 0) {
                                 $('.cours-table').DataTable({
-                                    language: {
-
-                                    }
+                                    language: {}
                                 });
                                 count = 1;
                             }
@@ -243,28 +242,13 @@
                             updateButtonState(coursId, action);
                             getCoursAddByModule(formationId, moduleId);
 
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "green",
-                            }).showToast();
+                            showNotification('success', 'Succès', response.message);
                         } else {
-                            Toastify({
-                                text: "Une erreur s'est produite. Veuillez réessayer.",
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
+                            showNotification('error', 'Erreur', 'Une erreur s\'est produite. Veuillez réessayer.');
                         }
                     },
                     error: function (xhr, status, error) {
-                        Toastify({
-                            text: "Une erreur s'est produite. Veuillez réessayer.",
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: "red",
-                        }).showToast();
+                        showNotification('error', 'Erreur', 'Une erreur s\'est produite. Veuillez réessayer.');
                     }
                 });
             });
@@ -323,7 +307,6 @@
                 $('#moyenne' + coefficientId).text(nouvelleMoyenne);
 
             });
-
 
 
         });

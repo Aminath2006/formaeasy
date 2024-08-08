@@ -12,6 +12,14 @@ use App\Http\Controllers\Controller;
 
 class moduleController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('permission:ajouter-module')->only(['create', 'store', 'index', 'show']);
+        $this->middleware('permission:modifier-module')->only(['edit', 'update']);
+        $this->middleware('permission:supprimer-module')->only(['destroy']);
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -135,8 +143,9 @@ class moduleController extends Controller
             }
         }
 
+        notify()->success('Module updated successfully.', 'Erreur');
 
-        return redirect()->route('modules.index')->with('success', 'Module updated successfully.');
+        return redirect()->route('modules.index');
     }
 
     /**
@@ -145,8 +154,9 @@ class moduleController extends Controller
     public function destroy(Module $module)
     {
         $module->delete();
+        notify()->warning('Module deleted successfully.', 'Suppression');
 
-        return redirect()->route('modules.index')->with('success', 'Module deleted successfully.');
+        return redirect()->route('modules.index');
     }
 
 }

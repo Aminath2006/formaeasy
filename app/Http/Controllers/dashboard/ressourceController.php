@@ -29,8 +29,9 @@ class ressourceController extends Controller
         ]);
 
         Ressource::create($request->all());
+        notify()->success('Ressource ajoutée avec succès.', 'Succès');
 
-        return redirect()->route('ressources.index')->with('success', 'Ressource ajoutée avec succès.');
+        return redirect()->route('ressources.index');
     }
 
     public function show(Ressource $ressource)
@@ -55,15 +56,17 @@ class ressourceController extends Controller
         ]);
 
         $ressource->update($request->all());
+        notify()->success('Ressource mise à jour avec succès.', 'Succès');
 
-        return redirect()->route('ressources.index')->with('success', 'Ressource mise à jour avec succès.');
+        return redirect()->route('ressources.index');
     }
 
     public function destroy(Ressource $ressource)
     {
         $ressource->delete();
+        notify()->success('Ressource supprimée avec succès.', 'Succès');
 
-        return redirect()->route('ressources.index')->with('success', 'Ressource supprimée avec succès.');
+        return redirect()->route('ressources.index');
     }
 
     public function get_ressources (Request $request) {

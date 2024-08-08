@@ -10,6 +10,12 @@ use App\Models\FormationModuleCoursPersonnel;
 
 class FichierController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+        $this->middleware('permission:fichier')->only(['index', 'create', 'store', ]);
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -78,7 +84,9 @@ class FichierController extends Controller
             return redirect()->route('fichiers.index');
         }
 
-        return back()->with('error', 'Il y a eu un problème lors du téléchargement du fichier.');
+                notify()->error('Il y a eu un problème lors du téléchargement du fichier.', 'Erreur');
+
+        return back();
     }
     /**
      * Display the specified resource.

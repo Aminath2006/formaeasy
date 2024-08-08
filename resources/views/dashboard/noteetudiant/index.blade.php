@@ -6,7 +6,8 @@
     <div class="page-content">
         <div class="container-fluid">
             @if (session('success') || session('error'))
-                <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                <div
+                    class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
                     role="alert">
                     <i class="mdi mdi-check-all me-2"></i>
                     {{ session('success') ?? session('error') }}
@@ -34,15 +35,17 @@
                         <select name="module" class="form-select" id="module">
                             <option value="">Choisir le cours</option>
                             @foreach ($modules as $module)
-                                <option value="{{ $module->id }}">{{ $module->formation_module_cours->cours->nom  }}-{{ $module->formation_module_cours->formation_module->module->nom  }}-{{ $module->formation_module_cours->formation_module->formation->nom  }} </option>
+                                <option value="{{ $module->id }}">{{ $module->formation_module_cours->cours->nom  }}
+                                    -{{ $module->formation_module_cours->formation_module->module->nom  }}
+                                    -{{ $module->formation_module_cours->formation_module->formation->nom  }} </option>
                             @endforeach
                         </select>
                     </div>
-{{--                    <div class="col-3">--}}
-{{--                        <select name="cours" class="form-control" id="cours">--}}
-{{--                            <option value="">Choisir le cours</option>--}}
-{{--                        </select>--}}
-{{--                    </div>--}}
+                    {{--                    <div class="col-3">--}}
+                    {{--                        <select name="cours" class="form-control" id="cours">--}}
+                    {{--                            <option value="">Choisir le cours</option>--}}
+                    {{--                        </select>--}}
+                    {{--                    </div>--}}
                     <div class="col-3">
                         <select name="note_type" class="form-select" id="note_type">
                             <option value="">Choisir le type de note</option>
@@ -61,7 +64,8 @@
                     </div>
                     <div class="col-2">
                         <button class="btn btn-primary" id="generer" type="button"><i
-                                class="fa fa-sync-alt mx-2"></i>Générer</button>
+                                class="fa fa-sync-alt mx-2"></i>Générer
+                        </button>
                     </div>
                 </div>
             </div>
@@ -81,16 +85,16 @@
                         </div>
                     </div>
                     <div class="d-flex justify-content-end my-3 formDiv d-none ">
-                        <form action="{{route('notes-add')}}" method="post" id="formNoteEtudiants" >
+                        <form action="{{route('notes-add')}}" method="post" id="formNoteEtudiants">
                             @csrf
-                            <input type="hidden" id="souscription" name="souscription" >
-                            <input type="hidden" id="noteEtudiantsinput" name="noteEtudiants"  >
-                            <input type="hidden" id="courIdInput"  name="coursIdInput" >
-                            <input type="hidden" id="typeNoteInput" name="typeNoteInput" >
+                            <input type="hidden" id="souscription" name="souscription">
+                            <input type="hidden" id="noteEtudiantsinput" name="noteEtudiants">
+                            <input type="hidden" id="courIdInput" name="coursIdInput">
+                            <input type="hidden" id="typeNoteInput" name="typeNoteInput">
                             <input type="hidden" id="bulletinsIdInput" name="bulletinsIdInput">
                             <button class="btn btn-primary" id="saveChanges" type="submit">Save Changes</button>
                             <div>
-                                <p id="message" class="text-danger mt-2 " > </p>
+                                <p id="message" class="text-danger mt-2 "></p>
                             </div>
                         </form>
                     </div>
@@ -103,7 +107,7 @@
 
 @section('scripts')
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             let noteEtudiants = [];
             let typeNoteId
             let coursId
@@ -144,19 +148,15 @@
             //     getCours(moduleId);
             // });
 
-            $('#generer').on('click', function() {
-                 moduleId = $('#module').val();
-                 coursId = $('#cours').val();
+            $('#generer').on('click', function () {
+                moduleId = $('#module').val();
+                coursId = $('#cours').val();
                 typeNoteId = $('#note_type').val();
                 bulletins_id = $('#bulletins_id').val();
 
-                if (!moduleId  && !typeNoteId && !bulletins_id ) {
-                    Toastify({
-                        text: 'Veuillez choisir le module, le bulletin et le type de note',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                    }).showToast();
+                if (!moduleId && !typeNoteId && !bulletins_id) {
+                    showNotification('error', 'Erreur', 'Veuillez choisir le module, le bulletin et le type de note');
+
                 } else {
                     $.ajax({
                         url: '{{ route('notes.generateFullTable') }}',
@@ -166,9 +166,9 @@
                             module_id: moduleId,
                             cours_id: coursId,
                             note_type_id: typeNoteId,
-                            bulletins_id :bulletins_id
+                            bulletins_id: bulletins_id
                         },
-                        success: function(response) {
+                        success: function (response) {
                             if (response) {
                                 $('.table-responsive').html(response.html);
                                 noteEtudiants = response.notes;
@@ -179,7 +179,7 @@
                                 );
                             }
                         },
-                        error: function(xhr) {
+                        error: function (xhr) {
                             console.log(xhr.responseText);
                         }
                     });
@@ -188,7 +188,7 @@
 
             let etudiantEnEdition = null;
 
-            $('body').on('click', '.btn-edit', function() {
+            $('body').on('click', '.btn-edit', function () {
                 let etudiantId = $(this).attr('data-id');
 
                 if (etudiantEnEdition && etudiantEnEdition !== etudiantId) {
@@ -205,7 +205,7 @@
                 $(this).addClass('d-none');
                 $(`.btn-save[data-id="${etudiantId}"]`).removeClass('d-none');
 
-                $('#inputNote' + etudiantId).on('input', function() {
+                $('#inputNote' + etudiantId).on('input', function () {
                     // Remplacer tout ce qui n'est pas un chiffre, un signe moins, ou un point
                     let value = this.value.replace(/[^0-9.-]/g, '');
 
@@ -225,7 +225,7 @@
                 });
             });
 
-            $('body').on('click', '.btn-save', function() {
+            $('body').on('click', '.btn-save', function () {
                 let etudiantId = $(this).attr('data-id');
                 sauvegarderEtudiant(etudiantId);
                 etudiantEnEdition = null;
@@ -247,7 +247,7 @@
                 $(`.btn-edit[data-id="${etudiantId}"]`).removeClass('d-none');
             }
 
-            $('#formNoteEtudiants').on('submit', function(e) {
+            $('#formNoteEtudiants').on('submit', function (e) {
 
                 $('#souscription').val(moduleId);
                 let noteEtudiantsData = JSON.stringify(noteEtudiants);
@@ -255,8 +255,7 @@
                 $('#typeNoteInput').val(typeNoteId);
                 $('#courIdInput').val(coursId);
                 $('#bulletinsIdInput').val(bulletins_id);
-                if(etudiantEnEdition !== null)
-                {
+                if (etudiantEnEdition !== null) {
                     e.preventDefault();
                     $('#message').text("Une note est en cours d'édition.")
                     return
