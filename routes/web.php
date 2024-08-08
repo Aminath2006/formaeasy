@@ -31,6 +31,7 @@ use App\Http\Controllers\PaiementController;
 use App\Http\Controllers\PaimentController;
 use App\Http\Controllers\PdfNoteEtudiant;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SalleController;
 use Illuminate\Support\Facades\Route;
 
@@ -69,14 +70,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // CRUD Module
-    Route::resource('modules', ModuleController::class)->middleware(['permission:ajouter-module'])->middleware(['permission:modifier-module'])->middleware(['supprimer-module']);
+    Route::resource('modules', ModuleController::class)->middleware(['permission:ajouter-module'])->middleware(['permission:modifier-module'])->middleware(['permission:supprimer-module']);
     Route::get('/modules/{moduleId}/formation', [FormationModuleCoursController::class, 'getFormationByModule'])->name('get-formation-by-module')->middleware(['permission:modifier-module']);
     Route::get('formation/modules/cours', [FormationModuleCoursController::class, 'getCoursByModule'])->name('modules.cours')->middleware(['permission:modifier-module']);
     Route::post('/add/cours/module/formation', [FormationModuleCoursController::class, 'addCoursByModules'])->name('add-cours-by-modules')->middleware(['permission:modifier-module']);
     Route::get('/get-cours-Add-by-module/', [FormationModuleCoursController::class, 'getCoursAddByModules'])->name('get_cours_Add_by_module')->middleware(['permission:modifier-module']);
     Route::post('/update-coefficient', [FormationModuleCoursController::class, 'updateCoefficient'])->name('update-coefficient')->middleware(['permission:modifier-module']);
     // CRUD formation
-    Route::resource('formations', FormationController::class)->middleware(['permission:ajouter-formation'])->middleware(['permission:modifier-formation'])->middleware(['supprimer-formation']);
+    Route::resource('formations', FormationController::class)->middleware(['permission:ajouter-formation'])->middleware(['permission:modifier-formation'])->middleware(['permission:supprimer-formation']);
     // Cloturer formation
 
     Route::post('formations/{formation}/cloture', [FormationController::class, 'handleCloture'])->name('formations.cloture')->middleware(['permission:modifier-formation']);
@@ -84,15 +85,15 @@ Route::middleware('auth')->group(function () {
     Route::post('formations/{formation}/rapport', [FormationController::class, 'rapport'])->name('formations.rapport')->middleware(['permission:modifier-formation']);
 
     // CRUD Cours
-    Route::resource('cours', coursController::class)->middleware(['permission:ajouter-cours'])->middleware(['permission:modifier-cours'])->middleware(['supprimer-cours']);
+    Route::resource('cours', coursController::class)->middleware(['permission:ajouter-cours'])->middleware(['permission:modifier-cours'])->middleware(['permission:supprimer-cours']);
     Route::get('/cours/search/filtre', [coursController::class, 'cours_search'])->name('cours.search')->middleware(['permission:modifier-cours']);
     Route::get('/cours/export-pdf', [coursController::class, 'Cours_exportPdf'])->name('cours.export.pdf')->middleware(['permission:modifier-cours']);
 
     // CRUD Classe
-    Route::resource('salle', SalleController::class)->middleware(['permission:ajouter-salle'])->middleware(['permission:modifier-salle'])->middleware(['supprimer-salle']);
+    Route::resource('salle', SalleController::class)->middleware(['permission:ajouter-salle'])->middleware(['permission:modifier-salle'])->middleware(['permission:supprimer-salle']);
 
     // CRUD presence
-    Route::resource('presence', PresenceController::class)->middleware(['permission:ajouter-presence'])->middleware(['permission:modifier-presence'])->middleware(['supprimer-presence']);
+    Route::resource('presence', PresenceController::class)->middleware(['permission:ajouter-presence'])->middleware(['permission:modifier-presence'])->middleware(['permission:supprimer-presence']);
     Route::get('/cours-By-Module-by-User', [PresenceController::class, 'coursByModulebyUser'])->name('cours-By-Module-by-User')->middleware(['permission:voir-presence']);
     Route::get('/get-List-Module-By-Formation', [PresenceController::class, 'getModuleByFormation'])->name('get-List-Module-By-Formation')->middleware(['permission:voir-presence']);
     Route::get('/get-List-Etudiant-From-Module', [PresenceController::class, 'getListEtudiantFromModule'])->name('get-List-Etudiant-From-Module')->middleware(['permission:voir-presence']);
@@ -108,13 +109,13 @@ Route::middleware('auth')->group(function () {
 
 
     // CRUD ressource
-    Route::resource('ressources', ressourceController::class)->middleware(['permission:ajouter-ressource'])->middleware(['permission:modifier-ressource'])->middleware(['supprimer-ressource']);
+    Route::resource('ressources', ressourceController::class)->middleware(['permission:ajouter-ressource'])->middleware(['permission:modifier-ressource'])->middleware(['permission:supprimer-ressource']);
     Route::get('/get-ressources-by-type-for-formation', [ressourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation')->middleware(['permission:ajouter-ressource']);
     Route::get('/ressource/journalier', [ressourceController::class, 'ressourceJournalier'])->name('ressource.create')->middleware(['permission:ajouter-ressource']);
     Route::get('/ressource/journalier/get', [ressourceController::class, 'getRessourceJournalier'])->name('get.ressource.journalier')->middleware(['permission:ajouter-ressource']);
 
     // CRUD plannification
-    Route::resource('plannification', PlannificationController::class)->middleware(['permission:ajouter-plannification'])->middleware(['permission:modifier-plannification'])->middleware(['supprimer-plannification']);
+    Route::resource('plannification', PlannificationController::class)->middleware(['permission:ajouter-plannification'])->middleware(['permission:modifier-plannification'])->middleware(['permission:supprimer-plannification']);
     Route::get('plannification/info/{plannification}', [PlannificationController::class, 'info'])->name('plannification.info')->middleware(['permission:ajouter-plannification']);
     Route::put('/plannifications/edit/', [PlannificationController::class, 'edit'])->name('plannifications.edit')->middleware(['permission:modifier-plannification']);
     Route::post('/plannifications/editing', [PlannificationController::class, 'editing'])->name('plannification.editing')->middleware(['permission:modifier-plannification']);
@@ -265,6 +266,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/personnel/non-payer', 'nonPayer')->name('nonPayer');
     });
     Route::resource('/paiements', PaiementController::class);
+    Route::resource('/roles', RoleController::class);
 
     Route::prefix('/paiements')->name('paiements.')->controller(PaiementController::class)->group(function () {
         Route::get('/personnel/{personnel}', 'paiementPersonnel')->name('personnel');
@@ -280,6 +282,13 @@ Route::middleware('auth')->group(function () {
        Route::get('',  'index')->name('index');
        Route::post('/store',  'store')->name('store');
     });
+
+
+    // Permissions and  Roles
+    Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
+    Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
+
+    Route::post('users/{user}/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
 
 });
 

@@ -46,7 +46,6 @@ class PermissionsTableSeeder extends Seeder
             'modifier-ressource',
             'supprimer-ressource',
             'ajouter-salle',
-            'supprimer-salle',
             'modifier-salle',
             'supprimer-salle',
             'ajouter-critere',
