@@ -28,8 +28,9 @@ class SalleController extends Controller
         ]);
 
         Salle::create($request->all());
+        notify()->success('salle ajoutée avec succès.', 'Succès');
 
-        return redirect()->route('salle.index')->with('success', 'salle ajoutée avec succès.');
+        return redirect()->route('salle.index');
     }
 
     public function show(Salle $salle)
@@ -52,13 +53,16 @@ class SalleController extends Controller
 
         $salle->update($request->all());
 
-        return redirect()->route('salle.index')->with('success', 'salle mise à jour avec succès.');
+                notify()->success('salle mise à jour avec succès.', 'Succès');
+
+        return redirect()->route('salle.index');
     }
 
     public function destroy(Salle $salle)
     {
         $salle->delete();
+        notify()->warning('salle supprimée avec succès.', 'Succès');
 
-        return redirect()->route('salle.index')->with('success', 'salle supprimée avec succès.');
+        return redirect()->route('salle.index');
     }
 }

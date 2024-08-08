@@ -77,6 +77,7 @@ class dashboardController extends Controller
 
             // Stocker le nouveau logo avec le nom `logo.extension`
             $logoPath->storeAs('public/customize/logo', $newLogoName);
+            $logoPath->storeAs('public/dashboard/images/favicon.ico', $newLogoName);
             $logo = $newLogoName;
 //            $customize->logo = $logo;
         }

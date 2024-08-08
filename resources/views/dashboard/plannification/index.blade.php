@@ -199,12 +199,9 @@
                     },
                     success: function (response) {
                         if (response.success) {
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "green",
-                            }).showToast();
+
+                            showNotification('success', 'Succès', response.message);
+
                             // Réinitialiser le formulaire après une soumission réussie
                             $('#plannificationForm')[0].reset();
                             $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
@@ -269,32 +266,13 @@
 
                 // Afficher les messages d'alerte appropriés en fonction des erreurs détectées
                 if (formationConflict) {
-                    Toastify({
-                        text: 'Les dates de plannification ne sont pas entre les dates de début et de fin de la formation.',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                        gravity: "top", // ou "bottom" pour positionner en bas
-                        position: "center", // option utilisée pour centrer horizontalement
-                        style: {
-                            display: "flex",
-                            justifyContent: "center"
-                        }
-                    }).showToast();
+
+                    showNotification('error', 'Erreur', 'Les dates de plannification ne sont pas entre les dates de début et de fin de la formation.');
+
 
                 } else if (hasConflict) {
-                    Toastify({
-                        text: 'Les dates de plannification entrent en conflit avec une plannification existante.',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                        gravity: "top", // ou "bottom" pour positionner en bas
-                        position: "center", // option utilisée pour centrer horizontalement
-                        style: {
-                            display: "flex",
-                            justifyContent: "center"
-                        }
-                    }).showToast();
+
+                    showNotification('error', 'Erreur', 'Les dates de plannification entrent en conflit avec une plannification existante.');
 
                 }
 
@@ -328,18 +306,9 @@
 
 
                 if (formation_id === '') {
-                    Toastify({
-                        text: 'Veuillez choisir une formation',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                        gravity: "top", // ou "bottom" pour positionner en bas
-                        position: "center", // option utilisée pour centrer horizontalement
-                        style: {
-                            display: "flex",
-                            justifyContent: "center"
-                        }
-                    }).showToast();
+
+                    showNotification('error', 'Erreur', 'Veuillez choisir une formation');
+
                 } else {
                     $('#icon').removeClass('fa fa-plus-circle').addClass(
                         'spinner-border spinner-border-sm');
@@ -351,18 +320,8 @@
                     let s_p_id = $('#plan_select').val();
 
                     if (date_debut === '' || date_fin === '' || nom === '') {
-                        Toastify({
-                            text: 'Veuillez remplir tous les champs',
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: "red",
-                            gravity: "top", // ou "bottom" pour positionner en bas
-                            position: "center", // option utilisée pour centrer horizontalement
-                            style: {
-                                display: "flex",
-                                justifyContent: "center"
-                            }
-                        }).showToast();
+                        showNotification('error', 'Erreur', 'Veuillez remplir tous les champs');
+
                         $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
                             'fa fa-plus-circle');
                     } else {
@@ -506,7 +465,7 @@
                     document.querySelector('#sous_plan_date_debut').value = date_debut;
                     document.querySelector('#sous_plan_date_fin').value = date_fin;
 
-                    document.querySelector('#button-spam').innerHTML = 'Modifier' ;
+                    document.querySelector('#button-spam').innerHTML = 'Modifier';
 
 
                 }
@@ -514,7 +473,7 @@
             document.querySelector('body').addEventListener('click', function (event) {
                 if (event.target && event.target.classList.contains('s_plannification_li_new')) {
 
-                    document.querySelector('#button-spam').innerHTML = 'Ajouter' ;
+                    document.querySelector('#button-spam').innerHTML = 'Ajouter';
                     document.querySelector('#sous_plan_id').value = null;
 
 

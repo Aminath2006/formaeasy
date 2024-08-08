@@ -236,21 +236,13 @@
                     success: function (response) {
                         if (response.success) {
                             $('#ue-body').empty().append(response.html);
-                            setTimeout(function () {
-                                Toastify({
-                                    text: response.message,
-                                    duration: 3000,
-                                    close: true,
-                                    backgroundColor: "green",
-                                }).showToast();
-                            }, 1000); // Message affiché après le rechargement
+
+                            showNotification('success', 'Succès', response.message);
+
+
                         } else {
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
+                            showNotification('error', 'Erreur', response.message);
+
                         }
                     },
                     error: function (data) {

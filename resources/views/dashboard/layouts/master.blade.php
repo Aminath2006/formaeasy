@@ -5,9 +5,9 @@
     <base href="{{ asset('dashboard') . '/' }}">
     <meta charset="utf-8"/>
     <title>Dashboard | HougniLab | @yield('title') </title>
-    @notifyCss
+{{--    @notifyCss--}}
 
-    {{--    <link rel="stylesheet" type="text/css" href="css/notify.css"/>--}}
+    <link rel="stylesheet" type="text/css" href="css/notify.css"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="Premium Multipurpose Admin & Dashboard Template" name="description"/>
     <meta content="Themesbrand" name="author"/>
@@ -224,6 +224,7 @@
 
 <!-- Datatable init js -->
 <script src="js/pages/datatables.init.js"></script>
+<script src="js/pages/notify-perso.js"></script>
 <!-- form wizard init -->
 <script src="js/pages/form-wizard.init.js"></script>
 <script src="js/pages/table-editable.int.js"></script>

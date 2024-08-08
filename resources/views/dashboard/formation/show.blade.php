@@ -2,77 +2,79 @@
 
 @section('content')
 
-@section('title', 'Détails de la formation')
+    @section('title', 'Détails de la formation')
 
-<div class="page-content">
-    <div class="container-fluid">
-        <!-- start page title -->
-        <div class="row">
-            <div class="col-12">
-                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0 font-size-18">Détails de la formation</h4>
-                    <div class="page-title-right">
-                        <ol class="breadcrumb m-0">
-                            <li class="breadcrumb-item"><a href="{{ route('formations.index') }}">Formations</a></li>
-                            <li class="breadcrumb-item active">Détails</li>
-                        </ol>
+    <div class="page-content">
+        <div class="container-fluid">
+            <!-- start page title -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                        <h4 class="mb-sm-0 font-size-18">Détails de la formation</h4>
+                        <div class="page-title-right">
+                            <ol class="breadcrumb m-0">
+                                <li class="breadcrumb-item"><a href="{{ route('formations.index') }}">Formations</a>
+                                </li>
+                                <li class="breadcrumb-item active">Détails</li>
+                            </ol>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <!-- end page title -->
+            <!-- end page title -->
 
-        <div class="row">
             <div class="row">
-                <div class="col-5">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Formation: {{ $formation->nom }}</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="">
-                                <div class="row mb-2">
-                                    <div class=""><strong>Nom: </strong> {{ $formation->nom }}</div>
-                                </div>
-                                <div class="row mb-2">
-                                    <div class=""><strong>Description: </strong> {{ $formation->Description }}
-                                    </div>
-                                </div>
-                                <div class="row mb-2">
-                                    <div class=""><strong>Date de début: </strong> {{ $formation->date_debut }}
-                                    </div>
-                                </div>
-                                <div class="row mb-2">
-                                    <div class=""><strong>Date de fin: </strong> {{ $formation->date_fin }}</div>
-                                </div>
-
-                                <a href="{{ route('formations.index') }}" class="btn btn-primary">Retour à la liste</a>
+                <div class="row">
+                    <div class="col-5">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Formation: {{ $formation->nom }}</h4>
                             </div>
+                            <div class="card-body">
+                                <div class="">
+                                    <div class="row mb-2">
+                                        <div class=""><strong>Nom: </strong> {{ $formation->nom }}</div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class=""><strong>Description: </strong> {{ $formation->Description }}
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class=""><strong>Date de début: </strong> {{ $formation->date_debut }}
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class=""><strong>Date de fin: </strong> {{ $formation->date_fin }}</div>
+                                    </div>
 
+                                    <a href="{{ route('formations.index') }}" class="btn btn-primary">Retour à la
+                                        liste</a>
+                                </div>
+
+                            </div>
                         </div>
+
                     </div>
-
-                </div>
-                <div class="col-7">
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <h4 class="card-title">Ressources liées</h4>
-                                </div>
-                                <div class="col-md-6">
-                                    <select class="form-control @error('type') is-invalid @enderror" name="type"
-                                        id="type">
-                                        <option value="">Choisir un type</option>
-                                        <option value="financier">Financier</option>
-                                        <option value="materiel">Matériel</option>
-                                    </select>
+                    <div class="col-7">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h4 class="card-title">Ressources liées</h4>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select class="form-control @error('type') is-invalid @enderror" name="type"
+                                                id="type">
+                                            <option value="">Choisir un type</option>
+                                            <option value="financier">Financier</option>
+                                            <option value="materiel">Matériel</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="card-body">
-                            <table class="table table-bordered align-middle mb-0">
-                                <thead>
+                            <div class="card-body">
+                                <table class="table table-bordered align-middle mb-0">
+                                    <thead>
                                     <tr>
                                         <th>N°</th>
                                         <th>Nom</th>
@@ -80,37 +82,37 @@
                                         <th>Prix</th>
                                         <th>Type</th>
                                     </tr>
-                                </thead>
-                                <tbody id="ressource">
+                                    </thead>
+                                    <tbody id="ressource">
 
-                                </tbody>
-                            </table>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
+
                     </div>
-
                 </div>
-            </div>
-            <div class="col-4">
-            </div> <!-- end row -->
-            <div class="row">
-                <div class="col-5">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Liste des modules</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table  id="module-table" class="table table-bordered align-middle mb-0">
+                <div class="col-4">
+                </div> <!-- end row -->
+                <div class="row">
+                    <div class="col-5">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Liste des modules</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="module-table" class="table table-bordered align-middle mb-0">
 
-                                    <thead>
+                                        <thead>
                                         <tr>
                                             <th>N°</th>
                                             <th>Nom</th>
                                             <th>Détails</th>
                                             <th>Actions</th>
                                         </tr>
-                                    </thead>
-                                    <tbody>
+                                        </thead>
+                                        <tbody>
                                         @foreach ($modules as $key => $module)
                                             <tr>
                                                 <td>{{ ++$key }}</td>
@@ -118,44 +120,44 @@
                                                 <td>{{ mb_substr($module->Description, 0, 30) . '...' }}</td>
                                                 <td>
                                                     <button id="ligne1{{ $module->id }}"
-                                                        data-module="{{ $module->id }}"
-                                                        data-formation="{{ $formation->id }}"
-                                                        class="btn btn-primary btn-sm selectedModule @if ($module->existe) hiddenElement @endif "
-                                                        title="Ajouter module">
+                                                            data-module="{{ $module->id }}"
+                                                            data-formation="{{ $formation->id }}"
+                                                            class="btn btn-primary btn-sm selectedModule @if ($module->existe) hiddenElement @endif "
+                                                            title="Ajouter module">
                                                         <i class="fa fa-plus"></i>
                                                     </button>
                                                     <button id="ligne{{ $module->id }}"
-                                                        data-module="{{ $module->id }}"
-                                                        data-formation="{{ $formation->id }}"
-                                                        class="btn btn-danger btn-sm selectedModule @if ($module->existe === false) hiddenElement @endif  "
-                                                        title="Retirer module">
+                                                            data-module="{{ $module->id }}"
+                                                            data-formation="{{ $formation->id }}"
+                                                            class="btn btn-danger btn-sm selectedModule @if ($module->existe === false) hiddenElement @endif  "
+                                                            title="Retirer module">
                                                         <i class="fa fa-minus"></i>
                                                     </button>
                                                 </td>
                                             </tr>
                                         @endforeach
-                                    </tbody>
-                                </table>
-                            </div> <!-- end table-responsive-->
+                                        </tbody>
+                                    </table>
+                                </div> <!-- end table-responsive-->
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-7">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Module ajouter</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table id="module-add-table" class="table table-bordered align-middle mb-0">
-                                    <thead>
+                    <div class="col-7">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Module ajouter</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table id="module-add-table" class="table table-bordered align-middle mb-0">
+                                        <thead>
                                         <tr>
                                             <th>N°</th>
                                             <th>Nom</th>
 
                                         </tr>
-                                    </thead>
-                                    <tbody id="body-module">
+                                        </thead>
+                                        <tbody id="body-module">
                                         @foreach ($listemodulesFormation as $key => $module)
                                             <tr>
                                                 <td> {{ ++$key }} </td>
@@ -163,107 +165,97 @@
                                             </tr>
                                         @endforeach
 
-                                    </tbody>
-                                </table>
-                            </div> <!-- end table-responsive-->
+                                        </tbody>
+                                    </table>
+                                </div> <!-- end table-responsive-->
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div> <!-- container-fluid -->
-    </div>
-    <!-- End Page-content -->
-@endsection
+            </div> <!-- container-fluid -->
+        </div>
+        <!-- End Page-content -->
+        @endsection
 
-@section('scripts')
-    <script>
-        function getModules(formationId) {
-            $.ajax({
-                type: 'GET',
-                url: '{{ route('get-modules', ':id') }}'.replace(':id', formationId),
-                success: function(response) {
-                    // Effacer le contenu actuel du tableau
-                    $('#body-module').empty();
+        @section('scripts')
+            <script>
+                function getModules(formationId) {
+                    $.ajax({
+                        type: 'GET',
+                        url: '{{ route('get-modules', ':id') }}'.replace(':id', formationId),
+                        success: function (response) {
+                            // Effacer le contenu actuel du tableau
+                            $('#body-module').empty();
 
-                    // Parcourir les modules et les ajouter au tableau
-                    $.each(response, function(index, module) {
-                        $('#body-module').append('<tr><td>' + (parseInt(index) + 1) + '</td><td>' +
-                            module.nom + '</td></tr>');
+                            // Parcourir les modules et les ajouter au tableau
+                            $.each(response, function (index, module) {
+                                $('#body-module').append('<tr><td>' + (parseInt(index) + 1) + '</td><td>' +
+                                    module.nom + '</td></tr>');
+                            });
+                        },
+                        error: function (xhr, status, error) {
+                            console.error(error); // Afficher l'erreur dans la console
+                        }
                     });
-                },
-                error: function(xhr, status, error) {
-                    console.error(error); // Afficher l'erreur dans la console
                 }
-            });
-        }
 
-        $('.selectedModule').on('click', function() {
-            let module = $(this).attr('data-module');
-            let formation = $(this).attr('data-formation')
-            $.ajax({
-                type: 'POST',
-                url: '{{ route('associer-module') }}', // Utilisation de la route Laravel nommée
-                data: {
-                    formation_id: formation,
-                    module_id: module,
-                    _token: '{{ csrf_token() }}' // Ajouter le jeton CSRF pour la protection
-                },
-                success: function(response) {
-                    // Afficher un message de succès
-                    if (response.attacher) {
-                        $('#ligne1' + module).addClass('hiddenElement');
-                        $('#ligne' + module).removeClass('hiddenElement');
-                    } else {
-                        $('#ligne' + module).addClass('hiddenElement');
-                        $('#ligne1' + module).removeClass('hiddenElement');
-                    }
+                $('.selectedModule').on('click', function () {
+                    let module = $(this).attr('data-module');
+                    let formation = $(this).attr('data-formation')
+                    $.ajax({
+                        type: 'POST',
+                        url: '{{ route('associer-module') }}', // Utilisation de la route Laravel nommée
+                        data: {
+                            formation_id: formation,
+                            module_id: module,
+                            _token: '{{ csrf_token() }}' // Ajouter le jeton CSRF pour la protection
+                        },
+                        success: function (response) {
+                            // Afficher un message de succès
+                            if (response.attacher) {
+                                $('#ligne1' + module).addClass('hiddenElement');
+                                $('#ligne' + module).removeClass('hiddenElement');
+                            } else {
+                                $('#ligne' + module).addClass('hiddenElement');
+                                $('#ligne1' + module).removeClass('hiddenElement');
+                            }
 
-                    getModules(formation);
-                    Toastify({
-                        text: response.message,
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "green",
-                    }).showToast();
-                },
-                error: function(xhr, status, error) {
-                    // Afficher un message d'erreur
-                    Toastify({
-                        text: "Une erreur s'est produite. Veuillez réessayer.",
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                    }).showToast();
-                }
-            })
-        })
+                            getModules(formation);
 
-        $('#type').change(function() {
-            var type_ressource = $(this).val();
-            var formation_id = {{ $formation->id }};
+                            showNotification('success', 'Succès', response.message);
+                        },
+                        error: function (xhr, status, error) {
+                            // Afficher un message d'erreur
+                            showNotification('error', 'Erreur', 'Une erreur s\'est produite. Veuillez réessayer.');
 
-            if (formation_id && type_ressource) {
-                $.ajax({
-                    url: "{{ route('get-ressources-by-type-for-formation') }}",
-                    type: "GET",
-                    data: {
-                        _token: "{{ csrf_token() }}",
-                        formationId: formation_id,
-                        type: type_ressource, // Assurez-vous que type_ressource contient la valeur attendue
-                    },
-                    success: function(response) {
-                         $('#ressource').empty();
-                        $('#ressource').append(response.html);
-                    },
-                    error: function(xhr, status, error) {
-                        console.error('Erreur lors de la récupération des ressources:', error);
+                        }
+                    })
+                })
+
+                $('#type').change(function () {
+                    var type_ressource = $(this).val();
+                    var formation_id = {{ $formation->id }};
+
+                    if (formation_id && type_ressource) {
+                        $.ajax({
+                            url: "{{ route('get-ressources-by-type-for-formation') }}",
+                            type: "GET",
+                            data: {
+                                _token: "{{ csrf_token() }}",
+                                formationId: formation_id,
+                                type: type_ressource, // Assurez-vous que type_ressource contient la valeur attendue
+                            },
+                            success: function (response) {
+                                $('#ressource').empty();
+                                $('#ressource').append(response.html);
+                            },
+                            error: function (xhr, status, error) {
+                                console.error('Erreur lors de la récupération des ressources:', error);
+                            }
+                        });
                     }
                 });
-            }
-        });
-        $('#module-table').DataTable({
-        });
-        $('#module-add-table').DataTable({
-        });
-    </script>
+                $('#module-table').DataTable({});
+                $('#module-add-table').DataTable({});
+            </script>
 @endsection

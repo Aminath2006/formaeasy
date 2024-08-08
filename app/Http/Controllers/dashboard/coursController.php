@@ -9,6 +9,14 @@ use App\Http\Controllers\Controller;
 
 class coursController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('permission:ajouter-cours')->only(['index', 'store', 'show']);
+        $this->middleware('permission:modifier-cours')->only(['edit', 'update']);
+        $this->middleware('permission:supprimer-cours')->only(['destroy']);
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -85,7 +93,9 @@ class coursController extends Controller
 
         notify()->success('Cours Ajouter Avec Succès', 'Succès');
 
-        return redirect()->route('cours.index')->with('success', 'Cours mis à jour avec succès.');
+                notify()->success('Cours mis à jour avec succès.', 'Succès');
+
+        return redirect()->route('cours.index');
     }
 
     /**
@@ -97,7 +107,7 @@ class coursController extends Controller
 
         notify()->error('Cours Supprimer', 'Suppression');
 
-        return redirect()->route('cours.index')->with('success', 'Cours supprimé avec succès.');
+        return redirect()->route('cours.index');
     }
 
     public function cours_search(Request $request)

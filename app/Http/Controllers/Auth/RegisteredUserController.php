@@ -99,7 +99,9 @@ class RegisteredUserController extends Controller
             ->send(new Contact($account));
 
 
-        return redirect()->back()->with('success', 'Compte Creer Avec Succes pour  ' . $data->nom . ' ' . $data->prenom);
+        notify()->success('Compte Creer Avec Succes pour  ' . $data->nom . ' ' . $data->prenom, 'Succès');
+
+        return redirect()->back();
     }
 
     public function update(Request $request)
@@ -134,8 +136,9 @@ class RegisteredUserController extends Controller
         ];
 
         Mail::to($user->email)->send(new Contact($account));
+        notify()->success('Informations du compte mises à jour avec succès.', 'Succès');
 
-        return redirect()->back()->with('success', 'Informations du compte mises à jour avec succès.');
+        return redirect()->back();
     }
 
     public function addform(Request $request)

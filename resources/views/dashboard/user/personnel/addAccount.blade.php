@@ -247,28 +247,17 @@
                                 $(`.status${personnel_id}`).append('<span class="badge fs-6 bg-danger">Inactif</span>');
                             }
 
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "green",
-                            }).showToast();
+                            showNotification('success', 'Succès', response.message);
+
                         } else {
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
+                            showNotification('error', 'Succès', response.message);
+
                         }
                     },
                     error: function (xhr, status, error) {
-                        Toastify({
-                            text: "Une erreur s'est produite. Veuillez réessayer.",
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: "red",
-                        }).showToast();
+
+                        showNotification('error', 'Erreur', "Une erreur s'est produite. Veuillez réessayer.");
+
                     }
                 });
             });

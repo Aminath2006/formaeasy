@@ -37,7 +37,8 @@
     <div class="page-content">
         <div class="container-fluid">
             @if (session('success') || session('error'))
-                <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                <div
+                    class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
                     role="alert">
                     <i class="mdi mdi-check-all me-2"></i>
                     {{ session('success') ?? session('error') }}
@@ -83,15 +84,15 @@
                         <div class="table-responsive">
                             <table class="table table-bordered align-middle mb-0">
                                 <thead>
-                                    <tr>
-                                        <th>N°</th>
-                                        <th>Nom complet</th>
-                                        <th>Sexe</th>
-                                        <th>Présent</th>
-                                    </tr>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Nom complet</th>
+                                    <th>Sexe</th>
+                                    <th>Présent</th>
+                                </tr>
                                 </thead>
                                 <tbody id="listepresence">
-                                    <!-- Les étudiants seront injectés ici via AJAX -->
+                                <!-- Les étudiants seront injectés ici via AJAX -->
                                 </tbody>
                             </table>
                         </div>
@@ -108,9 +109,9 @@
 
 @section('scripts')
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             var formation_module;
-            var fmc ;
+            var fmc;
             // Initialize Select2 if needed
             // $('#fomation_module_cours').select2({
             //     theme: "dark"
@@ -124,7 +125,7 @@
                         data: {
                             'formation_module_id': fm_id
                         },
-                        success: function(response) {
+                        success: function (response) {
                             if (response.success) {
                                 $('#listepresence').empty().append(response.html);
                             } else {
@@ -133,14 +134,14 @@
                                 );
                             }
                         },
-                        error: function(xhr, status, error) {
+                        error: function (xhr, status, error) {
                             console.error('Erreur lors de la sélection des cours:', error);
                         }
                     });
                 }
             }
 
-            $('#fomation_module_cours').change(function() {
+            $('#fomation_module_cours').change(function () {
 
                 var fm_id = $(this).val(); // Corrected to get the selected value
 
@@ -153,20 +154,16 @@
                 getEtudiantFromModule(fm_id);
             });
 
-            $('#enregistrerPresence').click(function() {
+            $('#enregistrerPresence').click(function () {
 
                 if (formation_module === '') {
-                    Toastify({
-                        text: 'Veuillez sélectionner un cours',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "orange",
-                    }).showToast();
+                    showNotification('error', 'Erreur', 'Veuillez sélectionner un cours');
+
                     return;
                 }
 
                 var etudiants = [];
-                $('#listepresence tr').each(function() {
+                $('#listepresence tr').each(function () {
                     var etudiantId = $(this).find('.statut-check').data('etudiant-id');
                     var statut = $(this).find('.statut-check').is(':checked') ? 1 : 0;
                     etudiants.push({
@@ -185,24 +182,16 @@
                     url: "{{ route('presences.store') }}",
                     type: "POST",
                     data: data,
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "green",
-                            }).showToast();
+                            showNotification('success', 'Succès', response.message);
+
                         } else {
-                            Toastify({
-                                text: 'Erreur lors de l\'enregistrement des présences',
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
+                            showNotification('error', 'Erreur', 'Erreur lors de l\'enregistrement des présences');
+
                         }
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error('Erreur lors de l\'enregistrement des présences:', error);
                     }
                 });

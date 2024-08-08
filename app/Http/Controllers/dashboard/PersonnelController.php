@@ -55,8 +55,9 @@ class PersonnelController extends Controller
         }
 
         Personnel::create($validatedData);
+        notify()->success('Personnel ajouté avec succès.', 'Succès');
 
-        return redirect()->route('personnels.index')->with('success', 'Personnel ajouté avec succès.');
+        return redirect()->route('personnels.index');
     }
 
     /**
@@ -105,8 +106,9 @@ class PersonnelController extends Controller
         ]);
 
         $personnel->update($request->all());
+        notify()->success('Personnel modifié avec succès.', 'Succès');
 
-        return redirect()->route('personnels.index')->with('success', 'Personnel modifié avec succès.');
+        return redirect()->route('personnels.index');
     }
 
     /**
@@ -115,7 +117,8 @@ class PersonnelController extends Controller
     public function destroy(Personnel $personnel)
     {
         $personnel->delete();
+        notify()->warning('Personnel supprimé.', 'Suppression');
 
-        return redirect()->route('personnels.index')->with('success', 'Personnel supprimé avec succès.');
+        return redirect()->route('personnels.index');
     }
 }

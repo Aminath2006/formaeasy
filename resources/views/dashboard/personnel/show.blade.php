@@ -14,7 +14,8 @@
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="{{ route('personnels.index') }}">personnels</a></li>
+                                <li class="breadcrumb-item"><a href="{{ route('personnels.index') }}">personnels</a>
+                                </li>
                                 <li class="breadcrumb-item active">Détails de l'personnel</li>
                             </ol>
                         </div>
@@ -32,7 +33,7 @@
                         <div class="card-body d-flex justify-content-between">
                             <div class="img-responsive overflow-auto w-auto" style="max-width: 81%; margin:auto">
                                 <img src="{{ asset('storage/enseignants/' . $personnel->photo) }}"
-                                    alt="Image de l'personnel" class="img-fluid">
+                                     alt="Image de l'personnel" class="img-fluid">
                             </div>
                         </div>
                     </div>
@@ -86,11 +87,12 @@
                                                     <div class="mx-2">
                                                         <h6>Module: {{ $moduleNom }}</h6>
                                                     </div>
-                                                    <button type="button" class="btn btn-info btn-sm" title="Voir les cours"
-                                                        data-bs-toggle="modal" data-bs-target="#coursModal"
-                                                        data-formation="{{ $formationNom }}"
-                                                        data-module="{{ $moduleNom }}"
-                                                        data-cours="{{ json_encode($cours) }}">
+                                                    <button type="button" class="btn btn-info btn-sm"
+                                                            title="Voir les cours"
+                                                            data-bs-toggle="modal" data-bs-target="#coursModal"
+                                                            data-formation="{{ $formationNom }}"
+                                                            data-module="{{ $moduleNom }}"
+                                                            data-cours="{{ json_encode($cours) }}">
                                                         <i class="fas fa-eye"></i>
                                                     </button>
                                                 </div>
@@ -103,13 +105,13 @@
                             <!-- Modal Unique -->
                             <!-- Modal Unique -->
                             <div class="modal fade" id="coursModal" tabindex="-1" aria-labelledby="modalLabel"
-                                aria-hidden="true">
+                                 aria-hidden="true">
                                 <div class="modal-dialog modal-md modal-dialog-centered">
                                     <div class="modal-content">
                                         <div class="modal-header">
                                             <h5 class="modal-title" id="modalLabel">Cours</h5>
                                             <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                aria-label="Close"></button>
+                                                    aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body">
                                             <div id="modalBodyContent">
@@ -118,7 +120,8 @@
                                         </div>
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary"
-                                                data-bs-dismiss="modal">Fermer</button>
+                                                    data-bs-dismiss="modal">Fermer
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
@@ -159,14 +162,14 @@
                             <div class="table-responsive">
                                 <table class="table table-bordered align-middle mb-0">
                                     <thead>
-                                        <tr>
-                                            <th>N°</th>
-                                            <th>Nom</th>
-                                            <th>Actions</th>
-                                        </tr>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Nom</th>
+                                        <th>Actions</th>
+                                    </tr>
                                     </thead>
                                     <tbody id="Cour-list">
-                                        <!-- Modules will be loaded here dynamically -->
+                                    <!-- Modules will be loaded here dynamically -->
                                     </tbody>
                                 </table>
                             </div> <!-- end table-responsive -->
@@ -182,13 +185,13 @@
                             <div class="table-responsive">
                                 <table class="table table-bordered align-middle mb-0">
                                     <thead>
-                                        <tr>
-                                            <th>N°</th>
-                                            <th>Cours</th>
-                                        </tr>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Cours</th>
+                                    </tr>
                                     </thead>
                                     <tbody id="cours-list">
-                                        <!-- Cours ajoutés seront chargés ici dynamiquement -->
+                                    <!-- Cours ajoutés seront chargés ici dynamiquement -->
                                     </tbody>
                                 </table>
                             </div> <!-- end table-responsive -->
@@ -202,8 +205,8 @@
 
 @section('scripts')
     <script>
-        $(document).ready(function() {
-            $('#coursModal').on('show.bs.modal', function(event) {
+        $(document).ready(function () {
+            $('#coursModal').on('show.bs.modal', function (event) {
                 var button = $(event.relatedTarget); // Bouton qui a déclenché le modal
                 var formationNom = button.data('formation');
                 var moduleNom = button.data('module');
@@ -215,7 +218,7 @@
 
                 // Générer le contenu HTML pour les cours
                 var modalBodyContent = '<ul class="list-unstyled">';
-                cours.forEach(function(cours) {
+                cours.forEach(function (cours) {
                     modalBodyContent += '<li class="mb-2"><span class="badge bg-info me-1">' + cours
                         .cours_nom + '</span></li>';
                 });
@@ -226,9 +229,9 @@
             });
         });
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             // Changement de la formation sélectionnée
-            $('#formation').change(function() {
+            $('#formation').change(function () {
                 var formation_id = $(this).val();
                 if (formation_id) {
                     $.ajax({
@@ -236,16 +239,16 @@
                             ':formation_id', formation_id),
                         type: "GET",
                         dataType: "json",
-                        success: function(response) {
+                        success: function (response) {
                             $('#moduleName').empty();
                             $('#moduleName').append(
                                 '<option value="">Choisir un module</option>');
-                            $.each(response.modules, function(key, module) {
+                            $.each(response.modules, function (key, module) {
                                 $('#moduleName').append('<option value="' + module.id +
                                     '">' + module.nom + '</option>');
                             });
                         },
-                        error: function(xhr, status, error) {
+                        error: function (xhr, status, error) {
                             console.error('Erreur lors de la récupération des modules:', error);
                         }
                     });
@@ -266,7 +269,7 @@
                         personnelId: personnelId,
                         _token: '{{ csrf_token() }}'
                     },
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
                             $('#cours-list').empty();
                             $('#cours-list').append(response.html);
@@ -276,7 +279,7 @@
                                 response.message + '</td></tr>');
                         }
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error('Erreur lors de la récupération des cours:', error);
                     }
                 });
@@ -284,7 +287,7 @@
 
 
             // Changement du module sélectionné
-            $('#moduleName').change(function() {
+            $('#moduleName').change(function () {
                 var module_id = $(this).val();
                 var formation_id = $('#formation').val();
                 var personnel_id = "{{ $personnel->id }}";
@@ -300,7 +303,7 @@
                             personnelId: personnel_id
                         },
                         dataType: "json",
-                        success: function(response) {
+                        success: function (response) {
                             if (response.success) {
                                 $('#Cour-list').empty();
                                 $('#Cour-list').append(response.html);
@@ -308,12 +311,12 @@
                                 $('#Cour-list').empty();
                                 $('#Cour-list').append(
                                     '<tr><td colspan="3" class="text-center">' + response
-                                    .message + '</td></tr>'
+                                        .message + '</td></tr>'
                                 );
                             }
                             getCoursByModuleforPersonnel(formation_id, module_id, personnel_id);
                         },
-                        error: function(xhr, status, error) {
+                        error: function (xhr, status, error) {
                             console.error('Erreur lors de la sélection des cours:', error);
                         }
                     });
@@ -329,6 +332,7 @@
                     $(`#ligne${coursId}`).addClass('hiddenElement');
                 }
             }
+
             // Fonction pour ajouter ou supprimer un cours pour un personnel
             function updateCoursForPersonnel(coursId, formationId, personnelId, moduleId, action) {
                 $.ajax({
@@ -342,42 +346,32 @@
                         moduleId: moduleId
                     },
                     dataType: "json",
-                    success: function(response) {
+                    success: function (response) {
                         if (response.success) {
                             // Mettre à jour l'interface utilisateur en fonction de l'action effectuée
                             updateButtonState(coursId, action)
                             // Afficher un message de succès
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "green",
-                            }).showToast();
+                            showNotification('success', 'Succès', response.message);
+
                         } else {
                             // Afficher un message d'erreur si la requête échoue
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
+
+                            showNotification('error', 'Erreur', response.message);
+
                         }
                         getCoursByModuleforPersonnel(formationId, moduleId, personnelId);
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         // Afficher un message d'erreur en cas d'erreur AJAX
-                        Toastify({
-                            text: "Une erreur s'est produite. Veuillez réessayer.",
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: "red",
-                        }).showToast();
+
+                        showNotification('error', 'Erreur', 'Une erreur s\'est produite. Veuillez réessayer.');
+
                     }
                 });
             }
 
             // Événement de clic sur un cours sélectionné
-            $('body').on('click', '.selectedcours', function() {
+            $('body').on('click', '.selectedcours', function () {
                 var coursId = $(this).data('cours');
                 var formationId = $('#formation').val();
                 var personnelId = "{{ $personnel->id }}";

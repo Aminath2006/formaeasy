@@ -95,8 +95,9 @@ class GestionEmploieDuTemps extends Controller
                 ]);
             }
         }
+        notify()->success('Emploie du temps ajoutée avec succès.', 'Succès');
 
-        return  redirect()->route('liste-emploie-du-temps')->with('success', 'Emploie du temps ajoutée avec succès.');
+        return  redirect()->route('liste-emploie-du-temps');
     }
 
     public function edit($id)
@@ -140,8 +141,9 @@ class GestionEmploieDuTemps extends Controller
                 }
             }
         });
+        notify()->success('Emploi du temps mis à jour avec succès.', 'Succès');
 
-        return redirect()->route('emplois_du_temps.index')->with('success', 'Emploi du temps mis à jour avec succès.');
+        return redirect()->route('emplois_du_temps.index');
     }
 
     public function destroy($id)
@@ -151,7 +153,8 @@ class GestionEmploieDuTemps extends Controller
             DetailsEmploiDuTemps::where('emploi_du_temps_id', $id)->delete();
             $emploiDuTemps->delete();
         });
+        notify()->success('Emploi du temps supprimé avec succès.', 'Succès');
 
-        return redirect()->route('emplois_du_temps.index')->with('success', 'Emploi du temps supprimé avec succès.');
+        return redirect()->route('emplois_du_temps.index');
     }
 }

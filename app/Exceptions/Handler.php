@@ -2,7 +2,9 @@
 
 namespace App\Exceptions;
 
+use Exception;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Spatie\Permission\Exceptions\UnauthorizedException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -27,4 +29,13 @@ class Handler extends ExceptionHandler
             //
         });
     }
+
+    public function render($request, Exception|Throwable $exception)
+{
+
+    if ($exception instanceof UnauthorizedException) {
+        return response()->view('dashboard.errors.403', [], 403);
+    }
+    return parent::render($request, $exception);
+}
 }

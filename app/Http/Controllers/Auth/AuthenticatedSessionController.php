@@ -22,7 +22,7 @@ class AuthenticatedSessionController extends Controller
         $description = [];
         $descriptions = Description::all();
         foreach ($descriptions as $item) {
-            $description[$item->id] = $item->description;
+            $description[$item->id] = $item->Description;
         }
         if ($description == []) {
             $description = null ;

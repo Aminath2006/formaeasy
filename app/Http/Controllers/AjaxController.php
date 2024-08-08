@@ -111,8 +111,9 @@ class AjaxController extends Controller
                 ]);
             }
         }
+        notify()->success('formation ajoutées avec succès.', 'Succès');
 
-        return redirect()->back()->with('success', 'formation ajoutées avec succès.');
+        return redirect()->back();
     }
 
     public function getEtudiantModule($id)
@@ -133,7 +134,7 @@ class AjaxController extends Controller
         //        }
 
         $html = view('dashboard.etudiant.listeModuleEtudiant', compact('donnees'))->render();
-        return Response::json(['html' =>  $html, 'success' => true, 'data' => $donnees]);
+        return Response::json(['html' => $html, 'success' => true, 'data' => $donnees]);
     }
 
     public function AjaxgetModuleFormation(Request $request)
@@ -165,16 +166,16 @@ class AjaxController extends Controller
 
         $html = view('dashboard.comptabiliter.donneeFacture', compact('comptabilite', 'payerParTranche', 'payerParTrancheExiste'))->render();
 
-        return Response::json(['html' =>  $html, 'success' => true, 'formation' => $comptabilite->souscription->formation_module->formation->nom . ' module : ' . $comptabilite->souscription->formation_module->module->nom]);
+        return Response::json(['html' => $html, 'success' => true, 'formation' => $comptabilite->souscription->formation_module->formation->nom . ' module : ' . $comptabilite->souscription->formation_module->module->nom]);
     }
 
-    public  function getDetailsComptabiliter($id)
+    public function getDetailsComptabiliter($id)
     {
         $detailsComptabiliter = DetailsComptabiliter::query()->where('comptabilite_id', $id)->get();
         $comptabilite = Comptabilite::find($id);
         $html = view('dashboard.comptabiliter.detailsFacture', compact('detailsComptabiliter'))->render();
 
-        return Response::json(['html' =>  $html, 'success' => true, 'formation' => $comptabilite->souscription->formation_module->formation->nom . ' module : ' . $comptabilite->souscription->formation_module->module->nom]);
+        return Response::json(['html' => $html, 'success' => true, 'formation' => $comptabilite->souscription->formation_module->formation->nom . ' module : ' . $comptabilite->souscription->formation_module->module->nom]);
     }
 
     public function genererPdf()
@@ -257,9 +258,8 @@ class AjaxController extends Controller
         $emploisDuTemps = $query->with(['formations', 'modules', 'periode'])->get();
 
 
-
         $html = view('dashboard.EmploieDuTemps.tableBody', compact('emploisDuTemps'))->render();
-        return Response::json(['html' =>  $html, 'success' => true, 'data' => $request->input('formation_id')]);
+        return Response::json(['html' => $html, 'success' => true, 'data' => $request->input('formation_id')]);
     }
 
     public function checkEmploiDuTemps(Request $request)

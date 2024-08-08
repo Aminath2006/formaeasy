@@ -56,12 +56,18 @@ class PermissionsTableSeeder extends Seeder
             'modifier-emploie-du-temps',
             'supprimer-emploie-du-temps',
             'voir-emploie-du-temps',
-            'presence',
+            'voir-presence',
             'customizer',
             'emarger',
             'epreuve',
             'fichier',
             'paiement',
+            'comptabiliter',
+            'certification',
+            'bulletin',
+            'critere',
+            'emargement',
+            'ajouter-presence',
 
 
         ];
