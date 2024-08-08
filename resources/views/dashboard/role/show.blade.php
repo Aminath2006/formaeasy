@@ -21,51 +21,7 @@
             </div>
             <!-- end page title -->
 
-            <div class="row">
-                <div class="col-5">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Rôle: {{ $role->name }}</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="row mb-2">
-                                <div class=""><strong>Nom: </strong> {{ $role->name }}</div>
-                            </div>
-                            <a href="{{ route('roles.index') }}" class="btn btn-primary">Retour à la liste</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-7">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Permissions liées</h4>
-                        </div>
-                        <div class="card-body">
-                            <table class="table table-bordered align-middle mb-0">
-                                <thead>
-                                    <tr>
-                                        <th>N°</th>
-                                        <th>Nom</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @forelse ($role->permissions as $key => $permission)
-                                        <tr>
-                                            <td>{{ ++$key }}</td>
-                                            <td>{{ $permission->name }}</td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="2" class="text-center">Aucune permission disponible liée à ce
-                                                rôle</td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
+
             <div class="row mt-4">
                 <div class="col-5">
                     <div class="card">
