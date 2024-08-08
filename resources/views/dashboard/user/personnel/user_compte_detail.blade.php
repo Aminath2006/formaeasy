@@ -161,13 +161,8 @@
                             $('#remove' + roleId).addClass('d-none');
                             $('#add' + roleId).removeClass('d-none');
                         }
-                        getRoles(userId);
-                        Toastify({
-                            text: response.message,
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: "green",
-                        }).showToast();
+                        getRoles(userId);                            showNotification('success', 'Succès', response.message);
+
                     },
                     error: function(response) {
                         alert('Une erreur s\'est produite');

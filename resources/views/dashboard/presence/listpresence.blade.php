@@ -330,12 +330,8 @@
                     $('#listepresence').empty();
                     if (!formation) {
                         $('#search-box').addClass('d-none');
-                        Toastify({
-                            text: 'Veuillez choisir une formation',
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: '#c6a70c',
-                        }).showToast();
+                        showNotification('error', 'Erreur', 'Veuillez choisir une formation');
+
                         return;
                     } else {
                         $.ajax({

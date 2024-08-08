@@ -130,12 +130,8 @@
                         $('#list-personnel').empty().append(response.html);
                     },
                     error: function(xhr, status, error) {
-                        Toastify({
-                            text: "Une erreur s'est produite lors de la recherche.",
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: "red",
-                        }).showToast();
+                        showNotification('error', 'Erreur', "Une erreur s'est produite lors de la recherche.");
+
                     }
                 });
             });
@@ -173,29 +169,16 @@
                                 $(`.status${personnelId}`).html(
                                     '<span class="badge h4 bg-danger">Inactif</span>');
                             }
+                            showNotification('success', 'Succès', response.message);
 
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "green",
-                            }).showToast();
                         } else {
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
+                            showNotification('error', 'Erreur', response.message);
+
                         }
                     },
                     error: function(xhr, status, error) {
-                        Toastify({
-                            text: "Une erreur s'est produite. Veuillez réessayer.",
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: "red",
-                        }).showToast();
+                        showNotification('error', 'Erreur', "Une erreur s'est produite. Veuillez réessayer.");
+
                     }
                 });
             });
