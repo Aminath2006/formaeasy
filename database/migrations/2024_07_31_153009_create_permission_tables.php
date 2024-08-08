@@ -29,9 +29,14 @@ return new class extends Migration
             $table->bigIncrements('id'); // permission id
             $table->string('name');       // For MyISAM use string('name', 225); // (or 166 for InnoDB with Redundant/Compact row format)
             $table->string('guard_name'); // For MyISAM use string('guard_name', 25);
+            $table->unsignedBigInteger('insert_by')->nullable();
+            $table->foreign('insert_by')->references('id')->on('users')->onDelete('set null');
+            $table->unsignedBigInteger('update_by')->nullable();
+            $table->foreign('update_by')->references('id')->on('users')->onDelete('set null');
             $table->timestamps();
 
             $table->unique(['name', 'guard_name']);
+
         });
 
         Schema::create($tableNames['roles'], function (Blueprint $table) use ($teams, $columnNames) {
@@ -43,6 +48,10 @@ return new class extends Migration
             }
             $table->string('name');       // For MyISAM use string('name', 225); // (or 166 for InnoDB with Redundant/Compact row format)
             $table->string('guard_name'); // For MyISAM use string('guard_name', 25);
+            $table->unsignedBigInteger('insert_by')->nullable();
+            $table->foreign('insert_by')->references('id')->on('users')->onDelete('set null');
+            $table->unsignedBigInteger('update_by')->nullable();
+            $table->foreign('update_by')->references('id')->on('users')->onDelete('set null');
             $table->timestamps();
             if ($teams || config('permission.testing')) {
                 $table->unique([$columnNames['team_foreign_key'], 'name', 'guard_name']);
@@ -72,7 +81,10 @@ return new class extends Migration
                 $table->primary([$pivotPermission, $columnNames['model_morph_key'], 'model_type'],
                     'model_has_permissions_permission_model_type_primary');
             }
-
+            $table->unsignedBigInteger('insert_by')->nullable();
+            $table->foreign('insert_by')->references('id')->on('users')->onDelete('set null');
+            $table->unsignedBigInteger('update_by')->nullable();
+            $table->foreign('update_by')->references('id')->on('users')->onDelete('set null');
         });
 
         Schema::create($tableNames['model_has_roles'], function (Blueprint $table) use ($tableNames, $columnNames, $pivotRole, $teams) {
@@ -96,6 +108,10 @@ return new class extends Migration
                 $table->primary([$pivotRole, $columnNames['model_morph_key'], 'model_type'],
                     'model_has_roles_role_model_type_primary');
             }
+            $table->unsignedBigInteger('insert_by')->nullable();
+            $table->foreign('insert_by')->references('id')->on('users')->onDelete('set null');
+            $table->unsignedBigInteger('update_by')->nullable();
+            $table->foreign('update_by')->references('id')->on('users')->onDelete('set null');
         });
 
         Schema::create($tableNames['role_has_permissions'], function (Blueprint $table) use ($tableNames, $pivotRole, $pivotPermission) {
@@ -113,6 +129,10 @@ return new class extends Migration
                 ->onDelete('cascade');
 
             $table->primary([$pivotPermission, $pivotRole], 'role_has_permissions_permission_id_role_id_primary');
+            $table->unsignedBigInteger('insert_by')->nullable();
+            $table->foreign('insert_by')->references('id')->on('users')->onDelete('set null');
+            $table->unsignedBigInteger('update_by')->nullable();
+            $table->foreign('update_by')->references('id')->on('users')->onDelete('set null');
         });
 
         app('cache')

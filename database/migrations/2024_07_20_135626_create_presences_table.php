@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('formation_module_cours_id')->constrained('formation_module_cours')->onDelete('cascade');
             $table->foreignId('personnels_id')->constrained()->onDelete('cascade');
             $table->foreignId('etudiants_id')->constrained()->onDelete('cascade');
-            $table->boolean('statut');
+            $table->boolean('statut')->default(0);
             $table->timestamps();
         });
     }

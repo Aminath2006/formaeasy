@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Coefficient;
 use App\Models\Etudiant;
 use App\Models\FormationModuleCoursPersonnel;
 use App\Models\Note_Formule;
@@ -19,6 +20,7 @@ class PdfNoteEtudiant extends Controller
 
         $moduleIdInput = $request->input('module_idInput');
         $bulletinId = $request->input('bulletins_idInput');
+        $filtre = $request->input('filtreInput');
         $TabtypeNotes = Note_Formule::all();
         $typeNotes = $TabtypeNotes->slice(0, $TabtypeNotes->count() - 1);
         $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::with([
@@ -38,6 +40,10 @@ class PdfNoteEtudiant extends Controller
         if (!$formationModuleCoursPersonnel) {
             return response()->json(['error' => 'Module non trouvé'], 404);
         }
+
+        $coefficients = Coefficient::query()
+            ->where('formation_module_cours_id',$formationModuleCoursPersonnel->form_mod_cours_id)
+            ->first();
 
         $souscriptions = Souscription::query()
             ->where('formation_module_id', $formationModuleId)
@@ -71,6 +77,11 @@ class PdfNoteEtudiant extends Controller
 
                     }
 
+                    if ($type->formule === 'coefficients' )
+                    {
+                        $noteResult = $coefficients->coefficient;
+                    }
+
                 } else {
                     $note = NoteEtudiant::query()
                         ->where('formation_module_cours_id', $formationModuleCoursPersonnel->form_mod_cours_id )
@@ -98,6 +109,29 @@ class PdfNoteEtudiant extends Controller
                 'rang'=> $rang
             ];
         }
+
+        $resultAvecMoynne = [];
+        $resultSansMoynne = [];
+        foreach ($etudiantNotes as $etudiantNote) {
+
+            $note = $etudiantNote['note'][sizeof($typeNotes)-3]['note'];
+            if($note < intval($coefficients->moyenne) )
+            {
+                $resultAvecMoynne []= $etudiantNote;
+            }else{
+                $resultSansMoynne []= $etudiantNote;
+            }
+
+        }
+
+        if ($filtre == 2)
+        {
+            $etudiantNotes = $resultSansMoynne;
+        }elseif ($filtre == 1)
+        {
+            $etudiantNotes = $resultAvecMoynne;
+        }
+
 
         // Génération du PDF
         $pdf = PDF::loadView('pdf.note_etudiant', [

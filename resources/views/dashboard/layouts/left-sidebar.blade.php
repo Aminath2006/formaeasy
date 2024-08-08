@@ -85,6 +85,10 @@
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         @can('ajouter-presence')
                         <li><a href="{{ Route('presence.index') }}" data-key="t-formule-note">Marquer Présence</a></li>
+                            <li><a href="{{ Route('voir-list-presence') }}" data-key="t-list-presence">Liste
+                                    Présence</a>
+                            <li><a href="{{ Route('voir-list-presence-personnel') }}"
+                                   data-key="t-list-presence-personnel">Liste Présence personnel</a>
                         @endcan
                         <li><a href="{{ Route('voir-list-presence') }}" data-key="t-plannification">Liste Présence</a>
                         </li>
@@ -110,7 +114,8 @@
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer Note
                                 Étudiants</a></li>
-                        <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste Notes
+                        <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste
+                                Notes
                                 Enseignants</a></li>
                         <li><a href="{{ route('liste-notes-etudiant') }}" data-key="t-list-note-etudiants">Liste
                                 Notes</a></li>
@@ -172,9 +177,11 @@
                         <span data-key="t-fichiers">Emargement</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('emargements.index') }}" data-key="t-formule-note">Liste Emargements</a>
+                        <li><a href="{{ Route('emargements.index') }}" data-key="t-formule-note">Liste
+                                Emargements</a>
                         </li>
-                        <li><a href="{{ Route('emargements.nonPayer') }}" data-key="t-formule-note">Emargements Non Payé</a></li>
+                        <li><a href="{{ Route('emargements.nonPayer') }}" data-key="t-formule-note">Emargements Non
+                                Payé</a></li>
                     </ul>
                 </li>
                 @endcan
@@ -186,9 +193,11 @@
                         <span data-key="t-icons">Paiements</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('paiements.index') }}" data-key="t-formule-note">Effectuer Un Paiement</a>
+                        <li><a href="{{ Route('paiements.index') }}" data-key="t-formule-note">Effectuer Un
+                                Paiement</a>
                         </li>
-                        <li><a href="{{ Route('paiements.comfirmePaiements') }}" data-key="t-formule-note">Paiement En Attente</a></li>
+                        <li><a href="{{ Route('paiements.comfirmePaiements') }}" data-key="t-formule-note">Paiement
+                                En Attente</a></li>
                     </ul>
                 </li>
                 @endcan
@@ -199,6 +208,9 @@
                             <i data-feather="user"></i>
                             <span data-key="t-personnel">Personnels</span>
                     </a>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a></li>
+                        </ul>
                 </li>
                 @endcan
 
@@ -226,10 +238,24 @@
                         <span data-key="t-utilisateur">Utilisateurs</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('user.create') }}" data-key="t-compte-personnel">Compte Personnel</a>
+                        <li>
+                            <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Ajouter un
+                                utilisateur</a>
+                            <ul class="sub-menu mm-collapse" aria-expanded="true">
+                                <li><a href="{{ Route('user.create') }}" data-key="t-personnel">Personnel</a></li>
+                                <li><a href="{{ Route('user.etudiant.create') }}" data-key="t-etudiant">Etudiant</a>
+                                </li>
+                            </ul>
                         </li>
-                        <li><a href="{{ Route('user.etudiant.create') }}" data-key="t-ajout-etudiant">Compte
-                                Étudiant</a></li>
+                        <li>
+                            <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Liste des
+                                utilisateurs</a>
+                            <ul class="sub-menu mm-collapse" aria-expanded="true">
+                                <li><a href="{{ Route('user.list-personnel') }}" data-key="t-personnel">Personnel</a>
+                                </li>
+                                <li><a href="{{ Route('user.list-etudiant') }}" data-key="t-etudiant">Etudiant</a></li>
+                            </ul>
+                        </li>
                     </ul>
                 </li>
                 @endcan
@@ -260,7 +286,9 @@
                         @endcan
 
                         @can('customizer')
-                            <li><a href="{{ Route('customize.create') }}" data-key="t-customize">Customizer</a></li>
+                                <li><a href="{{ Route('roles.index') }}" data-key="t-roles">Rôles</a></li>
+
+                                <li><a href="{{ Route('customize.create') }}" data-key="t-customize">Customizer</a></li>
 
                         @endcan
                     </ul>

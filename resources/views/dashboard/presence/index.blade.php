@@ -63,24 +63,20 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <div class="row">
-                            <div class="col-md">
-                                <h4 class="card-title">Liste de présences</h4>
-                            </div>
-                            <div class="col-md">
-                                <select name="fmc_id" class="form-select" id="fomation_module_cours">
-                                    <option value="" selected>Choisir le module</option>
-                                    @forelse ($formation_module_cours as $fmc)
-                                        <option value="{{ $fmc['fm_id'] }}" data-fmc-id="{{ $fmc['id'] }}">
-                                            {{ $fmc['nom'] }}</option>
-                                    @empty
-                                        <option value="" disabled>Aucun module ne vous a été assigné</option>
-                                    @endforelse
-                                </select>
-                            </div>
-                        </div>
+                        <h4 class="card-title">Liste de présences</h4>
                     </div>
                     <div class="card-body">
+                        <div class="col-md my-2">
+                            <select name="fmc_id" class="form-select" id="fomation_module_cours">
+                                <option value="" selected>Choisir le module</option>
+                                @forelse ($formation_module_cours as $fmc)
+                                    <option value="{{ $fmc['fm_id'] }}" data-fmc-id="{{ $fmc['id'] }}">
+                                        {{ $fmc['nom'] }}</option>
+                                @empty
+                                    <option value="" disabled>Aucun module ne vous a été assigné</option>
+                                @endforelse
+                            </select>
+                        </div>
                         <div class="table-responsive">
                             <table class="table table-bordered align-middle mb-0">
                                 <thead>

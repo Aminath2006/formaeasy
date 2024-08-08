@@ -180,9 +180,14 @@
                                                 <td>{{ $formation->date_debut }}</td>
                                                 <td>{{ $formation->date_fin }}</td>
                                                 <td class="w-25">
-                                                    @foreach ($formation->modules as $module)
-                                                        <span class="badge bg-info">{{ $module->nom }}</span>
-                                                    @endforeach
+                                                    @if ($formation->modules->isEmpty())
+                                                        <span class="badge bg-secondary">Aucun module associé à la
+                                                            formation</span>
+                                                    @else
+                                                        @foreach ($formation->modules as $module)
+                                                            <span class="badge bg-info">{{ $module->nom }}</span>
+                                                        @endforeach
+                                                    @endif
                                                 </td>
                                                 <td>
                                                     <span class="d-flex justify-content-between">

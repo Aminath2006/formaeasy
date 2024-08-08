@@ -28,6 +28,7 @@ use App\Http\Controllers\EmargementController;
 use App\Http\Controllers\FormationModuleController;
 use App\Http\Controllers\GestionEmploieDuTemps;
 use App\Http\Controllers\PaiementController;
+use App\Http\Controllers\PaimentController;
 use App\Http\Controllers\PdfNoteEtudiant;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SalleController;
@@ -100,6 +101,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/get/module', [PresenceController::class, 'moduleGet'])->name('module-get')->middleware(['permission:voir-presence']);
     Route::get('/presences/list', [PresenceController::class, 'voir_list_presence'])->name('voir-list-presence')->middleware(['permission:voir-presence']);
     Route::post('/filter-presences', [PresenceController::class, 'filterPresences'])->name('filter-presences')->middleware(['permission:voir-presence']);
+    Route::get('/presences/personnel/list', [PresenceController::class, 'voir_list_presence_personnel'])->name('voir-list-presence-personnel');
+    Route::post('/filter-presences/personnel', [PresenceController::class, 'filterPresences_personnel'])->name('filter-presences-personnel');
+    Route::get('/get/presence/pdf', [PresenceController::class, 'getPresencePdf'])->name('download.presence.pdf');
+    Route::get('/get/presence_personnel/pdf', [PresenceController::class, 'getPresencePdf_personnel'])->name('download.presence_personnel.pdf');
 
 
     // CRUD ressource
@@ -189,6 +194,18 @@ Route::middleware('auth')->group(function () {
         Route::get('/search', 'search')->name('search')->middleware(['permission:ajouter-utilisateur']);
         Route::get('personnelData', 'sendPersonnelData')->name('persoData')->middleware(['permission:ajouter-utilisateur']);
         Route::post('/status/compte', 'status')->name('status-compte')->middleware(['permission:ajouter-utilisateur']);
+        Route::get('/personnel/list', 'list')->name('list');
+        Route::get('/view_user/{id}', 'show_user')->name('detail');
+        //personnel or etudiant user store and update and more common action route
+        Route::post('/user/store', 'storeUser')->name('account.store.update');
+        Route::put('/user/store', 'updateUser')->name('account.store.update');
+        Route::get('/search', 'search')->name('search');
+        Route::get('/search/list', 'searchlist')->name('searchlist');
+        Route::get('/get/role/{id}', 'getRoles')->name('get-roles');
+        Route::get('/listuser/personnel', 'listUserPersonnel')->name('list-personnel');
+        Route::get('/listuser/etudiant', 'listUserEtudiant')->name('list-etudiant');
+
+
     });
 
     Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->middleware(['permission:customizer'])->group(function () {
@@ -265,4 +282,5 @@ Route::middleware('auth')->group(function () {
     });
 
 });
+
 require __DIR__ . '/auth.php';

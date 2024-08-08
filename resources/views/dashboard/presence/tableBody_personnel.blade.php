@@ -1,0 +1,22 @@
+@foreach ($presences as $presence)
+    <tr>
+        <td>{{ $loop->iteration }}</td>  
+        <td>{{ $presence->etudiant->nom }} {{ $presence->etudiant->prenom }}</td>
+        <td>{{ $presence->etudiant->sexe }}</td>
+        <td>{{ ucfirst($presence->created_at->translatedFormat('l j F Y à H:i')) }}</td>
+        <td>
+            @if ($presence->statut === 0)
+                <span class="badge fs-6 bg-danger">Absent(e)</span>
+            @else
+                <span class="badge fs-6 bg-success">Présent(e)</span>
+            @endif
+        </td>
+    </tr>
+@endforeach
+<tr>
+    <td colspan="8" class="text-center">
+        {{ $presences->links() }}
+    </td>
+</tr>
+
+

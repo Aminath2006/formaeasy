@@ -10,13 +10,11 @@ use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 class Presence extends Model implements AuditableContract
 {
     use HasFactory, Auditable;
-    protected $guarded = [
-
-    ];
+    protected $guarded = [];
 
     public function etudiant()
     {
-        return $this->belongsTo(Etudiant::class, 'etudiant_id');
+        return $this->belongsTo(Etudiant::class, 'etudiants_id');
     }
 
     public function module()
@@ -24,8 +22,17 @@ class Presence extends Model implements AuditableContract
         return $this->belongsTo(Module::class, 'module_id');
     }
 
+    public function personnel()
+    {
+        return $this->belongsTo(Personnel::class, 'personnels_id');
+    }
+
     public function cours()
     {
         return $this->belongsTo(Cours::class, 'cours_id');
+    }
+    public function formationModuleCours()
+    {
+        return $this->belongsTo(FormationModuleCours::class);
     }
 }

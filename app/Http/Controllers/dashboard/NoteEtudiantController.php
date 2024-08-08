@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Bulletins;
+use App\Models\Coefficient;
 use App\Models\Formation;
 use App\Models\FormationModule;
 use App\Models\FormationModuleCours;
@@ -20,6 +21,7 @@ use Illuminate\Support\Facades\Auth;
 use PhpParser\Node\Stmt\Return_;
 use App\Http\Controllers\Controller;
 use App\Models\FormationModuleCoursPersonnel;
+use Ramsey\Uuid\Type\Integer;
 
 class NoteEtudiantController extends Controller
 {
@@ -60,6 +62,7 @@ class NoteEtudiantController extends Controller
     {
         $moduleIdInput = $request->input('module_id');
         $bulletinId = $request->input('bulletins_id');
+        $filtre = $request->input('filtre');
         $TabtypeNotes = Note_Formule::all();
         $typeNotes = $TabtypeNotes->slice(0, $TabtypeNotes->count() - 1);
         $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::with([
@@ -87,6 +90,9 @@ class NoteEtudiantController extends Controller
         $etudiantNotes = []; // Initialisation du tableau des notes des étudiants
         $cin = 0;
         $tabRang = [] ;
+        $coefficients = Coefficient::query()
+            ->where('formation_module_cours_id',$formationModuleCoursPersonnel->form_mod_cours_id)
+            ->first();
         foreach ($souscriptions as $souscription) {
             $notes = [];
             $val=[];
@@ -112,6 +118,11 @@ class NoteEtudiantController extends Controller
 
                     }
 
+                    if ($type->formule === 'coefficients' )
+                    {
+                        $noteResult = $coefficients->coefficient;
+                    }
+
                 } else {
                     $note = NoteEtudiant::query()
                         ->where('formation_module_cours_id', $formationModuleCoursPersonnel->form_mod_cours_id )
@@ -126,9 +137,7 @@ class NoteEtudiantController extends Controller
                 $notes[] = [
                     'id' => $type->id,
                     'note' => $noteResult !== null ? $noteResult : '-',
-                     $type->name => $val,
                     'formaule'=>$type->formule
-
                 ];
             }
 
@@ -136,15 +145,35 @@ class NoteEtudiantController extends Controller
                 'id' => $souscription->etudiant->id,
                 'nom' => $souscription->etudiant->nom . ' ' . $souscription->etudiant->prenom,
                 'note' => $notes,
-                'rang'=> $rang
+                'rang'=> $rang,
             ];
         }
 
+        $resultAvecMoynne = [];
+        $resultSansMoynne = [];
+        foreach ($etudiantNotes as $etudiantNote) {
 
+            $note = $etudiantNote['note'][sizeof($typeNotes)-3]['note'];
+            if($note < intval($coefficients->moyenne) )
+            {
+                $resultAvecMoynne []= $etudiantNote;
+            }else{
+                $resultSansMoynne []= $etudiantNote;
+            }
+
+        }
+
+        if ($filtre == 2)
+        {
+            $etudiantNotes = $resultSansMoynne;
+        }elseif ($filtre == 1)
+        {
+            $etudiantNotes = $resultAvecMoynne;
+        }
 
         $html = view('dashboard.noteetudiant.tableNoteEnseignant', compact('etudiantNotes','typeNotes'))->render();
 
-        return response()->json(['html' => $html,'count' =>$etudiantNotes]);
+        return response()->json(['html' => $html,'count' => $resultSansMoynne]);
 
     }
 
@@ -577,7 +606,8 @@ class NoteEtudiantController extends Controller
     {
         $moduleIdInput = $request->input('module_id');
         $bulletinId = $request->input('bulletins_id');
-        $typeNotes = Note_Formule::all()->slice(0, -1); // Exclure le dernier élément
+        $typeNotes = Note_Formule::all()->slice(0, -3); // Exclure le dernier élément
+        $allNotes = Note_Formule::all();
 
         $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::with([
             'formation_module_cours.formation_module.formation',
@@ -696,7 +726,6 @@ class NoteEtudiantController extends Controller
             ['mention' => 'Passable', 'min' => 10, 'max' => 12],
             ['mention' => 'Insuffisant', 'min' => 0, 'max' => 10]
         ];
-
         foreach ($souscriptions as $souscription) {
             $note = NoteEtudiant::where([
                 ['formation_module_cours_id', $formationModuleCoursPersonnel->form_mod_cours_id],
@@ -741,6 +770,8 @@ class NoteEtudiantController extends Controller
             $prevMoyenne = $moyenneCour['note'];
         }
 
+        //rang
+
         foreach ($moyenneCours as $moyenne)
         {
             $rangActu = Rang::where([
@@ -765,7 +796,62 @@ class NoteEtudiantController extends Controller
             }
         }
 
-        return response()->json(['success' => true,'message'=>'Operation éffectuée avec succes', 'count' => $etudiantNotes,'rang'=>$moyenneCours]);
+        //calcule de la moyenne coéficier
+        $coefficients = Coefficient::query()
+            ->where('formation_module_cours_id', $formationModuleCoursPersonnel->form_mod_cours_id)
+            ->first();
+
+// Vérifier que le coefficient existe
+        if (!$coefficients) {
+            throw new Exception("Coefficient non trouvé pour le module de formation.");
+        }
+
+// Associer les coefficients pour une recherche rapide
+        $coefficientValue = intval($coefficients->coefficient);
+
+// Initialiser un tableau pour stocker les résultats
+        $results = [];
+
+// Calculer la note pondérée pour chaque étudiant et mettre à jour $moyenneCours
+        foreach ($moyenneCours as &$moyenneCour) {
+            $etudiantId = $moyenneCour['id'];
+            $note = $moyenneCour['note'];
+
+            // Calcul de la note pondérée
+            $noteResult = $note * $coefficientValue;
+
+            // Ajouter la note pondérée au tableau $moyenneCours
+            $moyenneCour['coefficient'] = $noteResult;
+
+            // Vérifier si la note existe déjà
+            $existingNote = NoteEtudiant::where([
+                ['formation_module_cours_id', $formationModuleCoursPersonnel->form_mod_cours_id],
+                ['etudiants_id', $etudiantId],
+                ['note__formules_id', $allNotes[sizeof($allNotes)-2]->id],
+                ['bulletins_id', $bulletinId]
+            ])->first();
+
+            if ($existingNote) {
+                // Mise à jour de la note existante
+                $existingNote->note = $noteResult;
+                $existingNote->save();
+            } else {
+                // Création d'une nouvelle note
+                NoteEtudiant::create([
+                    'formation_module_cours_id' => $formationModuleCoursPersonnel->form_mod_cours_id,
+                    'etudiants_id' => $etudiantId,
+                    'note__formules_id' => $allNotes[sizeof($allNotes)-2]->id,
+                    'bulletins_id' => $bulletinId,
+                    'personnels_id' => Auth::user()->personnel_id,
+                    'note' => $noteResult
+                ]);
+            }
+
+            // Ajouter le résultat au tableau des résultats pour l'affichage en JSON
+            $results[] = $moyenneCour;
+        }
+
+        return response()->json(['success' => true,'message'=>'Operation éffectuée avec succes', 'count' => $results,'rang'=>$moyenneCours,'notecoef'=>$allNotes[sizeof($allNotes)-2]->name]);
     }
 
 }

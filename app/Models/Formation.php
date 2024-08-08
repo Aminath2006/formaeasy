@@ -42,4 +42,9 @@ class Formation extends Model implements AuditableContract
         return $this->hasManyThrough(UE::class, FormationModuleCoursUE::class, 'formation_module_cours_id', 'id', 'id', 'UE_id');
     }
 
+    public function etudiants()
+    {
+        return $this->hasManyThrough(Etudiant::class, FormationModuleCours::class, 'formation_id', 'id', 'id', 'etudiants_id');
+    }
+
 }
