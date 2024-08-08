@@ -205,12 +205,8 @@
                             $('#add' + permissionId).removeClass('d-none');
                         }
                         getPermissions(roleId);
-                        Toastify({
-                            text: response.message,
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: "green",
-                        }).showToast();
+                        showNotification('success', 'Succès', response.message);
+
                     },
                     error: function(response) {
                         alert('Une erreur s\'est produite');

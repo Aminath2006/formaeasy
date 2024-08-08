@@ -346,31 +346,20 @@
                             // Mettre à jour l'interface utilisateur en fonction de l'action effectuée
                             updateButtonState(coursId, action)
                             // Afficher un message de succès
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "green",
-                            }).showToast();
+
+                            showNotification('success', 'Succès', response.message);
+
                         } else {
                             // Afficher un message d'erreur si la requête échoue
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
+                            showNotification('error', 'Erreur', response.message);
+
                         }
                         getCoursByModuleforPersonnel(formationId, moduleId, personnelId);
                     },
                     error: function(xhr, status, error) {
                         // Afficher un message d'erreur en cas d'erreur AJAX
-                        Toastify({
-                            text: "Une erreur s'est produite. Veuillez réessayer.",
-                            duration: 3000,
-                            close: true,
-                            backgroundColor: "red",
-                        }).showToast();
+                        showNotification('error', 'Erreur', "Une erreur s'est produite. Veuillez réessayer.");
+
                     }
                 });
             }

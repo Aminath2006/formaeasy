@@ -154,12 +154,8 @@
                 search = etudiant;
                 if (!formation_module_cours) {
                     $('#search-box').addClass('d-none');
-                    Toastify({
-                        text: 'Veuillez choisir Formation | Module | Cours',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "#c6a70c",
-                    }).showToast();
+                    showNotification('error', 'Erreur', 'Veuillez choisir Formation | Module | Cours');
+
                 } else {
                     $.ajax({
                         url: url,
