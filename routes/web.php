@@ -210,7 +210,6 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/listuser/personnel', 'listUserPersonnel')->name('list-personnel');
         Route::get('/listuser/etudiant', 'listUserEtudiant')->name('list-etudiant');
-
     });
 
     Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->group(function () {
@@ -279,6 +278,11 @@ Route::middleware('auth')->group(function () {
         Route::post('/paiements/filter-by-periode', 'filterByPeriode')->name('filterByPeriode');
     });
 
+    // Permissions and  Roles
+    Route::resource('/roles', RoleController::class);
+    Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
+    Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
+    Route::post('users/{user}/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
 });
 
 require __DIR__ . '/auth.php';
