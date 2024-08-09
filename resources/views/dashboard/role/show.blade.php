@@ -23,7 +23,7 @@
 
 
             <div class="row mt-4">
-                <div class="col-5">
+                <div class="col-7">
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Liste des permissions</h4>
@@ -69,14 +69,14 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-7">
+                <div class="col-5">
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Permissions associées</h4>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-bordered align-middle mb-0">
+                                <table class="table table-bordered align-middle mb-0" id="permission_assigned">
                                     <thead>
                                         <tr>
                                             <th>N°</th>
@@ -109,6 +109,14 @@
 @section('scripts')
     <script>
         $(document).ready(function() {
+            // Initialiser DataTables
+            var permissionTable = $('#permission-table').DataTable({
+                // Options de DataTables
+            });
+
+            var permissionAssignedTable = $('#permission_assigned').DataTable({
+                // Options de DataTables
+            });
 
             function getPermissions(roleId) {
                 $.ajax({
@@ -116,22 +124,23 @@
                     url: '{{ route('get-permissions', ':id') }}'.replace(':id', roleId),
                     success: function(response) {
                         // Effacer le contenu actuel du tableau
-                        $('#permission_table').empty();
+                        permissionAssignedTable.clear().draw();
 
                         // Vérifier si des permissions ont été renvoyées
                         if (response.length > 0) {
                             // Parcourir les permissions et les ajouter au tableau
                             $.each(response, function(index, permission) {
-                                $('#permission_table').append(
-                                    '<tr><td>' + (index + 1) + '</td><td>' +
-                                    permission.name + '</td></tr>'
-                                );
+                                permissionAssignedTable.row.add([
+                                    index + 1,
+                                    permission.name
+                                ]).draw(false);
                             });
                         } else {
                             // Ajouter une ligne pour indiquer qu'aucune permission n'est associée
-                            $('#permission_table').append(
-                                '<tr><td colspan="2" class="text-center">Aucune permission associée</td></tr>'
-                            );
+                            permissionAssignedTable.row.add([
+                                '',
+                                'Aucune permission associée'
+                            ]).draw(false);
                         }
                     },
                     error: function(xhr, status, error) {
@@ -140,8 +149,7 @@
                 });
             }
 
-
-            $('.toggle-permission').on('click', function() {
+            $('body').on('click', '.toggle-permission', function() {
                 var permissionId = $(this).data('permission');
                 var roleId = {{ $role->id }}; // Assume que le rôle est passé à la vue
 
@@ -162,13 +170,17 @@
                         }
                         getPermissions(roleId);
                         showNotification('success', 'Succès', response.message);
-
                     },
                     error: function(response) {
                         alert('Une erreur s\'est produite');
                     }
                 });
             });
+
+            // Charger les permissions initiales si nécessaire
+            @if ($role)
+                getPermissions({{ $role->id }});
+            @endif
         });
     </script>
 @endsection

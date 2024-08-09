@@ -278,6 +278,7 @@ Route::middleware('auth')->group(function () {
 
     // Permissions and  Roles
     Route::resource('/roles', RoleController::class);
+    Route::post('/roles/status/', [RoleController::class, 'toggleRoleStatus'])->name('role.status');
     Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
     Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
     Route::post('users/{user}/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');

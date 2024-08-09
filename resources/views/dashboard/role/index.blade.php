@@ -65,13 +65,13 @@
                             <h4 class="card-title">Liste des rôles</h4>
                         </div>
                         <div class="card-body">
-
                             <div class="table-responsive">
                                 <table class="table table-bordered align-middle mb-0">
                                     <thead>
                                         <tr>
                                             <th>N°</th>
                                             <th>Nom</th>
+                                            <th>Statut</th>
                                             <th>Actions</th>
                                         </tr>
                                     </thead>
@@ -80,22 +80,35 @@
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $role->name }}</td>
+                                                <td class="status{{ $role->id }}">
+                                                    @if ($role->is_delete)
+                                                        <span class="badge bg-success">Actif</span>
+                                                    @else
+                                                        <span class="badge bg-danger">Inactif</span>
+                                                    @endif
+                                                </td>
                                                 <td class="d-flex flex-row">
                                                     <a href="{{ route('roles.show', $role->id) }}"
                                                         class="btn btn-info btn-sm" title="Voir plus">
                                                         <i class="fa fa-eye"></i>
                                                     </a>
-                                                    <form action="{{ route('roles.destroy', $role->id) }}" method="POST">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="btn btn-danger btn-sm mx-2"><i
-                                                                class="fa fa-trash"></i></button>
-                                                    </form>
+                                                    <button type="button" title="Désactiver le rôle"
+                                                        id="active{{ $role->id }}" data-role="{{ $role->id }}"
+                                                        class="btn btn-success btn-sm mx-2 statuscompte {{ $role->is_delete === 1 ? 'd-none' : '' }}">
+                                                        <i class="fa fa-unlock"></i>
+                                                    </button>
+
+                                                    <button type="button" title="Activer le rôle"
+                                                        id="desactive{{ $role->id }}" data-role="{{ $role->id }}"
+                                                        class="btn btn-danger btn-sm mx-2 statuscompte {{ $role->is_delete === 0 ? 'd-none' : '' }}">
+                                                        <i class="fa fa-lock"></i>
+                                                    </button>
+
                                                 </td>
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="3" class="text-center">Aucune donnée disponible</td>
+                                                <td colspan="4" class="text-center">Aucune donnée disponible</td>
                                             </tr>
                                         @endforelse
                                     </tbody>
@@ -107,4 +120,48 @@
             </div> <!-- End Row -->
         </div> <!-- End Container-fluid -->
     </div> <!-- End Page-content -->
+@endsection
+
+@section('scripts')
+    <script>
+        function updateRoleStatusUI(role_id, isActive) {
+            if (isActive === true) {
+                $(`#active${role_id}`).addClass('d-none');
+                $(`#desactive${role_id}`).removeClass('d-none');
+                $(`.status${role_id}`).empty();
+                $(`.status${role_id}`).html('<span class="badge h4 bg-success">Actif</span>');
+            } else {
+                $(`#active${role_id}`).removeClass('d-none');
+                $(`#desactive${role_id}`).addClass('d-none');
+
+                $(`.status${role_id}`).html('<span class="badge h4 bg-danger">Inactif</span>');
+            }
+        }
+
+        $('body').on('click', '.statuscompte', function() {
+            var role_id = $(this).data('role');
+
+            $.ajax({
+                type: 'POST',
+                url: "{{ route('role.status') }}",
+                data: {
+                    role_id: role_id,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    if (response.success) {
+                        let isActive = response.is_delete;
+                        updateRoleStatusUI(role_id, isActive);
+                        showNotification('success', 'Succès', response.message);
+                    } else {
+                        showNotification('error', 'Erreur', response.message);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    showNotification('error', 'Erreur',
+                        "Une erreur s'est produite. Veuillez réessayer.");
+                }
+            });
+        });
+    </script>
 @endsection
