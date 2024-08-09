@@ -92,4 +92,22 @@ class RoleController extends Controller
         // Retourner les permissions en format JSON
         return response()->json($role->permissions);
     }
+
+    public function toggleRoleStatus(Request $request)
+    {
+        $request->validate([
+            'role_id' => 'required|exists:roles,id'
+        ]);
+
+        $role = Role::findOrFail($request->role_id);
+
+        $role->is_delete = !$role->is_delete;
+        $role->save();
+
+        return response()->json([
+            'success' => true,
+            'is_delete' => $role->is_delete,
+            'message' => 'Statut du rôle mis à jour avec succès.'
+        ]);
+    }
 }
