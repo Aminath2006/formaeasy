@@ -188,10 +188,8 @@ Route::middleware('auth')->group(function () {
     Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
         Route::get('/personnel/create', 'create')->name('create')->middleware(['permission:ajouter-utilisateur']);
         Route::post('/store', 'store')->name('store')->middleware(['permission:ajouter-utilisateur']);
-        Route::get('/etudiant/create', 'etudiantstore')->name('etudiant.create')->middleware(['permission:ajouter-utilisateur']);
-        Route::get('/formedit', 'editform')->name('editform')->middleware(['permission:midifier-utilisateur']);
+        Route::get('/etudiant/create', 'etudiant_create')->name('etudiant.create')->middleware(['permission:ajouter-utilisateur']);
         Route::put('/', 'update')->name('update')->middleware(['permission:modifier-utilisateur']);
-        Route::get('/formadd', 'addform')->name('addform')->middleware(['permission:ajouter-utilisateur']);
         Route::get('/search', 'search')->name('search')->middleware(['permission:ajouter-utilisateur']);
         Route::get('personnelData', 'sendPersonnelData')->name('persoData')->middleware(['permission:ajouter-utilisateur']);
         Route::post('/status/compte', 'status')->name('status-compte')->middleware(['permission:ajouter-utilisateur']);
@@ -205,8 +203,6 @@ Route::middleware('auth')->group(function () {
         Route::get('/get/role/{id}', 'getRoles')->name('get-roles');
         Route::get('/listuser/personnel', 'listUserPersonnel')->name('list-personnel');
         Route::get('/listuser/etudiant', 'listUserEtudiant')->name('list-etudiant');
-
-
     });
 
     Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->middleware(['permission:customizer'])->group(function () {
@@ -278,18 +274,16 @@ Route::middleware('auth')->group(function () {
     });
 
 
-    Route::prefix('/jours')->name('jours.')->controller(JourController::class)->group(function (){
-       Route::get('',  'index')->name('index');
-       Route::post('/store',  'store')->name('store');
+    Route::prefix('/jours')->name('jours.')->controller(JourController::class)->group(function () {
+        Route::get('',  'index')->name('index');
+        Route::post('/store',  'store')->name('store');
     });
 
 
     // Permissions and  Roles
     Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
     Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
-
-    Route::post('users/{user}/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
-
+    Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
 });
 
 require __DIR__ . '/auth.php';

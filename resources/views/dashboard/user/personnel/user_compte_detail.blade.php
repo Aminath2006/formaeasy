@@ -109,6 +109,7 @@
         $(document).ready(function() {
             // Récupérer le type d'utilisateur depuis le champ caché
             var userType = $('#user-type').val();
+            var userId = $('#user-id').val();
 
             // Fonction pour récupérer les rôles associés
             function getRoles(userId) {
@@ -144,10 +145,9 @@
             // Gestion des actions sur les boutons Ajouter/Retirer rôle
             $('body').on('click', '.toggle-role', function() {
                 var roleId = $(this).data('role');
-                var userId = {{ $user->id }};
 
                 $.ajax({
-                    url: "{{ route('users.toggle-role' ) }}",
+                    url: "{{ route('users.toggle-role') }}",
                     type: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}',
@@ -162,7 +162,8 @@
                             $('#remove' + roleId).addClass('d-none');
                             $('#add' + roleId).removeClass('d-none');
                         }
-                        getRoles(userId);                            showNotification('success', 'Succès', response.message);
+                        getRoles(userId);
+                        showNotification('success', 'Succès', response.message);
 
                     },
                     error: function(response) {

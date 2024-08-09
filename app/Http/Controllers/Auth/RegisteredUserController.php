@@ -67,14 +67,12 @@ class RegisteredUserController extends Controller
     {
         // Récupérer le personnel par son ID
         $personnel = Personnel::with('user')->findOrFail($id);
-
         // Récupérer l'utilisateur associé au personnel
         $user = User::where('personnel_id', $personnel->id)->with('roles')->first();
-         // Ajouter un attribut `type` à l'objet `$user`
-         if ($user) {
+        // Ajouter un attribut `type` à l'objet `$user`
+        if ($user) {
             $user->type = 'personnel'; // Ajouter l'attribut `type`
         }
-
         $roles = Role::all();
         // Récupérer les rôles associés à l'utilisateur
         $userRoles = $user ? $user->roles->pluck('id')->toArray() : [];
@@ -89,6 +87,7 @@ class RegisteredUserController extends Controller
                 }
             }
         }
+
         return view('dashboard.user.personnel.user_compte_detail', compact('personnel', 'user', 'roles'));
     }
 
@@ -127,7 +126,7 @@ class RegisteredUserController extends Controller
         ];
 
         $user = User::create($user_data);
-        $this->toggleRole($user , $request->type);
+        $this->toggleRole($user, $request->type);
         $account = [
             'name' => $user->name,
             'email' => $user->email,
@@ -267,8 +266,6 @@ class RegisteredUserController extends Controller
 
         return view('dashboard.user.etudiant.user_compte_detail', compact('etudiant', 'user', 'roles'));
     }
-
-
 
     /**
      * Get the roles associated with a user.

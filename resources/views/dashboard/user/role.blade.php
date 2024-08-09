@@ -72,3 +72,4 @@
 </div>
 
 <input type="hidden" id="user-type" value="{{ $user->type }}">
+<input type="hidden" id="user-id" value="{{ $user->id }}">
