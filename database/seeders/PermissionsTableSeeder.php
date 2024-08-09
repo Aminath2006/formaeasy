@@ -2,9 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
+use function Laravel\Prompts\table;
 
 class PermissionsTableSeeder extends Seeder
 {
@@ -13,7 +14,23 @@ class PermissionsTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $permissions = [
+
+        $etudiant_permissions = [
+            'voir-emploie-du-temps',
+        ];
+
+        $personnel_permissions = [
+            'emarger',
+            'epreuve',
+            'fichier',
+            'ajouter-note',
+            'voir-presence',
+            'emargement',
+            'ajouter-presence',
+            'paiement',
+        ];
+
+        $admin_permissions = [
             'ajouter-formation',
             'modifier-formation',
             'supprimer-formation',
@@ -23,6 +40,18 @@ class PermissionsTableSeeder extends Seeder
             'ajouter-utilisateur',
             'modifier-utilisateur',
             'supprimer-utilisateur',
+            'ajouter-critere',
+            'modifier-critere',
+            'supprimer-critere',
+            'ajouter-ressource',
+            'modifier-ressource',
+            'supprimer-ressource',
+            'ajouter-salle',
+            'modifier-salle',
+            'supprimer-salle',
+            'ajouter-emploie-du-temps',
+            'modifier-emploie-du-temps',
+            'supprimer-emploie-du-temps',
             'ajouter-cours',
             'modifier-cours',
             'supprimer-cours',
@@ -41,38 +70,48 @@ class PermissionsTableSeeder extends Seeder
             'ajouter-plannification',
             'modifier-plannification',
             'supprimer-plannification',
-            'ajouter-note',
-            'ajouter-ressource',
-            'modifier-ressource',
-            'supprimer-ressource',
-            'ajouter-salle',
-            'modifier-salle',
-            'supprimer-salle',
-            'ajouter-critere',
-            'modifier-critere',
-            'supprimer-critere',
-            'ajouter-emploie-du-temps',
-            'modifier-emploie-du-temps',
-            'supprimer-emploie-du-temps',
-            'voir-emploie-du-temps',
-            'voir-presence',
             'customizer',
-            'emarger',
-            'epreuve',
-            'fichier',
-            'paiement',
-            'comptabiliter',
             'certification',
             'bulletin',
             'critere',
-            'emargement',
-            'ajouter-presence',
-
-
+            'comptabiliter',
         ];
 
-        foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]);
+        foreach ($etudiant_permissions as $permission) {
+            $permissio = Permission::firstOrCreate(['name' => $permission]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 1,
+                'permission_id' => $permissio->id,
+            ]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 2,
+                'permission_id' => $permissio->id,
+            ]);
+        }
+
+        foreach ($personnel_permissions as $permission) {
+            $permissio = Permission::firstOrCreate(['name' => $permission]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 1,
+                'permission_id' => $permissio->id,
+            ]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 3,
+                'permission_id' => $permissio->id,
+            ]);
+        }
+
+        foreach ($admin_permissions as $permission) {
+            $permissio = Permission::firstOrCreate(['name' => $permission]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 1,
+                'permission_id' => $permissio->id,
+            ]);
         }
     }
 }

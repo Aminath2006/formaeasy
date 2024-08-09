@@ -164,6 +164,7 @@
                                         <th>Date de fin</th>
                                         <th>Module</th>
                                         <th>Actions</th>
+                                        <th>Générer Rapport</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -260,4 +261,14 @@
 </div>
 <!-- End Page-content -->
 
+@endsection
+
+@section('scripts')
+    <script>
+        $(document).ready(function () {
+            $('#date_debut').on('change', function (e) {
+                $('#date_fin').attr('min', $(this).val());
+            });
+        });
+    </script>
 @endsection

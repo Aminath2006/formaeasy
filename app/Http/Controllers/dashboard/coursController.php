@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\dashboard;
 
+use App\Http\Controllers\Controller;
 use App\Models\Cours;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 
 class coursController extends Controller
 {
@@ -50,7 +50,7 @@ class coursController extends Controller
     {
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
-            'Description' => 'nullable|string'
+            'description' => 'nullable|string'
         ]);
 
         Cours::create($validatedData);
@@ -86,14 +86,13 @@ class coursController extends Controller
     {
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
-            'Description' => 'nullable|string'
+            'description' => 'nullable|string'
         ]);
 
         $cour->update($validatedData);
 
-        notify()->success('Cours Ajouter Avec Succès', 'Succès');
 
-                notify()->success('Cours mis à jour avec succès.', 'Succès');
+        notify()->success('Cours mis à jour avec succès.', 'Succès');
 
         return redirect()->route('cours.index');
     }
@@ -105,7 +104,7 @@ class coursController extends Controller
     {
         $cour->delete();
 
-        notify()->error('Cours Supprimer', 'Suppression');
+        notify()->warning('Cours Supprimer', 'Suppression');
 
         return redirect()->route('cours.index');
     }

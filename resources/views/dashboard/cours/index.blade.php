@@ -62,9 +62,9 @@
                                     <div class="row mb-1">
                                         <div class="col-md-12">
                                             <label for="description" class="form-label">Description</label>
-                                            <textarea class="form-control @error('Description') is-invalid @enderror"
+                                            <textarea class="form-control @error('description') is-invalid @enderror"
                                                       name="description" id="description"
-                                                      placeholder="Description du cours">{{ old('Description') }}</textarea>
+                                                      placeholder="Description du cours">{{ old('description') }}</textarea>
 
                                             @error('Description')
                                             <div class="my-4">

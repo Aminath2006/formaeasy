@@ -61,13 +61,13 @@ class moduleController extends Controller
     {
         $request->validate([
             'nom' => 'required',
-            'Description' => 'required',
+            'description' => 'required',
             'prix' => 'required|numeric',
         ]);
 
         $module = Module::create([
             'nom' => $request->nom,
-            'Description' => $request->description,
+            'description' => $request->description,
             'prix' => $request->prix
         ]);
 
@@ -82,9 +82,10 @@ class moduleController extends Controller
                 $tranche->save();
             }
         }
+        notify()->success('Module created successfully.', 'Succès');
 
-        return redirect()->route('modules.index')
-            ->with('success', 'Module created successfully.');
+        return redirect()->route('modules.index');
+
     }
 
     /**
@@ -119,13 +120,13 @@ class moduleController extends Controller
     {
         $request->validate([
             'nom' => 'required|string|max:255',
-            'Description' => 'required|string',
+            'description' => 'required|string',
             'prix' => 'required|numeric',
 
         ]);
 
         $module->update(['nom' => $request->nom,
-            'Description' => $request->description,
+            'description' => $request->description,
             'prix' => $request->prix]);
 
         PayerParTranche::query()->where('modules_id', $module->id)->delete();

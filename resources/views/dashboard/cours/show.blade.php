@@ -39,7 +39,7 @@
                             </div>
                             <div class="row mb-3">
                                 <div class="col-md-2"><strong>Description:</strong></div>
-                                <div class="col-md-10">{{ $cour->Description }}</div>
+                                <div class="col-md-10">{{ $cour->description }}</div>
                             </div>
                             <div class="d-flex justify-content-end">
                                 <a href="{{ route('cours.index') }}" class="btn btn-secondary">Retour</a>

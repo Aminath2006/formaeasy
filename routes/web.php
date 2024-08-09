@@ -1,39 +1,39 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjaxController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\PdfNoteEtudiant;
-use App\Http\Controllers\SalleController;
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\BulletinController;
-use App\Http\Controllers\PaiementController;
-use App\Http\Controllers\EmargementController;
-use App\Http\Controllers\GestionEmploieDuTemps;
-use App\Http\Controllers\dashboard\UEController;
 use App\Http\Controllers\CertificationController;
 use App\Http\Controllers\ComptabiliterController;
-use App\Http\Controllers\dashboard\JourController;
-use App\Http\Controllers\dashboard\coursController;
-use App\Http\Controllers\FormationModuleController;
-use App\Http\Controllers\dashboard\moduleController;
 use App\Http\Controllers\CritereValidationController;
-use App\Http\Controllers\dashboard\EpreuveController;
-use App\Http\Controllers\dashboard\FichierController;
-use App\Http\Controllers\dashboard\EtudiantController;
-use App\Http\Controllers\dashboard\PresenceController;
-use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\dashboard\dashboardController;
-use App\Http\Controllers\dashboard\FormationController;
-use App\Http\Controllers\dashboard\PersonnelController;
-use App\Http\Controllers\dashboard\ressourceController;
 use App\Http\Controllers\dashboard\ComptabiliteController;
-use App\Http\Controllers\dashboard\NoteEtudiantController;
-use App\Http\Controllers\dashboard\Note_Formule_Controller;
-use App\Http\Controllers\dashboard\PlannificationController;
+use App\Http\Controllers\dashboard\coursController;
+use App\Http\Controllers\dashboard\dashboardController;
+use App\Http\Controllers\dashboard\EpreuveController;
+use App\Http\Controllers\dashboard\EtudiantController;
+use App\Http\Controllers\dashboard\FichierController;
+use App\Http\Controllers\dashboard\FormationController;
 use App\Http\Controllers\dashboard\FormationModuleCoursController;
 use App\Http\Controllers\dashboard\FormationModuleCoursPersonnelController;
+use App\Http\Controllers\dashboard\JourController;
+use App\Http\Controllers\dashboard\moduleController;
+use App\Http\Controllers\dashboard\Note_Formule_Controller;
+use App\Http\Controllers\dashboard\NoteEtudiantController;
+use App\Http\Controllers\dashboard\PersonnelController;
+use App\Http\Controllers\dashboard\PlannificationController;
+use App\Http\Controllers\dashboard\PresenceController;
+use App\Http\Controllers\dashboard\ressourceController;
+use App\Http\Controllers\dashboard\UEController;
+use App\Http\Controllers\EmargementController;
+use App\Http\Controllers\FormationModuleController;
+use App\Http\Controllers\GestionEmploieDuTemps;
+use App\Http\Controllers\PaiementController;
+use App\Http\Controllers\PdfNoteEtudiant;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\SalleController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -144,9 +144,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/exporter/note/cours/pdf', [PdfNoteEtudiant::class, 'generatePDF'])->name('exporter-note-cours-pdf')->middleware(['permission:ajouter-note']);
 
     //modules -formation
-    Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module')->middleware(['permission:modifier-modifier-formation']);
-    Route::post('/dissocier-module', [FormationModuleController::class, 'dissocierModule'])->name('dissocier-module')->middleware(['permission:modifier-modifier-formation']);
-    Route::get('/formation/{id}/modules', [FormationModuleController::class, 'getModules'])->name('get-modules')->middleware(['permission:modifier-modifier-formation']);
+    Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module')->middleware(['permission:modifier-formation']);
+    Route::post('/dissocier-module', [FormationModuleController::class, 'dissocierModule'])->name('dissocier-module')->middleware(['permission:modifier-formation']);
+    Route::get('/formation/{id}/modules', [FormationModuleController::class, 'getModules'])->name('get-modules')->middleware(['permission:modifier-formation']);
 
     // CRUD Etudiant
     Route::resource('etudiants', EtudiantController::class)->middleware(['permission:modifier-etudiant'])->middleware(['permission:ajouter-etudiant'])->middleware(['permission:supprimer-etudiant']);

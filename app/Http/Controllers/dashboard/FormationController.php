@@ -130,7 +130,7 @@ class FormationController extends Controller
         $formation = Formation::findOrFail($id);
         $formation->delete();
 
-        notify()->success('Formation mise à jour avec succès', 'Succès');
+        notify()->success('Formation Supprimer avec succès', 'Succès');
 
         return redirect()->route('formations.index');
     }

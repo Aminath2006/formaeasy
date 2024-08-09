@@ -17,6 +17,6 @@
     </tr>
 @empty
     <tr>
-        <td class="text-center" colspan="3">Aucun cours ajouté</td>
+        <td class="text-center" colspan="5">Aucun cours ajouté</td>
     </tr>
 @endforelse

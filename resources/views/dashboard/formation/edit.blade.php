@@ -47,7 +47,7 @@
                                     </div>
                                     <div class="mb-2">
                                         <label for="description" class="form-label">Description</label>
-                                        <textarea class="form-control @error('Description') is-invalid @enderror" name="description" id="description"
+                                        <textarea class="form-control @error('Description') is-invalid @enderror" name="Description" id="description"
                                             placeholder="Description de la formation">{{ old('Description', $formation->Description) }}</textarea>
                                         @error('Description')
                                             <div class="my-4">
