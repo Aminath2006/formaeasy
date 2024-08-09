@@ -73,6 +73,11 @@
                         <li><a href="{{ Route('etudiants.index') }}" data-key="t-save-note-etudiant">Liste Étudiants</a>
                         </li>
                     </ul>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        <li><a href="{{ Route('etudiants.create') }}" data-key="t-save-note-etudiant">Ajouter
+                                Étudiants</a>
+                        </li>
+                    </ul>
                 </li>
                 @endcan
                 @can('voir-presence')
@@ -259,6 +264,19 @@
                     </ul>
                 </li>
                 @endcan
+                @can('certification')
+                    <!-- Certifications pour les étudiants -->
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow">
+                            <i data-feather="triangle"></i>
+                            <span data-key="t-icons">Certifications</span>
+                        </a>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endcan
                 <!-- Paramètres de l'application -->
                 <li>
                     <a href="javascript: void(0);" class="has-arrow">
@@ -293,48 +311,6 @@
                         @endcan
                     </ul>
                 </li>
-                @can('certification')
-                    <!-- Certifications pour les étudiants -->
-                    <li>
-                        <a href="javascript: void(0);" class="has-arrow">
-                            <i data-feather="triangle"></i>
-                            <span data-key="t-icons">Certifications</span>
-                        </a>
-                        <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a>
-                            </li>
-                        </ul>
-                    </li>
-                @endcan
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
             </ul>
