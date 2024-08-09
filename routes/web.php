@@ -203,6 +203,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/get/role/{id}', 'getRoles')->name('get-roles');
         Route::get('/listuser/personnel', 'listUserPersonnel')->name('list-personnel');
         Route::get('/listuser/etudiant', 'listUserEtudiant')->name('list-etudiant');
+        Route::get('/view_user/{id}/etudiant', 'show_user_etudiant')->name('detail-etudiant');
+
     });
 
     Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->middleware(['permission:customizer'])->group(function () {
