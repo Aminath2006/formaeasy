@@ -46,6 +46,8 @@
                                 <div class="row">
                                     <input type="hidden" class="form-control" name="user" id="user"
                                         value="{{ $etudiant->id }}">
+                                    <input type="hidden" class="form-control" name="type" value="etudiant">
+
 
                                     <div class="col-md-4">
                                         <label for="nom" class="form-label">Nom d'utilisateur</label>

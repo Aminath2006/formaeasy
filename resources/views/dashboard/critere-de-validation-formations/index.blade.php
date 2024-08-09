@@ -51,7 +51,7 @@
                                     <input type="number" class="form-control" id="moyenne" name="moyenne" required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="formulae">Formule :</label>
+                                    <label for="formulae">Pourcentage De Validation</label>
                                     <input type="text" class="form-control" id="formulae" name="formaule" required>
                                 </div>
                                 <div class="mt-2" >
@@ -77,7 +77,7 @@
                                         <th>ID</th>
                                         <th>Formation</th>
                                         <th>Moyenne</th>
-                                        <th>Formule</th>
+                                        <th>Pourcentage De Validation</th>
                                         <th>Actions</th>
                                     </tr>
                                     </thead>

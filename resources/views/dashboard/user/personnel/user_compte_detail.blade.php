@@ -43,6 +43,7 @@
                                 @endif
                                 <div class="row">
                                     <input type="hidden" class="form-control" name="user" value="{{ $personnel->id }}">
+                                    <input type="hidden" class="form-control" name="type" value="personnel">
 
                                     <div class="col-md-4">
                                         <label for="nom" class="form-label">Nom d'utilisateur</label>
@@ -146,7 +147,7 @@
                 var userId = {{ $user->id }};
 
                 $.ajax({
-                    url: "{{ route('users.toggle-role') }}",
+                    url: "{{ route('users.toggle-role' ) }}",
                     type: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}',

@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Models\User;
+use App\Http\Controllers\Controller;
 use App\Mail\Contact;
 use App\Models\Etudiant;
 use App\Models\Personnel;
-use Illuminate\View\View;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Spatie\Permission\Models\Role;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\MailionException;
+use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class RegisteredUserController extends Controller
 {
@@ -127,7 +127,7 @@ class RegisteredUserController extends Controller
         ];
 
         $user = User::create($user_data);
-
+        $this->toggleRole($user , $request->type);
         $account = [
             'name' => $user->name,
             'email' => $user->email,
@@ -138,6 +138,16 @@ class RegisteredUserController extends Controller
 
         return redirect()->back()->with('success', 'Compte créé avec succès pour ' . $data->nom . ' ' . $data->prenom);
     }
+
+    private function toggleRole(User $user, string $type)
+    {
+        if ($type == 'personnel') {
+            $user->assignRole('Personnel');
+        } elseif ($type == 'etudiant') {
+            $user->assignRole('Etudiant');
+        }
+    }
+
 
     public function updateUser(Request $request)
     {

@@ -33,6 +33,7 @@ use App\Http\Controllers\PdfNoteEtudiant;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SalleController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -288,7 +289,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
     Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
 
-    Route::post('users/{user}/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
+    Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
 
 });
 
