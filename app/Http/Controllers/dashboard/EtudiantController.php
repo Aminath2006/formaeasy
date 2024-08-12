@@ -4,6 +4,8 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Models\Etudiant;
 use App\Models\Formation;
+use App\Models\FormationModule;
+use App\Models\FormationModuleCours;
 use App\Models\NoteEtudiant;
 use App\Models\Souscription;
 use Illuminate\Http\Request;
@@ -23,29 +25,37 @@ class EtudiantController extends Controller
 
     public function index()
     {
-        $etudiants = Etudiant::with('souscription')->orderBy('id', 'desc')->paginate(12);
-        $q = null;
-        if (isset($_GET['sort'])) {
-            $q = $_GET['search'];
-            $etudiants = Etudiant::where('nom', 'LIKE', '%' . $q . '%')->paginate(12);
+        $q = request('search');
+        $sort = request('sort');
+        $reset = request('reset');
+        $print = request('print');
+
+        $query = Etudiant::orderBy('id', 'desc')->with(['formation_module.formation', 'formation_module.module']);
+        $formation_modules = FormationModule::all();
+
+        if ($q) {
+            $query->where('nom', 'LIKE', '%' . $q . '%');
         }
-        if (isset($_GEt['reset'])) {
-            $_GEt['search'] = null;
+
+        if ($reset) {
             return redirect()->route('etudiants.index');
         }
-        if (isset($_GET['print'])) {
-            $q = $_GET['search'];
-            $etudiants = Etudiant::where('nom', 'LIKE', '%' . $q . '%')->get();
-            $pdf = PDF::loadView('pdf.etudiantsList', compact('etudiants', 'q'))
-                ->setPaper('A4');
+
+        if ($print) {
+            $etudiants = $query->get();
+            $pdf = PDF::loadView('pdf.etudiantsList', compact('etudiants', 'q'))->setPaper('A4');
             return $pdf->download('ListeEtudiant.pdf');
         }
-        return view('dashboard.etudiant.index', compact('etudiants', 'q'));
+
+        $etudiants = $query->paginate(2);
+
+        return view('dashboard.etudiant.index', compact('etudiants', 'q', 'formation_modules'));
     }
+
 
     public function create()
     {
-        //
+        return  view('dashboard.etudiant.add');
     }
 
     public function store(Request $request)
@@ -152,6 +162,16 @@ class EtudiantController extends Controller
         return view('dashboard.etudiant.etudiant_view.show', compact('etudiant', 'formations', 'donneesRegroupes', 'details', 'reste'));
     }
 
+    public function filter_by_fm(Request $request)
+    {
+        $formation_module_id  = $request['fm_id'];
+        $etudiants = Etudiant::whereHas('souscription', function ($query) use ($formation_module_id) {
+            $query->where('souscriptions.formation_module_id', $formation_module_id);
+        })->paginate(2);
+        $html = view('dashboard.etudiant.listEtudiants', compact('etudiants'))->render();
+
+        return response()->json(['html' => $html, 'success' => true]);
+    }
 
     public function getModules(Request $request)
     {

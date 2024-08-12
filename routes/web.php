@@ -150,6 +150,8 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Etudiant
     Route::resource('etudiants', EtudiantController::class)->middleware(['permission:modifier-etudiant'])->middleware(['permission:ajouter-etudiant'])->middleware(['permission:supprimer-etudiant']);
+    Route::post('filter_by_formation_module', [EtudiantController::class , 'filter_by_fm'])->name('etudiant.filter_by_formation_module');
+    Route::get('create', [EtudiantController::class , 'create'])->name('etudiants.create');
     Route::post('/add/module/etudiant', [AjaxController::class, 'addEtudiantModule'])->name('add-etudiant-module')->middleware(['permission:modifier-etudiant']);
     Route::post('/modules/formation', [AjaxController::class, 'listeModule'])->name('get-modules-formation')->middleware(['permission:modifier-etudiant']);
     Route::post('/ajax/modules/formation', [AjaxController::class, 'AjaxgetModuleFormation'])->name('ajax-get-modules-formation')->middleware(['permission:modifier-etudiant']);
@@ -231,6 +233,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/notes', 'showNotes')->name('notes');
         Route::get('/compte', 'showComptabilte')->name('comptabilité');
         Route::post('get-notes-cours', 'getNotes')->name('get-notes-cour');
+
     });
 
     Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {

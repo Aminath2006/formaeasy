@@ -31,9 +31,9 @@ class Etudiant extends Model implements AuditableContract
         return $this->hasMany(Comptabilite::class, 'etudiants_id');
     }
 
-    public function formations()
+    public function formation_module()
     {
-        return $this->hasManyThrough(Formation::class, Souscription::class, 'etudiant_id', 'id', 'id', 'formation_id');
+        return $this->hasManyThrough(FormationModule::class, Souscription::class, 'etudiants_id', 'id', 'id', 'formation_module_id');
     }
     public function certificats()
     {
@@ -49,5 +49,5 @@ class Etudiant extends Model implements AuditableContract
     {
         return $this->hasMany(Presence::class, 'etudiants_id');
     }
- 
+
 }
