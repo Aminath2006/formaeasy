@@ -215,6 +215,7 @@
                                         <th>Nom complet</th>
                                         <th>Sexe</th>
                                         <th>Téléphone</th>
+                                        <th>Badge</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -230,6 +231,12 @@
                                                 <td>{{ $etudiant->nom }} {{ $etudiant->prenom }}</td>
                                                 <td>{{ $etudiant->sexe }}</td>
                                                 <td>{{ $etudiant->telephone }}</td>
+                                                <td>
+                                                    <a href="{{ route('get-badge-etudiants', $etudiant->id) }}"
+                                                        class="btn btn-info btn-sm" title="Voir plus">
+                                                        <i class="fa fa-eye"></i>
+                                                    </a>
+                                                </td>
                                                 <td>
                                                     <span class="d-flex justify-content-between">
                                                         <a href="{{ route('etudiants.show', $etudiant->id) }}"

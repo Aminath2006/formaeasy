@@ -155,7 +155,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/ajax/modules/formation', [AjaxController::class, 'AjaxgetModuleFormation'])->name('ajax-get-modules-formation')->middleware(['permission:modifier-etudiant']);
     Route::get('/etudiant/modules/formation/{id}', [AjaxController::class, 'getEtudiantModule'])->name('get-etudiant-modules-formation')->middleware(['permission:modifier-etudiant']);
     Route::get('/comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter')->middleware(['permission:modifier-etudiant']);
-
+    Route::post('/badge/etudiants-{id}', [EtudiantController::class, 'getBadgeEtudiants'])->name('get-badge-etudiants');
+    // ->middleware(['permission:modifier-etudiant']);
+    // ->middleware('permission::class');
 
     // CRUD Personnel
     Route::resource('personnels', PersonnelController::class)->middleware(['permission:ajouter-personnel'])->middleware(['permission:modifier-personnel'])->middleware(['permission:supprimer-personnel']);
