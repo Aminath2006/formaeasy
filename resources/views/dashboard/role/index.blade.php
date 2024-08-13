@@ -92,13 +92,13 @@
                                                         class="btn btn-info btn-sm" title="Voir plus">
                                                         <i class="fa fa-eye"></i>
                                                     </a>
-                                                    <button type="button" title="Désactiver le rôle"
+                                                    <button type="button" title="Activer le rôle"
                                                         id="active{{ $role->id }}" data-role="{{ $role->id }}"
                                                         class="btn btn-success btn-sm mx-2 statuscompte {{ $role->is_delete === 1 ? 'd-none' : '' }}">
                                                         <i class="fa fa-unlock"></i>
                                                     </button>
 
-                                                    <button type="button" title="Activer le rôle"
+                                                    <button type="button" title="Désactiver le rôle"
                                                         id="desactive{{ $role->id }}" data-role="{{ $role->id }}"
                                                         class="btn btn-danger btn-sm mx-2 statuscompte {{ $role->is_delete === 0 ? 'd-none' : '' }}">
                                                         <i class="fa fa-lock"></i>

@@ -99,20 +99,20 @@
                                             <td>{{ $cours->nom }}</td>
                                             <td>{{ mb_substr($cours->Description, 0, 30) . '...' }}</td>
                                             <td>
-                                                <span class="d-flex justify-content-between">
+                                                <span class="btn-group">
                                                     <a href="{{ route('cours.show', $cours->id) }}"
-                                                        class="btn btn-info btn-sm" title="Voir plus">
+                                                        class="btn btn-info btn-sm me-2" title="Voir plus">
                                                         <i class="fa fa-eye"></i>
                                                     </a>
                                                     <a href="{{ route('cours.edit', $cours->id) }}"
-                                                        class="btn btn-primary btn-sm" title="Modifier le cours">
+                                                        class="btn btn-primary btn-sm me-2" title="Modifier le cours">
                                                         <i class="fa fa-edit"></i>
                                                     </a>
                                                     <form action="{{ route('cours.destroy', $cours->id) }}"
                                                         method="post">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" class="btn btn-danger btn-sm"><i
+                                                        <button type="submit" class="btn btn-danger btn-sm me-2"><i
                                                                 class="fa fa-trash"></i></button>
                                                     </form>
                                                 </span>

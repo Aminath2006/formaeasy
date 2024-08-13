@@ -2,16 +2,18 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
 use App\Models\Etudiant;
+use App\Models\Customize;
 use App\Models\Formation;
-use App\Models\FormationModule;
-use App\Models\FormationModuleCours;
 use App\Models\NoteEtudiant;
 use App\Models\Souscription;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use App\Models\FormationModule;
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Http\Controllers\Controller;
+use App\Models\FormationModuleCours;
 use Illuminate\Support\Facades\Response;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class EtudiantController extends Controller
 {
@@ -67,6 +69,11 @@ class EtudiantController extends Controller
             'pays' => 'required|string|max:255',
             'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validation du fichier photo
         ]);
+        // Génération du numéro matricule
+        $date = now()->format('Ymd'); // Format YYYYMMDD
+        $uid = random_int(0, 999); // Génération d'un identifiant unique avec 3 chiffres
+        $matricule = $date . str_pad($uid, 3, '0', STR_PAD_LEFT);
+        $validatedData['numero_matricule'] = $matricule;
 
         // Gestion du téléchargement du fichier photo
         if ($request->hasFile('photo')) {
@@ -78,10 +85,77 @@ class EtudiantController extends Controller
 
         // Création de l'étudiant avec les données validées
         Etudiant::create($validatedData);
+
         notify()->success('Étudiant ajouté avec succès', 'Succès');
 
         return redirect()->route('etudiants.index');
     }
+
+    public function getBadgeEtudiants($etudiant)
+    {
+        // Récupérer les informations de l'étudiant avec les informations utilisateur associées
+        $etudiant_user = Etudiant::with('user')->where('id', $etudiant)->first();
+
+        // Vérifier si l'étudiant existe
+        if (!$etudiant_user) {
+            return redirect()->back()->with('error', 'Étudiant non trouvé');
+        }
+
+        // Informations pour le QR code
+        $info = "Nom: {$etudiant_user->nom}\nPrénom: {$etudiant_user->prenom}\nSexe: {$etudiant_user->sexe}\nEmail: {$etudiant_user->user->email}\nTéléphone: {$etudiant_user->telephone}\nNiveau d'étude: {$etudiant_user->niveau_etude}\nPays: {$etudiant_user->pays}";
+
+        // Génération du QR code au format PNG
+        $qrcode = '<img src="data:image/png;base64,' . base64_encode(QrCode::format('png')->size(150)->generate($info)) . '" alt="QR Code">';
+
+        $appName = Customize::all()->last();
+        $appName = $appName->appName;
+
+        // Récupération des données de souscription liées aux modules de formation
+        $donnees = Souscription::query()
+            ->where('etudiants_id', $etudiant_user->id)
+            ->with('formation_module.formation')
+            ->with('formation_module.module')
+            ->get();
+
+        // Préparer les données pour la vue PDF
+        $fm = [];
+        foreach ($donnees as $donne) {
+            if ($donne->formation_module->formation->cloture === 0) {
+                $fm[] = [
+                    'fmod' => $donne->formation_module->formation->nom . ' | ' . $donne->formation_module->module->nom,
+                ];
+            }
+        }
+
+
+        // Générer le PDF avec la vue et le QR code
+        $pdf = Pdf::loadView('pdf.badge', [
+            'info' => $info,
+            'etudiant_user' => $etudiant_user,
+            'fm' => $fm,
+            'appName' => $appName,
+            'qrcode' => $qrcode,
+        ]);
+
+        // Télécharger le PDF
+        return $pdf->download('badge.pdf');
+    }
+
+
+    // public function getBadgeEtudiants($id) {
+    //     // Récupérer les informations de l'étudiant avec l'ID donné
+    //     $etudiant = Etudiant::findOrFail($id);
+
+    //     // Générer le contenu du QR code en utilisant les informations de l'étudiant
+    //     $info = "Nom: {$etudiant->nom}\nPrénom: {$etudiant->prenom}\nSexe: {$etudiant->sexe}\nTéléphone: {$etudiant->telephone}\nNiveau d'étude: {$etudiant->niveau_etude}\nPays: {$etudiant->pays}";
+
+    //     // Générer le QR code avec les informations de l'étudiant
+    //     $qrcode = QrCode::size(200)->generate($info);
+
+    //     // Envoyer le QR code généré à la vue
+    //     return view('dashboard.etudiant.simple-qrcode', compact('qrcode'));
+    // }
+
 
 
     public function show(Etudiant $etudiant)

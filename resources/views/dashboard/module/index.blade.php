@@ -211,7 +211,7 @@
                                     <tbody>
                                     @if ($modules->isEmpty())
                                         <tr>
-                                            <td colspan="4" class="text-center">Aucune donnée dans le tableau</td>
+                                            <td colspan="5" class="text-center">Aucune donnée dans le tableau</td>
                                         </tr>
                                     @else
                                         @foreach ($modules as $key => $module)

@@ -27,6 +27,7 @@ use App\Http\Controllers\dashboard\UEController;
 use App\Http\Controllers\EmargementController;
 use App\Http\Controllers\FormationModuleController;
 use App\Http\Controllers\GestionEmploieDuTemps;
+use App\Http\Controllers\NoteEtudiantLMD;
 use App\Http\Controllers\PaiementController;
 use App\Http\Controllers\PdfNoteEtudiant;
 use App\Http\Controllers\ProfileController;
@@ -143,6 +144,22 @@ Route::middleware('auth')->group(function () {
     Route::post('/calcule/moyenne/cours', [NoteEtudiantController::class, 'calculerMoyenneCours'])->name('calcule-moyenne-cours')->middleware(['permission:ajouter-note']);
     Route::post('/exporter/note/cours/pdf', [PdfNoteEtudiant::class, 'generatePDF'])->name('exporter-note-cours-pdf')->middleware(['permission:ajouter-note']);
 
+    //note lmd
+    Route::get('/liste/notes/recap/lmd', [NoteEtudiantLMD::class, 'listNotePourUnEnseignant'])->name('liste-notes-enseignant-lmd');
+    Route::post('/generer/liste/notes/enseignant/lmd', [NoteEtudiantLMD::class, 'tableNotePourUnEnseignant'])->name('generer-liste-notes-enseignant-lmd');
+    Route::post('/notes/generate-full-table/lmd', [NoteEtudiantLMD::class, 'recupererNoteEtudiantTable'])->name('recuperer-note-etudiant-table-lmd');
+    Route::get('/etudiants-notes-save/lmd', [NoteEtudiantLMD::class, 'index'])->name('save-noteetudiant-lmd');
+    Route::post('/notes/add/lmd', [NoteEtudiantLMD::class, 'saveNotes'])->name('notes-add-lmd');
+    Route::post('/calcule/moyenne/cours/lmd', [NoteEtudiantLMD::class, 'calculerMoyenneCours'])->name('calcule-moyenne-cours-lmd');
+    Route::get('/liste/notes/etudiant/lmd', [NoteEtudiantLMD::class, 'listeNoteEtudiant'])->name('liste-notes-etudiant-lmd');
+    Route::post('/calcule/moyenne/generale/lmd', [NoteEtudiantLMD::class, 'calculeMoyenneGenerale'])->name('calcule-moyenne-generale-lmd');
+    Route::get('afficher/notes/etudint/lmd', [NoteEtudiantLMD::class, 'affichezNoteEtudiant'])->name('afficher-notes-etudiant-lmd');
+    Route::post('/table/notes/etudint/lmd', [NoteEtudiantLMD::class, 'genererNotePourUnEtudiant'])->name('table-notes-etudiant-lmd');
+    Route::match(['get', 'post'], '/lancer/calcule/moyenne/lmd', [NoteEtudiantLMD::class, 'lancerCalculeMoyenneGenerale'])
+        ->name('lancer-calcule-moyenne-lmd');
+    Route::post('/exporter/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class, 'genererNotePourUnEtudiantLmdPDF'])->name('exporter-note-etudiant-lmd-pdf');
+    Route::post('/exporter/liste/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class, 'listeNoteCoursPdf'])->name('exporter-liste-note-etudiant-lmd-pdf');
+
     //modules -formation
     Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module')->middleware(['permission:modifier-formation']);
     Route::post('/dissocier-module', [FormationModuleController::class, 'dissocierModule'])->name('dissocier-module')->middleware(['permission:modifier-formation']);
@@ -150,14 +167,16 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Etudiant
     Route::resource('etudiants', EtudiantController::class)->middleware(['permission:modifier-etudiant'])->middleware(['permission:ajouter-etudiant'])->middleware(['permission:supprimer-etudiant']);
-    Route::post('filter_by_formation_module', [EtudiantController::class , 'filter_by_fm'])->name('etudiant.filter_by_formation_module');
-    Route::get('create', [EtudiantController::class , 'create'])->name('etudiants.create');
+    Route::post('filter_by_formation_module', [EtudiantController::class, 'filter_by_fm'])->name('etudiant.filter_by_formation_module');
+    Route::get('create', [EtudiantController::class, 'create'])->name('etudiants.create');
     Route::post('/add/module/etudiant', [AjaxController::class, 'addEtudiantModule'])->name('add-etudiant-module')->middleware(['permission:modifier-etudiant']);
     Route::post('/modules/formation', [AjaxController::class, 'listeModule'])->name('get-modules-formation')->middleware(['permission:modifier-etudiant']);
     Route::post('/ajax/modules/formation', [AjaxController::class, 'AjaxgetModuleFormation'])->name('ajax-get-modules-formation')->middleware(['permission:modifier-etudiant']);
     Route::get('/etudiant/modules/formation/{id}', [AjaxController::class, 'getEtudiantModule'])->name('get-etudiant-modules-formation')->middleware(['permission:modifier-etudiant']);
     Route::get('/comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter')->middleware(['permission:modifier-etudiant']);
-
+    Route::get('/badge/etudiants-{id}', [EtudiantController::class, 'getBadgeEtudiants'])->name('get-badge-etudiants');
+    // ->middleware(['permission:modifier-etudiant']);
+    // ->middleware('permission::class');
 
     // CRUD Personnel
     Route::resource('personnels', PersonnelController::class)->middleware(['permission:ajouter-personnel'])->middleware(['permission:modifier-personnel'])->middleware(['permission:supprimer-personnel']);
@@ -205,6 +224,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/get/role/{id}', 'getRoles')->name('get-roles');
         Route::get('/listuser/personnel', 'listUserPersonnel')->name('list-personnel');
         Route::get('/listuser/etudiant', 'listUserEtudiant')->name('list-etudiant');
+        Route::get('/view_user/{id}/etudiant', 'show_user_etudiant')->name('detail-etudiant');
     });
 
     Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->middleware(['permission:customizer'])->group(function () {
@@ -229,7 +249,6 @@ Route::middleware('auth')->group(function () {
         Route::get('/notes', 'showNotes')->name('notes');
         Route::get('/compte', 'showComptabilte')->name('comptabilité');
         Route::post('get-notes-cours', 'getNotes')->name('get-notes-cour');
-
     });
 
     Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
@@ -284,11 +303,13 @@ Route::middleware('auth')->group(function () {
 
 
     // Permissions and  Roles
+    Route::resource('/roles', RoleController::class);
+    Route::post('/roles/status/', [RoleController::class, 'toggleRoleStatus'])->name('role.status');
     Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
     Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
     Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
 
-      // Permissions and  Roles
+    // Permissions and  Roles
     Route::resource('/roles', RoleController::class);
     Route::post('/roles/status/', [RoleController::class, 'toggleRoleStatus'])->name('role.status');
     Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
