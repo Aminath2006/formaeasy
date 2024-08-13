@@ -91,8 +91,8 @@ class EpreuveController extends Controller
         $epreuve->date_limite = $request->input('date_limite');
         $epreuve->formation_module_cours_id = $request->input('cours');
         $epreuve->save();
-        notify()->success('Fichier ajoutée avec succès.', 'Succès');
 
+        notify()->success('Fichier ajoutée avec succès.', 'Succès');
         return redirect()->route('epreuves.index');
     }
 

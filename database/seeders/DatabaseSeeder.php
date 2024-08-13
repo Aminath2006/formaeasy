@@ -23,7 +23,6 @@ class DatabaseSeeder extends Seeder
         $this->call(PermissionsTableSeeder::class);
         $this->call(DescriptionSeeder::class);
         $this->call(JoursTableSeeder::class);
-        $this->call(UESSeeder::class);
         $this->call(UserSeeder::class);
     }
 }
