@@ -212,11 +212,6 @@ class FormationController extends Controller
                 'inscriptions_count' => $module->souscriptions_count,
             ];
         }
-
-//        dd($data);
-
         return view('dashboard.formation.rapport', compact('data', 'formation'));
-
-
     }
 }

@@ -237,8 +237,9 @@
                                                             method="post">
                                                             @csrf
                                                             <button class="btn btn-light waves-effect waves-light me-2"
-                                                                title="Exporter" type="submit" name="print">
-                                                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                                                title="Voir le rapport" type="submit"
+                                                                name="print">
+                                                                <i class="fa fa-file-alt"></i>
                                                             </button>
                                                         </form>
                                                     </td>
@@ -264,11 +265,11 @@
 @endsection
 
 @section('scripts')
-    <script>
-        $(document).ready(function () {
-            $('#date_debut').on('change', function (e) {
-                $('#date_fin').attr('min', $(this).val());
-            });
+<script>
+    $(document).ready(function() {
+        $('#date_debut').on('change', function(e) {
+            $('#date_fin').attr('min', $(this).val());
         });
-    </script>
+    });
+</script>
 @endsection
