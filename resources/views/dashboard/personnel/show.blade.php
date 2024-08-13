@@ -133,7 +133,7 @@
             <div class="col-6 mb-3">
                 <div class="row">
                     <div class="col-5">
-                        <select name="formation" class="form-control" id="formation">
+                        <select name="formation" class="form-select" id="formation">
                             <option value="">Choisir une formation</option>
                             @foreach ($formations as $formation)
                                 <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
@@ -141,7 +141,7 @@
                         </select>
                     </div>
                     <div class="col-5">
-                        <select name="module" class="form-control" id="moduleName">
+                        <select name="module" class="form-select" id="moduleName">
                             <option value="">Choisir un module</option>
                         </select>
                     </div>
@@ -149,7 +149,7 @@
             </div>
 
             <div class="row d-flex justify-content-between">
-                <div class="col-5">
+                <div class="col-7">
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Liste des cours</h4>
