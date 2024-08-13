@@ -21,4 +21,9 @@ class UE extends Model
     {
         return $this->belongsToMany(FormationModuleCours::class, 'formation_module_cours_ue', 'UE_id', 'formation_module_cours_id');
     }
+
+    public function bulletin()
+    {
+        return  $this->belongsTo(Bulletins::class, 'bulletins_id');
+    }
 }

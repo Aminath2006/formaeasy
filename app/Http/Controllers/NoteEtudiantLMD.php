@@ -4,16 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Models\Bulletins;
 use App\Models\Coefficient;
+use App\Models\Critere_de_validation_formations;
 use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Models\FormationModule;
+use App\Models\FormationModuleCours;
 use App\Models\FormationModuleCoursPersonnel;
+use App\Models\FormationModuleCoursUE;
+use App\Models\Module;
 use App\Models\Note_Formule;
 use App\Models\NoteEtudiant;
 use App\Models\Rang;
 use App\Models\Souscription;
+use App\Models\UE;
+use App\Models\ValidationUeEtudiant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Response;
 
 class NoteEtudiantLMD extends Controller
 {
@@ -26,7 +33,17 @@ class NoteEtudiantLMD extends Controller
                 'formation_module_cours.cours' ])
             ->get()  ;
         $note_types = Note_Formule::whereNull('formule')->get();
-        $bulletins = Bulletins::all();
+        $tabBulletins = Bulletins::all();
+        $bulletins = [];
+        foreach ($tabBulletins as $bulletin)
+        {
+            $verification = ValidationUeEtudiant::where('bulletins_id',$bulletin->id)->get();
+            if (sizeof($verification) == 0)
+            {
+                $bulletins[]=$bulletin;
+            }
+        }
+
 
         return view('dashboard.noteEtudiantLmd.index', compact('modules', 'note_types','bulletins'));
     }
@@ -50,8 +67,8 @@ class NoteEtudiantLMD extends Controller
         $bulletinId = $request->input('bulletins_id');
         $filtre = $request->input('filtre');
         $TabtypeNotes = Note_Formule::all();
-       // $typeNotes = $TabtypeNotes->slice(0, $TabtypeNotes->count() - 1);
-        $typeNotes = $TabtypeNotes;
+        $typeNotes = $TabtypeNotes->slice(0, $TabtypeNotes->count() - 1);
+       // $typeNotes = $TabtypeNotes;
         $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::with([
             'formation_module_cours.formation_module.formation',
             'formation_module_cours.formation_module.module',
@@ -154,10 +171,16 @@ class NoteEtudiantLMD extends Controller
             $etudiantNotes = $resultAvecMoynne;
         }
 
+            $calculeMoyenne = false;
+            $verification = ValidationUeEtudiant::where('bulletins_id',$bulletinId)->get();
+            if (sizeof($verification) > 0)
+            {
+               $calculeMoyenne=true;
+            }
 
         $html = view('dashboard.noteEtudiantLmd.tableNoteEnseignant', compact('etudiantNotes','typeNotes'))->render();
 
-        return response()->json(['html' => $html,'count' => $resultSansMoynne]);
+        return response()->json(['html' => $html,'count' => $resultSansMoynne,'calculeMoyenne'=>$calculeMoyenne]);
 
     }
 
@@ -494,8 +517,275 @@ class NoteEtudiantLMD extends Controller
         return view('dashboard.noteEtudiantLmd.listeNoteEtudiant', compact('formations','etudiants','bulletins'));
     }
 
-    public  function calculeMoyenneGenerale ()
+    public function genererNotePourUnEtudiant(Request $request)
     {
+        $formationId =$request->input('formationidInput');
+        $moduleId = $request->input('moduleidInput');
+        $etudiantId = $request->input('etudiantId');
+        $typeNotes = Note_Formule::all();
+        $bulletins = $request->input('bulletins');
+        $fm = FormationModule::query()->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
+        $fMC = FormationModuleCours::query()->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
+        $etudiantselect = Etudiant::find($etudiantId);
+        $formation = Formation::find($formationId);
+        $module = Module::find($moduleId);
+        $ues = UE::query()->where('bulletins_id',$bulletins)->get();
+        if (sizeof($ues) == 0)
+        {
+            return Response::json(['success' => false,'message'=>"Il n'y a pas de note disponible pour ce bulletin" ]);
+        }
 
+        $totalsCredit = 0;
+        $nbrUeValider= 0;
+        $moyenne = 0;
+        $moyenneExiste = true;
+        foreach($ues as $use )
+        {
+            $dataCourUE = [];
+
+
+            $fmcues= FormationModuleCoursUE::where('UE_id',$use->id)->get();
+            foreach($fmcues as $fmcue)
+            {   $notesCours = [];
+                $fmc =  FormationModuleCours::with(['cours','formation_module.formation','formation_module.module'])
+                    ->where('id',$fmcue->formation_module_cours_id)
+                    ->first();
+                $coefficients = Coefficient::query()
+                    ->where('formation_module_cours_id',$fmcue->formation_module_cours_id)
+                    ->first();
+                $totalsCredit += intval($coefficients->coefficient);
+
+                foreach ($typeNotes as $key=> $typeNote)
+                {
+                    if(($key +1) == sizeof($typeNotes))
+                    {
+                        $moyenne = ValidationUeEtudiant::where([['formation_module_id',$fm->id],
+                            ['etudiants_id', $etudiantId],
+                            ['note__formules_id', $typeNote->id],
+                            ['bulletins_id', $bulletins],
+                            ['UE_id',$use->id]
+                        ])->first();
+                    }else{
+
+                        $note = NoteEtudiant::where([
+                            ['formation_module_cours_id', $fmc->id],
+                            ['etudiants_id', $etudiantId],
+                            ['note__formules_id', $typeNote->id],
+                            ['bulletins_id', $bulletins]
+                        ])->first();
+
+                        $notesCours[] =[
+                            'nom'=> $typeNote->name,
+                            'note'=> $note ? $note->note : '-'
+                        ];
+
+                    }
+
+                }
+
+                $dataCourUE[]=[
+                    'id'=>$fmc->id,
+                    'fmc'=> $fmc->cours->nom,
+                    'coefficients'=> $coefficients->coefficient,
+                    'note'=> $notesCours
+
+                ];
+            }
+
+            if ($moyenne)
+            {
+                $moyenne->etat == 'valider' ?  $nbrUeValider ++ : '-' ;
+                $moyenneExiste = false;
+            }
+
+            $dataUes [] = [
+                'id'=>$use->id,
+                'ueNom'=>$use->nom,
+                'cours'=> $dataCourUE,
+                'moyenne'=> $moyenne?  $moyenne->note : '-',
+                'etat'=>$moyenne?  $moyenne->etat : '-'
+            ];
+        }
+
+        $decisionJury='Non valider' ;
+
+        if (!$moyenneExiste)
+        {
+            $pourcentageValidation = ($nbrUeValider / sizeof($ues)) * 100;
+
+            if ($pourcentageValidation >= 50 && $pourcentageValidation <= 78) {
+                $decisionJury = 'validation partielle';
+            } elseif ($pourcentageValidation == 100) {
+                $decisionJury = 'valider';
+            } else {
+                $decisionJury = 'non validé';  // Optionnel : ajouter une condition par défaut
+            }
+
+        }else{
+            $decisionJury = '-';
+        }
+
+       // $typenote = $typeNotes[sizeof($typeNotes)-2] ;
+
+        $html = view('dashboard.noteEtudiantLmd.tableNoteEtudiant', compact('dataUes','decisionJury','typeNotes'))->render();
+        return Response::json(['html' => $html, 'success' => true,'retour'=>$dataUes ]);
+
+    }
+
+    public function lancerCalculeMoyenneGenerale()
+    {
+        $formations = Formation::all();
+        $bulletins = Bulletins::all();
+
+        if (isset($_POST['calcule']))
+        {
+            $formationId = $_POST['formationid'];
+            $moduleId = $_POST['moduleid'];
+            $bulletins = $_POST['bulletins'];
+
+            // Vérification des entrées
+            if (!$formationId || !$moduleId || !$bulletins) {
+                return redirect()->route('lancer-calcule-moyenne-lmd')->with('error', 'Données manquantes.');
+            }
+
+            $ues = UE::where('bulletins_id', $bulletins)->get();
+            $typeNotes = Note_Formule::all();
+            $critere = Critere_de_validation_formations::where('formations_id', $formationId)->first();
+            $formationModule = FormationModule::where('formation_id', $formationId)
+                ->where('module_id', $moduleId)
+                ->with(['souscriptions.etudiant'])
+                ->get();
+
+            $etudiants = [];
+            foreach ($formationModule as $fm) {
+                foreach ($fm->souscriptions as $souscription) {
+                    $etudiants[] = $souscription->etudiant;
+                }
+            }
+
+            foreach($ues as $use )
+            {
+                $fmcues = FormationModuleCoursUE::where('UE_id', $use->id)->get();
+                $dataCourUE = [];
+                $totalsCredit = 0;
+
+                foreach($fmcues as $fmcue)
+                {
+                    $fmc = FormationModuleCours::with(['cours', 'formation_module.formation', 'formation_module.module'])
+                        ->where('id', $fmcue->formation_module_cours_id)
+                        ->first();
+                    $coefficients = Coefficient::where('formation_module_cours_id', $fmcue->formation_module_cours_id)->first();
+                    $totalsCredit += intval($coefficients->coefficient);
+
+                    $dataCourUE[] = [
+                        'id' => $fmc->id,
+                        'fmc' => $fmc->cours->nom,
+                        'coefficients' => $coefficients->coefficient,
+                    ];
+                }
+
+                $dataUes[] = [
+                    'id' => $use->id,
+                    'ueNom' => $use->nom,
+                    'cours' => $dataCourUE,
+                    'coefficients' => $totalsCredit
+                ];
+            }
+
+
+            foreach ($etudiants as $etudiant)
+            {
+                $tabData = [];
+                foreach ($dataUes as $dataUe)
+                {
+                    $tabcoursNote=[];
+                    $totaleNoteUe = 0;
+                    foreach ($dataUe['cours'] as $cours)
+                    {
+                        $note = NoteEtudiant::where([
+                            ['formation_module_cours_id', $cours['id']],
+                            ['etudiants_id', $etudiant->id],
+                            ['note__formules_id', $typeNotes[sizeof($typeNotes)-2]->id],
+                            ['bulletins_id', $bulletins]
+                        ])->first();
+
+                        if ($note) {
+                            $noteCoefficier = $note->note * $cours['coefficients'];
+                            $totaleNoteUe += $noteCoefficier;
+                        }else{
+                            return redirect()->route('lancer-calcule-moyenne-lmd')->with('error', 'Toute les notes ne sont pas encore disponible.');
+                        }
+
+                        $tabcoursNote[]=[
+                            'note'=> $note->note,
+                            'notecoeff'=>$noteCoefficier,
+                            'coeff'=>$cours['coefficients'],
+                            'coursNom'=>$cours['fmc']
+                        ] ;
+                    }
+
+                    $moyenneUe = $totaleNoteUe / $dataUe['coefficients'];
+                    $validation = ($moyenneUe >= $critere->moyenne) ? 'valider' : 'non valider';
+                    $tabData[]=[
+                        'ue'=>$dataUe['ueNom'],
+                        'totaleNoteUe' => $totaleNoteUe ,
+                        'moyenne'=>$moyenneUe,
+                        'validation'=>$validation,
+                        'cours'=>$tabcoursNote
+                    ];
+                    $ValidationUeEtudiant = ValidationUeEtudiant::where([
+                        ['formation_module_id', $formationModule[0]->id],
+                        ['etudiants_id', $etudiant->id],
+                        ['note__formules_id', $typeNotes[sizeof($typeNotes)-1]->id],
+                        ['bulletins_id', $bulletins],
+                        ['UE_id',$dataUe['id']]
+                    ])->first();
+
+                    if ($ValidationUeEtudiant) {
+                        $ValidationUeEtudiant->etat = $validation;
+                        $ValidationUeEtudiant->note = $moyenneUe;
+                        $ValidationUeEtudiant->save();
+                    } else {
+                        ValidationUeEtudiant::create([
+                            'formation_module_id' => $formationModule[0]->id,
+                            'etudiants_id' => $etudiant->id,
+                            'note__formules_id' => $typeNotes[sizeof($typeNotes)-1]->id,
+                            'bulletins_id' => $bulletins,
+                            'etat' => $validation,
+                            'UE_id' => $dataUe['id'],
+                            'note' => $moyenneUe
+                        ]);
+                    }
+                }
+                $tabEtudiants[]=[
+                    'id'=>$etudiant->id,
+                    'ue'=>$tabData,
+                    'formationModule'=>$formationModule[0]->id,
+                ];
+            }
+
+            dd($tabEtudiants);
+
+            return redirect()->route('lancer-calcule-moyenne-lmd')->with('success', 'Moyenne calculée avec succès.');
+        }
+
+        return view('dashboard.noteEtudiantLmd.lancerCalculeMoyenne', compact('formations', 'bulletins'));
+    }
+
+
+    public function affichezNoteEtudiant(Request $request){
+        $formationId =$_GET['formationidInput'];
+        $moduleId = $_GET['moduleidInput'];
+        $etudiantId = $_GET['etudiantId'];
+        $typeNotes = Note_Formule::all();
+        $fm = FormationModule::query()->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
+        $fMC = FormationModuleCours::query()->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
+        $etudiantselect = Etudiant::find($etudiantId);
+        $formation = Formation::find($formationId);
+        $module = Module::find($moduleId);
+        $bulletins = Bulletins::all();
+
+        return view('dashboard.noteEtudiantLmd.noteEtudiant',
+            compact('formation','module','typeNotes','etudiantselect','bulletins'));
     }
 }

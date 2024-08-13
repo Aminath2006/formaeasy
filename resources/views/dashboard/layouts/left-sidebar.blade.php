@@ -105,6 +105,7 @@
                                 Enseignants</a></li>
                         <li><a href="{{ route('liste-notes-etudiant') }}" data-key="t-list-note-etudiants">Liste
                                 Notes</a></li>
+
                     </ul>
                 </li>
 
@@ -119,6 +120,7 @@
                                 Enseignants</a></li>
                         <li><a href="{{ route('liste-notes-etudiant-lmd') }}" data-key="t-list-note-etudiants">Liste
                                 Notes</a></li>
+                        <li><a href="{{ route('lancer-calcule-moyenne-lmd') }}" data-key="t-list-note-etudiants">Calcule des moyennes</a></li>
                     </ul>
                 </li>
 
@@ -186,8 +188,7 @@
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
                         <li><a href="{{ Route('paiements.index') }}" data-key="t-formule-note">Effectuer Un Paiement</a>
                         </li>
-                        <li><a href="{{ Route('paiements.comfirmePaiements') }}" data-key="t-formule-note">Paiement Non
-                                Comfirmés</a></li>
+                        <li><a href="{{ Route('paiements.comfirmePaiements') }}" data-key="t-formule-note">Paiement En Attente</a></li>
                     </ul>
                 </li>
 

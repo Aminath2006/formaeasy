@@ -46,53 +46,123 @@
                         <h4 class="card-title">Tableau de note</h4>
                     </div>
                     <div class="card-body">
-                        <div class="table-responsive">
-                            <table id="table-list" class="table table-editable table-bordered table-nowrap align-middle table-edits">
-                                <thead>
-                                <tr style="cursor: pointer;">
-                                    <th>Nom</th>
-                                    @foreach($typeNotes as $typeNote)
-                                        <th>{{ $typeNote->name  }}</th>
+                        <div class="d-flex flex-row" >
+                            <div class="col-3 ms-2 ">
+                                <label for="">Bulletin</label>
+                                <select name="bulletins_id" class="form-select" id="bulletins_id" >
+                                    <option value="">Choisir le bulletin</option>
+                                    @foreach ($bulletins as $bulletin)
+                                        <option value="{{ $bulletin->id }}">{{ $bulletin->nom }}</option>
                                     @endforeach
+                                </select>
+                            </div>
+                            <div class="col-3 ms-2 " style="margin-top: 27px" >
+                                <form action="{{route('exporter-note-etudiant-lmd-pdf')}}" method="post" id="exportForm"  >
+                                    @csrf
+                                    <input type="hidden" name="formationidInput" id="formationidInput" value="{{$_GET['formationidInput']}}" >
+                                    <input type="hidden" name="moduleidInput" id="moduleidInput" value="{{$_GET['moduleidInput']}}" >
+                                    <input type="hidden" name="etudiantId" id="etudiantId" value="{{$_GET['etudiantId']}}" >
+                                    <input type="hidden" name="bulletins" id="bulletins" value="" >
 
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach ($currentMoyen as $etudiant)
-                                    <tr>
-                                        <td>{{ $etudiant['nom'] }}</td>
-                                        @foreach($etudiant['note'] as $note)
-                                            <td><span>{{ $note['note'] }}</span></td>
-                                        @endforeach
+                                </form>
+                                <button id="exporter"   class="btn btn-primary d-none " style="height: 40px" >
+                                    <i class="bi bi-file-earmark-pdf-fill"></i> Exporter
+                                </button>
+                            </div>
+                        </div>
 
-                                    </tr>
-                                @endforeach
-                                  <tfoot>
-                                     <tr>
-                                         <th colspan="{{ count($etudiant['note'])  }}" >
-                                             Moyenne générale
-                                         </th>
-                                         <th>
-                                             {{ $currentMoyenneGenerale == null ? '-' : $currentMoyenneGenerale['moyenne'] }}
-                                         </th>
-                                     </tr>
-                                     <tr>
-                                         <th colspan="{{ count($etudiant['note'])  }}" >
-                                             Rang
-                                         </th>
-                                         <th>
-                                             {{ $currentMoyenneGenerale == null ? '-' : $currentMoyenneGenerale['rang'] }}
-                                         </th>
-                                     </tr>
-                                  </tfoot>
+                        <div class="table-responsive mt-4">
 
-                                </tbody>
-                            </table>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script>
+        $(document).ready(function() {
+            let noteEtudiants = [];
+            let typeNoteId = 0;
+
+            function genererTableNoteEtudiant() {
+                let formationId = {{$_GET['formationidInput']}};
+                let bulletins_id = $('#bulletins_id').val();
+                let moduleId = {{$_GET['moduleidInput']}};
+                let etudinant = {{$_GET['etudiantId']}};
+
+                if (!moduleId || !bulletins_id || !moduleId || !etudinant) {
+                    Toastify({
+                        text: 'Veuillez choisir le type de bulletin',
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "red",
+                    }).showToast();
+                    return; // Ajout d'un return pour éviter l'exécution du code suivant en cas d'erreur
+                }
+
+                $.ajax({
+                    url: '{{ route('table-notes-etudiant-lmd') }}',
+                    type: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        formationidInput: formationId,
+                        moduleidInput: moduleId,
+                        etudiantId: etudinant,
+                        bulletins : bulletins_id
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $('.table-responsive').html(response.html);
+                            $('#exporter').removeClass('d-none')
+                        } else {
+                            Toastify({
+                                text: response.message,
+                                duration: 3000,
+                                close: true,
+                                backgroundColor: "red",
+                            }).showToast();
+                            $('.table-responsive').empty()
+                            $('#exporter').addClass('d-none')
+                        }
+                    },
+                    error: function(xhr) {
+                        console.log(xhr.responseText);
+                    }
+                });
+            }
+
+
+
+            $('#exporter').click(function() {
+                let formationId = {{$_GET['formationidInput']}};
+                let bulletinsId = $('#bulletins_id').val();
+                let moduleId = {{$_GET['moduleidInput']}};
+                let etudinant = {{$_GET['etudiantId']}};
+
+                if (moduleId || bulletins_id || moduleId || etudinant) {
+                    //$('#module_idInput').val(moduleId);
+                    $('#bulletins').val(bulletinsId);
+
+                    $('#exportForm').submit();
+                } else {
+                    Toastify({
+                        text: 'Veuillez choisir le type de bulletin',
+                        duration: 3000,
+                        close: true,
+                        backgroundColor: "red",
+                    }).showToast();
+                }
+            });
+
+            $('#bulletins_id').change(function() {
+                genererTableNoteEtudiant();
+            });
+
+        });
+    </script>
+
 @endsection
 

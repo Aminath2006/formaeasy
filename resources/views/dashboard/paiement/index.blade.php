@@ -37,48 +37,97 @@
         <div class="row">
             <!-- end col -->
             <div class="col-12">
+
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste des personnels</h4>
+                        <div class="row">
+                            <div class="col-">
+                                <h4 class="card-title">Liste des personnels</h4>
+                            </div>
+                        </div>
                     </div>
                     <div class="card-body">
+                        <div class="row d-flex align-items-center justify-content-between">
+                            <form class="app-search d-none d-lg-block">
+
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="row">
+
+
+                                            <div class="row">
+                                                <div class="col-8">
+                                                    <div class="position-relative">
+                                                        <input type="text" name="search"
+                                                               @if(isset($q)) value = "{{$q}}"
+                                                               @endif
+                                                               class="form-control"
+                                                               placeholder="Search...">
+                                                        <button class="btn btn-primary" name="sort" type="submit"><i
+                                                                class="bx bx-search-alt align-middle"></i></button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-2">
+                                                    <div
+                                                        class="row d-flex align-items-center justify-content-between">
+                                                        <div class="col-6">
+                                                            <button class="btn btn-primary"
+                                                                    title="Réinitialiser le Filtre" type="submit"
+                                                                    name="reset"><i
+                                                                    class="fa fa-sync-alt"> </i></button>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+
+
+                        </div>
                         <div class="table-responsive">
-                            <table id="personnel-table" class="table table-bordered align-middle mb-0">
+                            <table id="personnel-table" class=" text-center table table-bordered align-middle mb-0">
 
                                 <thead>
                                     <tr>
                                         <th>N°</th>
                                         <th>Nom complet</th>
-                                        <th>Sexe</th>
-                                         <th>Téléphone</th>
                                         <th>Adresse</th>
+                                         <th>Téléphone</th>
+                                        <th>Somme Dûe</th>
+                                        <th>Total D'heure</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    @if ($personnels->isEmpty())
+                                <tbody id="personnel-body">
+                                @if ($data == [])
                                         <tr>
                                             <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
                                         </tr>
                                     @else
-                                        @foreach ($personnels as $personnel)
+                                    @foreach ($data as $personnel)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $personnel->nom }} {{ $personnel->prenom }}</td>
-                                                <td>
-                                                    @if ($personnel->sexe == 'M')
-                                                        Masculin
-                                                    @else
-                                                        Féminin
-                                                    @endif
-                                                </td>
-                                                 <td>{{ $personnel->phone }}</td>
-                                                <td>{{ $personnel->adresse }}</td>
-                                                <td class="text-center" >
+                                                <td>{{ $personnel['nom'] }} </td>
+                                                <td>{{ $personnel['tel'] }}</td>
+                                                <td>{{ $personnel['adresse'] }}</td>
+                                                <td>{{ $personnel['montant'] }}</td>
+                                                <td>{{ $personnel['heures'] }}</td>
+                                                <td class="d-flex justify-content-around" >
                                                     <span class="text-center">
-                                                        <a  href="{{ route('paiements.personnel', $personnel->id) }}"
+                                                        <a href="{{ route('paiements.personnel', $personnel['id']) }}"
                                                             class="btn btn-info btn-sm" title="Voir plus">
                                                             <i class="fa fa-eye"></i>
+                                                        </a>
+
+                                                    </span>
+                                                    <span class="text-center">
+                                                        <a href="{{ route('paiements.personnel', $personnel['id']) }}"
+                                                           class="btn btn-success btn-sm " title="Voir plus">
+                                                            <i class="bi bi-coin"></i>
                                                         </a>
 
                                                     </span>
@@ -108,6 +157,8 @@
             info: false,
             paging: false,
         });
+
+
     </script>
 @endsection
 

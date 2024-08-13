@@ -57,7 +57,7 @@
 
                     <div class="col-3 d-flex justify-content-evenly">
                         <button class="btn btn-primary" id="calcule-moyenne" type="button">Calculer les moyennes</button>
-                        <form action="{{route('exporter-note-cours-pdf')}}" method="post" id="exportForm" >
+                        <form action="{{route('exporter-liste-note-etudiant-lmd-pdf')}}" method="post" id="exportForm" >
                             @csrf
                             <input type="hidden" class=""  id="module_idInput" name="module_idInput">
                             <input type="hidden" class="" id="bulletins_idInput" name="bulletins_idInput">
@@ -127,6 +127,12 @@
                             $('.table-responsive').html(response.html);
                             noteEtudiants = response.notes || [];
                             $('.formDiv').removeClass('d-none');
+                            if (response.calculeMoyenne)
+                            {
+                                $('#calcule-moyenne').addClass('d-none');
+                            }else{
+                                $('#calcule-moyenne').removeClass('d-none');
+                            }
                         } else {
                             $('.table-responsive').html(
                                 '<div class="alert alert-danger">Aucune donnée n\'a été générée pour ces paramètres</div>'

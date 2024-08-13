@@ -48,7 +48,7 @@
                                     <div>
                                         <label for="">Formation</label>
                                         <Select class="form-select" id="formationSelect" name="formationid" required >
-                                            <option value="" >Selectionner période</option>
+                                            <option value="" >Selectionner formation</option>
                                             @foreach($formations as $formation)
                                                 <option value="{{$formation->id}}">{{$formation->nom}}</option>
                                             @endforeach
@@ -60,15 +60,7 @@
                                             <option value="">Selectionner module</option>
                                         </Select>
                                     </div>
-                                <div class="col-3 ms-2 ">
-                                    <label for="">Bulletin</label>
-                                    <select name="bulletins_id" class="form-select" id="bulletins_id" >
-                                        <option value="">Choisir le bulletin</option>
-                                        @foreach ($bulletins as $bulletin)
-                                            <option value="{{ $bulletin->id }}">{{ $bulletin->nom }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
+
                                     <div class="ms-2">
                                         <label for="">Nom etudiant</label>
                                         <input type="text" class="form-control" name="nom" >
@@ -77,9 +69,6 @@
                                         <Button class="btn btn-info " name="filtre" style="height: 40px" > filtrer </Button>
                                     </div>
                             </form>
-                                <div class=" ms-2 " style="margin-top: 27px" >
-                                    <button class="btn btn-primary" > Caluler moyenne </button>
-                                </div>
 
                             </div>
                             <div class="table-responsive">
@@ -108,7 +97,7 @@
                                                 <td>{{ $etudiant->email }}</td>
                                                 <td>{{ $etudiant->telephone }}</td>
                                                 <td>
-                                                    <form action="{{route('generer-notes-etudiant')}}" method="get">
+                                                    <form action="{{route('afficher-notes-etudiant-lmd')}}" method="get">
                                                         @csrf
                                                             <input type="hidden" name="formationidInput" value="{{$_GET['formationid']}}" >
                                                              <input type="hidden" name="moduleidInput" value="{{$_GET['moduleid']}}" >
@@ -117,7 +106,6 @@
                                                            class="btn btn-info btn-sm" title="Voir plus">
                                                             <i class="fa fa-eye"></i>
                                                         </button>
-
                                                     </form>
                                                 </td>
                                             </tr>

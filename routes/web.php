@@ -146,10 +146,20 @@ Route::middleware('auth')->group(function () {
     Route::post('/notes/add/lmd', [NoteEtudiantLMD::class, 'saveNotes'])->name('notes-add-lmd');
     Route::post('/calcule/moyenne/cours/lmd', [NoteEtudiantLMD::class, 'calculerMoyenneCours'])->name('calcule-moyenne-cours-lmd');
     Route::get('/liste/notes/etudiant/lmd', [NoteEtudiantLMD::class, 'listeNoteEtudiant'])->name('liste-notes-etudiant-lmd');
+    Route::post('/calcule/moyenne/generale/lmd', [NoteEtudiantLMD::class, 'calculeMoyenneGenerale'])->name('calcule-moyenne-generale-lmd');
+    Route::get('afficher/notes/etudint/lmd', [NoteEtudiantLMD::class, 'affichezNoteEtudiant'])->name('afficher-notes-etudiant-lmd');
+    Route::post('/table/notes/etudint/lmd', [NoteEtudiantLMD::class, 'genererNotePourUnEtudiant'])->name('table-notes-etudiant-lmd');
+    Route::match(['get', 'post'], '/lancer/calcule/moyenne/lmd', [NoteEtudiantLMD::class, 'lancerCalculeMoyenneGenerale'])
+        ->name('lancer-calcule-moyenne-lmd');
+    Route::post('/exporter/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class,'genererNotePourUnEtudiantLmdPDF'])->name('exporter-note-etudiant-lmd-pdf');
+    Route::post('/exporter/liste/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class,'listeNoteCoursPdf'])->name('exporter-liste-note-etudiant-lmd-pdf');
+
+
 
     //modules -formation
     Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module');
     Route::post('/dissocier-module', [FormationModuleController::class, 'dissocierModule'])->name('dissocier-module');
+    Route::get('/formation/{id}/modules', [FormationModuleController::class, 'getModules'])->name('get-modules');
     Route::get('/formation/{id}/modules', [FormationModuleController::class, 'getModules'])->name('get-modules');
 
     // CRUD Etudiant
@@ -208,6 +218,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/descriptions', 'customize_descriptions')->name('descriptions.store');
         Route::get('/name', 'create_name_customization')->name('name.create');
         Route::post('/name', 'customize_name')->name('name.store');
+        Route::post('/prixPH', 'prix_par_heure')->name('prixPH.store');
         Route::post('/signature_cachet', 'customize_s_c')->name('signature_cachet');
     });
 
@@ -262,6 +273,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/personnel/{personnel}', 'store')->name('personnel.store');
         Route::get('/paiements/en-attente', 'create_comfirme_paiement')->name('comfirmePaiements');
         Route::post('/paiements/en-attente', 'comfirme_paiement')->name('comfirmePaiements');
+        Route::post('/paiements/filter', 'filter')->name('filter');
+        Route::post('/paiements/filter-by-periode', 'filterByPeriode')->name('filterByPeriode');
     });
 
 });

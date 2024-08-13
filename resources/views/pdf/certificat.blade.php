@@ -89,7 +89,7 @@
 </head>
 <body>
 
-<div>
+<div >
     <img
         src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png')))}}"
         class="image-left " alt="Logo">

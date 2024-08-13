@@ -56,7 +56,10 @@
 </head>
 <body>
 <div class="container">
-    <h2>Fiche de note</h2>
+    <h4>Fiche de note</h4>
+    <p> Formation: {{ $formation->formation_module_cours->formation_module->formation->nom  }}  </p>
+    <p>Module: {{ $formation->formation_module_cours->formation_module->module->nom  }}</p>
+    <p>Cours: {{ $formation->formation_module_cours->cours->nom  }}</p>
 
     <table class="table">
         <thead>
@@ -71,15 +74,15 @@
         </tr>
         </thead>
         <tbody>
-        @foreach ($etudiantNotes as $etudiant)
+        @foreach ($etudiantNotes as $key=> $etudiant)
             <tr>
                 <td>{{ $etudiant['id'] }}</td>
                 <td>{{ $etudiant['nom'] }}</td>
                 @foreach($etudiant['note'] as $note)
-                    <td>{{ $note['note'] }}</td>
+                    <td><span>{{ $note['note'] }}</span></td>
                 @endforeach
-                <td>{{ $etudiant['rang'] ? $etudiant['rang']->rangs : '-' }}</td>
-                <td>{{ $etudiant['rang'] ? $etudiant['rang']->mention : '-' }}</td>
+                <td><span>{{ $etudiant['rang'] ? $etudiant['rang']->rangs : '-' }}</span></td>
+                <td><span>{{ $etudiant['rang'] ? $etudiant['rang']->mention  : '-'}}</span></td>
             </tr>
         @endforeach
         </tbody>
