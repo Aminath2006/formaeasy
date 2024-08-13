@@ -126,6 +126,8 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Note formule
     Route::resource('notes', Note_Formule_Controller::class)->middleware(['permission:ajouter-note']);
+
+    Route::post('/notes/update', [Note_Formule_Controller::class, 'update'])->name('notes_formule.update')->middleware(['permission:ajouter-note']);
     Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note')->middleware(['permission:ajouter-note']);
     Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note')->middleware(['permission:ajouter-note']);
     Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule')->middleware(['permission:ajouter-note']);

@@ -247,7 +247,6 @@ class FormationController extends Controller
 
         $data['totalEtudiants'] = $totalEtudiants;
         $data['totalPrice'] = $totalPrice;
-        $data['realPrice'] = $realPrice;
         $data['paidPrice'] = $paidPrice;
         $data['modules'] = [];
         foreach ($formation->modules as $module) {
@@ -255,6 +254,7 @@ class FormationController extends Controller
                 'module' => $module->nom,
                 'prix' => $module->prix,
                 'inscriptions_count' => $module->souscriptions_count,
+                'montant_total_a_encaissser'=> $module->prix * $data['totalEtudiants'],
             ];
         }
         return view('dashboard.formation.rapport', compact('data', 'formation'));

@@ -55,21 +55,22 @@
                                         <th>Somme Totale Comptabilisée</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="moduleTable">
                                     @foreach ($data['modules'] as $module)
                                         <tr>
-                                            <td>{{ $module['module'] }} | {{ $module['prix'] }}</span></td>
-                                             <td>{{ $data['totalEtudiants'] }}</td>
-                                            <td>{{ $data['realPrice'] }}</td>
-                                            <td>{{ $data['paidPrice'] }}</td>
+                                            <td>{{ $module['module'] }} | {{ $module['prix'] }}</td>
+                                            <td class="inscriptions-count">{{ $module['inscriptions_count'] }}</td>
+                                            <td class="montant-total-a-encaissser">
+                                                {{ $module['montant_total_a_encaissser'] }}</td>
+                                            <td class="paid-price">{{ $data['paidPrice'] }}</td>
                                         </tr>
                                     @endforeach
-                                        <tr>
-                                            <td>Total</td>
-                                            <td>{{ $data['totalEtudiants'] }}</td>
-                                            <td>{{ $data['realPrice'] }}</td>
-                                            <td>{{ $data['paidPrice'] }}</td>
-                                        </tr>
+                                    <tr>
+                                        <td>Total</td>
+                                        <td id="totalInscriptionsCount"></td>
+                                        <td id="totalMontantTotalAEncaissser"></td>
+                                        <td id="totalPaidPrice"></td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -81,5 +82,29 @@
     </div> <!-- container-fluid -->
 </div>
 <!-- End Page-content -->
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        let totalInscriptionsCount = 0;
+        let totalMontantTotalAEncaissser = 0;
+        let totalPaidPrice = 0;
+
+        document.querySelectorAll('#moduleTable tr').forEach(function(row) {
+            const inscriptionsCount = parseInt(row.querySelector('.inscriptions-count')?.textContent ||
+                0);
+            const montantTotalAEncaissser = parseInt(row.querySelector('.montant-total-a-encaissser')
+                ?.textContent || 0);
+            const paidPrice = parseInt(row.querySelector('.paid-price')?.textContent || 0);
+
+            totalInscriptionsCount += inscriptionsCount;
+            totalMontantTotalAEncaissser += montantTotalAEncaissser;
+            totalPaidPrice += paidPrice;
+        });
+
+        document.getElementById('totalInscriptionsCount').textContent = totalInscriptionsCount;
+        document.getElementById('totalMontantTotalAEncaissser').textContent = totalMontantTotalAEncaissser;
+        document.getElementById('totalPaidPrice').textContent = totalPaidPrice;
+    });
+</script>
 
 @endsection
