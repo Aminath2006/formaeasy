@@ -81,9 +81,9 @@ class ComptabiliterController extends Controller
                 'restante' => $comptabilite->montant - $montantTotale
             ]);
 
+            notify()->error('paiement éffectué avec  succes.' , 'error');
             return redirect()
-                ->route('get-comptabilite-etudiant', ['id' => $comptabilite->etudiants_id])
-                ->with('success', 'paiement éffectué avec  succes.');
+                ->route('get-comptabilite-etudiant', ['id' => $comptabilite->etudiants_id]);
         }
         notify()->error('Error: Comptabilite not found or unable to update.', 'erreur');
 

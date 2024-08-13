@@ -111,7 +111,7 @@
                             <form class="app-search d-none d-lg-block">
 
                                 <div class="row">
-                                    <div class="col-6">
+                                    <div class="col-7">
                                         <div class="row">
 
 
@@ -140,11 +140,14 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-6">
-                                        <button class="btn btn-light waves-effect waves-light me-2" title="Exporter"
-                                            type="submit" name="print">
+                                    <div class="col-5">
+                                        <button class="btn btn-sm btn-light waves-effect waves-light me-2"
+                                                title="Exporter"
+                                                type="submit" name="print">
                                             <i class="bi bi-file-earmark-pdf-fill"></i>
+                                            <span>Exporter</span>
                                         </button>
+
                                     </div>
 
                                 </div>
