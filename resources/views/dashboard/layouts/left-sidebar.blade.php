@@ -110,6 +110,22 @@
                 </li>
                 @endcan
 
+                <!-- Notes des étudiants -->
+{{--                <li>--}}
+{{--                    <a href="javascript: void(0);" class="has-arrow">--}}
+{{--                        <i data-feather="clipboard"></i>--}}
+{{--                        <span data-key="t-notes">Notes</span></a>--}}
+{{--                    <ul class="sub-menu mm-collapse" aria-expanded="false">--}}
+{{--                        <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer Note--}}
+{{--                                Étudiants</a></li>--}}
+{{--                        <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste Notes--}}
+{{--                                Enseignants</a></li>--}}
+{{--                        <li><a href="{{ route('liste-notes-etudiant') }}" data-key="t-list-note-etudiants">Liste--}}
+{{--                                Notes</a></li>--}}
+
+{{--                    </ul>--}}
+{{--                </li>--}}
+
                 @can('ajouter-note')
                     <!-- Notes des étudiants -->
                 <li>
@@ -117,13 +133,13 @@
                         <i data-feather="clipboard"></i>
                         <span data-key="t-notes">Notes</span></a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ route('noteetudiant.index') }}" data-key="t-save-note-etudiant">Enregistrer Note
+                        <li><a href="{{ route('save-noteetudiant-lmd') }}" data-key="t-save-note-etudiant">Enregistrer Note
                                 Étudiants</a></li>
-                        <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste
-                                Notes
+                        <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste Notes
                                 Enseignants</a></li>
-                        <li><a href="{{ route('liste-notes-etudiant') }}" data-key="t-list-note-etudiants">Liste
+                        <li><a href="{{ route('liste-notes-etudiant-lmd') }}" data-key="t-list-note-etudiants">Liste
                                 Notes</a></li>
+                        <li><a href="{{ route('lancer-calcule-moyenne-lmd') }}" data-key="t-list-note-etudiants">Calcule des moyennes</a></li>
                     </ul>
                 </li>
 
