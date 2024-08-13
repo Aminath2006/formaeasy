@@ -23,6 +23,7 @@ class FichierController extends Controller
     {
         $fichiers = Fichier::all();
         $formation_module_cours_personnels = FormationModuleCoursPersonnel::where('personnels_id', Auth::user()->personnel_id)
+            ->where('cloture', 0)
             ->with(['formation_module_cours.formation_module.module', 'formation_module_cours.formation_module.formation', 'formation_module_cours.cours'])
             ->get();
 

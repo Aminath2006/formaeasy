@@ -66,7 +66,7 @@ class PersonnelController extends Controller
     public function show(Personnel $personnel)
     {
         // Récupérer toutes les formations
-        $formations = Formation::all();
+        $formations = Formation::where('cloture', 0)->get();
 
         // Récupérer les informations du personnel depuis la vue
         $personnelInfos = PersonnelInfo::where('personnel_id', $personnel->id)->get();

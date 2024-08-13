@@ -12,7 +12,7 @@ class PlannificationController extends Controller
     public function index()
     {
         $plannifications = Plannification::all();
-        $formations = Formation::all();
+        $formations = Formation::where('cloture', 0)->get();
         return view('dashboard.plannification.index', compact('plannifications', 'formations'));
     }
 

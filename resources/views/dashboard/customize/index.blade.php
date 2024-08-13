@@ -118,14 +118,29 @@
                                 <h4 class="card-title">Modifier le cachet</h4>
                             </div>
                             <div class="card-body">
-                                <img id="img1" width="100%" alt="">
-                            </div>
-                            <div class="car-footer">
-                                @error('cachet')
-                                    <div class="my-4">
-                                        <span class="alert alert-danger">{{ $message }}</span>
+                                <div class="container">
+
+                                    <div class="col-md-12">
+                                        <label for="cachet" class="form-label">Cachet</label>
+                                        <input value={{ $background }} type="file" id="fileInput2"
+                                               accept=".jpg" onchange="updateImage('fileInput2', 'img2')"
+                                               class="form-control @error('image') is-invalid @enderror"
+                                               name="login-background">
+                                        @error('image')
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
+                                        @enderror
                                     </div>
-                                @enderror
+                                </div>
+                            </div> <!-- end container -->
+                        </div>
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <img src="/storage/customize/login_background/login-background.jpg"
+                                         id="img2" width="100%" alt="">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -135,15 +150,29 @@
                                 <h4 class="card-title">Modifier la signature</h4>
                             </div>
                             <div class="card-body">
-                                <img src="/storage/customize/login_background/login-background.jpg" id="img2"
-                                    width="100%" alt="">
-                            </div>
-                            <div class="car-footer">
-                                @error('signature')
-                                    <div class="my-4">
-                                        <span class="alert alert-danger">{{ $message }}</span>
+                                <div class="container">
+
+                                    <div class="col-md-12">
+                                        <label for="login-background" class="form-label">Signature</label>
+                                        <input value={{ $background }} type="file" id="fileInput2"
+                                               accept=".jpg" onchange="updateImage('fileInput2', 'img2')"
+                                               class="form-control @error('image') is-invalid @enderror"
+                                               name="login-background">
+                                        @error('image')
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
+                                        @enderror
                                     </div>
-                                @enderror
+                                </div>
+                            </div> <!-- end container -->
+                        </div>
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <img src="/storage/customize/login_background/login-background.jpg"
+                                         id="img2" width="100%" alt="">
+                                </div>
                             </div>
                         </div>
                     </div>

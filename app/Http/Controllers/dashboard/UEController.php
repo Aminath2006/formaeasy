@@ -17,9 +17,9 @@ class UEController extends Controller
      */
     public function index()
     {
-        $ues = UE::with('bulletin')->with(['formation_module.formation', 'formation_module.module'])->get();
+        $ues = UE::with('bulletin')->with(['formation_module.formation', 'formation_module.module'] )->get();
         $bulletins = Bulletins::all();
-        $formation_modules = FormationModule::all();
+        $formation_modules = FormationModule::where('cloture', 0);
         $formations_modules = [];
         foreach ($formation_modules as $formation_module) {
             $formations_modules [] = [

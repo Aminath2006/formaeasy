@@ -29,7 +29,7 @@ class PaiementController extends Controller
             return redirect()->route('paiments.index');
         }
 
-        $formations = Formation::all();
+        $formations = Formation::where('cloture', 0)->get();
         foreach ($personnels as $personnel) {
             $montant = 0;
             $totalMinutes = 0; // Variable pour stocker le total des minutes

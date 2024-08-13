@@ -135,7 +135,9 @@ class RegisteredUserController extends Controller
 
         Mail::to($user->email)->send(new Contact($account));
 
-        return redirect()->back()->with('success', 'Compte créé avec succès pour ' . $data->nom . ' ' . $data->prenom);
+        notify()->success('Compte créé avec succès pour ' . $data->nom . ' ' . $data->prenom, 'Succès');
+
+        return redirect()->back();
     }
 
     private function toggleRole(User $user, string $type)

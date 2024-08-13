@@ -11,8 +11,17 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('formations', function (Blueprint $table) {
-            $table->boolean('cloture')->default('0')->after('date_fin');
+            $table->boolean('cloture')->default('0');
             $table->boolean('active')->default('1')->after('cloture');
+        });
+        Schema::table('formation_module', function (Blueprint $table) {
+            $table->boolean('cloture')->default('0');
+        });
+        Schema::table('formation_module_cours', function (Blueprint $table) {
+            $table->boolean('cloture')->default('0');
+        });
+        Schema::table('formation_module_cours_personnels', function (Blueprint $table) {
+            $table->boolean('cloture')->default('0');
         });
     }
 

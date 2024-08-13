@@ -29,7 +29,7 @@ class EtudiantController extends Controller
         $print = request('print');
 
         $query = Etudiant::orderBy('id', 'desc')->with(['formation_module.formation', 'formation_module.module']);
-        $formation_modules = FormationModule::all();
+        $formation_modules = FormationModule::where('cloture', 0)->get();
 
         if ($q) {
             $query->where('nom', 'LIKE', '%' . $q . '%');
@@ -45,7 +45,7 @@ class EtudiantController extends Controller
             return $pdf->download('ListeEtudiant.pdf');
         }
 
-        $etudiants = $query->paginate(2);
+        $etudiants = $query->paginate(12);
 
         return view('dashboard.etudiant.index', compact('etudiants', 'q', 'formation_modules'));
     }

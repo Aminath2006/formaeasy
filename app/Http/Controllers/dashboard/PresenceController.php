@@ -24,6 +24,7 @@ class PresenceController extends Controller
     {
         $user_personnel_id = Auth::user()->personnel_id;
         $formation_module_cours_personnels = FormationModuleCoursPersonnel::where('personnels_id', $user_personnel_id)
+            ->where('cloture', 0)
             ->with(['formation_module_cours.formation_module.formation', 'formation_module_cours.formation_module.module', 'formation_module_cours.cours'])
             ->get();
 
@@ -101,7 +102,7 @@ class PresenceController extends Controller
 
     public function voir_list_presence()
     {
-        $formations = Formation::all();
+        $formations = Formation::where('cloture', 0)->get();
         $personnels = Personnel::all();
         return view('dashboard.presence.listpresence', compact('formations', 'personnels'));
     }
@@ -127,10 +128,11 @@ class PresenceController extends Controller
         ]);
 
         $formation_module = FormationModule::where('module_id', $request->module_id)
+            ->where('cloture', 0)
             ->where('formation_id', $request->formation_id)
             ->first();
 
-        $fmcs = FormationModuleCours::where('formation_module_id', $formation_module->id)->with('cours')->get();
+        $fmcs = FormationModuleCours::where('formation_module_id', $formation_module->id)->with('cours')->where('cloture', 0)->get();
         $cours = [];
         foreach ($fmcs as $fmc) {
             $cours[] = [
@@ -300,6 +302,7 @@ class PresenceController extends Controller
     {
         $user_personnel_id = Auth::user()->personnel_id;
         $formation_module_cours_personnels = FormationModuleCoursPersonnel::where('personnels_id', $user_personnel_id)
+            ->where('cloture', 0)
             ->with(['formation_module_cours.formation_module.formation', 'formation_module_cours.formation_module.module', 'formation_module_cours.cours'])
             ->get();
 

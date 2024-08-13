@@ -33,8 +33,9 @@ class NoteEtudiantController extends Controller
 
     public function index()
     {
-        $modules = FormationModuleCoursPersonnel::query()->
-        where('personnels_id',Auth::user()->personnel_id)
+        $modules = FormationModuleCoursPersonnel::query()
+            ->where('cloture', 0)
+            ->where('personnels_id',Auth::user()->personnel_id)
             ->with([ 'formation_module_cours.formation_module.formation',
                 'formation_module_cours.formation_module.module',
                 'formation_module_cours.cours' ])
@@ -47,8 +48,9 @@ class NoteEtudiantController extends Controller
 
     public function listNoteEnseignant()
     {
-        $modules = FormationModuleCoursPersonnel::query()->
-        where('personnels_id',Auth::user()->personnel_id)
+        $modules = FormationModuleCoursPersonnel::query()
+            ->where('cloture', 0)
+            ->where('personnels_id',Auth::user()->personnel_id)
             ->with([ 'formation_module_cours.formation_module.formation',
                 'formation_module_cours.formation_module.module',
                 'formation_module_cours.cours' ])

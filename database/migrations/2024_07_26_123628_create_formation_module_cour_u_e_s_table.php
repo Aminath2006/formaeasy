@@ -19,6 +19,7 @@ return new class extends Migration
             $table->foreign('insert_by')->references('id')->on('users')->onDelete('set null');
             $table->unsignedBigInteger('update_by')->nullable();
             $table->foreign('update_by')->references('id')->on('users')->onDelete('set null');
+            $table->boolean('cloture')->default('0');
             $table->timestamps();
         });
     }
