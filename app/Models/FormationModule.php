@@ -33,7 +33,7 @@ class FormationModule extends Model
     }
 
     public function formationModuleCours () {
-        return $this->belongsTo(FormationModuleCours::class);
+        return $this->hasMany(FormationModuleCours::class , 'formation_module_id');
     }
 
 

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Module;
+use App\Http\Controllers\Controller;
 use App\Models\Formation;
+use App\Models\Module;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\DB;
 
 class FormationController extends Controller
@@ -60,7 +60,7 @@ class FormationController extends Controller
 
         $formation = Formation::create([
             'nom' => $validatedData['nom'],
-            'description' => $validatedData['description'],
+            'Description' => $validatedData['description'],
             'date_debut' => $validatedData['date_debut'],
             'date_fin' => $validatedData['date_fin'],
         ]);
@@ -141,12 +141,57 @@ class FormationController extends Controller
         $state = '';
         if ($formation->cloture == 1) {
             $formation->cloture = 0;
+            $formation->save();
             $state = 'Ouverte';
-
+            $formation_actuelle = $formation;
+            $formation = Formation::with(['formation_module.formationModuleCours.formation_module_cours_UE', 'formation_module.formationModuleCours.formation_module_cours_personnel'])->findOrFail($formation_actuelle->id);
+            if (isset($formation->formation_module)) {
+                foreach ($formation->formation_module as $formation_module) {
+                    $formation_module->cloture = 0;
+                    $formation_module->save();
+                    if (isset($formation_module->formationModuleCours)) {
+                        foreach ($formation_module->formationModuleCours as $formation_module_cours) {
+                            $formation_module_cours->cloture = 0;
+                            $formation_module_cours->save();
+                            foreach ($formation_module_cours->formation_module_cours_UE as $formation_module_cours_UE) {
+                                $formation_module_cours_UE->cloture = 0;
+                                $formation_module_cours_UE->save();
+                            }
+                            foreach ($formation_module_cours->formation_module_cours_personnel as $formation_module_cours_personnel) {
+                                $formation_module_cours_personnel->cloture = 0;
+                                $formation_module_cours_personnel->save();
+                            }
+                        }
+                    }
+                }
+            }
         } elseif ($formation->cloture == 0) {
             $formation->cloture = 1;
+            $formation->save();
             $state = 'cloturée';
-
+            $formation_actuelle = $formation;
+            $formation = Formation::with(['formation_module.formationModuleCours.formation_module_cours_UE', 'formation_module.formationModuleCours.formation_module_cours_personnel'])->findOrFail($formation_actuelle->id);
+            if (isset($formation->formation_module)) {
+                foreach ($formation->formation_module as $formation_module) {
+                    $formation_module->cloture = 1;
+                    $formation_module->save();
+                    if (isset($formation_module->formationModuleCours)) {
+                        foreach ($formation_module->formationModuleCours as $formation_module_cours) {
+                            $formation_module_cours->cloture = 1;
+                            $formation_module_cours->save();
+                            foreach ($formation_module_cours->formation_module_cours_UE as $formation_module_cours_UE) {
+                                $formation_module_cours_UE->cloture = 1;
+                                $formation_module_cours_UE->save();
+                            }
+                            foreach ($formation_module_cours->formation_module_cours_personnel as $formation_module_cours_personnel) {
+                                $formation_module_cours_personnel->cloture = 1;
+                                $formation_module_cours_personnel->save();
+                            }
+                        }
+                    }
+                }
+            }
+            $formation->save();
 
         }
         $formation->save();

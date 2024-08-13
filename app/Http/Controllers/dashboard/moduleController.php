@@ -93,7 +93,7 @@ class moduleController extends Controller
      */
     public function show(Module $module)
     {
-        $formations = Formation::all();
+        $formations = Formation::where('cloture', 0)->get();
 
         return view('dashboard.module.show', compact('module', 'formations'));
     }

@@ -25,6 +25,7 @@ class EpreuveController extends Controller
     {
         $epreuves = Epreuve::all();
         $formation_module_cours_personnels = FormationModuleCoursPersonnel::with(['formation_module_cours.formation_module.module', 'formation_module_cours.formation_module.formation', 'formation_module_cours.cours'])
+            ->where('cloture', 0)
             ->get();
 
         $cours = [];

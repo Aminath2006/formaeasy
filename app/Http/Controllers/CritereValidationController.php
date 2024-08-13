@@ -10,14 +10,14 @@ class CritereValidationController extends Controller
 {
     public function index()
     {
-        $formations = Formation::all();
+        $formations = Formation::where('cloture', 0)->get();
         $critereDeValidationFormations = Critere_de_validation_formations::with('formations')->get();
         return view('dashboard.critere-de-validation-formations.index', compact('critereDeValidationFormations','formations'));
     }
 
     public function create()
     {
-        $formations = Formation::all();
+        $formations = Formation::where('cloture', 0)->get();
         return view('dashboard.critere-de-validation-formations.create', compact('formations'));
     }
 
@@ -48,7 +48,7 @@ class CritereValidationController extends Controller
     public function edit($id)
     {
         $critereDeValidationFormation = Critere_de_validation_formations::findOrFail($id);
-        $formations = Formation::all();
+        $formations = Formation::where('cloture', 0)->get();
         $critereDeValidationFormations = Critere_de_validation_formations::with('formations')->get();
         return view('dashboard.critere-de-validation-formations.edit', compact('critereDeValidationFormation', 'formations','critereDeValidationFormations'));
     }
