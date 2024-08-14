@@ -99,7 +99,7 @@
                                                 Aucune formule pour cette note
                                             @endif
                                         </td>
-                                        <td class="d-flex justify-content-between">
+                                        <td class="text-justify">
                                             @if ($note->formule == null)
                                                 <button data-id="{{ $note->id }}"
                                                     class="btn btn-info btn-sm mx-1 formuleAdd waves-effect waves-light">
