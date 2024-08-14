@@ -30,7 +30,6 @@ class FormationController extends Controller
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
             $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->paginate(5);
-
         }
         if (isset($_GEt['reset'])) {
             $_GET['search'] = null;
@@ -52,7 +51,7 @@ class FormationController extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'nom' => 'required|string|max:255',
+            'nom' => 'required|string|max:255|unique:formations,nom',
             'description' => 'nullable|string|max:255',
             'date_debut' => 'required|date',
             'date_fin' => 'required|date|after_or_equal:date_debut',
@@ -135,7 +134,6 @@ class FormationController extends Controller
         return redirect()->route('formations.index');
     }
 
-
     public function handleCloture(Formation $formation)
     {
         $state = '';
@@ -192,7 +190,6 @@ class FormationController extends Controller
                 }
             }
             $formation->save();
-
         }
         $formation->save();
         notify()->success('La formation \' ' . $formation->nom . '\' a été ' . $state . ' avec success', 'Succès');
@@ -254,7 +251,7 @@ class FormationController extends Controller
                 'module' => $module->nom,
                 'prix' => $module->prix,
                 'inscriptions_count' => $module->souscriptions_count,
-                'montant_total_a_encaissser'=> $module->prix * $data['totalEtudiants'],
+                'montant_total_a_encaissser' => $module->prix * $data['totalEtudiants'],
             ];
         }
         return view('dashboard.formation.rapport', compact('data', 'formation'));
