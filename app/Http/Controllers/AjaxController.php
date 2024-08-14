@@ -204,24 +204,17 @@ class AjaxController extends Controller
 
         $validation = $this->validate($request, [
             'moduleId' => 'required|exists:modules,id',
-            'formationId' => 'required|exists:formations,id',
         ]);
 
-        $formationId = $request->input('formationId');
         $moduleId = $request->input('moduleId');
 
         $data = FormationModuleCours::query()
-            ->where('formation_id', $formationId)
-            ->where('module_id', $moduleId)
-            ->with('formation', 'module') // Charger les relations formation et module
+            ->where('formation_module_id', $moduleId)
+            ->with(['formation_module.formation', 'cours','formation_module.module']) // Charger les relations formation et module
             ->get();
 
-        $cours = [];
-        foreach ($data as $donne) {
-            $cours[] = Cours::find($donne->cours_id);
-        }
-
-        return Response::json(['cours' => $cours, 'success' => true]);
+        $periode= Plannification::where('formation_id', $data[0]->formation_module->formation->id)->get();
+        return Response::json(['cours' => $data,'periode'=>$periode, 'success' => true]);
     }
 
     public function getPeriode($id)
@@ -235,12 +228,8 @@ class AjaxController extends Controller
 
         $query = EmploiDuTemps::query();
 
-        if ($request->input('formation_id') !== null) {
-            $query->where('formation_id', $request->input('formation_id'));
-        }
-
         if ($request->input('module_id') !== null) {
-            $query->where('module_id', $request->input('module_id'));
+            $query->where('formation_module_id', $request->input('module_id'));
         }
 
         if ($request->input('periode_id') !== null) {
@@ -255,7 +244,7 @@ class AjaxController extends Controller
             $query->where('date_fin', '<=', $request->input('date_fin'));
         }
 
-        $emploisDuTemps = $query->with(['formations', 'modules', 'periode'])->get();
+        $emploisDuTemps = $query->with(['formation_module.formation', 'formation_module.module', 'periode'])->get();
 
 
         $html = view('dashboard.EmploieDuTemps.tableBody', compact('emploisDuTemps'))->render();
@@ -288,4 +277,6 @@ class AjaxController extends Controller
 
         return response()->json(['emplois_du_temps' => $emploisDuTemps]);
     }
+
+
 }
