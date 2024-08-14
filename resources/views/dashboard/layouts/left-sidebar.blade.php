@@ -77,6 +77,9 @@
                             <li><a href="{{ Route('etudiants.create') }}" data-key="t-save-note-etudiant">Ajouter
                                     Étudiants</a>
                             </li>
+                            <li><a href="{{ Route('etudiants.index') }}" data-key="t-save-note-etudiant">Liste Étudiants</a>
+                            </li>
+
                         </ul>
                     </li>
                 @endcan
@@ -247,8 +250,10 @@
                             <span data-key="t-emploi-du-temps">Emploi du Temps</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Liste Emploi
-                                    du Temps</a></li>
+                            <li><a href="{{ Route('liste-emploie-du-temps') }}" data-key="t-formule-note">Liste emploi
+                                    du temps</a></li>
+                            <li><a href="{{ Route('voir-emploie-du-temps') }}" data-key="t-voir-emploi-du-temps">Voir emploi du temps</a></li>
+                            <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Ajouter un emploi du temps</a></li>
                         </ul>
                     </li>
                 @endcan

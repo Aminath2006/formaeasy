@@ -126,6 +126,7 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Note formule
     Route::resource('notes', Note_Formule_Controller::class)->middleware(['permission:ajouter-note']);
+    Route::post('/notes/update', [Note_Formule_Controller::class, 'update'])->name('notes_formule.update')->middleware(['permission:ajouter-note']);
     Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note')->middleware(['permission:ajouter-note']);
     Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note')->middleware(['permission:ajouter-note']);
     Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule')->middleware(['permission:ajouter-note']);
@@ -196,15 +197,19 @@ Route::middleware('auth')->group(function () {
     Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliteController::class, 'filterdetail'])->name('get-comptabiliter-details-formation')->middleware(['permission:comptabiliter']);
 
     //gestion Emploie du temps
-    Route::get('/gestion/emploie-du-temps', [GestionEmploieDuTemps::class, 'addEmploieDuTemps'])->name('gestion-emploie-du-temps')->middleware(['permission:voir-emploie-du-temps']);
+    Route::get('/gestion/emploie-du-temps', [GestionEmploieDuTemps::class, 'addEmploieDuTemps'])->name('gestion-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
     Route::get('/ajax/formation/modules/{id}', [AjaxController::class, 'getformationModule'])->name('get-ajax-modules-formation');
     Route::post('/ajax/cours/module/formation', [AjaxController::class, 'coursFormationModule'])->name('get-ajax-cours-modules-formation');
     Route::get('/ajax/get-planification/{id}', [AjaxController::class, 'getPeriode'])->name('get-ajax-planification');
     Route::post('/add/emploie-du-temps', [GestionEmploieDuTemps::class, 'ajoutEmploieDutemps'])->name('add-emploie-du-temps')->middleware(['permission:ajouter-emploie-du-temps']);
     Route::get('/liste/emploie-du-temps', [GestionEmploieDuTemps::class, 'listeProgrammes'])->name('liste-emploie-du-temps')->middleware(['permission:voir-emploie-du-temps']);
     Route::get('/pdf/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'generatePDF'])->name('pdf-emploie-du-temps')->middleware(['permission:voir-emploie-du-temps']);
-    Route::post('/filter-emplois-du-temps', [AjaxController::class, 'filterEmploisDuTemps'])->name('filter-emplois-du-temps')->middleware(['permission:voir-emplois-du-temps']);
+    Route::post('/filter-emplois-du-temps', [AjaxController::class, 'filterEmploisDuTemps'])->name('filter-emplois-du-temps')->middleware(['permission:voir-emploie-du-temps']);
     Route::post('/check-emploi-du-temps', [AjaxController::class, 'checkEmploiDuTemps'])->name('check-emploi-du-temps')->middleware(['permission:voir-emplois-du-temps']);
+    Route::put('/update/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'miseAjour'])->name('update-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
+    Route::get('/afficher/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'afficher'])->name('afficher-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
+    Route::post('/voir/emploie-du-temps', [GestionEmploieDuTemps::class, 'voirEmploieDuTemps'])->name('voir-emploie-du-temps');
+    // ->middleware(['permission:modifier-emploie-du-temps']);
 
     Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
         Route::get('/personnel/create', 'create')->name('create')->middleware(['permission:ajouter-utilisateur']);

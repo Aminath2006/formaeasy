@@ -2,80 +2,76 @@
 
 @section('content')
 
-    @section('title', 'emploie du temps')
+@section('title', 'emploie du temps')
 
-    <div class="page-content">
-        <div class="container-fluid">
-            @if (session('success') || session('error'))
-                <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show" role="alert">
-                    <i class="mdi mdi-check-all me-2"></i>
-                    {{ session('success') ?? session('error') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
+<div class="page-content">
+    <div class="container-fluid">
+        @if (session('success') || session('error'))
+            <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                role="alert">
+                <i class="mdi mdi-check-all me-2"></i>
+                {{ session('success') ?? session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
-            <div class="row">
-                <div class="col-12">
-                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Emplois du Temps</h4>
-                        <div class="page-title-right">
-                            <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">Emplois du Temps</li>
-                            </ol>
-                        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                    <h4 class="mb-sm-0 font-size-18">Emplois du Temps</h4>
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
+                            <li class="breadcrumb-item active">Emplois du Temps</li>
+                        </ol>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <div class="row">
-                <div class="">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Liste des Emplois du Temps</h4>
-                        </div>
-                        <div class="card-body">
-                            <div class="d-flex flex-row mb-2">
-                                <div>
-                                    <label for="formationSelect">Formation</label>
-                                    <select class="form-select" id="formationSelect">
-                                        <option value="">Sélectionner une formation</option>
-                                        @foreach($formations as $formation)
-                                            <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="ms-2">
-                                    <label for="moduleSelect">Module</label>
-                                    <select class="form-select" id="moduleSelect">
-                                        <option value="">Sélectionner un module</option>
-                                    </select>
-                                </div>
-                                <div class="ms-2">
-                                    <label for="periodeSelect">Période</label>
-                                    <select class="form-select" id="periodeSelect">
-                                        <option value="">Sélectionner une période</option>
-                                        @foreach($periodes as $periode)
-                                            <option value="{{ $periode->id }}">{{ $periode->nom }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="ms-2">
-                                    <label for="dateDebut">Date début</label>
-                                    <input type="date" class="form-control" id="dateDebut">
-                                </div>
-                                <div class="ms-2">
-                                    <label for="dateFin">Date fin</label>
-                                    <input type="date" class="form-control" id="dateFin">
-                                </div>
-                                <div class="ms-2">
-                                    <a href="{{route('gestion-emploie-du-temps')}}" class="btn btn-primary" >Ajouter</a>
-                                </div>
+        <div class="row">
+            <div class="">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Liste des Emplois du Temps</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex flex-row mb-2">
+                            <div>
+                                <label for="formationSelect">Module</label>
+                                <select class="form-select" id="moduleSelect">
+                                    <option value="">Tout les modules</option>
+                                    @foreach ($formation_modules as $formation_module)
+                                        <option value="{{ $formation_module->id }}">
+                                            {{ $formation_module->formation->nom . '-' . $formation_module->module->nom }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
 
-                            <div class="table-responsive" id="">
-                                <table class="table table-bordered">
-                                    <thead>
+                            <div class="ms-2">
+                                <label for="periodeSelect">Période</label>
+                                <select class="form-select" id="periodeSelect">
+                                    <option value="">Sélectionner une période</option>
+                                </select>
+                            </div>
+                            <div class="ms-2">
+                                <label for="dateDebut">Date début</label>
+                                <input type="date" class="form-control" id="dateDebut">
+                            </div>
+                            <div class="ms-2">
+                                <label for="dateFin">Date fin</label>
+                                <input type="date" class="form-control" id="dateFin">
+                            </div>
+                            <div class="ms-2 float-end" style="margin-top: 27px">
+                                <a href="{{ route('gestion-emploie-du-temps') }}" class="btn btn-primary"
+                                    style="height: 40px">Ajouter un emploi du temps</a>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive" id="">
+                            <table class="table table-bordered">
+                                <thead>
                                     <tr>
                                         <th>Nom</th>
                                         <th>Formation</th>
@@ -85,90 +81,112 @@
                                         <th>Date Fin</th>
                                         <th>Actions</th>
                                     </tr>
-                                    </thead>
-                                    <tbody id="timetableTable" >
-                                    </tbody>
-                                </table>
+                                </thead>
+                                <tbody id="timetableTable">
+                                    @foreach ($emploisDuTemps as $emploi)
+                                        <tr>
+                                            <td>{{ $emploi->nom }}</td>
+                                            <td>{{ $emploi->formation_module->formation->nom }}</td>
+                                            <td>{{ $emploi->formation_module->module->nom }}</td>
+                                            <td>{{ $emploi->periode->nom }}</td>
+                                            <td>{{ $emploi->date_debut }}</td>
+                                            <td>{{ $emploi->date_fin }}</td>
+                                            <td>
+                                                <a href="{{ route('afficher-emploie-du-temps', $emploi->id) }}"
+                                                    class="btn btn-primary btn-sm" title="Modifier emploie du temp">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+                                                <a href="{{ route('pdf-emploie-du-temps', $emploi->id) }}"
+                                                    class="btn btn-primary btn-sm  "><i
+                                                        class=" fa fa-file-pdf "></i></a>
 
-                            </div>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
 @endsection
 
 @section('scripts')
-    <script>
-        $(document).ready(function() {
-            function fetchModules(formationId) {
-                if (formationId) {
-                    $.ajax({
-                        type: 'GET',
-                        url: '{{ route("get-ajax-modules-formation", ":id") }}'.replace(':id', formationId),
-                        success: function(response) {
-                            if (response.success) {
-                                let moduleSelect = $('#moduleSelect');
-                                moduleSelect.empty().append('<option value="">Sélectionner un module</option>');
-                                response.module.forEach(function(module) {
-                                    moduleSelect.append('<option value="' + module.id + '">' + module.nom + '</option>');
-                                });
-                            }
-                        }
-                    });
-                } else {
-                    $('#moduleSelect').empty().append('<option value="">Sélectionner un module</option>');
-                }
-            }
-
-            function fetchTimetables() {
-                let formationId = $('#formationSelect').val();
-                let moduleId = $('#moduleSelect').val();
-                let periodeId = $('#periodeSelect').val();
-                let dateDebut = $('#dateDebut').val();
-                let dateFin = $('#dateFin').val();
-
-
+<script>
+    $(document).ready(function() {
+        function fetchModules() {
+            let moduleId = $('#moduleSelect').val();
+            if (moduleId) {
                 $.ajax({
-                    type: 'post',
-                    url: '{{ route("filter-emplois-du-temps") }}',
+                    type: 'POST',
+                    url: '{{ route('get-ajax-cours-modules-formation') }}',
                     data: {
-                        formation_id: formationId,
-                        module_id: moduleId,
-                        periode_id: periodeId,
-                        date_debut: dateDebut,
-                        date_fin: dateFin,
+                        moduleId: moduleId,
                         _token: '{{ csrf_token() }}'
                     },
                     success: function(response) {
                         if (response.success) {
-
-                            $('#timetableTable').empty()
-                            $('#timetableTable').append(response.html);
+                            let periodeSelect = $('#periodeSelect')
+                            periodeSelect.empty().append('<option value="">Select...</option>');
+                            response.periode.forEach(function(periode) {
+                                periodeSelect.append('<option value="' + periode.id + '">' +
+                                    periode.nom + '</option>');
+                            });
                         }
                     }
                 });
+            } else {
+                $('#periodeSelect').empty().append('<option value="">Sélect...</option>');
             }
+        }
 
-            $('#formationSelect').on('change', function() {
-                let formationId = $(this).val();
-                fetchModules(formationId);
-                fetchTimetables();
-            });
+        function fetchTimetables() {
 
-            $('#moduleSelect').on('change', function() {
-                fetchTimetables();
-            });
+            let moduleId = $('#moduleSelect').val();
+            let periodeId = $('#periodeSelect').val();
+            let dateDebut = $('#dateDebut').val();
+            let dateFin = $('#dateFin').val();
 
-            $('#periodeSelect').on('change', function() {
-                fetchTimetables();
-            });
 
-            $('#dateDebut, #dateFin').on('change', function() {
-                fetchTimetables();
+            $.ajax({
+                type: 'post',
+                url: '{{ route('filter-emplois-du-temps') }}',
+                data: {
+
+                    module_id: moduleId,
+                    periode_id: periodeId,
+                    date_debut: dateDebut,
+                    date_fin: dateFin,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    if (response.success) {
+
+                        $('#timetableTable').empty()
+                        $('#timetableTable').append(response.html);
+                    }
+                }
             });
+        }
+
+
+        $('#moduleSelect').on('change', function() {
+            fetchTimetables();
+            fetchModules()
         });
-    </script>
+
+        $('#periodeSelect').on('change', function() {
+            fetchTimetables();
+        });
+
+        $('#dateDebut, #dateFin').on('change', function() {
+            fetchTimetables();
+        });
+    });
+</script>
 @endsection
