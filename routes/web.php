@@ -155,6 +155,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/liste/notes/etudiant/lmd', [NoteEtudiantLMD::class, 'listeNoteEtudiant'])->name('liste-notes-etudiant-lmd');
     Route::post('/calcule/moyenne/generale/lmd', [NoteEtudiantLMD::class, 'calculeMoyenneGenerale'])->name('calcule-moyenne-generale-lmd');
     Route::get('afficher/notes/etudint/lmd', [NoteEtudiantLMD::class, 'affichezNoteEtudiant'])->name('afficher-notes-etudiant-lmd');
+    Route::get('afficher/notes/etudint/lmd/formation-module', [NoteEtudiantLMD::class, 'affichezNoteEtudiantFormationModule'])->name('afficher-notes-etudiant-lmd');
     Route::post('/table/notes/etudint/lmd', [NoteEtudiantLMD::class, 'genererNotePourUnEtudiant'])->name('table-notes-etudiant-lmd');
     Route::match(['get', 'post'], '/lancer/calcule/moyenne/lmd', [NoteEtudiantLMD::class, 'lancerCalculeMoyenneGenerale'])
         ->name('lancer-calcule-moyenne-lmd');
