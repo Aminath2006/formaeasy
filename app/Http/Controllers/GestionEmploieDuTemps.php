@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\FormationModuleCoursPersonnel;
 use App\Models\Jours;
 use App\Models\Salle;
 use App\Models\Formation;
@@ -171,11 +172,55 @@ class GestionEmploieDuTemps extends Controller
 
         ]);
         $user = Auth::user()->id;
-        
+
         $joursDeLaSemaine = Jours::all();
         $formation_modules = FormationModule::where('cloture', 0)->get();
         $periodes= Plannification::all();
         $emploisDuTemps = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])->get();
         return view('dashboard.EmploieDuTemps.voir_emplois_du_temps');
     }
+
+    public function listeProgrammesEnseigant()
+    {
+        $id= Auth::user()->personnel_id;
+        $joursDeLaSemaine = Jours::all();
+        $formation_modules = FormationModule::where('cloture', 0)->get();
+        $periodes= Plannification::all();
+
+        $fmces=FormationModuleCoursPersonnel::with(['formation_module_cours.formation_module',
+            'formation_module_cours.formation_module.formation',
+            'formation_module_cours.formation_module.module'])
+            ->where(['cloture'=> false,'personnels_id'=>$id])->get();
+        $formation_modules_id=[];
+        $formation_modules=[];
+        foreach ($fmces as $fmce) {
+            $module = $fmce->formation_module_cours->formation_module_id;
+            if (!array_key_exists($module, $formation_modules_id)) {
+                $formation_modules_id[] = $module ;
+            }
+        }
+
+        foreach ($formation_modules_id as $item) {
+
+            $formation_modules[]=FormationModule::find($item);
+        }
+
+        $formation_modules = array_values($formation_modules);
+
+        $emploisDuTemps = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])->get();
+        return view('dashboard.EmploieDuTemps.listeEmploieDuTempEnseignant', compact('emploisDuTemps', 'formation_modules', 'periodes', 'joursDeLaSemaine'));
+    }
+    public function voir($id)
+    {
+        $emploiDuTemps = EmploiDuTemps::with('details')->findOrFail($id);
+        $joursDeLaSemaine = Jours::all();
+        $formation_modules = FormationModule::find($emploiDuTemps->formation_module->formation->id);
+        $periodes= Plannification::find($emploiDuTemps->plannification_id);
+        $salles = Salle::all();
+
+        // Pass necessary data to the view, e.g., formations, modules, jours, salles, etc.
+        return view('dashboard.EmploieDuTemps.show', compact('emploiDuTemps','joursDeLaSemaine',
+            'formation_modules','periodes','salles'));
+    }
+
 }

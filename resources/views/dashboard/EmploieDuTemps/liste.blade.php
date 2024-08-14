@@ -96,6 +96,10 @@
                                                     class="btn btn-primary btn-sm" title="Modifier emploie du temp">
                                                     <i class="fa fa-edit"></i>
                                                 </a>
+                                                <a href="{{ route('show-emploie-du-temps', $emploi->id) }}"
+                                                   class="btn btn-primary btn-sm" title="voir emploie du temp">
+                                                    <i class="fa fa-eye"></i>
+                                                </a>
                                                 <a href="{{ route('pdf-emploie-du-temps', $emploi->id) }}"
                                                     class="btn btn-primary btn-sm  "><i
                                                         class=" fa fa-file-pdf "></i></a>
