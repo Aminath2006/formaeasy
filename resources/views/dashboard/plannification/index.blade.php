@@ -85,7 +85,9 @@
                                         <div class="alert alert-danger d-none my-2" id="error-date_fin"></div>
                                     </div>
                                 </div> <!-- end container -->
-
+                                <div class="mt-2" >
+                                    <button type="submit" class=" btn btn-primary btn-sm" > Ajouter </button>
+                                </div>
                             </div>
                         </form> <!-- end form -->
                     </div>

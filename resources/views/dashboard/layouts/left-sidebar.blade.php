@@ -246,8 +246,9 @@
                             <span data-key="t-emploi-du-temps">Emploi du Temps</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Liste Emploi
+                            <li><a href="{{ Route('liste-emploie-du-temps') }}" data-key="t-formule-note">Liste Emploi
                                     du Temps</a></li>
+                            <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Créer</a></li>
                         </ul>
                     </li>
                 @endcan
