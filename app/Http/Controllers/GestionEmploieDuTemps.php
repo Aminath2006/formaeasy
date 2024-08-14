@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\FormationModule;
 use App\Models\Jours;
 use App\Models\Salle;
 use App\Models\Formation;
 use Illuminate\Http\Request;
 use App\Models\EmploiDuTemps;
 use App\Models\Plannification;
+use App\Models\FormationModule;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\DB;
 use App\Models\DetailsEmploiDuTemps;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class GestionEmploieDuTemps extends Controller
@@ -163,5 +164,17 @@ class GestionEmploieDuTemps extends Controller
         notify()->success('Emploi du temps supprimé avec succès.', 'Succès');
 
         return redirect()->route('emplois_du_temps.index');
+    }
+
+    public function voirEmploieDuTemps(Request $request) {
+        $data = $request->validate([
+
+        ]);
+        $user = Auth::user()->id;
+        $joursDeLaSemaine = Jours::all();
+        $formation_modules = FormationModule::where('cloture', 0)->get();
+        $periodes= Plannification::all();
+        $emploisDuTemps = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])->get();
+        return view('dashboard.EmploieDuTemps.voir_emplois_du_temps');
     }
 }

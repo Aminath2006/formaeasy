@@ -94,7 +94,7 @@
                                     </thead>
                                     <tbody >
                                     <tr id="listPrograme" >
-                                         <td>Aucun programme</td>
+                                         <td colspan="7" class="text-center">Aucun programme</td>
                                     </tr>
                                     </tbody>
                                 </table>
