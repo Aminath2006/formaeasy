@@ -250,6 +250,8 @@
                                     du temps</a></li>
                             <li><a href="{{ Route('voir-emploie-du-temps') }}" data-key="t-voir-emploi-du-temps">Voir emploi du temps</a></li>
                             <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Ajouter un emploi du temps</a></li>
+                            <li><a href="{{ Route('voir-emploie-du-temps-enseignant') }}" data-key="t-formule-note">Liste emploi du temps enseigant</a></li>
+
                         </ul>
                     </li>
                 @endcan

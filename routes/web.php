@@ -209,7 +209,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/update/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'miseAjour'])->name('update-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
     Route::get('/afficher/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'afficher'])->name('afficher-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
     Route::post('/voir/emploie-du-temps', [GestionEmploieDuTemps::class, 'voirEmploieDuTemps'])->name('voir-emploie-du-temps');
+    Route::get('/show/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'voir'])->name('show-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
     // ->middleware(['permission:modifier-emploie-du-temps']);
+    Route::get('/voir/emploie-du-temps/enseignant', [GestionEmploieDuTemps::class, 'listeProgrammesEnseigant'])->name('voir-emploie-du-temps-enseignant');
 
     Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
         Route::get('/personnel/create', 'create')->name('create')->middleware(['permission:ajouter-utilisateur']);
