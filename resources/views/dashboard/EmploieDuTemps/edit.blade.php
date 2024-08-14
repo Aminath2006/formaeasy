@@ -42,27 +42,23 @@
                         </div>
                         <div class="card-body">
                             <div class="d-flex flex-row mb-2">
-                                <div class="mb-3">
-                                    <label for="formation">Formation</label>
-                                    <select id="formation" name="formation_id" class="form-select">
-                                        @foreach($formations as $formation)
-                                            <option value="{{ $formation->id }}" {{ $formation->id == $emploiDuTemps->formation_id ? 'selected' : '' }}>{{ $formation->nom }}</option>
+                                <div>
+                                    <label for="">Module</label>
+                                    <Select class="form-select" id="moduleSelect"  >
+                                        <option value="" >Selectionner module</option>
+                                        @foreach($formation_modules as $formation_module)
+                                            <option
+                                                value="{{$formation_module->id}}"
+                                                {{ $formation_module->id == $emploiDuTemps->formation_module_id ? 'selected' : '' }}
+                                            >{{$formation_module->formation->nom .'-'. $formation_module->module->nom}}
+                                            </option>
                                         @endforeach
-                                    </select>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label for="module">Module</label>
-                                    <select id="module" name="module_id" class="form-select">
-                                        @foreach($modules as $module)
-                                            <option value="{{ $module->id }}" {{ $module->id == $emploiDuTemps->module_id ? 'selected' : '' }}>{{ $module->nom }}</option>
-                                        @endforeach
-                                    </select>
+                                    </Select>
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="periode">Période</label>
-                                    <select id="periode" name="periode_id" class="form-select">
+                                    <select id="periodeSelect" name="periode_id" class="form-select" >
                                         @foreach($periodes as $periode)
                                             <option value="{{ $periode->id }}" {{ $periode->id == $emploiDuTemps->plannification_id ? 'selected' : '' }}>{{ $periode->nom }}</option>
                                         @endforeach
@@ -71,16 +67,16 @@
 
                                 <div class="mb-3">
                                     <label for="date_debut">Date début</label>
-                                    <input id="date_debut" type="date" class="form-control" name="date_debut" value="{{ $emploiDuTemps->date_debut }}">
+                                    <input  type="date" class="form-control" id="date-debut" name="date_debut" value="{{ $emploiDuTemps->date_debut }}">
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="date_fin">Date fin</label>
-                                    <input id="date_fin" type="date" class="form-control" name="date_fin" value="{{ $emploiDuTemps->date_fin }}">
+                                    <input  type="date" id="date-fin" class="form-control" name="date_fin" value="{{ $emploiDuTemps->date_fin }}">
                                 </div>
 
                                 <div class="d-flex justify-content-center ms-2" style="margin-top: 27px">
-                                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="height: 40px">Configurer</button>
+                                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="height: 40px">Ajouter</button>
                                 </div>
 
                             </div>
@@ -94,32 +90,15 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @foreach($joursDeLaSemaine as $jour)
-                                        <tr>
-                                            @foreach($emploiDuTemps->details->where('jours_id', $jour->id) as $detail)
-                                                <td>
-                                                    <div class="programme-item">
-                                                        <div class="programme-details">
-                                                            <p class="programme-cours">{{ $detail->cours->nom }}</p>
-                                                            <span class="programme-heure">{{ $detail->heure_debut }} - {{ $detail->heure_fin }}</span>
-                                                            <p class="programme-salle">Salle {{ $detail->salle->nom }}</p>
-                                                        </div>
-                                                        <div class="programme-actions">
-                                                            <button class="btn btn-danger btn-sm remove-programme" data-jour="{{ $jour->id }}" data-index="{{ $loop->index }}">
-                                                                <i class="fa fa-trash"></i>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            @endforeach
-                                        </tr>
-                                    @endforeach
+                                    <tr id="listPrograme" >
+
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>
 
                             <div class="mt-4">
-                                <form action="{{ route('emplois_du_temps.update', $emploiDuTemps->id) }}" method="post">
+                                <form action="{{ route('update-emploie-du-temps', $emploiDuTemps->id) }}" method="post">
                                     @csrf
                                     @method('PUT')
                                     <button class="btn btn-primary" id="saveButton">Enregistrer</button>
@@ -196,7 +175,7 @@
         $(document).ready(function() {
             let dateDebutPeriode=''
             let dateFinPeriode=''
-            let cours = []
+            let listecours = []
             let joursSemaine = @json($joursDeLaSemaine);
             let data = joursSemaine.map(function (e) {
                 return {
@@ -206,9 +185,78 @@
                 };
             });
 
+            function getCours(moduleId) {
+
+                $.ajax({
+                    type: 'POST',
+                    url: '{{ route("get-ajax-cours-modules-formation") }}',
+                    data: {
+                        moduleId: moduleId,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            listecours = response.cours
+                            let coursSelect = $('.cours');
+                            let periodeSelect = $('#periodeSelect')
+                            coursSelect.empty().append('<option value="">Select...</option>');
+                            periodeSelect.empty().append('<option value="">Select...</option>');
+                            response.cours.forEach(function(cours) {
+                                coursSelect.append('<option value="' + cours.cours.id + '">' + cours.cours.nom + '</option>');
+                            });
+                            response.periode.forEach(function(periode) {
+                                periodeSelect.append('<option value="' + periode.id + '">' + periode.nom + '</option>');
+                            });
+                        }
+                    }
+                });
+
+            }
+
+            function chargement(moduleId) {
+
+                $.ajax({
+                    type: 'POST',
+                    url: '{{ route("get-ajax-cours-modules-formation") }}',
+                    data: {
+                        moduleId: moduleId,
+                        _token: '{{ csrf_token() }}'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            listecours = response.cours
+                            let details = @json($emploiDuTemps->details);
+                            details.forEach(function(detail) {
+                                data.forEach(function(e) {
+                                    if (e.jour == detail.jours_id) {
+                                        e.programe.push({
+                                            cours: detail.cours_id,
+                                            salle: detail.salle_id,
+                                            heureDebut: detail.heure_debut,
+                                            heureFin: detail.heure_fin
+                                        });
+                                    }
+                                });
+                            });
+
+                            afficherProgrammes();
+
+                            let coursSelect = $('.cours');
+                            coursSelect.empty().append('<option value="">Select...</option>');
+                            response.cours.forEach(function(cours) {
+                                coursSelect.append('<option value="' + cours.cours.id + '">' + cours.cours.nom + '</option>');
+                            });
+                        }
+                    }
+                });
+
+            }
+
+            chargement({{$emploiDuTemps->formation_module_id}})
+
             function getNomCours(coursId) {
-                let coursTrouve = cours.find(c => c.id == coursId);
-                return coursTrouve ? coursTrouve.nom : 'Cours non trouvé';
+                let coursTrouve = listecours.find(c => c.cours.id == coursId);
+                return coursTrouve ? coursTrouve.cours.nom : 'Cours non trouvé';
             }
 
             $('#add').on('click', function() {
@@ -235,6 +283,7 @@
                 }
 
                 // Vérifier si la durée n'est pas déjà prise par un autre cours
+                // Vérifier si la durée n'est pas déjà prise par un autre cours dans la même salle
                 let conflit = false;
                 data.forEach(function(e) {
                     if (e.jour == jours) {
@@ -242,7 +291,8 @@
                             let progHeureDebutObj = new Date(`1970-01-01T${prog.heureDebut}:00`);
                             let progHeureFinObj = new Date(`1970-01-01T${prog.heureFin}:00`);
 
-                            if ((heureDebutObj < progHeureFinObj && heureFinObj > progHeureDebutObj)) {
+                            // Vérifier les conflits uniquement si la salle est la même
+                            if (prog.salle == salle && (heureDebutObj < progHeureFinObj && heureFinObj > progHeureDebutObj)) {
                                 conflit = true;
                             }
                         });
@@ -250,15 +300,21 @@
                 });
 
                 if (conflit) {
-                    $('#message').text('Il y a un conflit de temps avec un autre cours.');
+                    $('#message').text('Il y a un conflit de temps avec un autre cours dans la même salle.');
                     return;
                 }
+
 
                 // Ajouter le programme
                 let programe = { cours: cours, heureDebut: heureDebut, heureFin: heureFin, salle: salle };
                 data.forEach(function(e) {
                     if (e.jour == jours) {
                         e.programe.push(programe);
+                        e.programe.sort(function(a, b) {
+                            let heureDebutA = new Date(`1970-01-01T${a.heureDebut}:00`);
+                            let heureDebutB = new Date(`1970-01-01T${b.heureDebut}:00`);
+                            return heureDebutA - heureDebutB;
+                        });
                     }
                 });
 
@@ -277,202 +333,154 @@
                             e.programe.forEach(function(prog) {
                                 row += `
                             <div class="programme-item">
-                            <div class="programme-details">
-                                <p class="programme-cours">${getNomCours(prog.cours)}</p>
-                                <span class="programme-heure">${prog.heureDebut} - ${prog.heureFin}</span>
-                                <p class="programme-salle">Salle ${prog.salle}</p>
+                                <div class="programme-details">
+                                    <p class="programme-cours">${getNomCours(prog.cours)}</p>
+                                    <span class="programme-heure">${prog.heureDebut} - ${prog.heureFin}</span>
+                                    <p class="programme-salle">Salle ${prog.salle}</p>
+                                </div>
+                                <div class="programme-actions">
+                                    <button class="btn btn-danger btn-sm remove-programme" data-jour="${e.jour}" data-index="${e.programe.indexOf(prog)}">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="programme-actions">
-                                <button class="btn btn-danger btn-sm remove-programme" data-jour="${e.jour}" data-index="${e.programe.indexOf(prog)}">
-                                    <i class="fa fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
                         `;
-                        });
+                            });
                         }
-                        });
-                        row += '</td>';
-                        });
+                    });
+                    row += '</td>';
+                });
 
-                        $('#listPrograme').append(row);
+                $('#listPrograme').append(row);
 
-                        // Ajouter un événement pour supprimer un programme
-                        $('.remove-programme').on('click', function() {
-                        let jour = $(this).data('jour');
-                        let index = $(this).data('index');
+                // Ajouter un événement pour supprimer un programme
+                $('.remove-programme').on('click', function() {
+                    let jour = $(this).data('jour');
+                    let index = $(this).data('index');
 
-                        data.forEach(function(e) {
+                    data.forEach(function(e) {
                         if (e.jour == jour) {
-                        e.programe.splice(index, 1);
+                            e.programe.splice(index, 1);
                         }
-                        });
+                    });
 
-                        afficherProgrammes();
-                        });
-                        }
+                    afficherProgrammes();
+                });
+            }
 
-                        // Charger les modules lorsque la formation est sélectionnée
-                        $('#formationSelect').on('change', function() {
-                        let formationId = $(this).val();
-                        if (formationId) {
-                        $.ajax({
-                        type: 'GET',
-                        url: '{{ route("get-ajax-modules-formation", ":id") }}'.replace(':id', formationId),
-                        success: function(response) {
-                        if (response.success) {
-                        let moduleSelect = $('#moduleSelect');
-                        moduleSelect.empty().append('<option value="">Sélectionner un module</option>');
-                        response.module.forEach(function(module) {
-                        moduleSelect.append('<option value="' + module.id + '">' + module.nom + '</option>');
-                        });
-                        }
-                        }
-                        });
-                        } else {
-                        $('#moduleSelect').empty().append('<option value="">Sélectionner un module</option>');
-                        $('#cours').empty().append('<option value="">Sélect...</option>');
-                        }
-                        });
 
-                        // Charger les périodes lorsque le module est sélectionné
-                        $('#moduleSelect').on('change', function() {
-                        let formationId = $('#formationSelect').val();
-                        let moduleId = $(this).val();
-                        if (formationId && moduleId) {
-                        $.ajax({
-                        type: 'POST',
-                        url: '{{ route("get-ajax-cours-modules-formation") }}',
-                        data: {
-                        formationId: formationId,
-                        moduleId: moduleId,
-                        _token: '{{ csrf_token() }}'
-                        },
-                        success: function(response) {
-                        if (response.success) {
-                        cours= response.cours
-                        let coursSelect = $('.cours');
-                        coursSelect.empty().append('<option value="">Select...</option>');
-                        response.cours.forEach(function(cours) {
-                        coursSelect.append('<option value="' + cours.id + '">' + cours.nom + '</option>');
-                        });
-                        }
-                        }
-                        });
-                        } else {
-                        $('#cours').empty().append('<option value="">Sélect...</option>');
-                        }
-                        });
 
-                        $('#periodeSelect').on('change', function() {
-                        let formationId = $('#formationSelect').val();
-                        let moduleId = $(this).val();
-                        let periodeId= $('#periodeSelect').val();
-                        if (formationId && moduleId && periodeId) {
-                        $.ajax({
+            // Charger les périodes lorsque le module est sélectionné
+            $('#moduleSelect').on('change', function() {
+                let moduleId = $(this).val();
+                if (moduleId) {
+                   getCours(moduleId)
+                } else {
+                    $('#cours').empty().append('<option value="">Sélect...</option>');
+                }
+            });
+
+            $('#periodeSelect').on('change', function() {
+                let moduleId = $(this).val();
+                let periodeId= $('#periodeSelect').val();
+                if (moduleId && periodeId) {
+                    $.ajax({
                         type: 'GET',
                         url: '{{ route("get-ajax-planification", ":id") }}'.replace(':id', periodeId),
                         success: function(response) {
-                        if (response.success) {
-                        dateDebutPeriode= response.periode.date_debut
-                        dateFinPeriode= response.periode.date_fin
-                        $('#date-debut').val(response.periode.date_debut);
-                        $('#date-fin').val(response.periode.date_fin);
+                            if (response.success) {
+                                dateDebutPeriode= response.periode.date_debut
+                                dateFinPeriode= response.periode.date_fin
+                                $('#date-debut').val(response.periode.date_debut);
+                                $('#date-fin').val(response.periode.date_fin);
+                            }
                         }
-                        }
-                        });
-                        } else {
-                        $('#date-debut').val('');
-                        $('#date-fin').val('');
-                        }
-                        });
+                    });
+                } else {
+                    $('#date-debut').val('');
+                    $('#date-fin').val('');
+                }
+            });
 
-                        function checkEmploieduTemps() {
-                        let result = false
-                        $.ajax({
-                        type: 'POST',
-                        url: '{{ route("check-emploi-du-temps") }}',
-                        data: {
-                        formation_id: $('#formationSelect').val(),
+            function checkEmploieduTemps() {
+                let result = false
+                $.ajax({
+                    type: 'POST',
+                    url: '{{ route("check-emploi-du-temps") }}',
+                    data: {
                         module_id: $('#moduleSelect').val(),
                         date_debut: $('#date-debut').val(),
                         date_fin: $('#date-fin').val(),
                         _token: '{{ csrf_token() }}'
-                        },
-                        success: function(response) {
+                    },
+                    success: function(response) {
                         if (response.emplois_du_temps.length > 0) {
-                        result = true
+                            result = true
 
                         }
-                        },
-                        error: function(xhr, status, error) {
+                    },
+                    error: function(xhr, status, error) {
                         console.error('Erreur lors de la vérification des emplois du temps :', error);
-                        }
-                        });
-                        return result;
-                        }
+                    }
+                });
+                return result;
+            }
 
-                        $('#saveButton').on('click', function(event) {
-                        event.preventDefault();
-                        let formation_id = $('#formationSelect').val()
-                        let module_id = $('#moduleSelect').val()
-                        let periode_id = $('#periodeSelect').val()
-                        let date_debut = $('#date-debut').val()
-                        let date_fin = $('#date-fin').val()
+            $('#saveButton').on('click', function(event) {
+                event.preventDefault();
 
-                        let dateDebutObj = new Date(date_debut);
-                        let dateFinObj = new Date(date_fin);
-                        let dateDebutPeriodeObj = new Date(dateDebutPeriode);
-                        let dateFinPeriodeObj = new Date(dateFinPeriode);
+                let module_id = $('#moduleSelect').val()
+                let periode_id = $('#periodeSelect').val()
+                let date_debut = $('#date-debut').val()
+                let date_fin = $('#date-fin').val()
 
-                        if (!formation_id || !module_id || !periode_id) {
-                        alert('Veuillez sélectionner la formation, le module et la période.');
-                        return;
-                        }
+                let dateDebutObj = new Date(date_debut);
+                let dateFinObj = new Date(date_fin);
+                let dateDebutPeriodeObj = new Date(dateDebutPeriode);
+                let dateFinPeriodeObj = new Date(dateFinPeriode);
 
-                        if (!date_debut || !date_fin) {
-                        alert('Veuillez sélectionner les dates de début et de fin.');
-                        return;
-                        }
+                if (!module_id || !periode_id) {
+                    alert('Veuillez sélectionner la formation, le module et la période.');
+                    return;
+                }
 
-                        if (dateDebutObj >= dateFinObj) {
-                        alert('La date de début doit être inférieure à la date de fin.');
-                        return;
-                        }
+                if (!date_debut || !date_fin) {
+                    alert('Veuillez sélectionner les dates de début et de fin.');
+                    return;
+                }
 
-                        if (dateDebutObj < dateDebutPeriodeObj || dateFinObj > dateFinPeriodeObj) {
-                        alert('Les dates de début et de fin doivent être comprises dans la période sélectionnée.');
-                        return;
-                        }
+                if (dateDebutObj >= dateFinObj) {
+                    alert('La date de début doit être inférieure à la date de fin.');
+                    return;
+                }
 
-                        if (checkEmploieduTemps())
-                        {
-                        alert('Il y a des conflits d\'emplois du temps pour cette période.');
-                        return;
-                        }
+                if (dateDebutObj < dateDebutPeriodeObj || dateFinObj > dateFinPeriodeObj) {
+                    alert('Les dates de début et de fin doivent être comprises dans la période sélectionnée.');
+                    //return;
+                }
 
-                        let emploiDuTempsData = {
-                        formation_id: formation_id,
-                        module_id: module_id,
-                        periode_id: periode_id,
-                        date_debut: date_debut,
-                        date_fin: date_fin,
-                        _token: '{{ csrf_token() }}',
-                        emploi_du_temps: data
-                        };
+                if (checkEmploieduTemps())
+                {
+                    alert('Il y a des conflits d\'emplois du temps pour cette période.');
+                    return;
+                }
 
-
-                        $('#tabData').val(JSON.stringify(emploiDuTempsData));
-                        $(this).closest('form').submit();
-
-                        });
-
-                        });
+                let emploiDuTempsData = {
+                    module_id: module_id,
+                    periode_id: periode_id,
+                    date_debut: date_debut,
+                    date_fin: date_fin,
+                    _token: '{{ csrf_token() }}',
+                    emploi_du_temps: data
+                };
 
 
+                $('#tabData').val(JSON.stringify(emploiDuTempsData));
+                $(this).closest('form').submit();
 
+            });
 
+        });
 
-
-                        </script>
+    </script>
 @endsection

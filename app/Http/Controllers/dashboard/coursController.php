@@ -49,7 +49,7 @@ class coursController extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'nom' => 'required|string|max:255',
+            'nom' => 'required|string|max:255|unique:cours,nom',
             'description' => 'nullable|string'
         ]);
 
