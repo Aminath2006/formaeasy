@@ -60,7 +60,7 @@ class moduleController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nom' => 'required|string|max:255|unique:modules,nom',
+            'nom' => 'required',
             'description' => 'required',
             'prix' => 'required|numeric',
         ]);

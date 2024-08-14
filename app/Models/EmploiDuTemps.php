@@ -16,9 +16,15 @@ class EmploiDuTemps extends Model
     {
         return $this->hasMany(DetailsEmploiDuTemps::class);
     }
-    public function formation_module()
+    public function formations()
     {
-        return $this->belongsTo(FormationModule::class, 'formation_module_id');
+        return $this->belongsTo(Formation::class,'formation_id');
+    }
+
+
+    public function modules()
+    {
+        return $this->belongsTo(Module::class,'module_id');
     }
 
     public function periode()

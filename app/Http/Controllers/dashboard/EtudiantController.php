@@ -88,7 +88,7 @@ class EtudiantController extends Controller
 
         notify()->success('Étudiant ajouté avec succès', 'Succès');
 
-        return redirect()->back();
+        return redirect()->route('etudiants.index');
     }
 
     public function getBadgeEtudiants($etudiant)

@@ -8,50 +8,25 @@
         body {
             font-family: Arial, sans-serif;
             line-height: 1.6;
-
+            margin: 20px;
         }
         .container {
-            width: 100%;
-
+            max-width: 800px;
+            margin: 0 auto;
         }
         .table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
-            table-layout: fixed;/*  Fixer la disposition des colonnes */
         }
-
         .table th, .table td {
             border: 1px solid #ccc;
             padding: 8px;
             text-align: left;
-            font-size: 15px;
-            overflow: hidden;
-            /* word-wrap: break-word;
-            overflow-wrap: break-word;
-            white-space: normal;
-            max-width: 150px; /* Limiter la largeur maximale des cellules */
         }
-
         .table th {
             background-color: #f2f2f2;
         }
-
-        @media print {
-            .table {
-                /*page-break-inside: auto; /* Éviter les coupures de tableau en milieu de page */
-            }
-            .table thead {
-                display: table-header-group; /* Garder l'en-tête de table sur chaque page */
-            }
-            .table tbody {
-                display: table-row-group; /* Garder le corps de table sur chaque page */
-            }
-            .table tfoot {
-                display: table-footer-group; /* Garder le pied de table sur chaque page si nécessaire */
-            }
-        }
-
 
         .programme-item {
             display: flex;
@@ -81,15 +56,14 @@
 </head>
 <body>
 <div class="container">
-    <h4 style="text-align: center" ><span style="border-bottom: 2px solid" >Emploi du temps du {{ $emploiDuTemps->date_debut }}  au {{ $emploiDuTemps->date_debut }}</span></h4>
-    <p><strong>Formation:</strong> {{ $emploiDuTemps->formation_module->formation->nom }}
-    <p><strong>Module:</strong> {{ $emploiDuTemps->formation_module->module->nom }}</p>
-
+    <h2>Emploi du temps</h2>
+    <p><strong>Formation:</strong> {{ $emploiDuTemps->formations->nom }} <strong>Module:</strong> {{ $emploiDuTemps->modules->nom }} <strong>Période:</strong> {{ $emploiDuTemps->date_debut }}  au {{ $emploiDuTemps->date_debut }}</p>
 
 
     <table class="table">
         <thead>
         <tr>
+            <th>Heure</th>
             @foreach ($joursDeLaSemaine as $jour)
                 <th>{{ $jour['nom'] }}</th>
             @endforeach
@@ -108,7 +82,6 @@
                             </div>
                         </div>
                     @endforeach
-
                 </td>
 
             @endforeach
