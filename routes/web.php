@@ -175,9 +175,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/ajax/modules/formation', [AjaxController::class, 'AjaxgetModuleFormation'])->name('ajax-get-modules-formation')->middleware(['permission:modifier-etudiant']);
     Route::get('/etudiant/modules/formation/{id}', [AjaxController::class, 'getEtudiantModule'])->name('get-etudiant-modules-formation')->middleware(['permission:modifier-etudiant']);
     Route::get('/comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter')->middleware(['permission:modifier-etudiant']);
-    Route::get('/badge/etudiants-{id}', [EtudiantController::class, 'getBadgeEtudiants'])->name('get-badge-etudiants');
-    // ->middleware(['permission:modifier-etudiant']);
-    // ->middleware('permission::class');
+    Route::get('/badge/etudiants-{id}', [EtudiantController::class, 'getBadgeEtudiants'])->name('get-badge-etudiants')->middleware(['permission:ajouter-etudiant']);
 
     // CRUD Personnel
     Route::resource('personnels', PersonnelController::class)->middleware(['permission:ajouter-personnel'])->middleware(['permission:modifier-personnel'])->middleware(['permission:supprimer-personnel']);
@@ -210,6 +208,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/afficher/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'afficher'])->name('afficher-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
     Route::post('/voir/emploie-du-temps', [GestionEmploieDuTemps::class, 'voirEmploieDuTemps'])->name('voir-emploie-du-temps');
     // ->middleware(['permission:modifier-emploie-du-temps']);
+    Route::delete('/emploi_du_temps', [GestionEmploieDuTemps::class, ])->name('delete-emploie-du-temps');
 
     Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
         Route::get('/personnel/create', 'create')->name('create')->middleware(['permission:ajouter-utilisateur']);
