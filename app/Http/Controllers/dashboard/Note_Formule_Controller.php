@@ -28,7 +28,7 @@ class Note_Formule_Controller extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'name' => 'required|string|max:255|unique:notes__formules,name',
+            'name' => 'required|string|max:255|unique:note__formules,name',
             'formule' => 'nullable|string',
         ]);
 
