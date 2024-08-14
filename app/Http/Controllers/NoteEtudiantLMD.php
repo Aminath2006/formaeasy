@@ -803,7 +803,10 @@ class NoteEtudiantLMD extends Controller
     public function affichezNoteEtudiantFormationModule(Request $request)
     {
 
-
+        if (Auth::user()->etudiant_id === 0 || Auth::user()->etudiant_id == null){
+            notify('Vous N\'êtes pas Un etudiant ' , 'error');
+            return redirect()->back();
+        }
        // Récupération des données de souscription liées aux modules de formation
         $donnees = Souscription::query()
             ->where('etudiants_id', Auth::user()->etudiant_id)

@@ -140,6 +140,7 @@
                                     Enseignants</a></li>
                             <li><a href="{{ route('liste-notes-etudiant-lmd') }}" data-key="t-list-note-etudiants">Liste
                                     Notes</a></li>
+                            <li><a href="{{ route('afficher-notes-etudiant-lmd-formation-module') }}" data-key="t-list-note-etudiants">Mes Notes</a></li>
                             <li><a href="{{ route('lancer-calcule-moyenne-lmd') }}"
                                     data-key="t-list-note-etudiants">Calcule des moyennes</a></li>
                         </ul>
