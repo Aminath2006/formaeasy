@@ -79,14 +79,14 @@
                                             Celle-là</label>
                                         <select id="plan_select" name="sous_plannification_id" class="form-select">
                                             <option data-data-debut="" data-data-fin="" value="{{null}}">Sélectionner
-                                                Une Plannification
+                                                une plannification
                                             </option>
                                         </select>
                                         <div class="alert alert-danger d-none my-2" id="error-date_fin"></div>
                                     </div>
                                 </div> <!-- end container -->
                                 <div class="mt-2" >
-                                    <button type="submit" class=" btn btn-primary btn-sm" > Ajouter </button>
+                                    <button type="submit" class=" btn btn-primary"> <i class="fa fa-plus-circle"></i> Ajouter  </button>
                                 </div>
                             </div>
                         </form> <!-- end form -->

@@ -171,6 +171,7 @@ class GestionEmploieDuTemps extends Controller
 
         ]);
         $user = Auth::user()->id;
+        
         $joursDeLaSemaine = Jours::all();
         $formation_modules = FormationModule::where('cloture', 0)->get();
         $periodes= Plannification::all();

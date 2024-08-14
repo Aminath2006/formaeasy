@@ -33,7 +33,7 @@
             <div class="">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste des Emplois du Temps</h4>
+                        <h4 class="card-title">Emplois du Temps</h4>
                     </div>
                     <div class="card-body">
                         <div class="d-flex flex-row mb-2">
