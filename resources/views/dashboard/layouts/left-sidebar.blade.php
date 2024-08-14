@@ -291,7 +291,7 @@
                             <span data-key="t-icons">Certifications</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a>
+                            <li><a href="{{ Route('certification.index') }}" data-key="t-certification">Créer</a>
                             </li>
                         </ul>
                     </li>
@@ -313,7 +313,11 @@
                             <li><a href="{{ route('bulletins.index') }}" data-key="t-list-note-etudiants">Type
                                     Bulletin</a></li>
                         @endcan
+                            @can('ajouter-note')
+
                         <li><a href="{{ Route('notes.index') }}" data-key="t-formule-note">Formule Note</a></li>
+                            @endcan
+                            <li><a href="{{ Route('profile.index') }}" data-key="t-profile">Profile</a></li>
 
 
                         @can('critere')

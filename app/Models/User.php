@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -45,15 +46,15 @@ class User extends Authenticatable implements AuditableContract
 
     public function personnel()
     {
-        return $this->hasOne(Personnel::class);
+        return $this->belongsTo(Personnel::class);
     }
 
     public function etudiant()
     {
-        return $this->hasOne(Etudiant::class);
+        return $this->belongsTo(Etudiant::class);
     }
 
-    public function roles()
+    public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class);
     }

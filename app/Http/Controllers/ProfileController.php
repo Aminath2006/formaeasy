@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
+use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\Personnel;
-use Illuminate\View\View;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Redirect;
-use App\Http\Requests\ProfileUpdateRequest;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -19,9 +18,19 @@ class ProfileController extends Controller
      */
     public function index()
     {
-        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
+        $photo = 'images/users/avatar-user.png';
+
+        if (isset(Auth::user()->personnel_id)) {
+            $photo = asset('storage/enseignants/' . Auth::user()->personnel->photo);
+            $infouser = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
+
+        } elseif (isset(Auth::user()->etudiant_id)) {
+            $photo = asset('storage/etudiants/' . Auth::user()->etudiant->photo);
+            $infouser = Personnel::where('id', Auth::user()->etudiant_id)->with('user')->first();
+
+        }
         $user = Auth::user();
-        return view('profile.profil_user.profil', compact('infopersonnel', 'user'));
+        return view('profile.profil_user.profil', compact('infouser', 'user', 'photo'));
     }
 
     public function edit_view()
