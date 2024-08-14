@@ -2,8 +2,8 @@
     @foreach ($emploisDuTemps as $emploi)
         <tr>
             <td>{{ $emploi->nom }}</td>
-            <td>{{ $emploi->formation_module->formation->nom }}</td>
-            <td>{{ $emploi->formation_module->module->nom }}</td>
+            <td>{{ $emploi->formations->nom }}</td>
+            <td>{{ $emploi->modules->nom }}</td>
             <td>{{ $emploi->periode->nom }}</td>
             <td>{{ $emploi->date_debut }}</td>
             <td>{{ $emploi->date_fin }}</td>

@@ -28,7 +28,11 @@ class Note_Formule_Controller extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
+<<<<<<< HEAD
             'name' => 'required|string|max:255|unique:note__formules,name',
+=======
+            'name' => 'required|string|max:255',
+>>>>>>> parent of 45d592c (Merge branch 'Austin' into Leo)
             'formule' => 'nullable|string',
         ]);
 
@@ -66,13 +70,12 @@ class Note_Formule_Controller extends Controller
         return view('dashboard.note_formule.show', compact('note'));
     }
 
-    public function update(Request $request)
+    public function update(Request $request, Note_Formule $note)
     {
         $request->validate([
-            'id' => 'required|exists:note__formules,id',
             'formule' => 'nullable|string',
         ]);
-        $note = Note_Formule::find($request->id);
+
         $note->update($request->all());
 
         notify()->success('Formule note updated successfully.', 'Succès');
@@ -98,24 +101,24 @@ class Note_Formule_Controller extends Controller
         return view('dashboard.note_formule.testeFormule', compact('nomsVariables'));
     }
 
-    // public function calculerFormule(Request $request)
-    // {
+    public function calculerFormule(Request $request)
+    {
 
-    //     $formule = "(note1 + note2) / 2";
-    //     $valeurs = [];
-    //     foreach ($request->all() as $nom => $valeur) {
-    //         if (preg_match('/^note[0-9]+$/', $nom)) {
-    //             $valeurs[$nom] = $valeur;
-    //         }
-    //     }
-    //     foreach ($valeurs as $nom => $valeur) {
-    //         $formule = str_replace($nom, $valeur, $formule);
-    //     }
-    //     $resultat = null;
-    //     eval("\$resultat = $formule;");
+        $formule = "(note1 + note2) / 2";
+        $valeurs = [];
+        foreach ($request->all() as $nom => $valeur) {
+            if (preg_match('/^note[0-9]+$/', $nom)) {
+                $valeurs[$nom] = $valeur;
+            }
+        }
+        foreach ($valeurs as $nom => $valeur) {
+            $formule = str_replace($nom, $valeur, $formule);
+        }
+        $resultat = null;
+        eval("\$resultat = $formule;");
 
-    //     notify()->success($resultat, 'Succès');
+        notify()->success($resultat, 'Succès');
 
-    //     return redirect()->route('teste-formule-note');
-    // }
+        return redirect()->route('teste-formule-note');
+    }
 }
