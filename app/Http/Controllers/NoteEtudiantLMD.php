@@ -649,6 +649,12 @@ class NoteEtudiantLMD extends Controller
             }
 
             $ues = UE::where('bulletins_id', $bulletins)->get();
+
+            if (sizeof($ues) == 0)
+            {
+                return redirect()->route('lancer-calcule-moyenne-lmd')->with('error', "Il n'y a pas de note disponible pour ce bulletin");
+            }
+
             $typeNotes = Note_Formule::all();
             $critere = Critere_de_validation_formations::where('formations_id', $formationId)->first();
             $formationModule = FormationModule::where('formation_id', $formationId)
@@ -763,8 +769,6 @@ class NoteEtudiantLMD extends Controller
                     'formationModule'=>$formationModule[0]->id,
                 ];
             }
-
-            dd($tabEtudiants);
 
             return redirect()->route('lancer-calcule-moyenne-lmd')->with('success', 'Moyenne calculée avec succès.');
         }
