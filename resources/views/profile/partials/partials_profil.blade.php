@@ -15,24 +15,24 @@
             </div>
             <div class="row g-0">
                 <div class="col-md-6 my-3 d-flex justify-content-center align-items-center">
-                    <img src="{{$photo}}"
-                        alt="Profil de {{ $infouser->nom }}"
+                    <img src="@if ($infopersonnel->photo) {{ asset('storage/enseignants/' . $infopersonnel->photo) }} @else images/users/avatar-user.png @endif "
+                        alt="Profil de {{ $infopersonnel->nom }}"
                         class="img-fluid profile-img rounded-circle d-block profile-img"  style="background-color: #f5f5f5">
                 </div>
                 <div class="col-md-auto mx-2">
                     <div class="card-body">
-                        <h5 class="card-title my-5">{{ $infouser->nom }} {{ $infouser->prenom }}</h5>
+                        <h5 class="card-title my-5">{{ $infopersonnel->nom }} {{ $infopersonnel->prenom }}</h5>
 
                         <div class="my-5">
-                            <strong>Email:</strong> {{ $infouser->user->email }}
+                            <strong>Email:</strong> {{ $infopersonnel->user->email }}
                         </div>
 
                         <div class="my-5">
-                            <strong>Telephone:</strong> {{ $infouser->phone }}
+                            <strong>Telephone:</strong> {{ $infopersonnel->phone }}
                         </div>
 
                         <div class="my-5">
-                            <strong>Adresse:</strong> {{ $infouser->adresse }}
+                            <strong>Adresse:</strong> {{ $infopersonnel->adresse }}
                         </div>
                     </div>
                 </div>

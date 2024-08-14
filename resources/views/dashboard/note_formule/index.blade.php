@@ -99,7 +99,7 @@
                                                 Aucune formule pour cette note
                                             @endif
                                         </td>
-                                        <td class="d-flex justify-content-between">
+                                        <td class="text-justify">
                                             @if ($note->formule == null)
                                                 <button data-id="{{ $note->id }}"
                                                     class="btn btn-info btn-sm mx-1 formuleAdd waves-effect waves-light">
@@ -122,7 +122,7 @@
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
-                                            </tdv>
+                                        </td>
                                     </tr>
                                 @empty
                                     <tr>
@@ -139,8 +139,8 @@
         </div> <!-- end col -->
     </div> <!-- end row -->
 </div> <!-- container-fluid -->
-<div class="modal modal-lg fade"  data-bs-backdrop="static" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
+<div class="modal modal-lg fade" data-bs-backdrop="static" id="exampleModal" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
@@ -156,6 +156,7 @@
 @section('scripts')
 <script>
     $(document).ready(function() {
+        var noteId;
         // Fetch notes and display in the table
         function fetchNotes(note_id) {
             $.ajax({
@@ -169,6 +170,7 @@
                     if (response.success) {
                         $('.modal-body').empty();
                         $('.modal-body').append(response.html);
+                        $('#note_id').val(noteId);
                     } else {
                         $('.modal-body').empty();
                         $('.modal-body').append(response.message);
@@ -182,6 +184,7 @@
 
         $('.formuleAdd').on('click', function() {
             let id = $(this).data('id');
+            noteId = id;
             $('#modal-body').empty();
             $('#formule').empty();
             $('#exampleModalLabel').text('Formule');

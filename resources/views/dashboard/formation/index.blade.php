@@ -142,8 +142,7 @@
                                     </div>
                                     <div class="col-5">
                                         <button class="btn btn-sm btn-light waves-effect waves-light me-2"
-                                                title="Exporter"
-                                                type="submit" name="print">
+                                            title="Exporter" type="submit" name="print">
                                             <i class="bi bi-file-earmark-pdf-fill"></i>
                                             <span>Exporter</span>
                                         </button>

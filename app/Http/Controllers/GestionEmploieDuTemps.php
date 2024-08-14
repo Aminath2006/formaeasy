@@ -21,10 +21,10 @@ class GestionEmploieDuTemps extends Controller
     public function listeProgrammes()
     {
         $joursDeLaSemaine = Jours::all();
-        $formations = Formation::all();
+        $formation_modules = FormationModule::where('cloture', 0)->get();
         $periodes= Plannification::all();
-        $data = EmploiDuTemps::all();
-        return view('dashboard.EmploieDuTemps.liste', compact('data', 'formations', 'periodes', 'joursDeLaSemaine'));
+        $emploisDuTemps = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])->get();
+        return view('dashboard.EmploieDuTemps.liste', compact('emploisDuTemps', 'formation_modules', 'periodes', 'joursDeLaSemaine'));
     }
 
     public function voirPlus($id)
@@ -36,7 +36,7 @@ class GestionEmploieDuTemps extends Controller
 
     public function generatePDF($id)
     {
-        $emploiDuTemps = EmploiDuTemps::with('details')->findOrFail($id);
+        $emploiDuTemps = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])->findOrFail($id);
         $details = DetailsEmploiDuTemps::query()->with(['cours','salle'])->where('emploi_du_temps_id',$id)->get();
         $joursDeLaSemaine = Jours::all();
 
@@ -48,10 +48,11 @@ class GestionEmploieDuTemps extends Controller
     public function addEmploieDuTemps()
     {
         $joursDeLaSemaine = Jours::all();
-        $formations = Formation::all();
-        $periodes= Plannification::all();
+        $formation_modules = FormationModule::where('cloture', 0)->get();
+       // $periodes= Plannification::all();
         $salles = Salle::all();
-        return view('dashboard.EmploieDuTemps.index', compact('joursDeLaSemaine','formations','periodes','salles'));
+
+        return view('dashboard.EmploieDuTemps.index', compact('joursDeLaSemaine','formation_modules','salles'));
     }
 
     public function ajoutEmploieDutemps(Request $request)
@@ -62,8 +63,7 @@ class GestionEmploieDuTemps extends Controller
 
         // Validation des données
         $validator = Validator::make($data, [
-            'formation_id' => 'required|exists:formations,id',
-            'module_id' => 'required|exists:modules,id',
+            'module_id' => 'required|exists:formation_module,id',
             'periode_id' => 'required|exists:plannifications,id',
             'date_debut' => 'required|date|before_or_equal:date_fin',
             'date_fin' => 'required|date|after_or_equal:date_debut',
@@ -73,10 +73,10 @@ class GestionEmploieDuTemps extends Controller
             return response()->json(['success' => false, 'message' => $validator->errors()->first()]);
         }
 
+
         // Création de l'emploi du temps principal
         $emploiDuTemps = EmploiDuTemps::create([
-            'formation_id' => $data['formation_id'],
-            'module_id' => $data['module_id'],
+            'formation_module_id' => $data['module_id'],
             'plannification_id' => $data['periode_id'],
             'date_debut' => $data['date_debut'],
             'date_fin' => $data['date_fin'],
@@ -102,14 +102,20 @@ class GestionEmploieDuTemps extends Controller
         return  redirect()->route('liste-emploie-du-temps');
     }
 
-    public function edit($id)
+    public function afficher ($id)
     {
         $emploiDuTemps = EmploiDuTemps::with('details')->findOrFail($id);
+        $joursDeLaSemaine = Jours::all();
+        $formation_modules = FormationModule::where('cloture', 0)->get();
+        $periodes= Plannification::where('formation_id', $emploiDuTemps->formation_module->formation->id)->get();
+        $salles = Salle::all();
+
         // Pass necessary data to the view, e.g., formations, modules, jours, salles, etc.
-        return view('emplois_du_temps.edit', compact('emploiDuTemps'));
+        return view('dashboard.EmploieDuTemps.edit', compact('emploiDuTemps','joursDeLaSemaine',
+            'formation_modules','periodes','salles'));
     }
 
-    public function update(Request $request, $id)
+    public function miseAjour(Request $request, $id)
     {
         $request->validate([
             'tabData' => 'required|json',
@@ -120,8 +126,7 @@ class GestionEmploieDuTemps extends Controller
         DB::transaction(function () use ($emploiDuTempsData, $id) {
             $emploiDuTemps = EmploiDuTemps::findOrFail($id);
             $emploiDuTemps->update([
-                'formation_id' => $emploiDuTempsData['formation_id'],
-                'module_id' => $emploiDuTempsData['module_id'],
+                'formation_module_id' => $emploiDuTempsData['module_id'],
                 'plannification_id' => $emploiDuTempsData['periode_id'],
                 'date_debut' => $emploiDuTempsData['date_debut'],
                 'date_fin' => $emploiDuTempsData['date_fin'],
@@ -139,13 +144,14 @@ class GestionEmploieDuTemps extends Controller
                         'salle_id' => $programme['salle'],
                         'heure_debut' => $programme['heureDebut'],
                         'heure_fin' => $programme['heureFin'],
+                        'heure'=>'nan',
                     ]);
                 }
             }
         });
         notify()->success('Emploi du temps mis à jour avec succès.', 'Succès');
 
-        return redirect()->route('emplois_du_temps.index');
+        return redirect()->route('liste-emploie-du-temps');
     }
 
     public function destroy($id)

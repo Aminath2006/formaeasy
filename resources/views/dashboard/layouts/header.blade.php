@@ -214,19 +214,13 @@
                     id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true"
                     aria-expanded="false">
                     @php
-                        $photo = 'images/users/avatar-user.png';
-
-                        if (isset(Auth::user()->personnel_id))
-                            {
-                                $photo = asset('storage/enseignants/' . Auth::user()->personnel->photo);
-                            }
-                        elseif (isset(Auth::user()->etudiant_id)){
-                            $photo =asset('storage/etudiants/'. Auth::user()->etudiant->photo);
-                        }
+                        $personnelInfo = DB::table('personnels')
+                            ->where('id', Auth::user()->personnel_id)
+                            ->first();
                     @endphp
 
                     <img class="rounded-circle header-profile-user"
-                        src="{{$photo}}"
+                        src="@if (!$personnelInfo || !$personnelInfo->photo) images/users/avatar-user.png @else {{ asset('storage/enseignants/' . $personnelInfo->photo) }} @endif"
                         alt="Header Avatar">
 
                     <span class="d-none d-xl-inline-block ms-1 fw-medium">{{ Str::ucfirst(Auth::user()->name) }}</span>
