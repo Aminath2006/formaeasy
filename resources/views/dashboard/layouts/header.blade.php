@@ -214,14 +214,19 @@
                     id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true"
                     aria-expanded="false">
                     @php
-                        $personnelInfo = DB::table('personnels')
-                            ->where('id', Auth::user()->personnel_id)
-                            ->first();
+                        $user = Auth::user();
+                        if ($user->personnel_id !== null) {
+                            $userInfo = DB::table('personnels')->where('id', $user->personnel_id)->first();
+                            $photoUrl = asset('storage/enseignants/' . $userInfo->photo);
+                        } elseif ($user->etudiant_id !== null) {
+                            $userInfo = DB::table('etudiants')->where('id', $user->etudiant_id)->first();
+                            $photoUrl = asset('storage/etudiants/' . $userInfo->photo);
+                        } else {
+                            $photoUrl = 'images/users/avatar-user.png'; // Image par défaut
+                        }
                     @endphp
 
-                    <img class="rounded-circle header-profile-user"
-                        src="@if (!$personnelInfo || !$personnelInfo->photo) images/users/avatar-user.png @else {{ asset('storage/enseignants/' . $personnelInfo->photo) }} @endif"
-                        alt="Header Avatar">
+                    <img class="rounded-circle header-profile-user" src="{{ $photoUrl }}" alt="Header Avatar">
 
                     <span class="d-none d-xl-inline-block ms-1 fw-medium">{{ Str::ucfirst(Auth::user()->name) }}</span>
                     <i class="mdi mdi-chevron-down d-none d-xl-inline-block"></i>

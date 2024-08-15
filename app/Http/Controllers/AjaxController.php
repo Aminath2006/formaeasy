@@ -43,15 +43,13 @@ class AjaxController extends Controller
         }
         foreach ($modules as $module) {
             $module->existe = false;
-
             foreach ($donnees as $donne) {
-                if ($donne->formation_module->modules_id == $module->id) {
+                if ($donne->formation_module->module->id == $module->id) {
                     $module->existe = true;
                     break;
                 }
             }
         }
-
 
         $html = view('dashboard.etudiant.listeModule', compact('modules'))->render();
         return Response::json(['html' => $html, 'success' => true, 'modules' => $modules, 'data' => $donnees]);

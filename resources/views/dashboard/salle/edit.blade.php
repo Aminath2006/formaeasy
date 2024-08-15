@@ -95,20 +95,20 @@
                                                 <td>{{ $salle->id }}</td>
                                                 <td>{{ $salle->nom }}</td>
                                                  <td>
-                                                    <span class="d-flex justify-content-between">
-                                                        <a href="{{ route('salle.show', $salle->id) }}"
-                                                            class="btn btn-info btn-sm" title="Voir plus">
+                                                    <span class="d-flex flex-row">
+                                                        {{-- <a href="{{ route('salle.show', $salle->id) }}"
+                                                            class="btn btn-info btn-sm me-1" title="Voir plus">
                                                             <i class="fa fa-eye"></i>
-                                                        </a>
+                                                        </a> --}}
                                                         <a href="{{ route('salle.edit', $salle->id) }}"
-                                                            class="btn btn-primary btn-sm" title="Modifier la salle">
+                                                            class="btn btn-primary btn-sm me-1" title="Modifier la salle">
                                                             <i class="fa fa-edit"></i>
                                                         </a>
                                                         <form action="{{ route('salle.destroy', $salle->id) }}"
                                                             method="post">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                            <button type="submit" class="btn btn-danger btn-sm me-1"
                                                                 title="Supprimer la salle">
                                                                 <i class="fa fa-trash"></i>
                                                             </button>

@@ -42,7 +42,7 @@
                                 <select class="form-select" id="moduleSelect">
                                     <option value="0">Tout les modules</option>
                                     @foreach ($formation_modules as $formation_module)
-                                        <option value="{{ $formation_module['id']}}">
+                                        <option value="{{ $formation_module['id'] }}">
                                             {{ $formation_module['nom'] }}
                                         </option>
                                     @endforeach
@@ -95,7 +95,8 @@
                                                 </a>
                                                 @can('modifier-emploie-du-temps')
                                                     <a href="{{ route('afficher-emploie-du-temps', $emploi->id) }}"
-                                                        class="btn btn-primary btn-sm me-1" title="Modifier emploie du temp">
+                                                        class="btn btn-primary btn-sm me-1"
+                                                        title="Modifier emploie du temp">
                                                         <i class="fa fa-edit"></i>
                                                     </a>
                                                     <form action="{{ route('delete-emploie-du-temps', $emploi->id) }}"
@@ -143,7 +144,8 @@
                     success: function(response) {
                         if (response.success) {
                             let periodeSelect = $('#periodeSelect')
-                            periodeSelect.empty().append('<option value="">Select...</option>');
+                            periodeSelect.empty().append(
+                                '<option value="">Sélectionner une periode</option>');
                             response.periode.forEach(function(periode) {
                                 periodeSelect.append('<option value="' + periode.id + '">' +
                                     periode.nom + '</option>');
@@ -152,7 +154,7 @@
                     }
                 });
             } else {
-                $('#periodeSelect').empty().append('<option value="">Sélect...</option>');
+                $('#periodeSelect').empty().append('<option value="">Sélectionner une periode</option>');
             }
         }
 
@@ -162,7 +164,6 @@
             let periodeId = $('#periodeSelect').val();
             let dateDebut = $('#dateDebut').val();
             let dateFin = $('#dateFin').val();
-
 
             $.ajax({
                 type: 'post',
@@ -177,9 +178,14 @@
                 },
                 success: function(response) {
                     if (response.success) {
-
                         $('#timetableTable').empty()
-                        $('#timetableTable').append(response.html);
+                        if (response.html == '') {
+                            $('#timetableTable').append(
+                                '<tr><td colspan="7" class="text-center">Aucune donnée disponible</td></tr>'
+                            );
+                        } else {
+                            $('#timetableTable').append(response.html);
+                        }
                     }
                 }
             });
@@ -187,9 +193,12 @@
 
 
         $('#moduleSelect').on('change', function() {
+            $('#periodeSelect').empty().append('<option value="">Sélectionner une periode</option>');
+            $('#dateDebut').val('');
+            $('#dateFin').val('');
             fetchTimetables();
             fetchModules()
-        });
+        }); 
 
         $('#periodeSelect').on('change', function() {
             fetchTimetables();

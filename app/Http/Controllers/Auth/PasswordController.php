@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Models\User;
+use App\Models\Etudiant;
 use App\Models\Personnel;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -15,9 +16,17 @@ class PasswordController extends Controller
 {
     public function edit()
     {
-        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
         $user = Auth::user();
-        return view('profile.profil_user.update_password', compact('infopersonnel'));
+        if ($user->personnel_id !== null) {
+            // Si l'utilisateur est un personnel
+            $user->type = "Personnel";
+            $infoUser = Personnel::where('id', $user->personnel_id)->with('user')->first();
+        } elseif ($user->etudiant_id !== null) {
+            // Si l'utilisateur est un étudiant
+            $user->type = "Etudiant";
+            $infoUser = Etudiant::where('id', $user->etudiant_id)->with('user')->first();
+        }
+        return view('profile.profil_user.update_password', compact('infoUser', 'user'));
     }
     /**
      * Update the user's password.
@@ -57,11 +66,11 @@ class PasswordController extends Controller
         }
         // Mettre à jour le mot de passe de l'utilisateur
         if ($user) {
-                    notify()->success('Mot de passe mis à jour avec succès.', 'Mot De Passe');
+            notify()->success('Mot de passe mis à jour avec succès.', 'Mot De Passe');
 
             return redirect()->route('profile.index');
         } else {
-                    notify()->error('Echec de la mise à jour du mot de passe.', 'Erreur');
+            notify()->error('Echec de la mise à jour du mot de passe.', 'Erreur');
 
             return back();
         }

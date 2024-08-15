@@ -44,7 +44,7 @@
                     </div>
                     <div class="card-body d-flex justify-content-between">
                         <div class="img-responsive overflow-auto w-auto" style="max-width: 81%; margin:auto">
-                            <img src="{{ asset('storage/images/' . $etudiant->photo) }}"
+                            <img src="{{ asset('storage/etudiants/' . $etudiant->photo) }}"
                                 alt="Photo de l'etudiant {{ $etudiant->nom }}" class="img-fluid">
                         </div>
                     </div>
@@ -85,25 +85,35 @@
             <div class="col-6">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste des formations </h4>
+                        <h4 class="card-title">Liste des formations</h4>
                     </div>
-                    <div class="card-body">
-                        <div class="">
+                    <div class="card-body d-flex flex-row overflow-auto">
+                        @if (empty($donneesRegroupes))
+                            <p>Aucune formation trouvée.</p>
+                        @else
                             @foreach ($donneesRegroupes as $formationId => $donneesFormation)
-                                <p>{{ $donneesFormation[0]->formation_module->formation->nom }}</p>
-                                <ul>
-                                    @foreach ($donneesFormation as $donnee)
-                                        <li>
-                                            <span
-                                                class="badge bg-info">{{ $donnee->formation_module->module->nom }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
+                                <div class="mb-2 mx-2">
+                                    <div class="mb-3">
+                                        <h5>Formation: {{ $donneesFormation[0]->formation_module->formation->nom }}
+                                        </h5>
+                                    </div>
+                                    <div class="mb-3">
+                                        @foreach ($donneesFormation as $donnee)
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="mx-2">
+                                                    <h6>Module: {{ $donnee->formation_module->module->nom }}</h6>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
                             @endforeach
-                        </div>
+                        @endif
+
                     </div>
                 </div>
             </div>
+
 
         </div>
         <div class=" mb-3 d-flex justify-content-between ">
@@ -156,16 +166,17 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-bordered align-middle mb-0">
+                        <table id="moduleTable" class="table table-bordered align-middle mb-0">
                             <thead>
                                 <tr>
                                     <th>N°</th>
                                     <th>Formation</th>
                                     <th>Modules</th>
+                                    <th>Prix</th>
                                 </tr>
                             </thead>
                             <tbody id="module-add">
-
+                                <!-- Les lignes seront ajoutées ici dynamiquement -->
                             </tbody>
                         </table>
                     </div> <!-- end table-responsive-->
@@ -257,40 +268,62 @@
     }
 
     function updateModulesSelectionnes() {
-        $('#module-add').empty();
-        modulesSelectionnes.forEach(function (module, index) {
+        $('#module-add').empty(); // Vider le contenu de la table avant d'ajouter de nouvelles lignes
+
+        // Ajouter dynamiquement les lignes à la table
+        modulesSelectionnes.forEach(function(module, index) {
             let formationName;
             let moduleName;
             let modulePrice;
 
-            // Check if the module object has a 'formation_module' property
+            // Vérification de la présence de la propriété 'formation_module'
             if (module.formation_module) {
                 formationName = module.formation_module.formation.nom;
                 moduleName = module.formation_module.module.nom;
                 modulePrice = module.formation_module.module.prix;
             } else {
-                // Otherwise, assume it has 'formation' and 'modules' properties directly
+                // Sinon, supposons qu'il y a des propriétés 'formation' et 'modules' directement
                 formationName = module.formation.nom;
                 moduleName = module.modules.nom;
                 modulePrice = module.modules.prix;
             }
 
+            // Ajouter la ligne dans la table
             $('#module-add').append(`
             <tr>
                 <td>${index + 1}</td>
                 <td>${formationName}</td>
-                <td>${moduleName} ${modulePrice}</td>
+                <td>${moduleName}</td>
+                <td>${modulePrice}</td>
             </tr>
         `);
         });
 
+        // Calculer le coût total
         let coutTotal = calculerCoutTotalFormations();
         $('#cout-total').val(coutTotal);
+
+        // Initialiser ou réinitialiser DataTable
+        if ($.fn.DataTable.isDataTable('#moduleTable')) {
+            $('#moduleTable').DataTable().clear().destroy(); // Réinitialiser le DataTable s'il est déjà initialisé
+        }
+
+        $('#moduleTable').DataTable({
+            "paging": true,
+            "searching": true,
+            "info": true,
+            "ordering": true,
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/1.11.3/i18n/French.json" // Chemin vers le fichier de langue pour le français
+            }
+        });
     }
+
+
 
     function calculerCoutTotalFormations() {
         let coutTotal = 0;
-        modulesSelectionnes.forEach(function (item) {
+        modulesSelectionnes.forEach(function(item) {
             let modulePrice;
 
             // Check if the module object has a 'formation_module' property

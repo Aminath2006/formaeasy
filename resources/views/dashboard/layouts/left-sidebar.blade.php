@@ -87,15 +87,17 @@
                             <span data-key="t-icons">Présences</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            @can('modifier-emploie-du-temps')
+                                <li><a href="{{ Route('voir-list-presence') }}" data-key="t-list-presence">Liste
+                                        Présence</a></li>
+                            @endcan
+
                             @can('ajouter-presence')
                                 <li><a href="{{ Route('presence.index') }}" data-key="t-formule-note">Marquer Présence</a></li>
-                                <li><a href="{{ Route('voir-list-presence') }}" data-key="t-list-presence">Liste
-                                        Présence</a>
+
                                 <li><a href="{{ Route('voir-list-presence-personnel') }}"
-                                        data-key="t-list-presence-personnel">Liste Présence personnel</a>
-                                @endcan
-                            <li><a href="{{ Route('voir-list-presence') }}" data-key="t-plannification">Liste Présence</a>
-                            </li>
+                                        data-key="t-list-presence-personnel">Liste de présence</a></li>
+                            @endcan
                         </ul>
                     </li>
                 @endcan
@@ -140,7 +142,8 @@
                                     Enseignants</a></li>
                             <li><a href="{{ route('liste-notes-etudiant-lmd') }}" data-key="t-list-note-etudiants">Liste
                                     Notes</a></li>
-                            <li><a href="{{ route('afficher-notes-etudiant-lmd-formation-module') }}" data-key="t-list-note-etudiants">Mes Notes</a></li>
+                            <li><a href="{{ route('afficher-notes-etudiant-lmd-formation-module') }}"
+                                    data-key="t-list-note-etudiants">Mes Notes</a></li>
                             <li><a href="{{ route('lancer-calcule-moyenne-lmd') }}"
                                     data-key="t-list-note-etudiants">Calcule des moyennes</a></li>
                         </ul>
@@ -237,29 +240,30 @@
                     </li>
                 @endcan
 
+                @can('voir-emploie-du-temps')
+                    <!-- Emploi du temps des cours et formations -->
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow">
+                            <i data-feather="square"></i>
+                            <span data-key="t-emploi-du-temps">Emploi du Temps</span>
+                        </a>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            @can('modifier-emploie-du-temps')
+                                <li><a href="{{ Route('liste-emploie-du-temps') }}" data-key="t-formule-note">Liste emploi
+                                        du temps</a></li>
+                                <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Ajouter un
+                                        emploi du temps</a></li>
+                            @endcan
 
-                <!-- Emploi du temps des cours et formations -->
-                <li>
-                    <a href="javascript: void(0);" class="has-arrow">
-                        <i data-feather="square"></i>
-                        <span data-key="t-emploi-du-temps">Emploi du Temps</span>
-                    </a>
-                    <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        @can('voir-emploie-du-temps')
-                            <li><a href="{{ Route('liste-emploie-du-temps') }}" data-key="t-formule-note">Liste emploi
-                                    du temps</a></li>
-                            <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Ajouter un
+                            <li><a href="{{ Route('voir-emploie-du-temps') }}" data-key="t-voir-emploi-du-temps">Voir
                                     emploi du temps</a></li>
-                        @endcan
-
-                        <li><a href="{{ Route('voir-emploie-du-temps') }}" data-key="t-voir-emploi-du-temps">Voir
-                                emploi du temps</a></li>
-
-                        <li><a href="{{ Route('voir-emploie-du-temps-enseignant') }}" data-key="t-formule-note">Liste
-                                emploi du temps enseigant</a></li>
-
-                    </ul>
-                </li>
+                            @can('ajouter-note')
+                                <li><a href="{{ Route('voir-emploie-du-temps-enseignant') }}" data-key="t-formule-note">Liste
+                                        emploi du temps enseigant</a></li>
+                            @endcan
+                        </ul>
+                    </li>
+                @endcan
 
                 @can('ajouter-utilisateur')
                     <!-- Gestion des utilisateurs -->

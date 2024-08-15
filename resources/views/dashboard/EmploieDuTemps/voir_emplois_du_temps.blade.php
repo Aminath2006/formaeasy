@@ -86,7 +86,7 @@
                                             <td>{{ $emploi->formation_module->formation->nom }}</td>
                                             <td>{{ $emploi->formation_module->module->nom }}</td>
                                             <td>{{ $emploi->periode->nom }}</td>
-                                             <td>{{ $emploi->date_debut }}</td>
+                                            <td>{{ $emploi->date_debut }}</td>
                                             <td>{{ $emploi->date_fin }}</td>
                                             <td>
                                                 <a href="{{ route('show-emploie-du-temps', $emploi->id) }}"
@@ -147,7 +147,8 @@
                     success: function(response) {
                         if (response.success) {
                             let periodeSelect = $('#periodeSelect')
-                            periodeSelect.empty().append('<option value="">Select...</option>');
+                            periodeSelect.empty().append(
+                                '<option value="">Sélectionner une periode</option>');
                             response.periode.forEach(function(periode) {
                                 periodeSelect.append('<option value="' + periode.id + '">' +
                                     periode.nom + '</option>');
@@ -170,7 +171,7 @@
 
             $.ajax({
                 type: 'post',
-                url: '{{ route('filter-emplois-du-temps-enseignant') }}',
+                url: '{{ route('filter-emplois-du-temps-etudiant') }}',
                 data: {
 
                     module_id: moduleId,
@@ -182,18 +183,27 @@
                 success: function(response) {
                     if (response.success) {
                         $('#timetableTable').empty()
-                        $('#timetableTable').append(response.html);
+                        if (response.html == '') {
+                            $('#timetableTable').append(
+                                '<tr><td colspan="7" class="text-center">Aucune donnée disponible</td></tr>'
+                                );
+                        } else {
+                            $('#timetableTable').append(response.html);
+                        }
+
                     }
                 }
             });
         }
 
 
-        $('#moduleSelect').on('change', function() {
-            fetchTimetables();
-            fetchModules()
-        });
-
+       $('#moduleSelect').on('change', function() {
+           $('#periodeSelect').empty().append('<option value="">Sélectionner une periode</option>');
+           $('#dateDebut').val('');
+           $('#dateFin').val('');
+           fetchTimetables();
+           fetchModules()
+       });
         $('#periodeSelect').on('change', function() {
             fetchTimetables();
         });

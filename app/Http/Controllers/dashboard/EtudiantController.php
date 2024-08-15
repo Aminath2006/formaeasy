@@ -30,7 +30,12 @@ class EtudiantController extends Controller
         $reset = request('reset');
         $print = request('print');
 
-        $query = Etudiant::orderBy('id', 'desc')->with(['formation_module.formation', 'formation_module.module']);
+        $query = Etudiant::orderBy('id', 'desc')
+            ->with(['formation_module' => function ($query) {
+                $query->whereHas('formation', function ($query) {
+                    $query->where('cloture', 0);
+                });
+            }, 'formation_module.module']);
         $formation_modules = FormationModule::where('cloture', 0)->get();
 
         if ($q) {
@@ -79,7 +84,7 @@ class EtudiantController extends Controller
         if ($request->hasFile('photo')) {
             $photo = $request->file('photo');
             $nom_fichier = time() . '_' . $photo->getClientOriginalName();
-            $chemin = $photo->storeAs('public/images', $nom_fichier); // Stockage du fichier dans le dossier public/images
+            $chemin = $photo->storeAs('public/etudiants', $nom_fichier); // Stockage du fichier dans le dossier public/etudiants
             $validatedData['photo'] = $nom_fichier; // Enregistrement du nom du fichier dans la base de données
         }
 
@@ -142,46 +147,46 @@ class EtudiantController extends Controller
     }
 
 
-    // public function getBadgeEtudiants($id) {
-    //     // Récupérer les informations de l'étudiant avec l'ID donné
-    //     $etudiant = Etudiant::findOrFail($id);
-
-    //     // Générer le contenu du QR code en utilisant les informations de l'étudiant
-    //     $info = "Nom: {$etudiant->nom}\nPrénom: {$etudiant->prenom}\nSexe: {$etudiant->sexe}\nTéléphone: {$etudiant->telephone}\nNiveau d'étude: {$etudiant->niveau_etude}\nPays: {$etudiant->pays}";
-
-    //     // Générer le QR code avec les informations de l'étudiant
-    //     $qrcode = QrCode::size(200)->generate($info);
-
-    //     // Envoyer le QR code généré à la vue
-    //     return view('dashboard.etudiant.simple-qrcode', compact('qrcode'));
-    // }
-
-
-
     public function show(Etudiant $etudiant)
     {
-        $formations = Formation::all();
+        // Récupérer les formations non clôturées
+        $formations = Formation::where('cloture', 0)->get();
+
+        // Obtenir les données regroupées par formation
         $donneesRegroupes = $this->getFormations($etudiant);
+
+        // Retourner la vue avec les données
         return view('dashboard.etudiant.show', compact('etudiant', 'formations', 'donneesRegroupes'));
     }
 
     public function getFormations(Etudiant $etudiant)
     {
+        // Récupérer les souscriptions de l'étudiant avec les relations nécessaires
         $donnees = Souscription::query()
             ->where('etudiants_id', $etudiant->id)
-            ->with('formation_module.formation')
-            ->with('formation_module.module')
+            ->with(['formation_module.formation', 'formation_module.module'])
             ->orderByDesc('id')
             ->get();
 
+        // Initialiser le tableau pour regrouper les données par formation
         $donneesRegroupes = [];
+
+        // Parcourir chaque souscription
         foreach ($donnees as $donnee) {
-            $formationId = $donnee->formation_module->formation->id; // Access the formation id through the relationship
+            // Accéder à l'ID de la formation via la relation formation_module
+            $formationId = $donnee->formation_module->formation->id;
+
+            // Vérifier si la formation a déjà été ajoutée au tableau regroupé
             if (!isset($donneesRegroupes[$formationId])) {
+                // Si non, initialiser le tableau pour cette formation
                 $donneesRegroupes[$formationId] = [];
             }
+
+            // Ajouter la souscription au tableau de la formation correspondante
             $donneesRegroupes[$formationId][] = $donnee;
         }
+
+        // Retourner les données regroupées
         return $donneesRegroupes;
     }
 

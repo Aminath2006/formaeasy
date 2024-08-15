@@ -11,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Redirect;
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\Etudiant;
 
 class ProfileController extends Controller
 {
@@ -19,16 +20,38 @@ class ProfileController extends Controller
      */
     public function index()
     {
-        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
         $user = Auth::user();
-        return view('profile.profil_user.profil', compact('infopersonnel', 'user'));
+        if ($user->personnel_id !== null) {
+            // Si l'utilisateur est un personnel
+            $user->type = "Personnel";
+            $infoUser = Personnel::where('id', $user->personnel_id)->with('user')->first();
+        } elseif ($user->etudiant_id !== null) {
+            // Si l'utilisateur est un étudiant
+            $user->type = "Etudiant";
+            $infoUser = Etudiant::where('id', $user->etudiant_id)->with('user')->first();
+        }
+
+        return view('profile.profil_user.profil', compact('infoUser', 'user'));
     }
+
 
     public function edit_view()
     {
-        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
-        return view('profile.profil_user.profil_update', compact('infopersonnel'));
+        $user = Auth::user();
+
+        if ($user->personnel_id !== null) {
+            // Si l'utilisateur est un personnel
+            $infoUser = Personnel::where('id', $user->personnel_id)->first();
+            $user->type = "Personnel";
+        } elseif ($user->etudiant_id !== null) {
+            // Si l'utilisateur est un étudiant
+            $infoUser = Etudiant::where('id', $user->etudiant_id)->first();
+            $user->type = "Etudiant";
+        }
+
+        return view('profile.profil_user.profil_update', compact('infoUser', 'user'));
     }
+
 
     public function update_view_profile(Request $request)
     {
@@ -36,42 +59,63 @@ class ProfileController extends Controller
             'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->first();
+        $user = Auth::user();
+
+        if ($user->personnel_id !== null) {
+            // Si l'utilisateur est un personnel
+            $infoUser = Personnel::where('id', $user->personnel_id)->first();
+            $storagePath = 'public/enseignants/';
+        } elseif ($user->etudiant_id !== null) {
+            // Si l'utilisateur est un étudiant
+            $infoUser = Etudiant::where('id', $user->etudiant_id)->first();
+            $storagePath = 'public/etudiants/';
+        }
 
         if ($request->hasFile('photo')) {
             // Suppression de l'ancienne image si elle existe
-            if ($infopersonnel->photo && Storage::exists('public/enseignants/' . $infopersonnel->photo)) {
-                Storage::delete('public/enseignants/' . $infopersonnel->photo);
+            if ($infoUser->photo && Storage::exists($storagePath . $infoUser->photo)) {
+                Storage::delete($storagePath . $infoUser->photo);
             }
 
             $imagePath = $request->file('photo');
             $name = time() . '_' . $imagePath->getClientOriginalName();
-            $imagePath->storeAs('public/enseignants', $name);
+            $imagePath->storeAs($storagePath, $name);
             $validatedData['photo'] = $name;
 
             // Mise à jour de la photo
-            $infopersonnel->update([
+            $infoUser->update([
                 'photo' => $name
             ]);
         }
 
-        if ($infopersonnel) {
-            notify()->success('Photo mise à jour avec succès ', 'Succès');
-
+        if ($infoUser) {
+            notify()->success('Photo mise à jour avec succès', 'Succès');
             return redirect()->route('profile.index');
         } else {
-            notify()->error('Erreur lors de la mise à jour de la photo.', 'Suppression');
-
+            notify()->error('Erreur lors de la mise à jour de la photo.', 'Erreur');
             return redirect()->back();
         }
     }
 
 
+
     public function information()
     {
-        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id)->with('user')->first();
-        return view('profile.profil_user.update_information', compact('infopersonnel'));
+        $user = Auth::user();
+
+        if ($user->personnel_id !== null) {
+            // Si l'utilisateur est un personnel
+            $infoUser = Personnel::where('id', $user->personnel_id)->first();
+            $user->type = "Personnel";
+        } elseif ($user->etudiant_id !== null) {
+            // Si l'utilisateur est un étudiant
+            $infoUser = Etudiant::where('id', $user->etudiant_id)->first();
+            $user->type = "Etudiant";
+        }
+
+        return view('profile.profil_user.update_information', compact('infoUser', 'user'));
     }
+
 
     public function updateInformation(Request $request)
     {
@@ -79,26 +123,36 @@ class ProfileController extends Controller
             'nom' => ['required', 'string', 'max:255'],
             'prenom' => ['required', 'string', 'max:255']
         ]);
-        $user_name_update = User::find(Auth::user()->id);
+
+        $user = Auth::user();
+
+        if ($user->personnel_id !== null) {
+            // Si l'utilisateur est un personnel
+            $infoUser = Personnel::where('id', $user->personnel_id);
+        } elseif ($user->etudiant_id !== null) {
+            // Si l'utilisateur est un étudiant
+            $infoUser = Etudiant::where('id', $user->etudiant_id);
+        }
+
+        $user_name_update = User::find($user->id);
         $user_name_update->update([
             'name' => $request->nom . ' ' . $request->prenom
         ]);
 
-        $infopersonnel = Personnel::where('id', Auth::user()->personnel_id);
-        $infopersonnel->update([
+        $infoUser->update([
             'nom' => $request->nom,
             'prenom' => $request->prenom
         ]);
-        if ($user_name_update && $infopersonnel) {
-            notify()->success('Informations personnelles mis a jour avec succès ', 'Succès');
 
+        if ($user_name_update && $infoUser) {
+            notify()->success('Informations personnelles mises à jour avec succès', 'Succès');
             return redirect()->route('profile.index');
         } else {
-            notify()->error('Erreur lors de la mise à jour des informations personnelles', 'Suppression');
-
+            notify()->error('Erreur lors de la mise à jour des informations personnelles', 'Erreur');
             return redirect()->back();
         }
     }
+
 
     /**
      * Update the user's profile information.

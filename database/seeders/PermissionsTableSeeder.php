@@ -19,6 +19,7 @@ class PermissionsTableSeeder extends Seeder
         ];
 
         $etudiant_permissions = [
+            // Permissions spécifiques aux étudiants, si besoin
             // 'voir-emploie-du-temps',
         ];
 
@@ -80,58 +81,62 @@ class PermissionsTableSeeder extends Seeder
             'comptabiliter',
         ];
 
+        // Assignation des permissions pour chaque rôle
+
+        // SuperAdmin
+        $all_permissions = array_merge($admin_permissions, $personnel_permissions, $etudiant_permissions, $permissions_together);
+        foreach ($all_permissions as $permission) {
+            $permissio = Permission::firstOrCreate(['name' => $permission]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 1, // SuperAdmin
+                'permission_id' => $permissio->id,
+            ]);
+        }
+
+        // Admin
+        $admin_full_permissions = array_merge($admin_permissions, $permissions_together);
+        foreach ($admin_full_permissions as $permission) {
+            $permissio = Permission::firstOrCreate(['name' => $permission]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 2, // Admin
+                'permission_id' => $permissio->id,
+            ]);
+        }
+
+        // Personnel
+        $personnel_full_permissions = array_merge($personnel_permissions, $permissions_together);
+        foreach ($personnel_full_permissions as $permission) {
+            $permissio = Permission::firstOrCreate(['name' => $permission]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 4, // Personnel
+                'permission_id' => $permissio->id,
+            ]);
+        }
+
+        // Etudiant
         foreach ($etudiant_permissions as $permission) {
             $permissio = Permission::firstOrCreate(['name' => $permission]);
 
             DB::table('role_has_permissions')->insert([
-                'role_id' => 1,
-                'permission_id' => $permissio->id,
-            ]);
-
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 2,
+                'role_id' => 3, // Etudiant
                 'permission_id' => $permissio->id,
             ]);
         }
 
-        foreach ($personnel_permissions as $permission) {
-            $permissio = Permission::firstOrCreate(['name' => $permission]);
-
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 1,
-                'permission_id' => $permissio->id,
-            ]);
-
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 3,
-                'permission_id' => $permissio->id,
-            ]);
-        }
-
-        foreach ($admin_permissions as $permission) {
-            $permissio = Permission::firstOrCreate(['name' => $permission]);
-
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 1,
-                'permission_id' => $permissio->id,
-            ]);
-        }
-
+        // Permissions communes
         foreach ($permissions_together as $permission) {
             $permissio = Permission::firstOrCreate(['name' => $permission]);
 
             DB::table('role_has_permissions')->insert([
-                'role_id' => 1,
+                'role_id' => 3, // Etudiant
                 'permission_id' => $permissio->id,
             ]);
 
             DB::table('role_has_permissions')->insert([
-                'role_id' => 2,
-                'permission_id' => $permissio->id,
-            ]);
-
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 3,
+                'role_id' => 4, // Personnel
                 'permission_id' => $permissio->id,
             ]);
         }
