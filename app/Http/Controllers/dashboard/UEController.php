@@ -19,7 +19,7 @@ class UEController extends Controller
     {
         $ues = UE::with('bulletin')->with(['formation_module.formation', 'formation_module.module'] )->get();
         $bulletins = Bulletins::all();
-        $formation_modules = FormationModule::where('cloture', 0);
+        $formation_modules = FormationModule::where('cloture', 0)->get();
         $formations_modules = [];
         foreach ($formation_modules as $formation_module) {
             $formations_modules [] = [
@@ -27,6 +27,7 @@ class UEController extends Controller
                 'name' => $formation_module->formation->nom . ' || ' . $formation_module->module->nom,
             ];
         }
+
         return view('dashboard.ue.index', compact('ues', 'bulletins', 'formations_modules'));
     }
 
