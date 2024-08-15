@@ -213,9 +213,20 @@
                                             <tr>
                                                 <td>{{ ++$key }}</td>
                                                 <td>{{ $module->nom }}</td>
-                                                <td>{{ mb_substr($module->Description, 0, 30) . '...' }}</td>
+                                                <td>{{ mb_substr($module->description, 0, 30) . '...' }}</td>
                                                 <td>{{ $module->prix }}</td>
-                                                <td>{{ $module->cours->nom }}</td>
+                                                <td>
+                                                    @foreach ($module->formation_module as $fmc)
+                                                        @foreach ($fmc->formationModuleCours as $fmcc)
+                                                            @if ($fmcc->cours)
+                                                                <span
+                                                                    class="badge bg-info">{{ $fmcc->cours->nom }}</span>
+                                                            @else
+                                                                <span class="badge bg-ligth">Aucun cours</span>
+                                                            @endif
+                                                        @endforeach
+                                                    @endforeach
+                                                </td>
                                                 <td>
                                                     <span class="d-flex justify-content-between">
                                                         <a href="{{ route('modules.show', $module->id) }}"

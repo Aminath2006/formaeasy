@@ -236,25 +236,29 @@
                     </li>
                 @endcan
 
-                @can('ajouter-personnel')
-                @endcan
-                @can('voir-emploie-du-temps')
-                    <!-- Emploi du temps des cours et formations -->
-                    <li>
-                        <a href="javascript: void(0);" class="has-arrow">
-                            <i data-feather="square"></i>
-                            <span data-key="t-emploi-du-temps">Emploi du Temps</span>
-                        </a>
-                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+
+                <!-- Emploi du temps des cours et formations -->
+                <li>
+                    <a href="javascript: void(0);" class="has-arrow">
+                        <i data-feather="square"></i>
+                        <span data-key="t-emploi-du-temps">Emploi du Temps</span>
+                    </a>
+                    <ul class="sub-menu mm-collapse" aria-expanded="false">
+                        @can('voir-emploie-du-temps')
                             <li><a href="{{ Route('liste-emploie-du-temps') }}" data-key="t-formule-note">Liste emploi
                                     du temps</a></li>
-                            <li><a href="{{ Route('voir-emploie-du-temps') }}" data-key="t-voir-emploi-du-temps">Voir emploi du temps</a></li>
-                            <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Ajouter un emploi du temps</a></li>
-                            <li><a href="{{ Route('voir-emploie-du-temps-enseignant') }}" data-key="t-formule-note">Liste emploi du temps enseigant</a></li>
+                            <li><a href="{{ Route('gestion-emploie-du-temps') }}" data-key="t-formule-note">Ajouter un
+                                    emploi du temps</a></li>
+                        @endcan
 
-                        </ul>
-                    </li>
-                @endcan
+                        <li><a href="{{ Route('voir-emploie-du-temps') }}" data-key="t-voir-emploi-du-temps">Voir
+                                emploi du temps</a></li>
+
+                        <li><a href="{{ Route('voir-emploie-du-temps-enseignant') }}" data-key="t-formule-note">Liste
+                                emploi du temps enseigant</a></li>
+
+                    </ul>
+                </li>
 
                 @can('ajouter-utilisateur')
                     <!-- Gestion des utilisateurs -->
@@ -294,7 +298,8 @@
                             <span data-key="t-icons">Certifications</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a>
+                            <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Ajouter une
+                                    certification</a>
                             </li>
                         </ul>
                     </li>

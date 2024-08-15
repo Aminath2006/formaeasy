@@ -25,11 +25,12 @@ class moduleController extends Controller
      */
     public function index()
     {
-        $modules = Module::paginate(5);
+        $modules = Module::with('formation_module.formationModuleCours.cours')->paginate(5);
+        // dd($modules);
         $q = null ;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
-            $modules = Module::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
+            $modules = Module::with('formation_module.formationModuleCours.cours')->where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
 
         }
         if (isset($_GEt['reset'])) {
@@ -38,7 +39,7 @@ class moduleController extends Controller
         }
         if (isset($_GET['print'])) {
             $q = $_GET['search'];
-            $modules = Module::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
+            $modules = Module::with('formation_module.formationModuleCours.cours')->where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
             $pdf = PDF::loadView('pdf.moduleList', compact('modules', 'q'))
                 ->setPaper('A4');
             return $pdf->download('ListeModules.pdf');

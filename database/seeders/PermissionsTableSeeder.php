@@ -14,9 +14,12 @@ class PermissionsTableSeeder extends Seeder
      */
     public function run(): void
     {
+        $permissions_together = [
+            'voir-emploie-du-temps',
+        ];
 
         $etudiant_permissions = [
-            'voir-emploie-du-temps',
+            // 'voir-emploie-du-temps',
         ];
 
         $personnel_permissions = [
@@ -110,6 +113,25 @@ class PermissionsTableSeeder extends Seeder
 
             DB::table('role_has_permissions')->insert([
                 'role_id' => 1,
+                'permission_id' => $permissio->id,
+            ]);
+        }
+
+        foreach ($permissions_together as $permission) {
+            $permissio = Permission::firstOrCreate(['name' => $permission]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 1,
+                'permission_id' => $permissio->id,
+            ]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 2,
+                'permission_id' => $permissio->id,
+            ]);
+
+            DB::table('role_has_permissions')->insert([
+                'role_id' => 3,
                 'permission_id' => $permissio->id,
             ]);
         }

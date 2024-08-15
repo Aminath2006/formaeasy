@@ -31,6 +31,11 @@ class Module extends Model implements AuditableContract
         return $this->hasMany(Souscription::class, 'formation_module_id');
     }
 
+    public function formation_module()
+    {
+        return $this->hasMany(FormationModule::class, 'id');
+    }
+
     public function etudiants()
     {
         return $this->hasManyThrough(Etudiant::class, FormationModuleCours::class, 'formation_id', 'id', 'id', 'etudiants_id');

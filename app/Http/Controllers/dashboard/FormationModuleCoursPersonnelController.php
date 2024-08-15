@@ -111,12 +111,14 @@ class FormationModuleCoursPersonnelController extends Controller
         }
 
         // Vérifier si le cours est déjà associé à un autre personnel
-        $existingAssociation = FormationModuleCoursPersonnel::where('form_mod_cours_id', $formationModuleCours->id)
+        $existingAssociation = FormationModuleCoursPersonnel::with('personnel')
+            ->where('form_mod_cours_id', $formationModuleCours->id)
             ->where('personnels_id', '!=', $validation['personnelId']) // Vérifier pour un autre personnel
             ->first();
 
         if ($existingAssociation) {
-            return response()->json(['message' => 'Ce cours est déjà associé à un autre personnel', 'success' => false]);
+            $nompersonnel = $existingAssociation->personnel->nom . ' ' .$existingAssociation->personnel->prenom;
+            return response()->json(['message' => 'Ce cours est déjà associé au personnel ' . $nompersonnel, 'success' => false]);
         }
 
         $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::where('form_mod_cours_id', $formationModuleCours->id)

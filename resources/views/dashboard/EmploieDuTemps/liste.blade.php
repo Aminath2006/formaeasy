@@ -103,7 +103,8 @@
                                                 <a href="{{ route('pdf-emploie-du-temps', $emploi->id) }}"
                                                     class="btn btn-primary btn-sm  "><i
                                                         class=" fa fa-file-pdf "></i></a>
-                                                <form action="" method="get">
+                                                <form action="{{ route('delete-emploie-du-temps', $emploi->id) }}"
+                                                    method="post">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-danger btn-sm" title="Supprimer emploie du temp">

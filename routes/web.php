@@ -156,8 +156,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/calcule/moyenne/generale/lmd', [NoteEtudiantLMD::class, 'calculeMoyenneGenerale'])->name('calcule-moyenne-generale-lmd');
     Route::get('afficher/notes/etudint/lmd', [NoteEtudiantLMD::class, 'affichezNoteEtudiant'])->name('afficher-notes-etudiant-lmd');
     Route::post('/table/notes/etudint/lmd', [NoteEtudiantLMD::class, 'genererNotePourUnEtudiant'])->name('table-notes-etudiant-lmd');
-    Route::match(['get', 'post'], '/lancer/calcule/moyenne/lmd', [NoteEtudiantLMD::class, 'lancerCalculeMoyenneGenerale'])
-        ->name('lancer-calcule-moyenne-lmd');
+    Route::match(['get', 'post'], '/lancer/calcule/moyenne/lmd', [NoteEtudiantLMD::class, 'lancerCalculeMoyenneGenerale'])->name('lancer-calcule-moyenne-lmd');
     Route::post('/exporter/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class, 'genererNotePourUnEtudiantLmdPDF'])->name('exporter-note-etudiant-lmd-pdf');
     Route::post('/exporter/liste/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class, 'listeNoteCoursPdf'])->name('exporter-liste-note-etudiant-lmd-pdf');
 
@@ -206,11 +205,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/check-emploi-du-temps', [AjaxController::class, 'checkEmploiDuTemps'])->name('check-emploi-du-temps')->middleware(['permission:voir-emplois-du-temps']);
     Route::put('/update/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'miseAjour'])->name('update-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
     Route::get('/afficher/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'afficher'])->name('afficher-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
-    Route::post('/voir/emploie-du-temps', [GestionEmploieDuTemps::class, 'voirEmploieDuTemps'])->name('voir-emploie-du-temps');
-    Route::get('/show/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'voir'])->name('show-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
-    // ->middleware(['permission:modifier-emploie-du-temps']);
-    Route::delete('/emploi_du_temps', [GestionEmploieDuTemps::class, ])->name('delete-emploie-du-temps');
+    Route::get('/voir/emploie-du-temps', [GestionEmploieDuTemps::class, 'voirEmploieDuTemps'])->name('voir-emploie-du-temps');
+    Route::get('/show/emploie-du-temps/{id}', [GestionEmploieDuTemps::class, 'voir'])->name('show-emploie-du-temps');
+    Route::delete('/emploi_du_temps/{id}', [GestionEmploieDuTemps::class, 'destroy'])->name('delete-emploie-du-temps');
     Route::get('/voir/emploie-du-temps/enseignant', [GestionEmploieDuTemps::class, 'listeProgrammesEnseigant'])->name('voir-emploie-du-temps-enseignant');
+    Route::post('/filter-emplois-du-temps/etudiant', [GestionEmploieDuTemps::class, 'filterEmploisDuTemps'])->name('filter-emplois-du-temps-enseignant');
+    Route::post('/filter-emplois-du-temps/personnel', [GestionEmploieDuTemps::class, 'filterEmploisDuTemps_personnel'])->name('filter-emplois-du-temps-personnel');
 
     Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
         Route::get('/personnel/create', 'create')->name('create')->middleware(['permission:ajouter-utilisateur']);
@@ -246,7 +246,6 @@ Route::middleware('auth')->group(function () {
 
 
     //    Etudiants
-
     Route::prefix('/etudiants/{etudiant}')->name('etudiant.')->controller(EtudiantController::class)->middleware(['permission:modifier-etudiant'])->group(function () {
         Route::get('/show', 'etudiant_show')->name('show');
         Route::post('/modules/formation', 'listeModule')->name('get-modules-formations');
@@ -258,7 +257,6 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
-
         Route::get('/', 'show')->name('show');
         Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
     });
