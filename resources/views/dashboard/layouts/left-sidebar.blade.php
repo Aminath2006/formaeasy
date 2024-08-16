@@ -147,8 +147,10 @@
                                 <li><a href="{{ route('lancer-calcule-moyenne-lmd') }}"
                                        data-key="t-list-note-etudiants">Calcule des moyennes</a></li>
                             @endcan
+                            @can('etudiant')
                             <li><a href="{{ route('afficher-notes-etudiant-lmd-formation-module') }}"
                                     data-key="t-list-note-etudiants">Mes Notes</a></li>
+                            @endcan
                         </ul>
                     </li>
                 @can('comptabiliter')

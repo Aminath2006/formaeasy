@@ -1,11 +1,9 @@
 <?php
-
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
-use function Laravel\Prompts\table;
 
 class PermissionsTableSeeder extends Seeder
 {
@@ -19,129 +17,58 @@ class PermissionsTableSeeder extends Seeder
         ];
 
         $etudiant_permissions = [
-            'etudiant'
-            // Permissions spécifiques aux étudiants, si besoin
-            // 'voir-emploie-du-temps',
+            'etudiant',
+            // Additional student-specific permissions can go here.
         ];
 
         $personnel_permissions = [
-            'emarger',
-            'epreuve',
-            'fichier',
-            'ajouter-note',
-            'voir-presence',
-            'emargement',
-            'ajouter-presence',
-            'paiement',
-            'personnel',
+            'emarger', 'epreuve', 'fichier', 'ajouter-note', 'voir-presence',
+            'emargement', 'ajouter-presence', 'paiement',
         ];
 
         $admin_permissions = [
-            'ajouter-formation',
-            'modifier-formation',
-            'supprimer-formation',
-            'ajouter-module',
-            'modifier-module',
-            'supprimer-module',
-            'ajouter-utilisateur',
-            'modifier-utilisateur',
-            'supprimer-utilisateur',
-            'ajouter-critere',
-            'modifier-critere',
-            'supprimer-critere',
-            'ajouter-ressource',
-            'modifier-ressource',
-            'supprimer-ressource',
-            'ajouter-salle',
-            'modifier-salle',
-            'supprimer-salle',
-            'ajouter-emploie-du-temps',
-            'modifier-emploie-du-temps',
-            'supprimer-emploie-du-temps',
-            'ajouter-cours',
-            'modifier-cours',
-            'supprimer-cours',
-            'ajouter-personnel',
-            'modifier-personnel',
-            'supprimer-personnel',
-            'ajouter-etudiant',
-            'modifier-etudiant',
-            'supprimer-etudiant',
-            'ajouter-bulletin',
-            'modifier-bulletin',
-            'supprimer-bulletin',
-            'ajouter-ue',
-            'modifier-ue',
-            'supprimer-ue',
-            'ajouter-plannification',
-            'modifier-plannification',
-            'supprimer-plannification',
-            'customizer',
-            'certification',
-            'bulletin',
-            'critere',
-            'comptabiliter',
-            'admin',
+            'ajouter-formation', 'modifier-formation', 'supprimer-formation',
+            'ajouter-module', 'modifier-module', 'supprimer-module',
+            'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
+            'ajouter-critere', 'modifier-critere', 'supprimer-critere',
+            'ajouter-ressource', 'modifier-ressource', 'supprimer-ressource',
+            'ajouter-salle', 'modifier-salle', 'supprimer-salle',
+            'ajouter-emploie-du-temps', 'modifier-emploie-du-temps', 'supprimer-emploie-du-temps',
+            'ajouter-cours', 'modifier-cours', 'supprimer-cours',
+            'ajouter-personnel', 'modifier-personnel', 'supprimer-personnel',
+            'ajouter-etudiant', 'modifier-etudiant', 'supprimer-etudiant',
+            'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin',
+            'ajouter-ue', 'modifier-ue', 'supprimer-ue',
+            'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification',
+            'customizer', 'certification', 'bulletin', 'critere', 'comptabiliter',
         ];
 
-        // Assignation des permissions pour chaque rôle
-
-        // SuperAdmin
+        // Create permissions
         $all_permissions = array_merge($admin_permissions, $personnel_permissions, $etudiant_permissions, $permissions_together);
         foreach ($all_permissions as $permission) {
-            $permissio = Permission::firstOrCreate(['name' => $permission]);
-
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 1, // SuperAdmin
-                'permission_id' => $permissio->id,
-            ]);
+            Permission::firstOrCreate(['name' => $permission]);
         }
 
-        // Admin
-        $admin_full_permissions = array_merge($admin_permissions, $permissions_together);
-        foreach ($admin_full_permissions as $permission) {
-            $permissio = Permission::firstOrCreate(['name' => $permission]);
+        // Assign permissions to roles using role model
+        $superAdmin = Role::findById(1); // SuperAdmin
+        $admin = Role::findById(2); // Admin
+        $etudiant = Role::findById(3); // Etudiant
+        $personnel = Role::findById(4); // Personnel
 
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 2, // Admin
-                'permission_id' => $permissio->id,
-            ]);
-        }
+        // SuperAdmin gets all permissions
+        $superAdmin->syncPermissions($all_permissions);
 
-        // Personnel
-        $personnel_full_permissions = array_merge($personnel_permissions, $permissions_together);
-        foreach ($personnel_full_permissions as $permission) {
-            $permissio = Permission::firstOrCreate(['name' => $permission]);
+        // Admin gets admin-specific permissions and common permissions
+        $admin->syncPermissions(array_merge($admin_permissions, $permissions_together));
 
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 4, // Personnel
-                'permission_id' => $permissio->id,
-            ]);
-        }
+        // Personnel gets personnel-specific permissions and common permissions
+        $personnel->syncPermissions(array_merge($personnel_permissions, $permissions_together));
 
-        // Etudiant
-        foreach ($etudiant_permissions as $permission) {
-            $permissio = Permission::firstOrCreate(['name' => $permission]);
+        // Etudiant gets student-specific permissions
+        $etudiant->syncPermissions($etudiant_permissions);
 
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 3, // Etudiant
-                'permission_id' => $permissio->id,
-            ]);
-        }
-
-        // Permissions communes
-        foreach ($permissions_together as $permission) {
-            $permissio = Permission::firstOrCreate(['name' => $permission]);
-
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 3, // Etudiant
-                'permission_id' => $permissio->id,
-            ]);
-
-            DB::table('role_has_permissions')->insert([
-                'role_id' => 4, // Personnel
-                'permission_id' => $permissio->id,
-            ]);
-        }
+        // Both personnel and etudiant get shared permissions
+        $etudiant->givePermissionTo($permissions_together);
+        $personnel->givePermissionTo($permissions_together);
     }
 }
