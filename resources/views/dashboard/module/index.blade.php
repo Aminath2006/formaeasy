@@ -218,11 +218,10 @@
                                                 <td>
                                                     @foreach ($module->formation_module as $fmc)
                                                         @foreach ($fmc->formationModuleCours as $fmcc)
-                                                            @if ($fmcc->cours)
-                                                                <span
-                                                                    class="badge bg-info">{{ $fmcc->cours->nom }}</span>
+                                                            @if ($fmcc->cours )
+                                                                <span class="badge bg-info">{{ $fmcc->cours->nom }}</span>
                                                             @else
-                                                                <span class="badge bg-ligth">Aucun cours</span>
+                                                                <span class="badge bg-ligth">Aucun cours associe ce module</span>
                                                             @endif
                                                         @endforeach
                                                     @endforeach

@@ -9,6 +9,8 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+use function Laravel\Prompts\alert;
+
 class FormationController extends Controller
 {
     public function __construct()
@@ -120,7 +122,6 @@ class FormationController extends Controller
         return redirect()->route('formations.index');
     }
 
-
     /**
      * Remove the specified resource from storage.
      */
@@ -207,22 +208,6 @@ class FormationController extends Controller
         $data = [];
         $formation_modules = $formation->formation_module;
 
-        $totalEtudiants = $formation->formation_module()
-            ->join('souscriptions', 'formation_module.id', '=', 'souscriptions.formation_module_id')
-            ->distinct('souscriptions.etudiants_id')
-            ->count('souscriptions.etudiants_id');
-
-        $totalPrice = $formation->formation_module()
-            ->join('modules', 'formation_module.module_id', '=', 'modules.id')
-            ->sum('modules.prix');
-
-        // Calculer le prix total en rejoignant les tables et en sommant les prix des modules
-        $realPrice = $formation->formation_module()
-            ->join('modules', 'formation_module.module_id', '=', 'modules.id')
-            ->join('souscriptions', 'formation_module.id', '=', 'souscriptions.formation_module_id')
-            ->sum('modules.prix');;
-
-
         // Sous-requête pour obtenir les dernières entrées de la table comptabilité
         $latestComptabilites = DB::table('comptabilites as c1')
             ->select('c1.*')
@@ -242,17 +227,18 @@ class FormationController extends Controller
             ->where('f.id', $formation_id)
             ->sum('latest_comptabilites.payer');
 
-        $data['totalEtudiants'] = $totalEtudiants;
-        $data['totalPrice'] = $totalPrice;
         $data['paidPrice'] = $paidPrice;
         $data['modules'] = [];
         foreach ($formation->modules as $module) {
-            $data['modules'][] = [
-                'module' => $module->nom,
-                'prix' => $module->prix,
-                'inscriptions_count' => $module->souscriptions_count,
-                'montant_total_a_encaissser' => $module->prix * $data['totalEtudiants'],
-            ];
+            foreach ($module->souscriptions as $mont) {
+                $data['modules'][] = [
+                    'module' => $module->nom,
+                    'prix' => $module->prix,
+                    'inscriptions_count' => $module->souscriptions_count,
+                    'montant_total_a_encaissser' => $module->prix * $module->souscriptions_count,
+                    'montant_total_payer' => $mont->comptabilite->detailComptabilite->sum('payer'),
+                ];
+            }
         }
         return view('dashboard.formation.rapport', compact('data', 'formation'));
     }

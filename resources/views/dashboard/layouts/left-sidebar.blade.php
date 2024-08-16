@@ -157,9 +157,8 @@
                             <span data-key="t-tables">Comptabilité</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Étudiants</a></li>
-                            <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Point
-                                    Journalier</a></li>
+                            <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Générale</a></li>
+                            <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Journalier</a></li>
                         </ul>
                     </li>
                 @endcan

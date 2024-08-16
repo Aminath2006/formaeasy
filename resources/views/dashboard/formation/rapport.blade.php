@@ -60,9 +60,8 @@
                                             <tr>
                                                 <td>{{ $module['module'] }} | {{ $module['prix'] }}</td>
                                                 <td class="inscriptions-count">{{ $module['inscriptions_count'] }}</td>
-                                                <td class="montant-total-a-encaissser">
-                                                    {{ $module['montant_total_a_encaissser'] }}</td>
-                                                <td class="paid-price">{{ $data['paidPrice'] }}</td>
+                                                <td class="montant-total-a-encaissser">{{ $module['montant_total_a_encaissser'] }}</td>
+                                                <td class="paid-price">{{ $module['montant_total_payer'] }}</td>
                                             </tr>
                                         @endforeach
                                         <tr>
