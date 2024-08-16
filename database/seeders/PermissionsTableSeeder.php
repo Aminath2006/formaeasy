@@ -19,6 +19,7 @@ class PermissionsTableSeeder extends Seeder
         ];
 
         $etudiant_permissions = [
+            'etudiant'
             // Permissions spécifiques aux étudiants, si besoin
             // 'voir-emploie-du-temps',
         ];
@@ -32,6 +33,7 @@ class PermissionsTableSeeder extends Seeder
             'emargement',
             'ajouter-presence',
             'paiement',
+            'personnel',
         ];
 
         $admin_permissions = [
@@ -79,6 +81,7 @@ class PermissionsTableSeeder extends Seeder
             'bulletin',
             'critere',
             'comptabiliter',
+            'admin',
         ];
 
         // Assignation des permissions pour chaque rôle
