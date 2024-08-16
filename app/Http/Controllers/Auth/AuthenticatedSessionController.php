@@ -43,7 +43,10 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
-
+        if (Auth::user()->etudiant_id  != null || Auth::user()->etudiant_id != 0)
+        {
+            return redirect()->route('profile.index');
+        }
         return redirect()->intended(RouteServiceProvider::HOME);
     }
 

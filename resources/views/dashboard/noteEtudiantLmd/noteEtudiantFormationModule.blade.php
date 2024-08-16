@@ -137,7 +137,9 @@
                 let selectedOption = fm.find('option:selected');  // Find the selected option
                 let formationId = selectedOption.data('formation_id');  // Get data-formation_id
                 let moduleId = selectedOption.data('module_id');  // Get data-formation_id
-                if (moduleId || bulletins_id || moduleId || etudinant) {
+                $('#formationidInput').val(formationId);
+                $('#moduleidInput').val(moduleId);
+                if (bulletins_id || moduleId || etudinant) {
                     //$('#module_idInput').val(moduleId);
                     $('#bulletins').val(bulletinsId);
 
