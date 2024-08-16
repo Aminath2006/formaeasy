@@ -2,14 +2,11 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Cours;
-use App\Models\Epreuve;
-use App\Models\Fichier;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Models\FormationModuleCours;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Epreuve;
 use App\Models\FormationModuleCoursPersonnel;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EpreuveController extends Controller
 {
@@ -36,8 +33,11 @@ class EpreuveController extends Controller
             $formationName = $fmc->formation_module->formation->nom;
             $cours[] = [
                 'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
-                'id' => $fmc->id
+                'id' => $fmc_personnel->id
             ];
+        }
+        foreach ($epreuves as $epreuve) {
+            $epreuve->cours = $epreuve->formation_module_cours_personnels->formation_module_cours->cours;
         }
         return view('dashboard.epreuve.index', compact('epreuves', 'cours'));
     }
@@ -45,11 +45,11 @@ class EpreuveController extends Controller
     public function getCours(Request $request)
     {
         $request->validate([
-            'fmc_id' => 'required|exists:formation_module_cours,id',
+            'fmc_id' => 'required|exists:formation_module_cours_personnel,id',
         ]);
         $formation_module_cours_id = $request->input('fmc_id');
 
-        $epreuves = Epreuve::where('formation_module_cours_id', $formation_module_cours_id)->get();
+        $epreuves = Epreuve::where('formation_module_cours_personnel_id', $formation_module_cours_id)->get();
         $html = view('dashboard.epreuve.listEpreuve', compact('epreuves'))->render();
         // return response()->json(['formation_module_cours_id' => $formation_module_cours_id]);
         if ($epreuves->count() == 0) {
@@ -77,7 +77,7 @@ class EpreuveController extends Controller
         $request->validate([
             'nom' => 'required|string|max:255',
             'date_limite' => 'required|date',
-            'cours' => 'required|exists:formation_module_cours,id', // Vérifie que le cours existe dans la table formation_module_cours
+            'cours' => 'required|exists:formation_module_cours_personnels,id', // Vérifie que le cours existe dans la table formation_module_cours
         ], [
             'nom.required' => 'Le nom est obligatoire.',
             'cours.required' => 'Le cours est obligatoire.',
@@ -89,7 +89,7 @@ class EpreuveController extends Controller
         $epreuve = new Epreuve();
         $epreuve->nom = $request->input('nom');
         $epreuve->date_limite = $request->input('date_limite');
-        $epreuve->formation_module_cours_id = $request->input('cours');
+        $epreuve->formation_module_cours_personnels_id = $request->input('cours');
         $epreuve->save();
 
         notify()->success('Fichier ajoutée avec succès.', 'Succès');
@@ -109,7 +109,15 @@ class EpreuveController extends Controller
      */
     public function edit()
     {
-        $epreuves = Epreuve::all();
+        $epreuvess = Epreuve::with('formation_module_cours_personnels')->get();
+        $epreuves = collect();
+        foreach ($epreuvess as $epreuve) {
+            if ($epreuve->formation_module_cours_personnels->personnels_id == Auth::user()->id) {
+                $epreuve->cours = $epreuve->formation_module_cours_personnels->formation_module_cours->cours;
+                $epreuves->push($epreuve);
+
+            }
+        }
         $formation_module_cours_personnels = FormationModuleCoursPersonnel::where('personnels_id', Auth::user()->personnel_id)
             ->with(['formation_module_cours.formation_module.module', 'formation_module_cours.formation_module.formation', 'formation_module_cours.cours'])
             ->get();

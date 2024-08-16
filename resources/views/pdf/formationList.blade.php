@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Emploi du temps</title>
+    <title>Liste des Formations</title>
     <style>
         /* Styles CSS pour le PDF */
         body {
@@ -60,7 +60,7 @@
 </head>
 <body>
 <div class="container">
-    <h2>Liste des Formations</h2>
+    <h4>Liste des Formations</h4>
 
     <div class="card">
 
@@ -72,7 +72,6 @@
                     <tr>
                         <th>N°</th>
                         <th>Nom</th>
-                        <th>Description</th>
                         <th>Date de début</th>
                         <th>Date de fin</th>
                         <th>Module</th>
@@ -88,7 +87,6 @@
                             <tr>
                                 <td>{{ $formation->id }}</td>
                                 <td>{{ $formation->nom }}</td>
-                                <td>{{ mb_substr($formation->Description, 0, 25) . '...' }}</td>
                                 <td>{{ $formation->date_debut }}</td>
                                 <td>{{ $formation->date_fin }}</td>
                                 <td class="w-25">

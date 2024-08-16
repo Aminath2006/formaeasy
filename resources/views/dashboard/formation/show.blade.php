@@ -10,7 +10,7 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Détails de la formation</h4>
+                        <h4 class="mb-sm-0 font-size-18">{{ $formation->nom }}</h4>
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="{{ route('formations.index') }}">Formations</a>
@@ -25,37 +25,37 @@
 
             <div class="row">
                 <div class="row">
-                    <div class="col-5">
-                        <div class="card">
-                            <div class="card-header">
-                                <h4 class="card-title">Formation: {{ $formation->nom }}</h4>
-                            </div>
-                            <div class="card-body">
-                                <div class="">
-                                    <div class="row mb-2">
-                                        <div class=""><strong>Nom: </strong> {{ $formation->nom }}</div>
-                                    </div>
-                                    <div class="row mb-2">
-                                        <div class=""><strong>Description: </strong> {{ $formation->Description }}
-                                        </div>
-                                    </div>
-                                    <div class="row mb-2">
-                                        <div class=""><strong>Date de début: </strong> {{ $formation->date_debut }}
-                                        </div>
-                                    </div>
-                                    <div class="row mb-2">
-                                        <div class=""><strong>Date de fin: </strong> {{ $formation->date_fin }}</div>
-                                    </div>
+                    {{--                    <div class="col-5">--}}
+                    {{--                        <div class="card">--}}
+                    {{--                            <div class="card-header">--}}
+                    {{--                                <h4 class="card-title">Détails</h4>--}}
+                    {{--                            </div>--}}
+                    {{--                            <div class="card-body">--}}
+                    {{--                                <div class="">--}}
+                    {{--                                    <div class="row mb-2">--}}
+                    {{--                                        <div class=""><strong>Nom: </strong> {{ $formation->nom }}</div>--}}
+                    {{--                                    </div>--}}
+                    {{--                                    <div class="row mb-2">--}}
+                    {{--                                        <div class=""><strong>Description: </strong> {{ $formation->Description }}--}}
+                    {{--                                        </div>--}}
+                    {{--                                    </div>--}}
+                    {{--                                    <div class="row mb-2">--}}
+                    {{--                                        <div class=""><strong>Date de début: </strong> {{ $formation->date_debut }}--}}
+                    {{--                                        </div>--}}
+                    {{--                                    </div>--}}
+                    {{--                                    <div class="row mb-2">--}}
+                    {{--                                        <div class=""><strong>Date de fin: </strong> {{ $formation->date_fin }}</div>--}}
+                    {{--                                    </div>--}}
 
-                                    <a href="{{ route('formations.index') }}" class="btn btn-primary">Retour à la
-                                        liste</a>
-                                </div>
+                    {{--                                    <a href="{{ route('formations.index') }}" class="btn btn-primary">Retour à la--}}
+                    {{--                                        liste</a>--}}
+                    {{--                                </div>--}}
 
-                            </div>
-                        </div>
+                    {{--                            </div>--}}
+                    {{--                        </div>--}}
 
-                    </div>
-                    <div class="col-7">
+                    {{--                    </div>--}}
+                    <div class="col-12">
                         <div class="card">
                             <div class="card-header">
                                 <div class="row">
@@ -73,7 +73,7 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <table class="table table-bordered align-middle mb-0">
+                                <table id="ressource-table" class="table table-bordered align-middle mb-0">
                                     <thead>
                                     <tr>
                                         <th>N°</th>
@@ -108,7 +108,7 @@
                                         <tr>
                                             <th>N°</th>
                                             <th>Nom</th>
-                                            <th>Détails</th>
+                                            <th>Prix</th>
                                             <th>Actions</th>
                                         </tr>
                                         </thead>
@@ -117,7 +117,7 @@
                                             <tr>
                                                 <td>{{ ++$key }}</td>
                                                 <td>{{ $module->nom }}</td>
-                                                <td>{{ mb_substr($module->Description, 0, 30) . '...' }}</td>
+                                                <td>{{ $module->prix }}</td>
                                                 <td>
                                                     <button id="ligne1{{ $module->id }}"
                                                             data-module="{{ $module->id }}"
@@ -231,6 +231,7 @@
                         }
                     })
                 })
+                var ressources = $('#ressource-table').DataTable({});
 
                 $('#type').change(function () {
                     var type_ressource = $(this).val();
@@ -246,8 +247,10 @@
                                 type: type_ressource, // Assurez-vous que type_ressource contient la valeur attendue
                             },
                             success: function (response) {
+                                ressources.destroy();
                                 $('#ressource').empty();
                                 $('#ressource').append(response.html);
+                                var ressources = $('#ressource-table').DataTable({});
                             },
                             error: function (xhr, status, error) {
                                 console.error('Erreur lors de la récupération des ressources:', error);

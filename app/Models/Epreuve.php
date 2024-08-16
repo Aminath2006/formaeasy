@@ -14,4 +14,9 @@ class Epreuve extends Model
     {
         return $this->hasOneThrough(Cours::class, FormationModuleCours::class, 'id', 'id', 'formation_module_cours_id', 'cours_id');
     }
+
+    public function formation_module_cours_personnels(){
+        return $this->hasOne(FormationModuleCoursPersonnel::class, 'id', 'formation_module_cours_personnels_id');
+    }
+
 }

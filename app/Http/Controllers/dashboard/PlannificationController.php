@@ -34,7 +34,7 @@ class PlannificationController extends Controller
             'nom' => $request['nom'],
             'date_debut' => $request['date_debut'],
             'date_fin' => $request['date_fin'],
-            'is_sous_plannification' => $request['is_sous_plannification'],
+            'is_sous_plannification' => $request['is_sous_plannification'] == '' ? false :  $request['is_sous_plannification'],
             'sous_plannification_id' => $request['sous_plannification_id'],
             'formation_id' => $request['formation_id'],
         ]);
