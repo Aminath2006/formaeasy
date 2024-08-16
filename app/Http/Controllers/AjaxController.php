@@ -154,7 +154,7 @@ class AjaxController extends Controller
 
     public function getConptabiliter($id)
     {
-        $comptabilite = Comptabilite::find($id)->with('souscription.formation_module.module')->first();
+        $comptabilite = Comptabilite::where('id',$id)->with('souscription.formation_module.module')->first();
         $idmodule = $comptabilite->souscription->formation_module->module->id;
         $payerParTranche = PayerParTranche::query()->where('modules_id', $idmodule)->get();
         $payerParTrancheExiste = false;
@@ -170,7 +170,7 @@ class AjaxController extends Controller
     public function getDetailsComptabiliter($id)
     {
         $detailsComptabiliter = DetailsComptabiliter::query()->where('comptabilite_id', $id)->get();
-        $comptabilite = Comptabilite::find($id);
+        $comptabilite = Comptabilite::where('id',$id)->with('souscription.formation_module.module')->first();
         $html = view('dashboard.comptabiliter.detailsFacture', compact('detailsComptabiliter'))->render();
 
         return Response::json(['html' => $html, 'success' => true, 'formation' => $comptabilite->souscription->formation_module->formation->nom . ' module : ' . $comptabilite->souscription->formation_module->module->nom]);

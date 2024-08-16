@@ -24,7 +24,7 @@
                 </div>
             </div>
 
-            <div class="col my-3">
+            <div class="col-4 my-3">
                 <select class="form-control" name="formation_id" id="formation_id">
                     <option value="">Sélectionner une formation</option>
                     @foreach ($formations as $formation)
@@ -100,7 +100,7 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-bordered align-middle mb-0">
+                                <table class="table table-bordered align-middle mb-0" id="plannification-table">
                                     <thead>
                                         <tr>
                                             <th>N°</th>
@@ -139,6 +139,8 @@
         $(document).ready(function() {
             var is_s_p;
 
+            var table =$('#plannification-table').DataTable({});
+
             $("#plan_select").prop("disabled", true);
 
             $("#s_plan").change(function() {
@@ -164,7 +166,9 @@
                         method: 'GET',
                         dataType: 'json',
                         success: function(response) {
+                            table.destroy();
                             $('#plannification-list').html(response.html);
+                            table =$('#plannification-table').DataTable({});
                             $('#plan_select').empty().append(response.html2)
 
                             if (response.formationinfos) {
@@ -287,24 +291,6 @@
                 return !formationConflict && !hasConflict;
             }
 
-            function refreshTable(formation_id) {
-                $.ajax({
-                    url: "{{ route('get-plannifications') }}",
-                    method: 'GET',
-                    data: {
-                        formation_id: formation_id
-                    },
-                    success: function(response) {
-                        $('#plannification-list').html(response.html);
-                        $('#plan_select').empty().append(response.html2);
-                    },
-                    error: function(xhr) {
-                        console.error('Erreur lors de la récupération des plannifications:', xhr
-                            .responseText);
-                    }
-                });
-            }
-
             $('#plannificationForm').on('submit', function(e) {
 
                 e.preventDefault();
@@ -350,13 +336,12 @@
 
         });
 
-
         // Commented out for potential future use
-        $(document).on('submit', '#deleteForm', function(e) {
+        $('body').on('submit', '#deleteForm', function(e) {
             e.preventDefault(); // Empêche le comportement par défaut du formulaire
 
             let form = $(this);
-            let plannifId = form.data('id'); // Récupérer l'ID de plannification à partir du data-id
+            let plannifId = form.data('id');
             let formation_id = $('#formation_id').val();
 
             $.ajax({
@@ -366,11 +351,11 @@
                     _token: '{{ csrf_token() }}', // Ajoutez le jeton CSRF ici
                     id: plannifId,
                 },
-                dataType: 'json',
                 success: function(response) {
                     if (response.success) {
-                        showNotification('success', 'Succès', response.message);
                         refreshTable(formation_id);
+                        showNotification('success', 'Succès', response.message);
+
                     } else {
                         showNotification('error', 'Erreur', response.message);
                     }
@@ -379,8 +364,26 @@
                     console.log('Erreur:', xhr.responseText);
                 }
             });
-
-
         });
+
+        function refreshTable(formation_id) {
+            $.ajax({
+                url: "{{ route('get-plannifications') }}",
+                method: 'GET',
+                data: {
+                    formation_id: formation_id
+                },
+                success: function(response) {
+                    table.destroy();
+                    $('#plannification-list').html(response.html);
+                    table = $('.plannification-table').DataTable();
+                    $('#plan_select').empty().append(response.html2);
+                },
+                error: function(xhr) {
+                    console.error('Erreur lors de la récupération des plannifications:', xhr
+                        .responseText);
+                }
+            });
+        }
     </script>
 @endsection
