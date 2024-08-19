@@ -142,8 +142,13 @@ class EpreuveController extends Controller
      */
     public function update(Request $request)
     {
+        // Validation avec messages d'erreur personnalisés
         $request->validate([
             'file' => 'required|mimes:pdf|max:2048',
+        ], [
+            'file.required' => 'Le fichier est obligatoire.',
+            'file.mimes' => 'Le fichier doit être un PDF.',
+            'file.max' => 'Le fichier ne peut pas dépasser 2 Mo.',
         ]);
         // Gestion de l'upload du fichier
         if ($request->hasFile('file')) {

@@ -74,15 +74,30 @@
                         </ul>
                     </li>
                 @endcan
-                @can('epreuve')
-                    <!-- Epreuves associées aux cours -->
+                @can('fichier')
+                    <!-- Documents tels que fichiers et épreuves -->
                     <li>
-                        <a href="{{ Route('epreuves.index') }}">
+                        <a href="javascript: void(0);" class="has-arrow">
                             <i data-feather="file-text"></i>
-                            <span data-key="t-epreuves">Épreuves</span>
+                            <span data-key="t-fichiers">Documents</span>
                         </a>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            @can('upload-fichier')
+                                <li><a href="{{ Route('fichiers.index') }}" data-key="t-formule-note">Soumettre un
+                                        Fichier</a>
+                                </li>
+                                <li><a href="{{ Route('epreuves.edit') }}" data-key="t-epreuves">Soumettre une
+                                        Épreuve</a>
+                            @endcan
+                            @can('create-fichier')
+                                <li><a href="{{ Route('epreuves.index') }}" data-key="t-epreuves">Épreuve</a></li>
+                            @endcan
+
+                        </ul>
                     </li>
                 @endcan
+
+
 
                 @can('ajouter-ue')
                     <li>
@@ -208,22 +223,6 @@
                                     Ressource</a></li>
                             <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">Ressources
                                     Journalières</a></li>
-                        </ul>
-                    </li>
-                @endcan
-                @can('fichier')
-                    <!-- Documents tels que fichiers et épreuves -->
-                    <li>
-                        <a href="javascript: void(0);" class="has-arrow">
-                            <i data-feather="file-text"></i>
-                            <span data-key="t-fichiers">Documents</span>
-                        </a>
-                        <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('fichiers.index') }}" data-key="t-formule-note">Soumettre un Fichier</a>
-                            </li>
-                            <li><a href="{{ Route('epreuves.index') }}" data-key="t-epreuves">Épreuve</a></li>
-                            <li><a href="{{ Route('epreuves.edit') }}" data-key="t-epreuves">Soumettre une Épreuve</a>
-                            </li>
                         </ul>
                     </li>
                 @endcan

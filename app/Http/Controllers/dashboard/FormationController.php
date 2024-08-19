@@ -10,8 +10,6 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-use function Laravel\Prompts\alert;
-
 class FormationController extends Controller
 {
     public function __construct()
@@ -96,6 +94,10 @@ class FormationController extends Controller
      */
     public function edit(Formation $formation)
     {
+        if ($formation->cloture == true) {
+            notify()->warning('Cette Formation Est Déjà cloturé');
+            return redirect()->back();
+        }
         $modules = Module::all();
         $formations = Formation::paginate(10);
         return view('dashboard.formation.edit', compact('formation', 'formations', 'modules'));
@@ -106,6 +108,10 @@ class FormationController extends Controller
      */
     public function update(Request $request, Formation $formation)
     {
+        if ($formation->cloture == true) {
+            notify()->warning('Cette Formation Est Déjà cloturé');
+            return redirect()->back();
+        }
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'Description' => 'nullable|string|max:255',
@@ -131,6 +137,10 @@ class FormationController extends Controller
     public function destroy($id)
     {
         $formation = Formation::findOrFail($id);
+        if ($formation->cloture == true) {
+            notify()->warning('Cette Formation Est Déjà cloturé');
+            return redirect()->back();
+        }
         $formation_module = FormationModule::where('formation_id', $formation->id)->first();
         if (!$formation_module) {
             $formation->isdelete = true;

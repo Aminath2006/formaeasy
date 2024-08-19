@@ -3,7 +3,7 @@
 @section('title', 'epreuve')
 
 @section('style')
- 
+
     <style>
         .select2-container--dark .select2-selection--single {
             background-color: #494c4b;
@@ -128,12 +128,17 @@
                                                                     @csrf
                                                                     @method('PATCH')
                                                                     <input class="form-control" type="file" required
-                                                                        name="file">
+                                                                        name="file" accept="application/pdf">
                                                                     <input type="hidden" name="id"
                                                                         value="{{ $epreuve->id }}">
                                                                     <button class="btn btn-primary btn-sm"
                                                                         type="submit">Soumettre</button>
                                                                 </form>
+                                                                @error('file')
+                                                                <span class="alert">
+                                                                    {{$message}}
+                                                                </span>
+                                                                @enderror
                                                             </span>
                                                         @endif
                                                     </td>
