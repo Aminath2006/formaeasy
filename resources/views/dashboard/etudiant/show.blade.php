@@ -169,10 +169,11 @@
                         <table id="moduleTable" class="table table-bordered align-middle mb-0">
                             <thead>
                                 <tr>
-                                    <th>N°</th>
+
                                     <th>Formation</th>
                                     <th>Modules</th>
                                     <th>Prix</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody id="module-add">
@@ -183,11 +184,13 @@
                 </div>
             </div>
             <div class="d-flex justify-content-end">
-                <div class="ms-4">
+                <div class="mx-2 ">
                     <a href="{{ route('get-comptabilite-etudiant', ['id' => $etudiant->id]) }}"
                         class="btn btn-success">Faire un versement</a>
                 </div>
-                <form action="{{ route('add-etudiant-module') }}" method="POST">
+                <form action="{{ route('add-etudiant-module') }}"
+                    onsubmit="return confirm('Cette action est definitive et ne pourra pas etre annulé.');"
+                    method="POST" class="d-none" id="add-etudiant-module-form">
                     @csrf
                     @method('POST')
                     <input type="hidden" id="etudiant_id" name="etudiant_id" value="{{ $etudiant->id }}">
@@ -202,9 +205,12 @@
 </div> <!-- container-fluid -->
 </div>
 
-
-<!-- Button trigger modal -->
-
+<form action="{{ route('status-abondonner') }}" id="abondonner-form" method="post">
+    @csrf
+    @method('POST')
+    <input type="hidden" id="etudiant_id" name="etudiant_id" value="{{ $etudiant->id }}">
+    <input type="hidden" name="formation_module" id="formation_module">
+</form>
 
 <!-- Modal -->
 
@@ -253,6 +259,8 @@
         });
     }
 
+
+
     function getModulesEtudiant(etudiantId) {
         $.ajax({
             type: 'GET',
@@ -267,6 +275,11 @@
         });
     }
 
+    function reprendreAbandonnerModule(formation_module) {
+        $('#formation_module').val(formation_module);
+        $('#abondonner-form').submit();
+    }
+
     function updateModulesSelectionnes() {
         $('#module-add').empty(); // Vider le contenu de la table avant d'ajouter de nouvelles lignes
 
@@ -278,6 +291,7 @@
 
             // Vérification de la présence de la propriété 'formation_module'
             if (module.formation_module) {
+                formation_module = module.formation_module.id;
                 formationName = module.formation_module.formation.nom;
                 moduleName = module.formation_module.module.nom;
                 modulePrice = module.formation_module.module.prix;
@@ -291,10 +305,13 @@
             // Ajouter la ligne dans la table
             $('#module-add').append(`
             <tr>
-                <td>${index + 1}</td>
                 <td>${formationName}</td>
                 <td>${moduleName}</td>
                 <td>${modulePrice}</td>
+                <td>
+                    <button class="btn btn-success btn-sm" title ="Reprendre" data-id="${formation_module}" onclick="reprendreAbandonnerModule(${formation_module})" ><i class="fa fa-play"></i></button>
+                    <button class="btn btn-danger btn-sm" title ="Abandonner" data-id="${formation_module}" onclick="reprendreAbandonnerModule(${formation_module})"><i class="fa fa-pause"></i></button>
+                </td>
             </tr>
         `);
         });
@@ -303,23 +320,7 @@
         let coutTotal = calculerCoutTotalFormations();
         $('#cout-total').val(coutTotal);
 
-        // Initialiser ou réinitialiser DataTable
-        if ($.fn.DataTable.isDataTable('#moduleTable')) {
-            $('#moduleTable').DataTable().clear().destroy(); // Réinitialiser le DataTable s'il est déjà initialisé
-        }
-
-        $('#moduleTable').DataTable({
-            "paging": true,
-            "searching": true,
-            "info": true,
-            "ordering": true,
-            "language": {
-                "url": "//cdn.datatables.net/plug-ins/1.11.3/i18n/French.json" // Chemin vers le fichier de langue pour le français
-            }
-        });
     }
-
-
 
     function calculerCoutTotalFormations() {
         let coutTotal = 0;
@@ -344,22 +345,22 @@
 
     $('#select-formation').change(function() {
         var formationId = $(this).val();
+        if (formationId != '') {
+            $('#add-etudiant-module-form').removeClass('d-none').addClass('d-flex');
+        }
         getModules(formationId, etudiant);
     });
 
     $('body').on('click', '.selectedModule', function() {
         let module = $(this).attr('data-module');
         let formation = $('#select-formation').val();
-        console.log('Module:', module);
-        console.log('Formation:', formation);
 
         if ($(this).hasClass('btn-primary')) {
-            console.log('Button is btn-primary');
+            
             getModuleformation(module, formation);
             $(this).removeClass('btn-primary').addClass('btn-danger');
             $(this).html('<i class="fa fa-minus"></i>');
         } else if ($(this).hasClass('btn-danger')) {
-            console.log('Button is btn-danger');
             let index = modulesSelectionnes.findIndex(item => item.modules.id === parseInt(module) && item
                 .formation.id === parseInt(formation));
             if (index !== -1) {
@@ -370,7 +371,6 @@
             updateModulesSelectionnes();
         }
     });
-
 
     getModulesEtudiant(etudiant);
 
