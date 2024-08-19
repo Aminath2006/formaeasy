@@ -10,8 +10,10 @@ class Fichier extends Model
     use HasFactory;
     protected $guarded = [];
 
-    public function cours()
+    public function formation_module_cours_personnels()
     {
-        return $this->hasOneThrough(Cours::class, FormationModuleCours::class, 'id', 'id', 'formation_module_cours_id', 'cours_id');
+        return $this->belongsTo(FormationModuleCoursPersonnel::class);
     }
+
+
 }

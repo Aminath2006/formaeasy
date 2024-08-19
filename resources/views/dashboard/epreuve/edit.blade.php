@@ -65,15 +65,27 @@
                                 <div class="col">
                                     <h4 class="card-title">Liste des épreuve</h4>
                                 </div>
-                                <div class="col-5 my-3">
+                                <div class="col-6 my-3">
                                     <select required class="form-select @error('cours') is-invalid @enderror" name="cours"
                                         id="coursfilter">
-                                        <option value="">Selectionner un cours</option>
+                                        <option value="all">Tous Les cours</option>
                                         @foreach ($cours as $cour)
                                             <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
                                         @endforeach
                                     </select>
                                     <div class="alert alert-danger d-none" id="error-formation_id"></div>
+                                </div>
+                                <div class="col-2">
+                                    <form action="{{route('epreuves.pdf')}}" method="post">
+                                        <input type="hidden" name="fmcp" value="all" id="fmcp">
+                                        <input type="hidden" name="is_personnel" value="1" >
+                                        @csrf
+                                        <button id="pdf" class="btn btn-sm btn-light waves-effect waves-light me-2"
+                                                title="Exporter" type="submit" name="print">
+                                            <i class="bi bi-file-earmark-pdf-fill"></i>
+                                            <span>Exporter</span>
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -90,11 +102,14 @@
                                             <th>Nom de l'epreuve</th>
                                             <th>Cours</th>
                                             <th>Date Limite</th>
+                                            <th>Fichier</th>
                                             <th>Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody id="epreuve-tbody">
-                                        @if ($epreuves->isEmpty())
+                                    <input type="hidden" id="epreuves" value="{{json_encode($epreuves)}}">
+
+                                    @if ($epreuves->isEmpty())
                                             <tr>
                                                 <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
                                             </tr>
@@ -103,25 +118,10 @@
                                                 <tr>
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $epreuve->nom }}</td>
-                                                    <td>{{ $epreuve->cours->nom }}</td>
+                                                    <td>{{ $epreuve->cours }}</td>
                                                     <td>{{ $epreuve->date_limite }}</td>
-                                                    <td class="d-flex flex-row">
-                                                        @if ($epreuve->file)
-                                                            <span class="d-flex justify-content-between">
-                                                                <a target="blank" href="{{ '/storage/' . $epreuve->file }}"
-                                                                    class="btn btn-info btn-sm" title="Voir plus">
-                                                                    <i class="fa fa-eye"></i>
-                                                                </a>
-                                                            </span>
-                                                            <span class="d-flex justify-content-between mx-2">
-                                                                <a download="" href="{{ '/storage/' . $epreuve->file }}"
-                                                                    class="btn btn-light btn-sm"
-                                                                    title="Télécharger le epreuve">
-                                                                    <i class="fa fa-download"></i>
-                                                                </a>
-                                                            </span>
-                                                        @else
-                                                            <span class="">
+                                                    <td>
+                                                        <span class="">
                                                                 <form action="" method="POST"
                                                                     enctype="multipart/form-data"
                                                                     class="d-flex justify-content-between">
@@ -139,6 +139,23 @@
                                                                     {{$message}}
                                                                 </span>
                                                                 @enderror
+                                                            </span>
+                                                    </td>
+                                                    <td class="d-flex flex-row">
+                                                        @if ($epreuve->file)
+                                                            <span class="ml-4 d-flex justify-content-between">
+                                                                <a target="blank"
+                                                                   href="{{ '/storage/' . $epreuve->file }}"
+                                                                   class="btn btn-info btn-sm" title="Voir plus">
+                                                                    <i class="fa fa-eye"></i>
+                                                                </a>
+                                                            </span>
+                                                            <span class="d-flex justify-content-between mx-2">
+                                                                <a download="" href="{{ '/storage/' . $epreuve->file }}"
+                                                                   class="btn btn-light btn-sm"
+                                                                   title="Télécharger le epreuve">
+                                                                    <i class="fa fa-download"></i>
+                                                                </a>
                                                             </span>
                                                         @endif
                                                     </td>
@@ -175,9 +192,10 @@
 
         $('#coursfilter').on('change', function() {
             let cours_id = $('#coursfilter').val();
+            $('#fmcp').val(cours_id);
             if (cours_id) {
                 $.ajax({
-                    url: "{{ route('epreuve.getcours') }}",
+                    url: "{{ route('epreuve.getcourspersonnel') }}",
                     type: "GET",
                     data: {
                         fmc_id: cours_id
@@ -185,7 +203,7 @@
                     success: function(response) {
                         if (response.success) {
                             table.destroy();
-                            $('#epreuve-tbody').html(response.html);
+                            $('#epreuve-table').html(response.html);
                             table = $('#epreuve-table').DataTable({
 
                             });

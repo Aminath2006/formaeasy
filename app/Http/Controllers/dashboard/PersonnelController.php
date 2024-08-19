@@ -2,16 +2,14 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\User;
-use App\Models\Cours;
-use App\Models\Formation;
-use App\Models\Personnel;
-use Illuminate\Http\Request;
-use App\Models\PersonnelInfo;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Formation;
 use App\Models\FormationModuleCoursPersonnel;
+use App\Models\Personnel;
+use App\Models\PersonnelInfo;
+use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
 
 class PersonnelController extends Controller
 {
@@ -20,8 +18,28 @@ class PersonnelController extends Controller
      */
     public function index()
     {
-        $personnels = Personnel::all();
-        return view('dashboard.personnel.index', compact('personnels'));
+        $personnels = Personnel::where('isdelete', false);
+        $q = null;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            $personnels = $personnels->where(function ($query) use ($q) {
+                $query->where('nom', 'LIKE', '%' . $q . '%')
+                    ->orWhere('prenom', 'LIKE', '%' . $q . '%');
+            });
+        }
+        if (isset($_GEt['reset'])) {
+            $_GET['search'] = null;
+            return redirect()->route('personnels.index');
+        }
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
+            $personnels = Personnel::where('nom', 'LIKE', '%' . $q . '%')->orWhere('prenom', 'LIKE', '%' . $q . '%')->paginate(10);
+            $pdf = PDF::loadView('pdf.personnelList', compact('personnels', 'q'))
+                ->setPaper('A4');
+            return $pdf->download('ListePersonnel.pdf');
+        }
+        $personnels = $personnels->paginate(10);
+        return view('dashboard.personnel.index', compact('personnels', 'q'));
     }
 
     /**
@@ -87,8 +105,33 @@ class PersonnelController extends Controller
      */
     public function edit(Personnel $personnel)
     {
-        $personnels = Personnel::all();
-        return view('dashboard.personnel.edit', compact('personnel', 'personnels'));
+        $personnels = Personnel::where('isdelete', false);
+
+        $q = null;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            $personnels = $personnels->where(function ($query) use ($q) {
+                $query->where('nom', 'LIKE', '%' . $q . '%')
+                    ->orWhere('prenom', 'LIKE', '%' . $q . '%');
+            });
+        }
+        if (isset($_GEt['reset'])) {
+            $_GET['search'] = null;
+            return redirect()->route('personnels.index');
+        }
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
+            $personnels = $personnels->where(function ($query) use ($q) {
+                $query->where('nom', 'LIKE', '%' . $q . '%')
+                    ->orWhere('prenom', 'LIKE', '%' . $q . '%');
+            });
+            $pdf = PDF::loadView('pdf.personnelList', compact('personnels', 'q'))
+                ->setPaper('A4');
+            return $pdf->download('ListePersonnel.pdf');
+        }
+        $personnels = $personnels->paginate(10);
+
+        return view('dashboard.personnel.edit', compact('personnel', 'personnels', 'q'));
     }
 
     /**
@@ -116,9 +159,31 @@ class PersonnelController extends Controller
      */
     public function destroy(Personnel $personnel)
     {
-        $personnel->delete();
-        notify()->warning('Personnel supprimé.', 'Suppression');
+        $formation_module_cours_personnel = FormationModuleCoursPersonnel::Where('personnels_id', $personnel->id)->get();
+        if ($formation_module_cours_personnel->isNotEmpty()) {
+            notify()->warning('Ce Personnel ne peut pas être supprimé.', 'Suppression');
+        } else {
+            $personnel->isdelete = true;
+            $personnel->save();
+            $user = User::where('personnel_id', $personnel->id)->first();
+            if ($personnel->isdelete && $user) {
+                $user->is_active = false;
+                $user->save();
+            }
+
+            notify()->success('Personnel supprimé.', 'Suppression');
+        }
 
         return redirect()->route('personnels.index');
+    }
+
+    public function pdf()
+    {
+
+        // Générer le PDF
+        $pdf = PDF::loadView('pdf.epreuveList', compact(''))
+            ->setPaper('A4');
+
+        return $pdf->download('ListeEpreuve.pdf');
     }
 }

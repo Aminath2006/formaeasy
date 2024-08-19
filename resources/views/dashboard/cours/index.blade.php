@@ -100,12 +100,15 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-2">
+                                        <div class="col-4">
                                             <div class="row d-flex align-items-center justify-content-between">
                                                 <div class="col-6">
-                                                    <button class="btn btn-primary"
-                                                                title="Réinitialiser le Filtre" type="submit"
-                                                                name="reset"><i class="fa fa-sync-alt"> </i></button>
+                                                    <button
+                                                        class="btn btn-primary btn btn-sm  waves-effect waves-lightme-2"
+                                                        title="Réinitialiser le Filtre" type="submit"
+                                                        name="reset"><i class="fa fa-sync-alt"> </i>
+                                                        <span>Réinitialiser</span>
+                                                    </button>
                                                 </div>
 
                                             </div>

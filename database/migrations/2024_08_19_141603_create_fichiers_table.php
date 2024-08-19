@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('fichiers', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
-            $table->foreignId('formation_module_cours_id')->constrained()->onDelete('cascade');
+            $table->foreignId('formation_module_cours_personnels_id')->constrained()->onDelete('cascade');
             $table->string('file')->nullable();
             $table->unsignedBigInteger('insert_by')->nullable();
             $table->foreign('insert_by')->references('id')->on('users')->onDelete('cascade');

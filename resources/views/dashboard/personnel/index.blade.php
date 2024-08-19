@@ -145,9 +145,50 @@
             <div class="col-8">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste des personnels</h4>
+                        <div class="row">
+                            <div class="col">
+                                <h4 class="card-title">Liste des personnels</h4>
+                            </div>
+
+                        </div>
                     </div>
                     <div class="card-body">
+                        <form class="app-search d-none d-lg-block">
+                            <div class="row">
+                                <div class="col-9 row">
+                                    <div class="col-8">
+                                        <div class="position-relative">
+                                            <input type="text" name="search"
+                                                   @if (isset($q)) value = "{{ $q }}" @endif
+                                                   class="form-control" placeholder="Search...">
+                                            <button class="btn btn-primary" name="sort" type="submit"><i
+                                                    class="bx bx-search-alt align-middle"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-4">
+                                        <div class="row d-flex align-items-center justify-content-between">
+                                            <div class="col-6">
+                                                <button class="btn btn-primary btn btn-sm  waves-effect waves-lightme-2"
+                                                        title="Réinitialiser le Filtre" type="submit"
+                                                        name="reset"><i class="fa fa-sync-alt"> </i>
+                                                    <span>Réinitialiser</span>
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <button class="btn btn-sm btn-light waves-effect waves-light me-2"
+                                            title="Exporter" type="submit" name="print">
+                                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                                        <span>Exporter</span>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </form>
                         <div class="table-responsive">
                             <table id="personnel-table" class="table table-bordered align-middle mb-0">
 
@@ -181,19 +222,20 @@
                                                  <td>{{ $personnel->phone }}</td>
                                                 <td>{{ $personnel->adresse }}</td>
                                                 <td>
-                                                    <span class="d-flex justify-content-between">
+                                                    <span class="d-flex">
                                                         <a href="{{ route('personnels.show', $personnel->id) }}"
-                                                            class="btn btn-info btn-sm" title="Voir plus">
+                                                           class="btn btn-info btn-sm ms-2" title="Voir plus">
                                                             <i class="fa fa-eye"></i>
                                                         </a>
                                                         <a href="{{ route('personnels.edit', $personnel->id) }}"
-                                                            class="btn btn-primary btn-sm"
+                                                           class="btn btn-primary btn-sm ms-2"
                                                             title="Modifier info. personnel">
                                                             <i class="fa fa-edit"></i>
                                                         </a>
                                                         <form
                                                             action="{{ route('personnels.destroy', $personnel->id) }}"
-                                                            method="POST" class="d-inline">
+                                                            method="POST" class="d-inline ms-2"
+                                                            onsubmit="return confirm('Voulez-vous Vraiment Supprimer Ce Personnel');">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit" class="btn btn-danger btn-sm"><i
@@ -206,6 +248,7 @@
                                     @endif
                                 </tbody>
                             </table>
+                            {{$personnels->links()}}
                         </div> <!-- end table-responsive-->
                     </div>
                 </div>
@@ -226,6 +269,7 @@
             info: false,
             paging: false,
         });
+
     </script>
 @endsection
 

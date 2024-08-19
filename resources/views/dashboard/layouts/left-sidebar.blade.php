@@ -86,7 +86,7 @@
                                 <li><a href="{{ Route('fichiers.index') }}" data-key="t-formule-note">Soumettre un
                                         Fichier</a>
                                 </li>
-                                <li><a href="{{ Route('epreuves.edit') }}" data-key="t-epreuves">Soumettre une
+                                <li><a href="{{ Route('epreuves.personnel') }}" data-key="t-epreuves">Soumettre une
                                         Épreuve</a>
                             @endcan
                             @can('create-fichier')
