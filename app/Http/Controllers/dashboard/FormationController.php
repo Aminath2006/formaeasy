@@ -294,7 +294,7 @@ class FormationController extends Controller
                 ];
             }
         }
-        dd($data['modules']);
+        
         $pdf = PDF::loadView('pdf.rapportFormation', compact('data', 'formation'))->setPaper('A4');
         return $pdf->download('Rapport-Formation.pdf');
     }

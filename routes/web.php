@@ -124,6 +124,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/plannifications/destroy', [PlannificationController::class, 'destroy'])->name('plannifications.destroy')->middleware(['permission:supprimer-plannification']);
     Route::get('/formations/{formation_id}/info', [PlannificationController::class, 'getFormationInfo'])->name('get-formation-info')->middleware(['permission:ajouter-plannification']);
     Route::get('/plannification-by-formation', [PlannificationController::class, 'getPlannification'])->name('get-plannifications')->middleware(['permission:ajouter-plannification']);
+    Route::get('/get/plannification/{formation_id}-pdf', [PlannificationController::class, 'getPlannificationPdf'])->name('download.plannification.pdf');
+
 
     // CRUD Note formule
     Route::resource('notes', Note_Formule_Controller::class)->middleware(['permission:ajouter-note']);

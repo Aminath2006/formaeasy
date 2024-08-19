@@ -31,9 +31,8 @@
                         <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                     @endforeach
                 </select>
-                <form action="{{ route('formations.rapport.pdf',$formation->id) }}" class="mx-2" method="get">
-                    <button class="btn btn-light waves-effect waves-light"
-                        title="Exporter le rapport" type="submit">
+                <form action="{{ route('download.plannification.pdf', $formation->id) }}" class="mx-2" method="get">
+                    <button class="btn btn-light waves-effect waves-light" title="Exporter le rapport" type="submit">
                         <i class="bi bi-file-earmark-pdf-fill"></i>
                     </button>
                 </form>
@@ -144,7 +143,7 @@
         $(document).ready(function() {
             var is_s_p;
 
-            var table =$('#plannification-table').DataTable({});
+            var table = $('#plannification-table').DataTable({});
 
             $("#plan_select").prop("disabled", true);
 
@@ -161,9 +160,11 @@
             let plannifications = [];
             let formationDates = {};
             let palnnif = '';
+            let formation;
 
             $('#formation_id').on('change', function() {
                 let formation_id = $(this).val();
+                formation = formation_id;
                 if (formation_id) {
                     $.ajax({
                         url: '{{ route('get-formation-info', ':formation_id') }}'.replace(
@@ -173,7 +174,7 @@
                         success: function(response) {
                             table.destroy();
                             $('#plannification-list').html(response.html);
-                            table =$('#plannification-table').DataTable({});
+                            table = $('#plannification-table').DataTable({});
                             $('#plan_select').empty().append(response.html2)
 
                             if (response.formationinfos) {
@@ -390,5 +391,7 @@
                 }
             });
         }
+
+
     </script>
 @endsection
