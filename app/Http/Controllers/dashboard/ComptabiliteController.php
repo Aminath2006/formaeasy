@@ -47,13 +47,12 @@ class ComptabiliteController extends Controller
             ->with('etudiants')
             ->with('detailComptabilite')
             ->with('souscription.formation_module.formation')->with('souscription.formation_module.module')->get();
-
         $details = [];
         // dd($comptabilite);
         foreach ($comptabilite as $comp) {
             $details[] = [
                 'id' => $comp->etudiants->id,
-                'etudiant' => $comp->etudiants->nom,
+                'etudiant' => $comp->etudiants->nom . ' ' . $comp->etudiants->prenom ,
                 'scolarité' => $comp->montant,
                 'somme payé' => $comp->detailComptabilite->first()->payer ?? 0,
                 'somme restante' => $comp->detailComptabilite->first()->restante ?? 0,
@@ -170,7 +169,7 @@ class ComptabiliteController extends Controller
             // Stocker les détails de l'étudiant
             $details[] = [
                 'id' => $etudiant->id,
-                'etudiant' => $etudiant->nom, // Assurez-vous que le modèle Etudiant a une propriété 'nom'
+                'etudiant' => $etudiant->nom . ' ' . $etudiant->prenom, // Assurez-vous que le modèle Etudiant a une propriété 'nom'
                 'total_scolarite' => $totalScolarite,
                 'total_payer' => $totalPayer,
                 'total_restant' => $totalRestant,

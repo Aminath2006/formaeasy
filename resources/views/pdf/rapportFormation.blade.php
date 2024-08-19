@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -21,7 +20,8 @@
             margin-bottom: 20px;
         }
 
-        table th, table td {
+        table th,
+        table td {
             border: 1px solid #ddd;
             padding: 8px;
             text-align: left;
@@ -35,11 +35,15 @@
             text-align: right;
         }
     </style>
+
 </head>
 
 <body>
-    <h2>Rapport de la Formation : "{{ $formation->nom }}"</h2>
-    <p>Généré le {{ date('Y-m-d H:i:s') }}</p>
+    <tr style="border: none">
+        <td style="border: none"><h2>Rapport de la formation "{{ $formation->nom }}"</h2></td>
+        <td style="border: none"></td>
+        <td style="border: none"><p>Généré le {{ date('Y-m-d H:i:s') }}</p></td>
+    </tr>
 
     <table>
         <thead>
@@ -51,12 +55,13 @@
             </tr>
         </thead>
         <tbody id="moduleTable">
-            @foreach ($modules as $module)
+            @foreach ($data['modules'] as $module)
                 <tr>
                     <td>{{ $module['module'] }} | {{ $module['prix'] }}</td>
                     <td class="inscriptions-count">{{ $module['inscriptions_count'] }}</td>
-                    <td class="montant-total-a-encaissser">{{ $module['montant_total_a_encaissser'] }}</td>
-                    <td class="paid-price">{{ $paidPrice }}</td>
+                    <td class="montant-total-a-encaissser">
+                        {{ $module['montant_total_a_encaissser'] }}</td>
+                    <td class="paid-price">{{ $module['montant_total_payer'] }}</td>
                 </tr>
             @endforeach
             <tr>
@@ -67,6 +72,29 @@
             </tr>
         </tbody>
     </table>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let totalInscriptionsCount = 0;
+            let totalMontantTotalAEncaissser = 0;
+            let totalPaidPrice = 0;
+
+            document.querySelectorAll('#moduleTable tr').forEach(function(row) {
+                const inscriptionsCount = parseInt(row.querySelector('.inscriptions-count')?.textContent ||
+                    0);
+                const montantTotalAEncaissser = parseInt(row.querySelector('.montant-total-a-encaissser')
+                    ?.textContent || 0);
+                const paidPrice = parseInt(row.querySelector('.paid-price')?.textContent || 0);
+
+                totalInscriptionsCount += inscriptionsCount;
+                totalMontantTotalAEncaissser += montantTotalAEncaissser;
+                totalPaidPrice += paidPrice;
+            });
+
+            document.getElementById('totalInscriptionsCount').textContent = totalInscriptionsCount;
+            document.getElementById('totalMontantTotalAEncaissser').textContent = totalMontantTotalAEncaissser;
+            document.getElementById('totalPaidPrice').textContent = totalPaidPrice;
+        });
+    </script>
 </body>
 
 </html>

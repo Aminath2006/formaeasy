@@ -113,8 +113,6 @@
                                 <div class="row">
                                     <div class="col-7">
                                         <div class="row">
-
-
                                             <div class="row">
                                                 <div class="col-8">
                                                     <div class="position-relative">
@@ -151,8 +149,6 @@
 
                                 </div>
                             </form>
-
-
                         </div>
 
                         <div class="table-responsive">
@@ -166,7 +162,7 @@
                                         <th>Date de fin</th>
                                         <th>Module</th>
                                         <th>Actions</th>
-                                        <th>Générer Rapport</th>
+                                        <th>Voir Rapport</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -230,7 +226,6 @@
                                                                 </button>
                                                         </form>
                                                     </span>
-
                                                 </td>
                                                 @if ($formation->cloture == 1)
                                                     <td>

@@ -24,14 +24,19 @@
                 </div>
             </div>
 
-            <div class="col-4 my-3">
-                <select class="form-control" name="formation_id" id="formation_id">
+            <div class="d-flex col-7 my-3 ">
+                <select class="form-control float-end" name="formation_id" id="formation_id">
                     <option value="">Sélectionner une formation</option>
                     @foreach ($formations as $formation)
                         <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                     @endforeach
                 </select>
-                <div class="alert alert-danger d-none" id="error-formation_id"></div>
+                <form action="{{ route('formations.rapport.pdf',$formation->id) }}" class="mx-2" method="get">
+                    <button class="btn btn-light waves-effect waves-light"
+                        title="Exporter le rapport" type="submit">
+                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                    </button>
+                </form>
             </div>
             <div class="row">
                 <div class="col-4">

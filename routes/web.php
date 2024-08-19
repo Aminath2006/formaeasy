@@ -82,8 +82,9 @@ Route::middleware('auth')->group(function () {
     // Cloturer formation
 
     Route::post('formations/{formation}/cloture', [FormationController::class, 'handleCloture'])->name('formations.cloture')->middleware(['permission:modifier-formation']);
-
     Route::post('formations/{formation}/rapport', [FormationController::class, 'rapport'])->name('formations.rapport')->middleware(['permission:modifier-formation']);
+    Route::get('formations/{formation}/rapportpdf', [FormationController::class, 'rapportpdf'])->name('formations.rapport.pdf')->middleware(['permission:modifier-formation']);
+
 
     // CRUD Cours
     Route::resource('cours', coursController::class)->middleware(['permission:ajouter-cours'])->middleware(['permission:modifier-cours'])->middleware(['permission:supprimer-cours']);

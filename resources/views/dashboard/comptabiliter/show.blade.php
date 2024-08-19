@@ -54,7 +54,6 @@
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Comptabilité Des Élèves</h4>
-
                     </div>
                     <div class="card-body">
                         <div class="row d-flex  justify-content-between">
@@ -68,8 +67,6 @@
                                 </div>
                                 <div class="col-6">
                                     <div class="row">
-
-
                                         <div class="row">
                                             <div class="col-8">
                                                 <div class="position-relative">
@@ -96,12 +93,10 @@
                                 </div>
                             </form>
 
-
                         </div>
 
                         <div class="table-responsive">
-                            <table class="table table-bordered align-middle mb-0">
-
+                            <table class="table table-bordered align-middle mb-0 compte-table">
                                 <thead>
                                     <tr>
                                         <th>Etudiants</th>

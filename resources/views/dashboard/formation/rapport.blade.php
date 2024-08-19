@@ -40,19 +40,31 @@
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">
-                                Rapport de la Formation : "{{ $formation->nom }}"
-                                <span class="float-end">Généré le {{ date('Y-m-d H:i:s') }}</span>
+                                <div class="row">
+                                    <div class="col-md">
+                                        Rapport de la formation : "{{ $formation->nom }}"
+                                    </div>
+                                    <div class="col-md d-flex flex-row justify-content-end">
+                                        <span class="me-4">Généré le {{ date('d/m/Y') }}</span>
+                                        <form action="{{ route('formations.rapport.pdf',$formation->id) }}" method="get">
+                                            <button class="btn btn-light waves-effect waves-light float-end"
+                                                title="Exporter le rapport" type="submit">
+                                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
                             </h4>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-bordered align-middle mb-0">
+                                <table class="table table-bordered align-middle mb-0" id="rapport">
                                     <thead>
                                         <tr>
                                             <th>Modules | Prix</th>
-                                            <th>Nombre Total Étudiants Inscrits</th>
-                                            <th>Somme Total a Comptabilisée</th>
-                                            <th>Somme Totale Comptabilisée</th>
+                                            <th>Nombre total étudiants inscrits</th>
+                                            <th>Somme totale à Comptabiliser</th>
+                                            <th>Somme totale comptabilisée</th>
                                         </tr>
                                     </thead>
                                     <tbody id="moduleTable">
@@ -60,7 +72,8 @@
                                             <tr>
                                                 <td>{{ $module['module'] }} | {{ $module['prix'] }}</td>
                                                 <td class="inscriptions-count">{{ $module['inscriptions_count'] }}</td>
-                                                <td class="montant-total-a-encaissser">{{ $module['montant_total_a_encaissser'] }}</td>
+                                                <td class="montant-total-a-encaissser">
+                                                    {{ $module['montant_total_a_encaissser'] }}</td>
                                                 <td class="paid-price">{{ $module['montant_total_payer'] }}</td>
                                             </tr>
                                         @endforeach
@@ -82,6 +95,9 @@
     </div>
     <!-- End Page-content -->
 
+@endsection
+
+@section('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             let totalInscriptionsCount = 0;
@@ -105,5 +121,4 @@
             document.getElementById('totalPaidPrice').textContent = totalPaidPrice;
         });
     </script>
-
-    @endsection
+@endsection

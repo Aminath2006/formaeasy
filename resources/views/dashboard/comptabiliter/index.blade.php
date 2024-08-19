@@ -85,8 +85,7 @@
                                     @forelse ($comptabiliters as $comptabiliter)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $comptabiliter->souscription->formation_module->formation->nom }}
-                                            </td>
+                                            <td>{{ $comptabiliter->souscription->formation_module->formation->nom }}</td>
                                             <td>{{ $comptabiliter->souscription->formation_module->module->nom }}</td>
                                             <td>{{ $comptabiliter->montant }}</td>
                                             <td>{{ $comptabiliter->payer }}</td>
@@ -207,7 +206,7 @@
         }
     });
 
-    // var table = $('.compte-table').DataTable();
+    // var table = $('.compte-table').DataTable();/
 
     $(document).ready(function() {
         // Changement de la formation sélectionnée
