@@ -69,10 +69,11 @@
                                     </div>
                                     <div class="row mb-1">
                                         <div class="col-md-12">
-                                            <label for="cours" class="form-label">Cours</label>
+                                            <label for="cours" class="form-label">Cours (Cours lié à un
+                                                professeur)</label>
                                             <select required class="form-select @error('cours') is-invalid @enderror"
                                                 name="cours" id="cours">
-                                                <option value="">Selectionner un cours</option>
+                                                <option value="all">Tous Les Cours</option>
                                                 @foreach ($cours as $cour)
                                                     <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
                                                 @endforeach
@@ -108,23 +109,35 @@
                                 <div class="col">
                                     <h4 class="card-title">Liste des épreuve</h4>
                                 </div>
-                                <div class="col-5 my-3">
+                                <div class="col-6 my-3">
                                     <select required class="form-select @error('cours') is-invalid @enderror" name="cours"
                                         id="coursfilter">
-                                        <option value="">Selectionner un cours</option>
+                                        <option value="all">Tous Les cours</option>
                                         @foreach ($cours as $cour)
                                             <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
                                         @endforeach
                                     </select>
                                     <div class="alert alert-danger d-none" id="error-formation_id"></div>
                                 </div>
+                                <div class="col-2">
+                                    <form action="{{route('epreuves.pdf')}}" method="post">
+                                        <input type="hidden" name="fmcp"  value="all"  id="fmcp">
+                                        @csrf
+                                        <button id="pdf" class="btn btn-sm btn-light waves-effect waves-light me-2"
+                                                title="Exporter" type="submit" name="print">
+                                            <i class="bi bi-file-earmark-pdf-fill"></i>
+                                            <span>Exporter</span>
+                                        </button>
+                                    </form>
+                                </div>
+
                             </div>
 
                             <div class="card-body">
 
                                 <div class="table-responsive">
                                     <table id="epreuve-table" class="table table-bordered align-middle mb-0">
-
+                                        <input type="hidden" id="epreuv" value="{{ json_encode($epreuves) }}">
                                         <thead>
                                             <tr>
                                                 <th>N°</th>
@@ -144,26 +157,52 @@
                                                 <tr>
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $epreuve->nom }}</td>
-                                                    <td>{{ $epreuve->cours->nom }}</td>
+                                                    <td>{{ $epreuve->cours }}</td>
                                                     <td>{{ $epreuve->created_at->format('D, M Y') }}</td>
-                                                    <td class="d-flex justify-content-between">
+                                                    <td class="d-flex">
                                                         @if($epreuve->file)
-                                                            <span class="d-flex justify-content-between">
+                                                            <span class="d-flex  ms-2 justify-content-between">
                                                             <a target="blank" href="{{ '/storage/'.$epreuve->file }}"
                                                                class="btn btn-info btn-sm" title="Voir plus">
                                                                 <i class="fa fa-eye"></i>
                                                             </a>
                                                         </span>
-                                                        <span class="d-flex justify-content-between">
+                                                            <span class="d-flex ms-2 justify-content-between">
                                                             <a download="" href="{{ '/storage/'.$epreuve->file }}"
                                                                class="btn btn-light btn-sm"
                                                                title="Télécharger le fichier">
                                                                 <i class="fa fa-download"></i>
                                                             </a>
                                                         </span>
-                                                            @else
-                                                        Auncun Fichier Uploader Pour L'instant
                                                         @endif
+                                                        <span class="d-flex ml-2 ms-2 justify-content-between">
+                                                            <a type="button"
+                                                               href="{{route('epreuves.edit', $epreuve->id)}}"
+                                                               class="btn btn-primary btn-sm"
+                                                               title="Modifier">
+                                                                <i class="fa fa-edit"></i>
+                                                            </a>
+                                                        </span>
+                                                        @if(!$epreuve->file)
+                                                            <span>
+                                                            <form class="ms-2"
+                                                                  onsubmit="return confirm('Voulez-vous Vraiment Supprimer Cette Formation');"
+                                                                  action="{{route('epreuves.destroy', $epreuve->id)}}"
+                                                                  method="post">
+                                                                @csrf
+                                                                <span class="d-flex justify-content-between">
+                                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                                    title="Supprimer l'épreuve">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                            </span>
+                                                        </form>
+                                                        </span>
+                                                            @endif
+
+                                                            </span>
+
+
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -203,17 +242,19 @@
 
             $('#coursfilter').on('change', function() {
                 let cours_id = $('#coursfilter').val();
+                $('#fmcp').val(cours_id);
                 if (cours_id) {
                     $.ajax({
                         url: "{{ route('epreuve.getcours') }}",
                         type: "GET",
                         data: {
-                            fmc_id: cours_id
+                            fmc_id: cours_id,
+                            user_type: 'admin',
                         },
                         success: function(response) {
                             if (response.success) {
                                 table.destroy();
-                                $('#epreuve-tbody').html(response.html);
+                                $('#epreuve-table').html(response.html);
                                 table = $('#epreuve-table').DataTable({
 
                                 });
@@ -233,5 +274,7 @@
                 }
 
             });
+
+
         </script>
     @endsection

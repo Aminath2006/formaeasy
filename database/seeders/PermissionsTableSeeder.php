@@ -23,7 +23,7 @@ class PermissionsTableSeeder extends Seeder
 
         $personnel_permissions = [
             'emarger', 'epreuve', 'fichier', 'ajouter-note', 'voir-presence',
-            'emargement', 'ajouter-presence', 'paiement',
+            'emargement', 'ajouter-presence', 'paiement', 'upload-fichier',
         ];
 
         $admin_permissions = [
@@ -40,7 +40,7 @@ class PermissionsTableSeeder extends Seeder
             'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin',
             'ajouter-ue', 'modifier-ue', 'supprimer-ue',
             'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification',
-            'customizer', 'certification', 'bulletin', 'critere', 'comptabiliter',
+            'customizer', 'certification', 'bulletin', 'critere', 'comptabiliter','create-fichier',
         ];
 
         // $secretaire_permissions = [
