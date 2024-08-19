@@ -139,8 +139,8 @@
                                         </div>
                                     </div>
                                     <div class="col-5">
-                                        <button class="btn btn-light waves-effect waves-light me-2"
-                                            title="Exporter" type="submit" name="print">
+                                        <button class="btn btn-light waves-effect waves-light me-2" title="Exporter"
+                                            type="submit" name="print">
                                             <i class="bi bi-file-earmark-pdf-fill"></i>
                                         </button>
 
@@ -160,7 +160,7 @@
                                         <th>Date de fin</th>
                                         <th>Module</th>
                                         <th>Actions</th>
-                                     </tr>
+                                    </tr>
                                 </thead>
                                 <tbody>
                                     @if ($formations->isEmpty())
@@ -225,6 +225,20 @@
                                                                     <i class="fa fa-unlock"></i> @endif
                                                                 </button>
                                                         </form>
+                                                        @if ($formation->cloture == 1)
+                                                            <form
+                                                                action="{{ route('formations.rapport', $formation->id) }}"
+                                                                method="post" class="ms-2">
+                                                                @csrf
+                                                                <button
+                                                                    class="btn btn-sm btn-light waves-effect waves-light me-2"
+                                                                    title="Voir le rapport" type="submit"
+                                                                    name="print">
+                                                                    <i class="fa fa-file-alt"></i>
+                                                                </button>
+                                                            </form>
+                                                        @endif
+
                                                     </span>
 
                                                 </td>
