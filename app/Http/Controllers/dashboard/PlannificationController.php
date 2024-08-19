@@ -34,7 +34,7 @@ class PlannificationController extends Controller
             'nom' => $request['nom'],
             'date_debut' => $request['date_debut'],
             'date_fin' => $request['date_fin'],
-            'is_sous_plannification' => $request['is_sous_plannification'] == '' ? false : $request['is_sous_plannification'],
+            'is_sous_plannification' => $request['is_sous_plannification'] == '' ? false :  $request['is_sous_plannification'],
             'sous_plannification_id' => $request['sous_plannification_id'],
             'formation_id' => $request['formation_id'],
         ]);
@@ -107,18 +107,15 @@ class PlannificationController extends Controller
 
     public function destroy(Request $request)
     {
-        try {
-            $plannification = Plannification::findOrFail($request->id);
-            $plannification->delete();
+        $plannification = Plannification::find($request->plannifId);
 
+        if ($plannification) {
+            $plannification->delete();
             return response()->json(['success' => true, 'message' => 'Plannification supprimée avec succès.']);
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return response()->json(['success' => false, 'error' => 'Plannification introuvable.'], 404);
-        } catch (\Exception $e) {
-            return response()->json(['success' => false, 'error' => 'Une erreur s\'est produite.'], 500);
+        } else {
+            return response()->json(['success' => false, 'error' => 'Plannification introuvable.']);
         }
     }
-
 
     public function getPlannification(Request $request)
     {

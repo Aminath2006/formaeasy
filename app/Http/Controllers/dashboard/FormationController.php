@@ -4,6 +4,7 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Models\Formation;
+use App\Models\FormationModule;
 use App\Models\Module;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -26,12 +27,12 @@ class FormationController extends Controller
      */
     public function index()
     {
-        $formations = Formation::with('modules')->paginate(5);
+        $formations = Formation::with('modules');
         $modules = Module::all();
         $q = null;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
-            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->paginate(5);
+            $formations = $formations->where('nom', 'LIKE', '%' . $q . '%');
         }
         if (isset($_GEt['reset'])) {
             $_GET['search'] = null;
@@ -39,11 +40,13 @@ class FormationController extends Controller
         }
         if (isset($_GET['print'])) {
             $q = $_GET['search'];
-            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->paginate(5);
+            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->where('isdelete', false)->paginate(10);
             $pdf = PDF::loadView('pdf.formationList', compact('formations', 'q'))
                 ->setPaper('A4');
             return $pdf->download('ListeFormations.pdf');
         }
+
+        $formations = $formations->where('isdelete', false)->paginate(10);
         return view('dashboard.formation.index', compact('formations', 'modules', 'q'));
     }
 
@@ -77,7 +80,7 @@ class FormationController extends Controller
      */
     public function show(Formation $formation)
     {
-        $modules = Module::all();
+        $modules = Module::where('isdelete', false)->get();
         $formation->load('modules');
         $formationRessources = Formation::with('ressources')->findOrFail($formation->id);
         foreach ($modules as $module) {
@@ -94,7 +97,7 @@ class FormationController extends Controller
     public function edit(Formation $formation)
     {
         $modules = Module::all();
-        $formations = Formation::all();
+        $formations = Formation::paginate(10);
         return view('dashboard.formation.edit', compact('formation', 'formations', 'modules'));
     }
 
@@ -128,9 +131,15 @@ class FormationController extends Controller
     public function destroy($id)
     {
         $formation = Formation::findOrFail($id);
-        $formation->delete();
+        $formation_module = FormationModule::where('formation_id', $formation->id)->first();
+        if (!$formation_module) {
+            $formation->isdelete = true;
+            $formation->save();
+            notify()->success('Formation Supprimer avec succès', 'Succès');
+            return redirect()->route('formations.index');
+        }
 
-        notify()->success('Formation Supprimer avec succès', 'Succès');
+        notify()->warning('Cette formation ne peut être supprimer', 'Erreur');
 
         return redirect()->route('formations.index');
     }

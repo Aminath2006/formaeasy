@@ -44,6 +44,36 @@
                         </a>
                     </li>
                 @endcan
+
+                @can('comptabiliter')
+                    <!-- Comptabilité liée aux étudiants et autres -->
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow">
+                            <i data-feather="bar-chart-2"></i>
+                            <span data-key="t-tables">Comptabilité</span>
+                        </a>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Étudiants</a></li>
+                            <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Point
+                                    Journalier</a></li>
+                        </ul>
+                    </li>
+                @endcan
+                @can('ajouter-ressource')
+                    <!-- Ressources pour les cours et autres -->
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow">
+                            <i data-feather="package"></i>
+                            <span data-key="t-tables">Ressources</span>
+                        </a>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            <li><a href="{{ Route('ressources.index') }}" data-key="t-formule-note">Ajouter une
+                                    Ressource</a></li>
+                            <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">Ressources
+                                    Journalières</a></li>
+                        </ul>
+                    </li>
+                @endcan
                 @can('epreuve')
                     <!-- Epreuves associées aux cours -->
                     <li>

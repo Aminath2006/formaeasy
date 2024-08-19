@@ -72,7 +72,6 @@
                     <tr>
                         <th>N°</th>
                         <th>Nom</th>
-                        <th>Détails</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -85,8 +84,6 @@
                             <tr>
                                 <td>{{ ++$key }}</td>
                                 <td>{{ $cour->nom }}</td>
-                                <td>{{ mb_substr($cour->Description, 0, 30) . '...' }}</td>
-
                             </tr>
                         @endforeach
                     @endif

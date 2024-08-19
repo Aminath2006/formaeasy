@@ -35,7 +35,7 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-3">
+            <div class="col-md-4 ">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Ajouter une formation</h4>
@@ -99,10 +99,10 @@
                 </div>
             </div>
 
-            <div class="col-9">
+            <div class="col-md-8">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste des formations</h4>
+                        <h4 class="card-title">Liste des formations </h4>
 
                     </div>
 
@@ -157,12 +157,13 @@
                                     <tr>
                                         <th>N°</th>
                                         <th>Nom</th>
-                                        <th>Description</th>
                                         <th>Date de début</th>
                                         <th>Date de fin</th>
                                         <th>Module</th>
                                         <th>Actions</th>
-                                        <th>Voir Rapport</th>
+                                        <<<<<<< HEAD <th>Voir Rapport</th>
+                                            =======
+                                            >>>>>>> origin/Leo
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -173,9 +174,8 @@
                                     @else
                                         @foreach ($formations as $formation)
                                             <tr>
-                                                <td>{{ $formation->id }}</td>
+                                                <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $formation->nom }}</td>
-                                                <td>{{ mb_substr($formation->Description, 0, 25) . '...' }}</td>
                                                 <td>{{ $formation->date_debut }}</td>
                                                 <td>{{ $formation->date_fin }}</td>
                                                 <td class="w-25">
@@ -189,35 +189,39 @@
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <span class="d-flex justify-content-between">
+                                                    <span class="d-flex">
                                                         <a href="{{ route('formations.show', $formation->id) }}"
-                                                            class="btn btn-info btn-sm" title="Voir plus">
+                                                            class="btn btn-info btn-sm " title="Voir plus">
                                                             <i class="fa fa-eye"></i>
                                                         </a>
-                                                        <a href="{{ route('formations.edit', $formation->id) }}"
-                                                            class="btn btn-primary btn-sm"
-                                                            title="Modifier la formation">
-                                                            <i class="fa fa-edit"></i>
-                                                        </a>
-                                                        <form
-                                                            action="{{ route('formations.destroy', $formation->id) }}"
-                                                            method="post">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm"
-                                                                title="Supprimer la formation">
-                                                                <i class="fa fa-trash"></i>
-                                                            </button>
-                                                        </form>
+                                                        @if ($formation->cloture == 0)
+                                                            <a href="{{ route('formations.edit', $formation->id) }}"
+                                                                class="btn btn-primary btn-sm ms-2"
+                                                                title="Modifier la formation">
+                                                                <i class="fa fa-edit"></i>
+                                                            </a>
+                                                            <form
+                                                                action="{{ route('formations.destroy', $formation->id) }}"
+                                                                method="post" class="ms-2"
+                                                                onsubmit="return confirm('Voulez-vous Vraiment Supprimer Cette Formation');">
+                                                                @csrf
+                                                                @method('DELETE')
+                                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                                    title="Supprimer la formation">
+                                                                    <i class="fa fa-trash"></i>
+                                                                </button>
+                                                            </form>
+                                                        @endif
                                                         <form
                                                             action="{{ route('formations.cloture', $formation->id) }}"
-                                                            method="post">
+                                                            method="post" class="ms-2">
                                                             @csrf
                                                             @method('POST')
                                                             <button type="submit"
                                                                 @if ($formation->cloture == 0) title="Cloturer La Formation"
-                                                                    class="btn  btn-sm btn-dark ">
+                                                                    class="btn  btn-sm btn-dark">
                                                                 <i class="fa fa-lock"></i>
+
                                                             @elseif($formation->cloture == 1)
                                                                     title="Ouvrir La Formation" class="btn  btn-sm
                                                                     btn-success ">
@@ -225,30 +229,33 @@
                                                                     <i class="fa fa-unlock"></i> @endif
                                                                 </button>
                                                         </form>
+
+                                                        @if ($formation->cloture == 1)
+                                                            <form
+                                                                action="{{ route('formations.rapport', $formation->id) }}"
+                                                                method="post" class="ms-2">
+                                                                @csrf
+                                                                <button
+                                                                    class="btn btn-sm btn-light waves-effect waves-light me-2"
+                                                                    title="Voir le rapport" type="submit"
+                                                                    name="print">
+                                                                    <i class="fa fa-file-alt"></i>
+                                                                </button>
+                                                            </form>
+                                                        @endif
                                                     </span>
+
                                                 </td>
-                                                @if ($formation->cloture == 1)
-                                                    <td>
-                                                        <form
-                                                            action="{{ route('formations.rapport', $formation->id) }}"
-                                                            method="post">
-                                                            @csrf
-                                                            <button class="btn btn-light waves-effect waves-light me-2"
-                                                                title="Voir le rapport" type="submit"
-                                                                name="print">
-                                                                <i class="fa fa-file-alt"></i>
-                                                            </button>
-                                                        </form>
-                                                    </td>
-                                                @endif
 
                                             </tr>
                                         @endforeach
-                                        {{ $formations->links() }}
 
                                     @endif
                                 </tbody>
                             </table>
+                            <div class="mt-2">
+                                {{ $formations->links() }}
+                            </div>
                         </div> <!-- end table-responsive-->
                     </div>
                 </div>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cours;
+use App\Models\FormationModuleCours;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
@@ -22,24 +23,29 @@ class coursController extends Controller
      */
     public function index()
     {
-        $cours = Cours::all();
-        $q = null;
-        if (isset($_GET['sort'])) {
-            $q = $_GET['search'];
-            $cours = Cours::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
+        $q = request()->input('search');
+        $coursQuery = Cours::where('isdelete', false);
 
+        // Recherche si un paramètre est fourni
+        if (!empty($q)) {
+            $coursQuery->where('nom', 'LIKE', '%' . $q . '%');
         }
-        if (isset($_GEt['reset'])) {
-            $_GEt['search'] = null;
+
+        // Gestion de la réinitialisation
+        if (request()->has('reset')) {
             return redirect()->route('cours.index');
         }
-        if (isset($_GET['print'])) {
-            $q = $_GET['search'];
-            $cours = Cours::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
+
+        // Gestion de l'export PDF
+        if (request()->has('print')) {
+            $cours = $coursQuery->get(); // Ici, pas de pagination, on récupère tout pour l'export
             $pdf = PDF::loadView('pdf.coursList', compact('cours', 'q'))
                 ->setPaper('A4', 'landscape');
             return $pdf->download('ListeCours.pdf');
         }
+
+        // Pagination après les filtres
+        $cours = $coursQuery->paginate(10); // Utilisation de paginate pour la pagination
         return view('dashboard.cours.index', compact('cours', 'q'));
     }
 
@@ -49,10 +55,14 @@ class coursController extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'nom' => 'required|string|max:255|unique:cours,nom',
+            'nom' => 'required|string|max:255',
             'description' => 'nullable|string'
         ]);
-
+        $cours = Cours::where([['is_delete', false], ['nom', $request->nom]]);
+        if ($cours) {
+            notify()->warning('Un cours avec le même nom et  existe déjà');
+            return back();
+        }
         Cours::create($validatedData);
         notify()->success('Cours Ajouter Avec Succès', 'Succès',);
         return redirect()->route('cours.index');
@@ -71,11 +81,32 @@ class coursController extends Controller
      */
     public function edit(Cours $cour)
     {
-        $cours = Cours::all();
+        $q = request()->input('search');
+        $coursQuery = Cours::where('isdelete', false);
         $message = "Aucune donnée dans le tableau.";
-        if (count($cours) > 0) {
+        if (count($coursQuery->get()) > 0) {
             $message = "";
         }
+
+        // Recherche si un paramètre est fourni
+        if (!empty($q)) {
+            $coursQuery->where('nom', 'LIKE', '%' . $q . '%');
+        }
+        // Gestion de la réinitialisation
+        if (request()->has('reset')) {
+            return redirect()->route('cours.index');
+        }
+
+        // Gestion de l'export PDF
+        if (request()->has('print')) {
+            $cours = $coursQuery->get(); // Ici, pas de pagination, on récupère tout pour l'export
+            $pdf = PDF::loadView('pdf.coursList', compact('cours', 'q'))
+                ->setPaper('A4', 'landscape');
+            return $pdf->download('ListeCours.pdf');
+        }
+
+        // Pagination après les filtres
+        $cours = $coursQuery->paginate(10); // Utilisation de paginate pour la pagination
         return view('dashboard.cours.edit', compact('cour', 'cours', 'message'));
     }
 
@@ -88,7 +119,11 @@ class coursController extends Controller
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string'
         ]);
-
+        $cours = Cours::where([['isdelete', false], ['nom', $request->nom]])->first();
+        if ($cours && $cours->id != $cour->id) {
+            notify()->warning('Un cours avec le même nom et  existe déjà');
+            return back();
+        }
         $cour->update($validatedData);
 
 
@@ -102,9 +137,15 @@ class coursController extends Controller
      */
     public function destroy(Cours $cour)
     {
-        $cour->delete();
+        $formation_module_cours = FormationModuleCours::where('cours_id', $cour->id)->first();
+        if (!$formation_module_cours) {
+            $cour->isdelete = true;
+            $cour->save();
+            notify()->success('Cours Supprimer avec succès', 'Succès');
+            return redirect()->route('cours.index');
+        }
 
-        notify()->warning('Cours Supprimer', 'Suppression');
+        notify()->warning('Ce cours ne peut être supprimer', 'Erreur');
 
         return redirect()->route('cours.index');
     }
