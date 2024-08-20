@@ -287,7 +287,7 @@ class NoteEtudiantController extends Controller
 
     public function listeNoteEtudiant(Request $request)
     {
-        $formations =  Formation::all();
+        $formations =  Formation::where('cloture',0)->get();
          $etudiants=[];
 
         if (isset($_GET['filtre']))
@@ -297,6 +297,7 @@ class NoteEtudiantController extends Controller
             $moduleId = $_GET['moduleid'];
 
             $formationModule = FormationModule::where('formation_id', $formationId)
+                ->where('cloture', 0)
                 ->where('module_id', $moduleId)
                 ->with(['souscriptions.etudiant']) // Charger les souscriptions et les étudiants associés
                 ->get();
@@ -322,14 +323,15 @@ class NoteEtudiantController extends Controller
         $moduleId = $_GET['moduleidInput'];
         $etudiantId = $_GET['etudiantId'];
         $typeNotes = Note_Formule::all();
-        $fm = FormationModule::query()->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
-        $fMC = FormationModuleCours::query()->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
+        $fm = FormationModule::query()->where('cloture', 0)->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
+        $fMC = FormationModuleCours::query()->where('cloture', 0)->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
         $etudiantselect = Etudiant::find($etudiantId);
         $etudiantNotes = [];
 
         $formation = Formation::find($formationId);
         $module = Module::find($moduleId);
         $formationModule = FormationModule::where('formation_id', $formationId)
+            ->where('cloture', 0)
             ->where('module_id', $moduleId)
             ->with(['souscriptions.etudiant'])
             ->get();
@@ -487,13 +489,14 @@ class NoteEtudiantController extends Controller
     {
         $etudiants = [];
         $typeNotes = Note_Formule::all();
-        $fm = FormationModule::query()->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
-        $fMC = FormationModuleCours::query()->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
+        $fm = FormationModule::query()->where('cloture', 0)->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
+        $fMC = FormationModuleCours::query()->where('cloture', 0)->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
         $etudiantNotes = [];
         $coursNotes = [];
         $formation = Formation::find($formationId);
         $module = Module::find($moduleId);
         $formationModule = FormationModule::where('formation_id', $formationId)
+            ->where('cloture', 0)
             ->where('module_id', $moduleId)
             ->with(['souscriptions.etudiant'])
             ->get();

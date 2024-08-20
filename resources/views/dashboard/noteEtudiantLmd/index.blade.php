@@ -60,8 +60,7 @@
                         </select>
                     </div>
                     <div class="col-2">
-                        <button class="btn btn-primary" id="generer" type="button"><i
-                                class="fa fa-sync-alt mx-2"></i>Générer</button>
+                        <button class="btn btn-primary" id="generer" type="button">Générer</button>
                     </div>
                 </div>
             </div>

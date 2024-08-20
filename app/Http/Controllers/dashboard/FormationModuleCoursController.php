@@ -60,7 +60,7 @@ class FormationModuleCoursController extends Controller
             ->toArray();
 
         // Récupération de tous les cours disponibles
-        $all_cours = Cours::all();
+        $all_cours = Cours::where('isdelete', false)->get();
 
         // Parcours de tous les cours disponibles pour ajouter la propriété 'existe'
         foreach ($all_cours as $cour) {

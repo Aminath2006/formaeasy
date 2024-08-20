@@ -90,7 +90,7 @@
                             <tbody id="listNote">
                                 @forelse ($notes as $note)
                                     <tr>
-                                        <td>{{ $note->id }}</td>
+                                        <td>{{$loop->iteration}}</td>
                                         <td>{{ $note->name }}</td>
                                         <td>
                                             @if ($note->formule)

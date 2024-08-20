@@ -42,9 +42,9 @@ class BulletinController extends Controller
 
 
         Bulletins::create($data);
+        notify('success', 'Bulletin créé avec succès.');
+        return redirect()->route('bulletins.index');
 
-        return redirect()->route('bulletins.index')
-            ->with('success', 'Bulletin créé avec succès.');
     }
 
     public function show($id)
@@ -80,9 +80,8 @@ class BulletinController extends Controller
         ];
 
         $bulletin->update($data);
-
-        return redirect()->route('bulletins.index')
-            ->with('success', 'Bulletin mis à jour avec succès.');
+        notify('success', 'Bulletin mis à jour avec succès.');
+        return redirect()->route('bulletins.index');
     }
 
     public function destroy($id)
@@ -96,7 +95,7 @@ class BulletinController extends Controller
         $bulletin->isdelete = true;
         $bulletin->save();
 
-        notify()->success('Bulletin supprimer', 'Suppression');
+        notify()->success('Bulletin supprimé avec succes', 'Suppression');
         return redirect()->route('bulletins.index');
     }
 }

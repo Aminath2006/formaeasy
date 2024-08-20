@@ -136,7 +136,7 @@ class EtudiantController extends Controller
         // Création de l'étudiant avec les données validées
         Etudiant::create($validatedData);
 
-        notify()->success('Étudiant ajouté avec succès', 'Succès');
+        notify()->success('Étudiant inscrit avec succès', 'Succès');
 
         return redirect()->back();
     }
