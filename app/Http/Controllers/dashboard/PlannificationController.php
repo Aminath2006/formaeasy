@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
+use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Formation;
-use App\Models\Plannification;
 use Illuminate\Http\Request;
+use App\Models\Plannification;
+use App\Http\Controllers\Controller;
 
 class PlannificationController extends Controller
 {
@@ -139,6 +140,7 @@ class PlannificationController extends Controller
     }
 
 
+
     public function getFormationInfo($formation_id)
     {
         $formationinfos = Formation::findOrFail($formation_id);
@@ -152,5 +154,17 @@ class PlannificationController extends Controller
             'formationinfos' => $formationinfos,
             'plannifications' => $plannifications
         ]);
+    }
+
+    public function getPlannificationPdf($formation_id)
+    {
+
+        $formation = Formation::find($formation_id);
+        
+        $plannifications = Plannification::where('formation_id', $formation_id)->where('is_sous_plannification', 0)->get();
+
+        $pdf = PDF::loadView('pdf.plannification', compact('plannifications', 'formation'))->setPaper('A4');
+
+        return $pdf->download('plannification.pdf');
     }
 }

@@ -24,14 +24,18 @@
                 </div>
             </div>
 
-            <div class="col-4 my-3">
-                <select class="form-control" name="formation_id" id="formation_id">
+            <div class="d-flex col-7 my-3 ">
+                <select class="form-control float-end" name="formation_id" id="formation_id">
                     <option value="">Sélectionner une formation</option>
                     @foreach ($formations as $formation)
                         <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                     @endforeach
                 </select>
-                <div class="alert alert-danger d-none" id="error-formation_id"></div>
+                <form action="{{ route('download.plannification.pdf', $formation->id) }}" class="mx-2" method="get">
+                    <button class="btn btn-light waves-effect waves-light" title="Exporter le rapport" type="submit">
+                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                    </button>
+                </form>
             </div>
             <div class="row">
                 <div class="col-4">
@@ -139,7 +143,7 @@
         $(document).ready(function() {
             var is_s_p;
 
-            var table =$('#plannification-table').DataTable({});
+            var table = $('#plannification-table').DataTable({});
 
             $("#plan_select").prop("disabled", true);
 
@@ -156,9 +160,11 @@
             let plannifications = [];
             let formationDates = {};
             let palnnif = '';
+            let formation;
 
             $('#formation_id').on('change', function() {
                 let formation_id = $(this).val();
+                formation = formation_id;
                 if (formation_id) {
                     $.ajax({
                         url: '{{ route('get-formation-info', ':formation_id') }}'.replace(
@@ -168,7 +174,7 @@
                         success: function(response) {
                             table.destroy();
                             $('#plannification-list').html(response.html);
-                            table =$('#plannification-table').DataTable({});
+                            table = $('#plannification-table').DataTable({});
                             $('#plan_select').empty().append(response.html2)
 
                             if (response.formationinfos) {
@@ -385,5 +391,7 @@
                 }
             });
         }
+
+
     </script>
 @endsection

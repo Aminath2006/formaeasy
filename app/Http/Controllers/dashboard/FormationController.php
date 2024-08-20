@@ -221,44 +221,84 @@ class FormationController extends Controller
     {
         $formation_id = $formation->id;
 
+        // Charge la formation avec les modules et le nombre de souscriptions
         $formation = Formation::with(['modules' => function ($query) {
             $query->withCount('souscriptions');
         }])->find($formation_id);
-        $data = [];
-        $formation_modules = $formation->formation_module;
 
-        // Sous-requête pour obtenir les dernières entrées de la table comptabilité
-        $latestComptabilites = DB::table('comptabilites as c1')
-            ->select('c1.*')
-            ->join(DB::raw('(SELECT etudiants_id, souscriptions_id, MAX(id) AS max_id FROM comptabilites GROUP BY etudiants_id, souscriptions_id) as c2'), function ($join) {
-                $join->on('c1.etudiants_id', '=', 'c2.etudiants_id')
-                    ->on('c1.souscriptions_id', '=', 'c2.souscriptions_id')
-                    ->on('c1.id', '=', 'c2.max_id');
-            });
+        $modules = [];
+        $totalInscriptionsCount = 0;
+        $totalMontantTotalAEncaissser = 0;
+        $totalPaidPrice = 0;
 
-        // Calculer le prix total en rejoignant les dernières entrées avec les autres tables
-        $paidPrice = DB::table('formations as f')
-            ->join('formation_module as fm', 'f.id', '=', 'fm.formation_id')
-            ->join('souscriptions as s', 'fm.id', '=', 's.formation_module_id')
-            ->joinSub($latestComptabilites, 'latest_comptabilites', function ($join) {
-                $join->on('s.id', '=', 'latest_comptabilites.souscriptions_id');
-            })
-            ->where('f.id', $formation_id)
-            ->sum('latest_comptabilites.payer');
-
-        $data['paidPrice'] = $paidPrice;
-        $data['modules'] = [];
+        // Itération sur chaque module de la formation
         foreach ($formation->modules as $module) {
-            foreach ($module->souscriptions as $mont) {
-                $data['modules'][] = [
-                    'module' => $module->nom,
-                    'prix' => $module->prix,
-                    'inscriptions_count' => $module->souscriptions_count,
-                    'montant_total_a_encaissser' => $module->prix * $module->souscriptions_count,
-                    'montant_total_payer' => $mont->comptabilite->detailComptabilite->sum('payer'),
-                ];
+            $montant_total_payer = 0;
+
+            foreach ($module->souscriptions as $souscription) {
+                if ($souscription->comptabilite && $souscription->comptabilite->detailComptabilite) {
+                    $montant_total_payer += $souscription->comptabilite->detailComptabilite->sum('payer');
+                }
             }
+
+            $modules[] = [
+                'module' => $module->nom,
+                'prix' => $module->prix,
+                'inscriptions_count' => $module->souscriptions_count,
+                'montant_total_a_encaissser' => $module->prix * $module->souscriptions_count,
+                'montant_total_payer' => $montant_total_payer,
+            ];
+
+            // Calcul des totaux
+            $totalInscriptionsCount += $module->souscriptions_count;
+            $totalMontantTotalAEncaissser += $module->prix * $module->souscriptions_count;
+            $totalPaidPrice += $montant_total_payer;
         }
-        return view('dashboard.formation.rapport', compact('data', 'formation'));
+
+        return view('dashboard.formation.rapport', compact('modules', 'formation', 'totalInscriptionsCount', 'totalMontantTotalAEncaissser', 'totalPaidPrice'));
+    }
+    public function rapportpdf(Formation $formation)
+    {
+        $formation_id = $formation->id;
+
+        // Charge la formation avec les modules et le nombre de souscriptions
+        $formation = Formation::with(['modules' => function ($query) {
+            $query->withCount('souscriptions');
+        }])->find($formation_id);
+
+        $modules = [];
+        $totalInscriptionsCount = 0;
+        $totalMontantTotalAEncaissser = 0;
+        $totalPaidPrice = 0;
+
+        // Itération sur chaque module de la formation
+        foreach ($formation->modules as $module) {
+            $montant_total_payer = 0;
+
+            foreach ($module->souscriptions as $souscription) {
+                if ($souscription->comptabilite && $souscription->comptabilite->detailComptabilite) {
+                    $montant_total_payer += $souscription->comptabilite->detailComptabilite->sum('payer');
+                }
+            }
+
+            $modules[] = [
+                'module' => $module->nom,
+                'prix' => $module->prix,
+                'inscriptions_count' => $module->souscriptions_count,
+                'montant_total_a_encaissser' => $module->prix * $module->souscriptions_count,
+                'montant_total_payer' => $montant_total_payer,
+            ];
+
+            // Calcul des totaux
+            $totalInscriptionsCount += $module->souscriptions_count;
+            $totalMontantTotalAEncaissser += $module->prix * $module->souscriptions_count;
+            $totalPaidPrice += $montant_total_payer;
+        }
+
+        // Génération du PDF
+        $pdf = PDF::loadView('pdf.rapportFormation', compact('modules', 'formation', 'totalInscriptionsCount', 'totalMontantTotalAEncaissser', 'totalPaidPrice'))
+            ->setPaper('A4');
+
+        return $pdf->download('RapportFormation.pdf');
     }
 }

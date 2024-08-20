@@ -113,8 +113,7 @@ class AjaxController extends Controller
 
         return redirect()->back();
     }
-
-    public function getEtudiantModule($id)
+        public function getEtudiantModule($id)
     {
         $donnees = Souscription::query()
             ->where('etudiants_id', $id)
@@ -148,13 +147,13 @@ class AjaxController extends Controller
         $formation = Formation::find($formationId);
         $module = $formation->modules->firstWhere('id', $moduleId);
         $data = ['formation' => $formation, 'modules' => $module];
-
+        dd($data);
         return Response::json(['success' => true, 'data' => $data, 'formation' => $formation]);
     }
 
     public function getConptabiliter($id)
     {
-        $comptabilite = Comptabilite::where('id',$id)->with('souscription.formation_module.module')->first();
+        $comptabilite = Comptabilite::where('id', $id)->with('souscription.formation_module.module')->first();
         $idmodule = $comptabilite->souscription->formation_module->module->id;
         $payerParTranche = PayerParTranche::query()->where('modules_id', $idmodule)->get();
         $payerParTrancheExiste = false;
@@ -170,7 +169,7 @@ class AjaxController extends Controller
     public function getDetailsComptabiliter($id)
     {
         $detailsComptabiliter = DetailsComptabiliter::query()->where('comptabilite_id', $id)->get();
-        $comptabilite = Comptabilite::where('id',$id)->with('souscription.formation_module.module')->first();
+        $comptabilite = Comptabilite::where('id', $id)->with('souscription.formation_module.module')->first();
         $html = view('dashboard.comptabiliter.detailsFacture', compact('detailsComptabiliter'))->render();
 
         return Response::json(['html' => $html, 'success' => true, 'formation' => $comptabilite->souscription->formation_module->formation->nom . ' module : ' . $comptabilite->souscription->formation_module->module->nom]);
@@ -208,11 +207,11 @@ class AjaxController extends Controller
 
         $data = FormationModuleCours::query()
             ->where('formation_module_id', $moduleId)
-            ->with(['formation_module.formation', 'cours','formation_module.module']) // Charger les relations formation et module
+            ->with(['formation_module.formation', 'cours', 'formation_module.module']) // Charger les relations formation et module
             ->get();
 
-        $periode= Plannification::where('formation_id', $data[0]->formation_module->formation->id)->get();
-        return Response::json(['cours' => $data,'periode'=>$periode, 'success' => true]);
+        $periode = Plannification::where('formation_id', $data[0]->formation_module->formation->id)->get();
+        return Response::json(['cours' => $data, 'periode' => $periode, 'success' => true]);
     }
 
     public function getPeriode($id)
@@ -275,6 +274,4 @@ class AjaxController extends Controller
 
         return response()->json(['emplois_du_temps' => $emploisDuTemps]);
     }
-
-
 }

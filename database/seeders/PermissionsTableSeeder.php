@@ -43,6 +43,10 @@ class PermissionsTableSeeder extends Seeder
             'customizer', 'certification', 'bulletin', 'critere', 'comptabiliter','create-fichier',
         ];
 
+        // $secretaire_permissions = [
+
+        // ];
+
         // Create permissions
         $all_permissions = array_merge($admin_permissions, $personnel_permissions, $etudiant_permissions, $permissions_together);
         foreach ($all_permissions as $permission) {
@@ -54,6 +58,7 @@ class PermissionsTableSeeder extends Seeder
         $admin = Role::findById(2); // Admin
         $etudiant = Role::findById(3); // Etudiant
         $personnel = Role::findById(4); // Personnel
+        // $secretaire = Role::findByName(5); // Sécretaire
 
         // SuperAdmin gets all permissions
         $superAdmin->syncPermissions($all_permissions);
@@ -66,6 +71,9 @@ class PermissionsTableSeeder extends Seeder
 
         // Etudiant gets student-specific permissions
         $etudiant->syncPermissions($etudiant_permissions);
+
+         // Sécretaire gets secrétaire-specific permissions and common permissions
+        //  $secretaire->syncPermissi   ons(array_merge($secretaire_permissions, $permissions_together));
 
         // Both personnel and etudiant get shared permissions
         $etudiant->givePermissionTo($permissions_together);

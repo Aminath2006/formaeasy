@@ -17,6 +17,7 @@ class RolesTableSeeder extends Seeder
             'Admin',
             'Etudiant',
             'Personnel',
+            'Sécretaire',
         ];
         foreach ($roles as $role) {
             Role::create(['name' => $role]);
