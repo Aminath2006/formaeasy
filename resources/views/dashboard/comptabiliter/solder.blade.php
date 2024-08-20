@@ -42,7 +42,7 @@
                         <div class="row">
                             <div class="col-md-5 my-1">
                                 <select id="formation-select" class="form-select w-100">
-                                    <option value="{{ null }}">Sélectionner Une Formation</option>
+                                    <option value="tout">Tous les formations</option>
                                     @foreach ($formations as $formation)
                                         <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                                     @endforeach
@@ -51,7 +51,7 @@
 
                             <div class="col-md-5 my-1">
                                 <select id="module-select" class="form-select w-100">
-                                    <option value="{{ null }}">Sélectionner Un Module</option>
+                                    <option value="{{ null }}">Sélectionner un module</option>
                                 </select>
                             </div>
 
@@ -63,7 +63,7 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="table-responsive">
+                        <div class="table-responsive" id="table">
                             <table id="table-solder" class="table table-bordered align-middle mb-0">
 
                                 <thead>
@@ -112,7 +112,7 @@
 
 @section('scripts')
 <script>
-    // var table = $('#table-solder').DataTable();
+
 
     $(document).ready(function() {
         // Changement de la formation sélectionnée
@@ -122,7 +122,7 @@
                 '<option value="">Choisir un module</option>');
             var formation_id = $(this).val();
             var etudiants_id = $('#etudiants_id').val(); // Assurez-vous de récupérer la valeur ici
-            if (formation_id) {
+            if (formation_id !== 'tout') {
                 $.ajax({
                     url: "{{ route('get-modules-for-personnel', ':formation_id') }}".replace(
                         ':formation_id', formation_id),
@@ -141,8 +141,8 @@
                         console.error('Erreur lors de la récupération des modules:', error);
                     }
                 });
-                getcomptabiliterformation(formation_id, etudiants_id);
             }
+            getcomptabiliterformation(formation_id, etudiants_id);
         });
         $('#module-select').change(function() {
             var formation_id = $('#formation-select').val();
@@ -153,6 +153,8 @@
                 getcomptabiliterformation(formation_id, etudiants_id, module_id);
             }
         });
+
+        var table = $('#table-solder').DataTable();
 
         function getcomptabiliterformation(formation_id, etudiants_id, module_id = null) {
             $.ajax({
@@ -166,8 +168,8 @@
                     'module_id': module_id
                 },
                 success: function(response) {
-                    $('.solder-table').empty();
-                    $('.solder-table').html(response.html);
+                    $('#table').empty();
+                    $('#table').html(response.html);
                 },
                 error: function(xhr, status, error) {
                     console.error('Erreur lors de la récupération des modules:', error);

@@ -197,6 +197,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants')->middleware(['permission:comptabiliter']);
     Route::post('/comptabiliter/get-comptabiliter-formation', [ComptabiliterController::class, 'getcomptabiliterformation'])->name('get-comptabiliter-formation')->middleware(['permission:comptabiliter']);
     Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliteController::class, 'filterdetail'])->name('get-comptabiliter-details-formation')->middleware(['permission:comptabiliter']);
+    Route::post('/detailpaiement/destroy', [ComptabiliterController::class,'detailpaiement_destroy'])->name('detailpaiement.destroy')->middleware(['permission:comptabiliter']);;
 
     //gestion Emploie du temps
     Route::get('/gestion/emploie-du-temps', [GestionEmploieDuTemps::class, 'addEmploieDuTemps'])->name('gestion-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);

@@ -42,7 +42,7 @@
                         <div class="row">
                             <div class="col-md-5 my-1">
                                 <select id="formation-select" class="form-select w-100">
-                                    <option value="{{ null }}">Sélectionner Une Formation</option>
+                                    <option value="tout">Tous les formations</option>
                                     @foreach ($formations as $formation)
                                         <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                                     @endforeach
@@ -51,7 +51,7 @@
 
                             <div class="col-md-5 my-1">
                                 <select id="module-select" class="form-select w-100">
-                                    <option value="{{ null }}">Sélectionner Un Module</option>
+                                    <option value="{{ null }}">Sélectionner un module</option>
                                 </select>
                             </div>
 
@@ -66,9 +66,8 @@
 
 
                     <div class="card-body">
-                        <div class="table-responsive">
+                        <div class="table-responsive" id="table">
                             <table class=" compte-table table table-bordered align-middle mb-0">
-
                                 <thead>
                                     <tr>
                                         <th>N°</th>
@@ -85,7 +84,8 @@
                                     @forelse ($comptabiliters as $comptabiliter)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $comptabiliter->souscription->formation_module->formation->nom }}</td>
+                                            <td>{{ $comptabiliter->souscription->formation_module->formation->nom }}
+                                            </td>
                                             <td>{{ $comptabiliter->souscription->formation_module->module->nom }}</td>
                                             <td>{{ $comptabiliter->montant }}</td>
                                             <td>{{ $comptabiliter->payer }}</td>
@@ -206,14 +206,17 @@
         }
     });
 
-    // var table = $('.compte-table').DataTable();/
+    var table = $('.compte-table').DataTable();
 
     $(document).ready(function() {
         // Changement de la formation sélectionnée
         $('#formation-select').change(function() {
+            $('#module-select').empty();
+            $('#module-select').append(
+                '<option value="">Choisir un module</option>');
             var formation_id = $(this).val();
             var etudiants_id = $('#etudiants_id').val(); // Assurez-vous de récupérer la valeur ici
-            if (formation_id) {
+            if (formation_id !== 'tout') {
                 $.ajax({
                     url: "{{ route('get-modules-for-personnel', ':formation_id') }}".replace(
                         ':formation_id', formation_id),
@@ -231,9 +234,9 @@
                     error: function(xhr, status, error) {
                         console.error('Erreur lors de la récupération des modules:', error);
                     }
-                    });
-                    getcomptabiliterformation(formation_id, etudiants_id);
+                });
             }
+            getcomptabiliterformation(formation_id, etudiants_id);
         });
         $('#module-select').change(function() {
             var formation_id = $('#formation-select').val();
@@ -257,10 +260,8 @@
                     'module_id': module_id
                 },
                 success: function(response) {
-                    $('#compte-body').empty();
-                    // table.destroy();
-                    $('#compte-body').append(response.html);
-                    // table = $('.compte-table').DataTable();
+                    $('#table').empty();
+                    $('#table').append(response.html);
 
                 },
                 error: function(xhr, status, error) {

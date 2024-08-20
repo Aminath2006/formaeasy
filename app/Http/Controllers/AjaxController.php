@@ -109,7 +109,7 @@ class AjaxController extends Controller
                 ]);
             }
         }
-        notify()->success('formation ajoutées avec succès.', 'Succès');
+        notify()->success('Module ajoutées avec succès a l\'etudiant.', 'Succès');
 
         return redirect()->back();
     }
@@ -147,7 +147,6 @@ class AjaxController extends Controller
         $formation = Formation::find($formationId);
         $module = $formation->modules->firstWhere('id', $moduleId);
         $data = ['formation' => $formation, 'modules' => $module];
-        dd($data);
         return Response::json(['success' => true, 'data' => $data, 'formation' => $formation]);
     }
 

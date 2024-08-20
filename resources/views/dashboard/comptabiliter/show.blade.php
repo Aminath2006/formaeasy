@@ -199,9 +199,7 @@
                 },
                 success: function(response) {
                     $('#details-body').empty();
-                    console.log(response.html);
                     $('#details-body').append(response.html);
-
                 },
                 error: function(xhr, status, error) {
                     console.error('Erreur lors de la récupération des modules:', error);
