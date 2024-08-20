@@ -35,9 +35,7 @@ class RegisteredUserController extends Controller
                 $personnels = Personnel::whereDoesntHave('user')
                     ->where(function ($query) use ($request) {
                         $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
-                            ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%')
-                            ->orWhere('sexe', 'LIKE', '%' . $request->search . '%')
-                            ->orWhere('phone', 'LIKE', '%' . $request->search . '%');
+                            ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%');
                     })
                     ->get();
 
@@ -46,8 +44,7 @@ class RegisteredUserController extends Controller
                 $etudiants = Etudiant::whereDoesntHave('user')
                     ->where(function ($query) use ($request) {
                         $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
-                            ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%')
-                            ->orWhere('sexe', 'LIKE', '%' . $request->search . '%');
+                            ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%');
                     })
                     ->get();
 
@@ -149,7 +146,6 @@ class RegisteredUserController extends Controller
             $user->assignRole('Etudiant');
         }
     }
-
 
     public function updateUser(Request $request)
     {
@@ -302,33 +298,19 @@ class RegisteredUserController extends Controller
 
     public function searchlist(Request $request)
     {
-        if ($request->ajax()) {
-            if ($request->type == 'personnel') {
-                $personnels = Personnel::whereHas('user', function ($query) use ($request) {
-                    $query->where('email', 'LIKE', '%' . $request->search . '%');
-                })
-                    ->where(function ($query) use ($request) {
-                        $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
-                            ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%')
-                            ->orWhere('phone', 'LIKE', '%' . $request->search . '%');
-                    })
-                    ->get();
 
-                $html = view('dashboard.user.personnel.searchlist', compact('personnels'))->render();
-            } elseif ($request->type == 'etudiant') {
-                $etudiants = Etudiant::whereHas('user', function ($query) use ($request) {
-                    $query->where('email', 'LIKE', '%' . $request->search . '%');
-                })
-                    ->where(function ($query) use ($request) {
-                        $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
-                            ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%');
-                    })
-                    ->get();
-
-                $html = view('dashboard.user.etudiant.searchlist    ', compact('etudiants'))->render();
-            }
-
-            return response()->json(['html' => $html]);
+        if ($request->type === 'personnel') {
+            $personnels = Personnel::whereHas('user', function ($query) use ($request) {
+                $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
+                    ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%');
+            })->get();
+            return view('dashboard.user.personnel.list_user', compact('personnels'));
+        } elseif ($request->type === 'etudiant') {
+            $etudiants = Etudiant::whereHas('user', function ($query) use ($request) {
+                $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
+                    ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%');
+            })->get();
+            return view('dashboard.user.etudiant.list_user', compact('etudiants'));
         }
     }
 
