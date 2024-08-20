@@ -7,6 +7,7 @@ use App\Models\Formation;
 use App\Models\FormationModuleCoursPersonnel;
 use App\Models\Paiement;
 use App\Models\Personnel;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -17,17 +18,22 @@ class PaiementController extends Controller
      */
     public function index()
     {
-        $personnels = Personnel::with('emargements')->get();
+        $personnels = Personnel::with('emargements')->where('isdelete', false);
         $data = [];
         $q = null;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
-            $etudiants = Personnel::where('nom', 'LIKE', '%' . $q . '%')->get();
+            $personnels = $personnels->where(function ($query) use ($q) {
+                $query->where('nom', 'LIKE', '%' . $q . '%')
+                    ->orWhere('prenom', 'LIKE', '%' . $q . '%');
+            });
         }
         if (isset($_GEt['reset'])) {
             $_GEt['search'] = null;
             return redirect()->route('paiments.index');
         }
+
+        $personnels = $personnels->get();
 
         $formations = Formation::where('cloture', 0)->get();
         foreach ($personnels as $personnel) {
@@ -46,7 +52,7 @@ class PaiementController extends Controller
             $remainingMinutes = $totalMinutes % 60;
 
             $data[] = [
-                'nom' => $personnel->nom,
+                'nom' => $personnel->nom . ' ' . $personnel->prenom,
                 'tel' => $personnel->phone,
                 'adresse' => $personnel->adresse,
                 'montant' => $montant,
@@ -54,8 +60,15 @@ class PaiementController extends Controller
                 'id' => $personnel->id,
             ];
         }
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
 
-        return view('dashboard.paiement.index', compact('data', 'formations'));
+            $pdf = PDF::loadView('pdf.personnelPaiementList', compact('data', 'formations'))
+                ->setPaper('A4');
+            return $pdf->download('ListePersonnelPaiement.pdf');
+        }
+
+        return view('dashboard.paiement.index', compact('data', 'formations', 'q'));
     }
 
     public function convertToMinutes($time)
@@ -66,12 +79,17 @@ class PaiementController extends Controller
 
     public function filter(Request $request)
     {
+        if ($request->fmc_id == 'all') {
+            $emargements = Emargement::where('paid', 0)->where('personnels_id', $request['personnel_id'])->get();
+        } else {
+
         $request->validate([
             'fmc_id' => 'required|exists:formation_module_cours,id',
             'personnel_id' => 'required|exists:personnels,id',
         ]);
         $emargements = Emargement::where('personnels_id', $request['personnel_id'])->where('formation_module_cours_id', $request['fmc_id'])->where('paid', 0)->get();
 
+        }
 
         $html = view('dashboard.paiement.filter', compact('emargements'))->render();
 
@@ -97,7 +115,8 @@ class PaiementController extends Controller
 
         $cours = [];
         foreach ($formation_module_cours_personnels as $fmc_personnel) {
-            $fmc = $fmc_personnel->formation_module_cours;
+            if ($fmc_personnel->personnels_id === $personnel->id) {
+                $fmc = $fmc_personnel->formation_module_cours;
             $coursName = $fmc->cours->nom;
             $moduleName = $fmc->formation_module->module->nom;
             $formationName = $fmc->formation_module->formation->nom;
@@ -105,6 +124,7 @@ class PaiementController extends Controller
                 'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
                 'id' => $fmc->id
             ];
+            }
         }
         $somme_total = null;
 

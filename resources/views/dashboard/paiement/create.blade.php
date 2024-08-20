@@ -38,7 +38,7 @@
                 </div>
             </div>
             <!-- end page title -->
-                <div class="row mb-3">
+                <div class="row mb-2">
                     <div class="col-md-4">
                         <h6>Filtrer Par Cours</h6>
                     </div>
@@ -55,7 +55,7 @@
                     <div class="col-md-4">
                         <select required class="form-select @error('cours') is-invalid @enderror"
                                 name="cours" id="cours">
-                            <option value="">Selectionner un cours</option>
+                            <option value="all">Tous Les Cours</option>
                             @foreach ($cours as $cour)
                                 <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
                             @endforeach
@@ -96,28 +96,21 @@
 
                 </div>
 
+                {{-- Emargements Table --}}
             <div class="row">
-
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <div class="row d-flex justify-content-between">
-                                <div class="col-11">
-                                    <h4 class="card-title">Liste des Emargements Non Payées</h4>
-                                </div>
-                                <div class="col">
-                                    <button type="" id="select-all" class="btn btn-sm btn-primary ">Tout Sélectionner
-                                    </button>
-                                </div>
-
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="card-title mb-0">Liste des Emargements Non Payées</h4>
+                                <button id="select-all" class="btn btn-sm btn-primary">Tout Sélectionner</button>
                             </div>
                         </div>
-                        <div class=" card-body">
+                        <div class="card-body">
                             <div class="table-responsive">
                                 <table id="emargement-table" class="table table-bordered align-middle mb-0">
-
-                                    <thead>
-                                    <tr class="text-center">
+                                    <thead class="text-center">
+                                    <tr>
                                         <th>N°</th>
                                         <th>Sélectionner</th>
                                         <th>Cours</th>
@@ -127,186 +120,182 @@
                                     </tr>
                                     </thead>
                                     <tbody id="emargement-body">
-
                                     @if ($emargements->isEmpty())
                                         <tr>
-                                            <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
+                                            <td colspan="6" class="text-center">Aucune donnée dans le tableau</td>
                                         </tr>
                                     @else
                                         @foreach ($emargements as $emargement)
                                             <tr class="text-center">
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td class="text-center">
-                                                    <input type="checkbox" data-montant="{{$emargement->montant}}"
-                                                           class="form-check-input checked"
-                                                           name="{{$emargement->id}}" id="checked-{{$emargement->id}}">
-                                                </td>
-                                                <td>{{ $emargement->formation_module_cours->cours->nom }} </td>
+                                                <td><input type="checkbox" class="form-check-input checked"
+                                                           data-montant="{{ $emargement->montant }}"
+                                                           name="{{ $emargement->id }}"></td>
+                                                <td>{{ $emargement->formation_module_cours->cours->nom }}</td>
                                                 <td>{{ $emargement->duration }}</td>
-                                                <td>{{ $emargement->created_at }}</td>
-                                                <td>{{$emargement->montant}}</td>
-
+                                                <td>{{ $emargement->created_at->format('d-m-Y') }}</td>
+                                                <td>{{ $emargement->montant }}</td>
                                             </tr>
-                                            @error('emargements_id')
-                                            <div class=" my-4 ">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
-                                            @enderror
                                         @endforeach
                                     @endif
                                     </tbody>
-                                    <tfoot>
-                                    <tr class="text-center">
-                                        <td colspan="2.5">
-                                            <div class=""><h4>Somme Total</h4></div>
-                                        </td>
-                                        <td colspan="2.5">
-                                            <div class=""><h4>Montant Sélectionner</h4></div>
+                                    <tfoot class="text-center">
+                                    <tr>
+                                        <td colspan="2"><h4>Somme Total</h4> <span><input type="hidden"
+                                                                                          id="somme-total"
+                                                                                          value="{{ $somme_total }}">
+                                            <h6 id="montant-total">{{ $somme_total }}</h6></span></td>
+                                        <td colspan="2"><h4>Montant Sélectionné</h4>
+                                            <h6 id="montant-select">0</h6>
                                         </td>
                                         <td rowspan="2" colspan="2">
-                                            <form action="" method="post">
+                                            <form method="post">
                                                 @csrf
-                                                <input type="hidden" name="emargements_id" id="list-checked" value="">
+                                                <input type="hidden" name="emargements_id" id="list-checked">
                                                 <input type="hidden" name="montant" id="montant">
-                                                <button type="submit" id="submit-btn" class="btn btn-primary btn-sm ">
+                                                <button type="submit" id="submit-btn" class="btn btn-primary btn-sm">
                                                     Payer
                                                 </button>
                                             </form>
+                                        </td>
+                                    </tr>
 
-                                        </td>
-                                    </tr>
-                                    <tr class="text-center">
-                                        <td colspan="2.5">
-                                            <input type="hidden" id="somme-total" value="{{$somme_total}}">
-                                            <div class=""><h6 id="montant-total">{{$somme_total}}</h6></div>
-                                        </td>
-                                        <td colspan="2.5">
-                                            <div class=""><h6 id="montant-select">0</h6></div>
-                                        </td>
-                                    </tr>
                                     </tfoot>
                                 </table>
                             </div> <!-- end table-responsive-->
                         </div>
                     </div>
-                    <!-- end cardaa -->
-                </div> <!-- end col -->
-
+                </div>
             </div>
-                <!-- End Page-content -->
-
-                @endsection
-
-                @section('scripts')
-                    <script>
-
-                        $(document).ready(function () {
-                            var somme_sellectionner = 0;
-                            var montant_total = document.getElementById('somme-total').value;
-                            let montant_selectionner = document.getElementById('montant-select');
-
-                            function updateMontantSelectionner(somme_sellectionner) {
-                                montant_selectionner.innerHTML = somme_sellectionner;
-                            }
-
-                            $('body').on('click', '.checked', function () {
-                                if ($(this).is(':checked')) {
-                                    somme_sellectionner += $(this).data('montant');
-                                } else {
-                                    somme_sellectionner -= $(this).data('montant');
-                                }
-
-                                updateMontantSelectionner(somme_sellectionner);
-                            });
-
-                            var buttons = document.getElementsByClassName('checked');
-
-                            $('body').on('click', '#select-all', function () {
-
-                                var i = 1;
-                                while (i <= buttons.length) {
-                                    buttons[i - 1].checked = true;
-
-                                    i++;
-                                }
-                                somme_sellectionner = montant_total;
-                                updateMontantSelectionner(somme_sellectionner)
-                            })
-
-                            $('#submit-btn').on('click', function (e) {
-                                var i = 1;
-                                var checkeds = [];
-
-                                while (i <= buttons.length) {
-                                    if (buttons[i - 1].checked) {
-                                        checkeds.push([buttons[i - 1].name]);
-                                    }
-                                    i++;
-                                }
-
-
-                                var input = document.getElementById('list-checked');
-                                input.value = checkeds;
-                            })
-
-                            $('#cours').select2({
-                                theme: "dark"
-                            });
-
-                            $('#cours').on('change', function () {
-                                let cours_id = $('#cours').val();
-                                if (cours_id) {
-                                    filter(cours_id);
-                                } else {
-                                    $('#epreuve-tbody').html('');
-                                }
-
-                            });
-
-
-                            function filter(cours_id) {
-                                $.ajax({
-                                    url: "{{ route('paiements.filter') }}",
-                                    type: "POST",
-                                    data: {
-                                        _token: "{{ csrf_token() }}",
-                                        fmc_id: cours_id,
-                                        personnel_id: "{{$personnel->id}}"
-                                    },
-                                    dataType: "json",
-                                    success: function (response) {
-                                        if (response.success) {
-                                            $('#emargement-body').empty().append(response.html);
-                                        } else {
-
-                                        }
-                                    },
-                                    error: function (xhr, status, error) {
-                                        console.error('Erreur lors de la sélection des cours:', error);
-                                    }
-                                });
-                            }
-
-                            // Fonction pour obtenir la date actuelle au format YYYY-MM-DD
-                            function getFormattedDate(date) {
-                                var year = date.getFullYear();
-                                var month = (date.getMonth() + 1).toString().padStart(2, '0'); // Mois commence à 0
-                                var day = date.getDate().toString().padStart(2, '0');
-                                return year + '-' + month + '-' + day;
-                            }
-
-                            // Définir la date maximale pour #date-debut et #date-fin à aujourd'hui
-                            $('#date-debut').attr('max', getFormattedDate(new Date()));
-                            $('#date-fin').attr('max', getFormattedDate(new Date()));
-
-                            $('#date-debut').on('change', function () {
-                                var dateDebut = $(this).val();
-                                $('#date-fin').attr('min', dateDebut);
-                                $('#date-fin').val(dateDebut);
-                            });
-                        });
-
-                    </script>
-
+        </div>
+    </div>
 @endsection
+@section('scripts')
+    <script>
 
+        $(document).ready(function () {
+            var somme_sellectionner = 0;
+            var montant_total = document.getElementById('somme-total').value;
+            let montant_selectionner = document.getElementById('montant-select');
+            let all_checked = true;
+
+            function updateMontantSelectionner(somme_sellectionner) {
+                montant_selectionner.innerHTML = somme_sellectionner;
+            }
+
+            $('body').on('click', '.checked', function () {
+                if ($(this).is(':checked')) {
+                    somme_sellectionner += $(this).data('montant');
+                } else {
+                    somme_sellectionner -= $(this).data('montant');
+                }
+
+                updateMontantSelectionner(somme_sellectionner);
+            });
+
+            var buttons = document.getElementsByClassName('checked');
+
+            $('body').on('click', '#select-all', function () {
+
+                var i = 1;
+                if (all_checked) {
+                    while (i <= buttons.length) {
+                        buttons[i - 1].checked = true;
+                        i++;
+                        all_checked = false;
+                        somme_sellectionner = montant_total;
+                        $(this).html('Tous Déssélectionner')
+                    }
+                } else {
+                    while (i <= buttons.length) {
+                        buttons[i - 1].checked = false;
+                        i++;
+                        all_checked = true;
+                        somme_sellectionner = 0;
+                        $(this).html('Tous Sélectionner')
+
+                    }
+                }
+
+                updateMontantSelectionner(somme_sellectionner)
+            })
+
+            $('#submit-btn').on('click', function (e) {
+                var i = 1;
+                var checkeds = [];
+
+                while (i <= buttons.length) {
+                    if (buttons[i - 1].checked) {
+                        checkeds.push([buttons[i - 1].name]);
+                    }
+                    i++;
+                }
+
+
+                var input = document.getElementById('list-checked');
+                input.value = checkeds;
+            })
+
+            $('#cours').select2({
+                theme: "dark"
+            });
+
+            $('#cours').on('change', function () {
+                let cours_id = $('#cours').val();
+                if (cours_id) {
+                    filter(cours_id);
+                } else {
+                    $('#epreuve-tbody').html('');
+                }
+
+            });
+
+
+            function filter(cours_id) {
+                $.ajax({
+                    url: "{{ route('paiements.filter') }}",
+                    type: "POST",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        fmc_id: cours_id,
+                        personnel_id: "{{$personnel->id}}"
+                    },
+                    dataType: "json",
+                    success: function (response) {
+                        if (response.success) {
+                            $('#emargement-body').empty().append(response.html);
+                            while (i <= buttons.length) {
+                                buttons[i - 1].checked = true;
+                                i++;
+                            }
+                        } else {
+
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Erreur lors de la sélection des cours:', error);
+                    }
+                });
+            }
+
+            // Fonction pour obtenir la date actuelle au format YYYY-MM-DD
+            function getFormattedDate(date) {
+                var year = date.getFullYear();
+                var month = (date.getMonth() + 1).toString().padStart(2, '0'); // Mois commence à 0
+                var day = date.getDate().toString().padStart(2, '0');
+                return year + '-' + month + '-' + day;
+            }
+
+            // Définir la date maximale pour #date-debut et #date-fin à aujourd'hui
+            $('#date-debut').attr('max', getFormattedDate(new Date()));
+            $('#date-fin').attr('max', getFormattedDate(new Date()));
+
+            $('#date-debut').on('change', function () {
+                var dateDebut = $(this).val();
+                $('#date-fin').attr('min', dateDebut);
+                $('#date-fin').val(dateDebut);
+            });
+        });
+
+    </script>
+@endsection

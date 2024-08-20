@@ -7,6 +7,7 @@ use App\Mail\Contact;
 use App\Models\Etudiant;
 use App\Models\Personnel;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -329,5 +330,40 @@ class RegisteredUserController extends Controller
 
             return response()->json(['html' => $html]);
         }
+    }
+
+    public function listUserEtudiantPdf(Request $request)
+    {
+        $etudiants = Etudiant::whereHas('user');
+
+        if ($request->q) {
+            $q = $request->q;
+            $etudiants = $etudiants->where(function ($query) use ($q) {
+                $query->where('nom', 'LIKE', '%' . $q . '%')
+                    ->orWhere('prenom', 'LIKE', '%' . $q . '%');
+            });
+        }
+
+        $etudiants = $etudiants->get();
+        $pdf = PDF::loadView('pdf.listUserEtudiant', compact('etudiants'))
+            ->setPaper('A4');
+        return $pdf->download('listUserEtudiant.pdf');
+    }
+
+    public function listUserPersonnelPdf(Request $request)
+    {
+        $personnels = Personnel::whereHas('user');
+        if ($request->q) {
+            $q = $request->q;
+            $personnels = $personnels->where(function ($query) use ($q) {
+                $query->where('nom', 'LIKE', '%' . $q . '%')
+                    ->orWhere('prenom', 'LIKE', '%' . $q . '%');
+            });
+        }
+
+        $personnels = $personnels->get();
+        $pdf = PDF::loadView('pdf.listUserPersonnel', compact('personnels'))
+            ->setPaper('A4');
+        return $pdf->download('listUserPersonnel.pdf');
     }
 }
