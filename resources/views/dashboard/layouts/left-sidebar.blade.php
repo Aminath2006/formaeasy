@@ -377,6 +377,8 @@
                     @can('ajouter-plannification')
                         <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">Plannification</a>
                         </li>
+                        <li><a href="{{ Route('jours.index') }}" data-key="t-plannification">Jours</a>
+                        </li>
                     @endcan
                     @can('ajouter-bulletin')
                         <li><a href="{{ route('bulletins.index') }}" data-key="t-list-note-etudiants">Type

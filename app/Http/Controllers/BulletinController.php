@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Bulletins;
 use App\Models\Formation;
+use App\Models\NoteEtudiant;
 use App\Models\Plannification;
 use Illuminate\Http\Request;
 
@@ -11,9 +12,9 @@ class BulletinController extends Controller
 {
     public function index()
     {
-        $bulletins = Bulletins::all();
-        $formations = Formation::all();
-        $periodes = Plannification::all();
+        $bulletins = Bulletins::where('isdelete', false)->get();
+        $formations = Formation::where('isdelete', false)->get();
+        $periodes = Plannification::where('isdelete', false)->get();
         return view('dashboard.bulletins.index', compact('bulletins','formations','periodes'));
     }
 
@@ -54,9 +55,9 @@ class BulletinController extends Controller
 
     public function edit($id)
     {
-        $bulletins = Bulletins::all();
-        $formations = Formation::all();
-        $periodes = Plannification::all();
+        $bulletins = Bulletins::where('isdelete', false)->get();
+        $formations = Formation::where('isdelete', false)->get();
+        $periodes = Plannification::where('isdelete', false)->get();
         $bulletin = Bulletins::findOrFail($id);
         return view('dashboard.bulletins.edit', compact('bulletin','formations','periodes','bulletins'));
     }
@@ -86,10 +87,16 @@ class BulletinController extends Controller
 
     public function destroy($id)
     {
+        $notes = NoteEtudiant::where('bulletins_id', $id)->first();
+        if ($notes) {
+            notify()->warning('Ce bulletin ne peut-être supprimer', 'Suppression');
+            return redirect()->route('bulletins.index');
+        }
         $bulletin = Bulletins::findOrFail($id);
-        $bulletin->delete();
+        $bulletin->isdelete = true;
+        $bulletin->save();
 
-        return redirect()->route('bulletins.index')
-            ->with('success', 'Bulletin supprimé avec succès.');
+        notify()->success('Bulletin supprimer', 'Suppression');
+        return redirect()->route('bulletins.index');
     }
 }

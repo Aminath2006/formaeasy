@@ -24,18 +24,23 @@
                 </div>
             </div>
 
-            <div class="d-flex col-7 my-3 ">
-                <select class="form-control float-end" name="formation_id" id="formation_id">
+            <div class="row">
+                <div class="d-flex col-md-4 my-3 ">
+                    <select class="form-select float-end" name="formation_id" id="formation_id">
                     <option value="">Sélectionner une formation</option>
                     @foreach ($formations as $formation)
                         <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                     @endforeach
                 </select>
-                <form action="{{ route('download.plannification.pdf', $formation->id) }}" class="mx-2" method="get">
-                    <button class="btn btn-light waves-effect waves-light" title="Exporter le rapport" type="submit">
-                        <i class="bi bi-file-earmark-pdf-fill"></i>
-                    </button>
+                    <form action="{{ route('download.plannification.pdf', $formation->id) }}" class="mx-2 col-3"
+                          method="get">
+                        <button class="btn btn-light waves-effect waves-light me-2"
+                                title="Exporter" type="submit" name="print">
+                            <i class="bi bi-file-earmark-pdf-fill"></i>
+                            <span>Exporter</span>
+                        </button>
                 </form>
+                </div>
             </div>
             <div class="row">
                 <div class="col-4">
@@ -330,7 +335,31 @@
                     } else {
                         if (verification(plannif, date_debut, date_fin)) {
                             store(formation_id, nom, date_debut, date_fin, s_p_id, is_s_p);
-                            refreshTable(formation_id);
+                            $.ajax({
+                                url: '{{ route('get-formation-info', ':formation_id') }}'.replace(
+                                    ':formation_id', formation_id),
+                                method: 'GET',
+                                dataType: 'json',
+                                success: function (response) {
+                                    table.destroy();
+                                    $('#plannification-list').html(response.html);
+                                    table = $('#plannification-table').DataTable({});
+                                    $('#plan_select').empty().append(response.html2)
+
+                                    if (response.formationinfos) {
+                                        $('#card-title').text(' : ' + response.formationinfos.nom);
+                                        formationDates.date_debut = response.formationinfos.date_debut;
+                                        formationDates.date_fin = response.formationinfos.date_fin;
+                                    }
+                                    if (response.plannifications) {
+                                        plannifications = response.plannifications;
+                                    }
+                                },
+                                error: function (xhr) {
+                                    console.log('Erreur:', xhr.responseText);
+                                }
+                            });
+
                         } else {
                             $('#icon').removeClass('spinner-border spinner-border-sm').addClass(
                                 'fa fa-plus-circle');
@@ -391,6 +420,14 @@
                 }
             });
         }
+
+        $('#date_debut').on('change', function () {
+            $('#date_fin').attr('min', $(this).val());
+        })
+
+        $('#date_fin').on('change', function () {
+            $('#date_debut').attr('max', $(this).val());
+        })
 
 
     </script>

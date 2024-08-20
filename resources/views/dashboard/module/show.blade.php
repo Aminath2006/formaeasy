@@ -80,7 +80,7 @@
                 <div class="col-7">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Cours ajoutés à la formation <span id="formation-name"></span></h4>
+                            <h4 class="card-title">Cours ajoutés au Module <span id="formation-name"></span></h4>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
