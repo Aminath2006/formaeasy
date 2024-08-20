@@ -78,11 +78,19 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <div class="row d-flex justify-content-between">
+                            <div class="row d-flex ">
                                 <div class="col-5">
                                     <h4 class="card-title">Liste des Emargements</h4>
                                 </div>
-                                <div class="col-md-4">
+                            </div>
+                        </div>
+                        <div class="card-body">
+
+                            <div class=" d-flex flex-row mb-2">
+                                <div class="col-md-3">
+                                    <label>
+                                        Filtrer Par Cours
+                                    </label>
                                     <select required class="form-select @error('cours') is-invalid @enderror"
                                             name="cours-select" id="cours-select">
                                         <option value="all">Tous Les Cours</option>
@@ -96,16 +104,15 @@
                                     </div>
                                     @enderror
                                 </div>
-                                <div class="col-1">
-                                    <button data-bs-toggle="modal"
-                                            data-bs-target="#staticBackdrop" class="btn btn-sm btn-primary btn-success">
+                                <div class="col-1 ms-2" >
+                                    <button  style="margin-top: 29px;" data-bs-toggle="modal"
+                                            data-bs-target="#staticBackdrop" class="btn btn-sm btn-primary">
                                         <i class="fa fa-plus-square"></i>
+                                        <span> Ajouter</span>
                                     </button>
 
                                 </div>
                             </div>
-                        </div>
-                        <div class="card-body">
                             <div class="table-responsive">
                                 <table id="emargement-table" class="table table-bordered align-middle mb-0">
 
@@ -115,7 +122,7 @@
                                         <th>Cours</th>
                                         <th>Durée</th>
                                         <th>Jour</th>
-                                        <th>Payé</th>
+                                        <th>Paiement Comfirmer</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -125,7 +132,7 @@
                                         </tr>
                                     @else
                                         @foreach ($emargements as $emargement)
-                                            <tr class="text-center">
+                                            <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $emargement->cours }} </td>
                                                 <td>{{ $emargement->duration }}</td>
@@ -207,7 +214,7 @@
                             <div class="row mb-1">
                                 <div class="col-md-12">
                                     <label for="duration" class="form-label">Durée (hh:mm)</label>
-                                    <input type="text" pattern="^([0-9]{1,2}):([0-9]{2})$" required
+                                    <input type="time" min="07:00" max="21:00" required
                                            class="form-control @error('duration') is-invalid @enderror"
                                            name="duration" id="duration" placeholder="hh:mm">
                                     @error('duration')
@@ -220,7 +227,7 @@
 
                             <div class="d-flex ">
                                 <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
-                                    <i class="fa fa-plus-circle"></i> Ajouter
+                                    Enrégistrer
                                 </button>
                             </div>
                         </div> <!-- end container -->
@@ -255,28 +262,6 @@
     </script>
 
     <script>
-        // Example starter JavaScript for disabling form submissions if there are invalid fields
-        (function () {
-            'use strict'
-
-            // Fetch all the forms we want to apply custom Bootstrap validation styles to
-            var forms = document.querySelectorAll('.needs-validation')
-
-            // Loop over them and prevent submission
-            Array.prototype.slice.call(forms)
-                .forEach(function (form) {
-                    form.addEventListener('submit', function (event) {
-                        if (!form.checkValidity()) {
-                            event.preventDefault()
-                            event.stopPropagation()
-                        }
-
-                        form.classList.add('was-validated')
-                    }, false)
-                })
-        })()
-
-
         $('#cours-select').on('change', function () {
             let cours_id = $(this).val();
             if (cours_id) {
@@ -311,6 +296,8 @@
                 }
             });
         }
+
+
     </script>
 
 @endsection

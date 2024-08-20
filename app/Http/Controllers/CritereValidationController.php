@@ -35,8 +35,8 @@ class CritereValidationController extends Controller
             'formaule' => $request->formaule,
         ]);
 
-        return redirect()->route('critere-de-validation-formations.index')
-            ->with('success', 'Critère de validation créé avec succès.');
+        notify()->success('Critère de validation créé avec succès.' ,'success');
+        return redirect()->route('critere-de-validation-formations.index');
     }
 
     public function show($id)
@@ -67,9 +67,9 @@ class CritereValidationController extends Controller
             'moyenne' => $request->moyenne,
             'formaule' => $request->formaule,
         ]);
+        notify()->success('Critère de validation mis à jour avec succès.' ,'success');
 
-        return redirect()->route('critere-de-validation-formations.index')
-            ->with('success', 'Critère de validation mis à jour avec succès.');
+        return redirect()->route('critere-de-validation-formations.index');
     }
 
     public function destroy($id)
@@ -77,7 +77,8 @@ class CritereValidationController extends Controller
         $critereDeValidationFormation = Critere_de_validation_formations::findOrFail($id);
         $critereDeValidationFormation->delete();
 
-        return redirect()->route('critere-de-validation-formations.index')
-            ->with('success', 'Critère de validation supprimé avec succès.');
+                notify()->success('Critère de validation supprimé avec succès.' ,'success');
+
+        return redirect()->route('critere-de-validation-formations.index');
     }
 }

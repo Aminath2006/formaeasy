@@ -62,13 +62,13 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Emargements Non Payer</h4>
+                        <h4 class="mb-sm-0 font-size-18">Emargements</h4>
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
                                 <li class="breadcrumb-item">Emargements</li>
-                                <li class="breadcrumb-item active">Non Payer</li>
+                                <li class="breadcrumb-item active">Du Mois</li>
                             </ol>
                         </div>
 
@@ -83,15 +83,81 @@
                     <div class="card">
                         <div class="card-header">
                             <div class="row d-flex justify-content-between">
-                                <div class="col-4">
+                                <div class="col-md-4">
                                     <h4 class="card-title">Ce Mois</h4>
                                 </div>
+                                <div class="col-md-8">
+                                    <div class="row mb-2">
+                                        <div class="col-md-4">
+                                            <h6>Filtrer Par Cours</h6>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6>Filtrer Par Periode: Date Début</h6>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6>Filtrer Par Periode: Date Fin</h6>
+                                        </div>
+
+
+                                    </div>
+                                    <form action="{{route('emargements.nonpayer.filter')}}" method="POST"
+                                          class="row mb-3">
+                                        <div class="col-md-4">
+                                            <select required class="form-select @error('cours') is-invalid @enderror"
+                                                    name="cours" id="cours">
+                                                @if(isset($current))
+                                                    <option value="{{ $current->id }}">{{ $current->nom }}</option>
+                                                @endif
+                                                <option value="all">Tous Les Cours</option>
+
+                                                @foreach ($cours as $cour)
+                                                    <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('cours')
+                                            <div class="my-4">
+                                                <span class="alert alert-danger">{{ $message }}</span>
+                                            </div>
+                                            @enderror
+                                        </div>
+                                        <div class="col-8">
+
+                                            @csrf
+                                            <div class="row">
+                                                <div class="col-md-5">
+                                                    <input type="date" value="all" class="form-control"
+                                                           name="date-debut" id="date-debut">
+                                                    @error('date-debut')
+                                                    <div class="my-4">
+                                                        <span class="alert alert-danger">{{ $message }}</span>
+                                                    </div>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <input class="form-control" value="all" type="date"
+                                                           name="date-fin"
+                                                           id="date-fin">
+                                                    @error('date-fin')
+                                                    <div class="my-4">
+                                                        <span class="alert alert-danger">{{ $message }}</span>
+                                                    </div>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <button type="submit" class="btn-sm btn-primary btn">Filtrer
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
 
                             </div>
                         </div>
-                        <div class="card-body">
+                    <div class="card-body" id="emargement-table-body">
                             <div class="table-responsive">
-                                <table class="emargement-table table table-bordered align-middle mb-0">
+                                <table id="emargement-table" class=" table table-bordered align-middle mb-0">
 
                                     <thead>
                                     <tr class="text-center">
@@ -124,10 +190,11 @@
 
                                             </tr>
                                         @endforeach
-                                        {{$emargements->links()}}
                                     @endif
                                     </tbody>
                                 </table>
+                                {{$emargements->links()}}
+
                             </div> <!-- end table-responsive-->
                         </div>
                     </div>
@@ -157,7 +224,7 @@
                                         <th>Cours</th>
                                         <th>Durée</th>
                                         <th>Jour</th>
-                                        <th>Payé</th>
+                                        <th>Paiement Comfirmer</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -166,7 +233,7 @@
                                             <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
                                         </tr>
                                     @else
-                                        @foreach ($emargements as $emargement)
+                                        @foreach ($otherEmargements as $emargement)
                                             <tr class="text-center">
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $emargement->formation_module_cours->cours->nom }} </td>
@@ -182,10 +249,10 @@
 
                                             </tr>
                                         @endforeach
-                                        {{$emargements->links()}}
                                     @endif
                                     </tbody>
                                 </table>
+                                {{$otherEmargements->links()}}
                             </div> <!-- end table-responsive-->
                         </div>
                     </div>
@@ -208,6 +275,7 @@
             info: false,
             paging: false,
         });
+
 
     </script>
 

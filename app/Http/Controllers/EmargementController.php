@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Customize;
 use App\Models\Emargement;
+use App\Models\FormationModuleCours;
 use App\Models\FormationModuleCoursPersonnel;
 use App\Models\Personnel;
 use Carbon\Carbon;
@@ -18,8 +19,7 @@ class EmargementController extends Controller
     public function index()
     {
         $emargements = Emargement::with('paiement')->paginate(12);
-        $formation_module_cours_personnels = FormationModuleCoursPersonnel::where('personnels_id', Auth::user()->personnel_id)
-            ->where('cloture', 0)
+        $formation_module_cours_personnels = FormationModuleCoursPersonnel::where('cloture', 0)
             ->with(['formation_module_cours.formation_module.module', 'formation_module_cours.formation_module.formation', 'formation_module_cours.cours'])
             ->get();
 
@@ -46,15 +46,30 @@ class EmargementController extends Controller
         $startOfMonth = Carbon::now()->startOfMonth();
         $endOfMonth = Carbon::now()->endOfMonth();
 
-        $emargements = Emargement::where('paid', 0)
-            ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
+        $emargements = Emargement::whereBetween('created_at', [$startOfMonth, $endOfMonth])
             ->paginate(12);
         $otherEmargements = Emargement::where('paid', 0)
             ->where('created_at', '<', $startOfMonth)
             ->paginate(12);
 
+        $formation_module_cours = collect();
 
-        return view('dashboard.emargement.non-payer', compact('emargements', 'otherEmargements'));
+        $formation_module_cours_personnels = FormationModuleCoursPersonnel::all();
+        foreach ($formation_module_cours_personnels as $formation_module_cours_personnel) {
+            $formation_module_cours->push($formation_module_cours_personnel->formation_module_cours);
+        }
+
+        $cours = [];
+        foreach ($formation_module_cours as $fmc) {
+            $coursName = $fmc->cours->nom;
+            $moduleName = $fmc->formation_module->module->nom;
+            $formationName = $fmc->formation_module->formation->nom;
+            $cours[] = [
+                'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+                'id' => $fmc->id
+            ];
+        }
+        return view('dashboard.emargement.non-payer', compact('emargements', 'otherEmargements', 'cours'));
     }
 
     /**
@@ -62,21 +77,6 @@ class EmargementController extends Controller
      */
     public function create()
     {
-//        $formation_module_cours = FormationModuleCours::all();
-//        $cours = [];
-//        $tables = [];
-//        foreach ($formation_module_cours as $fmc) {
-//            $fmce = FormationModuleCoursPersonnel::where('personnels_id', Auth::user()->personnel->id)->get();
-//            if ($fmce->isEmpty()) {
-//                $coursName = $fmc->cours->nom;
-//                $moduleName = $fmc->formation_module->module->nom;
-//                $formationName = $fmc->formation_module->formation->nom;
-//                $cours[] = [
-//                    'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
-//                    'cours_nom' => $coursName,
-//                    'id' => $fmc->id
-//                ];
-//            }
         return view('dashboard.emargement.create');
     }
 
@@ -106,50 +106,42 @@ class EmargementController extends Controller
         $minuteToHour = $minute / 60;
         $dure += $minuteToHour;
         $montant = $dure * $customize->prix_par_heure;
+        $formation_module_cours_personnel = FormationModuleCoursPersonnel::where('form_mod_cours_id', $request['cours'])->first();
         $emargement = Emargement::create([
             'duration' => $duree,
             'montant' => $montant,
             'formation_module_cours_id' => $request['cours'],
-            'personnels_id' => Auth::user()->personnel_id,
+            'personnels_id' => $formation_module_cours_personnel->personnels_id,
         ]);
         notify()->success('Emargement Ajouter avec succes.', 'Succès');
 
         return back();
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
-
     public function filter(Request $request)
+    {
+        if ($request->fmc_id == 'all') {
+            $emargements = Emargement::with('paiement')->get();
+        } else {
+
+            $request->validate([
+                'fmc_id' => 'required|exists:formation_module_cours,id',
+                'personnel_id' => 'required|exists:personnels,id',
+            ]);
+            $emargements = Emargement::where('formation_module_cours_id', $request['fmc_id'])->with('paiement')->get();
+
+        }
+
+
+        foreach ($emargements as $emargement) {
+            $emargement->cours = $emargement->formation_module_cours->formation_module->formation->nom . ' | ' . $emargement->formation_module_cours->formation_module->module->nom . ' | ' . $emargement->formation_module_cours->cours->nom;
+        }
+        $html = view('dashboard.emargement.filter', compact('emargements'))->render();
+
+        return response()->json(['html' => $html, 'success' => true]);
+    }
+
+    public function filterPersonnel(Request $request)
     {
         if ($request->fmc_id == 'all') {
             $emargements = Emargement::where('personnels_id', $request['personnel_id']);
@@ -172,5 +164,76 @@ class EmargementController extends Controller
         $html = view('dashboard.emargement.filter', compact('emargements'))->render();
 
         return response()->json(['html' => $html, 'success' => true]);
+    }
+
+    public function nonPayerFilter(Request $request)
+    {
+
+        $startOfMonth = Carbon::now()->startOfMonth();
+        $endOfMonth = Carbon::now()->endOfMonth();
+
+        $emargements = Emargement::whereBetween('created_at', [$startOfMonth, $endOfMonth]);
+
+        $otherEmargements = Emargement::where('created_at', '<', $startOfMonth);
+
+        if ($request->cours != 'all') {
+            $emargements = $emargements->where('formation_module_cours_id', $request['cours']);
+            $otherEmargements = $otherEmargements->where('formation_module_cours_id', $request['cours']);
+        }
+
+        if ($request['date-debut'] && $request['date-fin']) {
+            $emargements = $emargements->whereBetween('created_at', [$request['date-debut'], $request['date-fin']]);
+            $otherEmargements = $otherEmargements->whereBetween('created_at', [$request['date-debut'], $request['date-fin']]);
+        }
+
+        $formation_module_cours = collect();
+
+        $formation_module_cours_personnels = FormationModuleCoursPersonnel::all();
+        foreach ($formation_module_cours_personnels as $formation_module_cours_personnel) {
+            $formation_module_cours->push($formation_module_cours_personnel->formation_module_cours);
+        }
+
+        $cours = [];
+        foreach ($formation_module_cours as $fmc) {
+            $coursName = $fmc->cours->nom;
+            $moduleName = $fmc->formation_module->module->nom;
+            $formationName = $fmc->formation_module->formation->nom;
+            $cours[] = [
+                'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+                'id' => $fmc->id
+            ];
+        }
+
+        $otherEmargements = $otherEmargements->paginate(20);
+        $emargements = $emargements->paginate(20);
+
+        $current = FormationModuleCours::findOrFail($request['cours']);
+        $current->nom = $current->formation_module->formation->nom .' | '. $current->formation_module->module->nom .' | '. $current->cours->nom ;
+        return view('dashboard.emargement.non-payer', compact('emargements', 'otherEmargements', 'cours', 'current'));
+    }
+
+    public function personnel_view()
+    {
+        $emargements = Emargement::where('personnels_id', Auth::user()->personnel_id)->with('paiement')->paginate(12);
+        $formation_module_cours_personnels = FormationModuleCoursPersonnel::where([['cloture', 0], ['personnels_id', Auth::user()->personnel_id]])
+            ->with(['formation_module_cours.formation_module.module', 'formation_module_cours.formation_module.formation', 'formation_module_cours.cours'])
+            ->get();
+
+        $cours = [];
+        foreach ($formation_module_cours_personnels as $fmc_personnel) {
+            $fmc = $fmc_personnel->formation_module_cours;
+            $coursName = $fmc->cours->nom;
+            $moduleName = $fmc->formation_module->module->nom;
+            $formationName = $fmc->formation_module->formation->nom;
+            $cours[] = [
+                'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+                'id' => $fmc->id
+            ];
+        }
+        foreach ($emargements as $emargement) {
+            $emargement->cours = $emargement->formation_module_cours->formation_module->formation->nom . ' | ' . $emargement->formation_module_cours->formation_module->module->nom . ' | ' . $emargement->formation_module_cours->cours->nom;
+        }
+        $personnel = Personnel::findOrFail(Auth::user()->personnel_id);
+        return view('dashboard.emargement.personnel', compact('emargements', 'formation_module_cours_personnels', 'cours', 'personnel'));
     }
 }
