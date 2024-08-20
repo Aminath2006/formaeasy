@@ -126,7 +126,6 @@ class EmargementController extends Controller
 
             $request->validate([
                 'fmc_id' => 'required|exists:formation_module_cours,id',
-                'personnel_id' => 'required|exists:personnels,id',
             ]);
             $emargements = Emargement::where('formation_module_cours_id', $request['fmc_id'])->with('paiement')->get();
 
