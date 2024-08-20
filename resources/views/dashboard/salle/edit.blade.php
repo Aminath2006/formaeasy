@@ -92,7 +92,7 @@
                                     @else
                                         @foreach ($salles as $salle)
                                             <tr>
-                                                <td>{{ $salle->id }}</td>
+                                                <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $salle->nom }}</td>
                                                  <td>
                                                     <span class="d-flex flex-row">

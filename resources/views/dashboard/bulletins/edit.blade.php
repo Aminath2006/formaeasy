@@ -60,10 +60,10 @@
                                         @endforeach
                                     </Select>
                                 </div>
-                                <div class="form-group">
-                                    <label for="critere_de_validation_formations_id">Critère de validation formations</label>
-                                    <input type="checkbox" class="form-check" id="critere_de_validation_formations_id" name="critere_de_validation_formations_id" {{ $bulletin->critere_de_validation_formations_id ? 'checked' : '' }}>
-                                </div>
+{{--                                <div class="form-group">--}}
+{{--                                    <label for="critere_de_validation_formations_id">Critère de validation formations</label>--}}
+{{--                                    <input type="checkbox" class="form-check" id="critere_de_validation_formations_id" name="critere_de_validation_formations_id" {{ $bulletin->critere_de_validation_formations_id ? 'checked' : '' }}>--}}
+{{--                                </div>--}}
                                 <div class="mt-2">
                                     <button type="submit" class="btn btn-primary">Enregistrer</button>
                                 </div>
@@ -86,7 +86,7 @@
                                         <th>Nom</th>
                                         <th>Formations</th>
                                         <th>Plannifications</th>
-                                        <th>Critère de validation formations</th>
+{{--                                        <th>Critère de validation formations</th>--}}
                                         <th>Actions</th>
                                     </tr>
                                     </thead>
@@ -97,7 +97,7 @@
                                             <td>{{ $bulletin->nom }}</td>
                                             <td>{{ $bulletin->formations->nom }}</td>
                                             <td>{{ $bulletin->plannifications->nom }}</td>
-                                            <td>{{ $bulletin->critere_de_validation_formations_id == 1 ? 'oui' : 'non' }}</td>
+{{--                                            <td>{{ $bulletin->critere_de_validation_formations_id == 1 ? 'oui' : 'non' }}</td>--}}
                                             <td>
                                                 <a href="{{ route('bulletins.edit', $bulletin->id) }}" class="btn btn-warning btn-sm "><i class="fa fa-edit"></i></a>
                                                 <form action="{{ route('bulletins.destroy', $bulletin->id) }}" method="POST" style="display: inline;">
