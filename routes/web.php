@@ -236,7 +236,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/search/list', 'searchlist')->name('searchlist');
         Route::get('/get/role/{id}', 'getRoles')->name('get-roles');
         Route::get('/listuser/personnel', 'listUserPersonnel')->name('list-personnel');
+        Route::post('/listuser/personnel/pdf', 'listUserPersonnelPdf')->name('list-personnel-pdf');
         Route::get('/listuser/etudiant', 'listUserEtudiant')->name('list-etudiant');
+        Route::post('/listuser/etudiant/pdf', 'listUserEtudiantPdf')->name('list-etudiant-pdf');
         Route::get('/view_user/{id}/etudiant', 'show_user_etudiant')->name('detail-etudiant');
     });
 
@@ -298,6 +300,7 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('/emargements')->name('emargements.')->controller(EmargementController::class)->group(function () {
         Route::get('/personnel/non-payer', 'nonPayer')->name('nonPayer');
+        Route::post('/filter', 'filter')->name('filter');
     });
     Route::resource('/paiements', PaiementController::class);
     Route::resource('/roles', RoleController::class);

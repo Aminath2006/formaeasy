@@ -6,14 +6,15 @@
     @foreach ($emargements as $emargement)
         <tr class="text-center">
             <td>{{ $loop->iteration }}</td>
-            <td>{{ $emargement->formation_module_cours->cours->nom }} </td>
-            <td>{{ $emargement->duration }}</td>
-            <td>{{ $emargement->created_at }}</td>
-            <td>{{$emargement->montant}}</td>
             <td class="text-center">
                 <input type="checkbox" class="form-check-input checked" data-montant="{{$emargement->montant}}"
                        name="{{$emargement->id}}" id="checked-{{$emargement->id}}">
             </td>
+            <td>{{ $emargement->formation_module_cours->cours->nom }} </td>
+            <td>{{ $emargement->duration }}</td>
+            <td>{{ $emargement->created_at }}</td>
+            <td>{{$emargement->montant}}</td>
+
 
 
         </tr>

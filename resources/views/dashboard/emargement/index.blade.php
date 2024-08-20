@@ -79,8 +79,22 @@
                     <div class="card">
                         <div class="card-header">
                             <div class="row d-flex justify-content-between">
-                                <div class="col-4">
+                                <div class="col-5">
                                     <h4 class="card-title">Liste des Emargements</h4>
+                                </div>
+                                <div class="col-md-4">
+                                    <select required class="form-select @error('cours') is-invalid @enderror"
+                                            name="cours-select" id="cours-select">
+                                        <option value="all">Tous Les Cours</option>
+                                        @foreach ($cours as $cour)
+                                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
+                                        @endforeach
+                                    </select>
+                                    @error('cours')
+                                    <div class="my-4">
+                                        <span class="alert alert-danger">{{ $message }}</span>
+                                    </div>
+                                    @enderror
                                 </div>
                                 <div class="col-1">
                                     <button data-bs-toggle="modal"
@@ -113,7 +127,7 @@
                                         @foreach ($emargements as $emargement)
                                             <tr class="text-center">
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $emargement->formation_module_cours->cours->nom }} </td>
+                                                <td>{{ $emargement->cours }} </td>
                                                 <td>{{ $emargement->duration }}</td>
                                                 <td>{{ $emargement->created_at }}</td>
                                                 <td>@if($emargement->paid == 1)
@@ -137,10 +151,10 @@
 
                                             </tr>
                                         @endforeach
-                                        {{$emargements->links()}}
                                     @endif
                                     </tbody>
                                 </table>
+                                {{$emargements->links()}}
                             </div> <!-- end table-responsive-->
                         </div>
                     </div>
@@ -221,15 +235,13 @@
 
 @section('scripts')
     <script>
-        $('#emargement-table').DataTable({
-            lengthChange: false,
-            info: false,
-            paging: false,
-        });
         $(document).ready(function () {
             $('#cours').select2({
                 theme: "dark",
                 dropdownParent: $('#emargementForm').closest('.modal')
+            });
+            $('#cours-select').select2({
+                theme: "dark",
             });
 
             $('#exampleModal').on('shown.bs.modal', function () {
@@ -263,6 +275,42 @@
                     }, false)
                 })
         })()
+
+
+        $('#cours-select').on('change', function () {
+            let cours_id = $(this).val();
+            if (cours_id) {
+                filter(cours_id);
+            } else {
+                $('#epreuve-tbody').html('');
+            }
+
+        });
+
+
+        function filter(cours_id) {
+            $.ajax({
+                url: "{{ route('emargements.filter') }}",
+                type: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    fmc_id: cours_id,
+                    personnel_id: "{{$personnel->id}}"
+                },
+                dataType: "json",
+                success: function (response) {
+                    if (response.success) {
+                        $('#emargement-table').empty().append(response.html);
+
+                    } else {
+
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Erreur lors de la sélection des cours:', error);
+                }
+            });
+        }
     </script>
 
 @endsection
