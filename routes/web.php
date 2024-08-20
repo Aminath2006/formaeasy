@@ -94,15 +94,24 @@ Route::middleware('auth')->group(function () {
     Route::resource('salle', SalleController::class)->middleware(['permission:ajouter-salle'])->middleware(['permission:modifier-salle'])->middleware(['permission:supprimer-salle']);
 
     // CRUD presence
-    Route::resource('presence', PresenceController::class)->middleware(['permission:ajouter-presence'])->middleware(['permission:modifier-presence'])->middleware(['permission:supprimer-presence']);
-    Route::get('/cours-By-Module-by-User', [PresenceController::class, 'coursByModulebyUser'])->name('cours-By-Module-by-User')->middleware(['permission:voir-presence']);
-    Route::get('/get-List-Module-By-Formation', [PresenceController::class, 'getModuleByFormation'])->name('get-List-Module-By-Formation')->middleware(['permission:voir-presence']);
-    Route::get('/get-List-Etudiant-From-Module', [PresenceController::class, 'getListEtudiantFromModule'])->name('get-List-Etudiant-From-Module')->middleware(['permission:voir-presence']);
-    Route::post('/presences', [PresenceController::class, 'store'])->name('presences.store')->middleware(['permission:ajouter-presence']);
-    Route::get('/get/formation', [PresenceController::class, 'formationGet'])->name('formation-get')->middleware(['permission:voir-presence']);
-    Route::get('/get/module', [PresenceController::class, 'moduleGet'])->name('module-get')->middleware(['permission:voir-presence']);
-    Route::get('/presences/list', [PresenceController::class, 'voir_list_presence'])->name('voir-list-presence')->middleware(['permission:voir-presence']);
-    Route::post('/filter-presences', [PresenceController::class, 'filterPresences'])->name('filter-presences')->middleware(['permission:voir-presence']);
+    Route::resource('presence', PresenceController::class)->middleware(['permission:ajouter-presence']);
+//    ->middleware(['permission:modifier-presence'])->middleware(['permission:supprimer-presence']);
+    Route::get('/cours-By-Module-by-User', [PresenceController::class, 'coursByModulebyUser'])->name('cours-By-Module-by-User');
+//        ->middleware(['permission:voir-presence']);
+    Route::get('/get-List-Module-By-Formation', [PresenceController::class, 'getModuleByFormation'])->name('get-List-Module-By-Formation');
+//        ->middleware(['permission:voir-presence']);
+    Route::get('/get-List-Etudiant-From-Module', [PresenceController::class, 'getListEtudiantFromModule'])->name('get-List-Etudiant-From-Module');
+//        ->middleware(['permission:voir-presence']);
+    Route::post('/presences', [PresenceController::class, 'store'])->name('presences.store');
+//        ->middleware(['permission:ajouter-presence']);
+    Route::get('/get/formation', [PresenceController::class, 'formationGet'])->name('formation-get');
+//    ->middleware(['permission:voir-presence']);
+    Route::get('/get/module', [PresenceController::class, 'moduleGet'])->name('module-get');
+//    ->middleware(['permission:voir-presence']);
+    Route::get('/presences/list', [PresenceController::class, 'voir_list_presence'])->name('voir-list-presence');
+//    ->middleware(['permission:voir-presence']);
+    Route::post('/filter-presences', [PresenceController::class, 'filterPresences'])->name('filter-presences');
+//        ->middleware(['permission:voir-presence']);
     Route::get('/presences/personnel/list', [PresenceController::class, 'voir_list_presence_personnel'])->name('voir-list-presence-personnel');
     Route::post('/filter-presences/personnel', [PresenceController::class, 'filterPresences_personnel'])->name('filter-presences-personnel');
     Route::get('/get/presence/pdf', [PresenceController::class, 'getPresencePdf'])->name('download.presence.pdf');
@@ -247,7 +256,6 @@ Route::middleware('auth')->group(function () {
 
 
     //    Etudiants
-
     Route::prefix('/etudiants/{etudiant}')->name('etudiant.')->controller(EtudiantController::class)->middleware(['permission:modifier-etudiant'])->group(function () {
         Route::get('/show', 'etudiant_show')->name('show');
         Route::post('/modules/formation', 'listeModule')->name('get-modules-formations');
@@ -259,7 +267,6 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
-
         Route::get('/', 'show')->name('show');
         Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
     });
