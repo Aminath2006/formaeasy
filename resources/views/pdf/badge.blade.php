@@ -125,7 +125,7 @@
             </tr>
             <tr class="body">
                 <td class="photo">
-                    <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('storage/images/' . $etudiant_user->photo))) }}"
+                    <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('storage/etudiants/' . $etudiant_user->photo))) }}"
                         alt="Photo Profil">
                 </td>
                 <td class="info">

@@ -807,7 +807,11 @@ class NoteEtudiantLMD extends Controller
             notify()->warning('Vous N\'êtes pas Un etudiant ' , 'Page Non Accessible');
             return redirect()->back();
         }
+<<<<<<< HEAD
         // Récupération des données de souscription liées aux modules de formation
+=======
+       // Récupération des données de souscription liées aux modules de formation
+>>>>>>> 2e24de6ba65c2f04f89c06d92437969d144058bf
         $donnees = Souscription::query()
             ->where('etudiants_id', Auth::user()->etudiant_id)
             ->with('formation_module.formation')

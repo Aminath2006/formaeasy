@@ -331,9 +331,9 @@
                             let coursSelect = $('.cours');
                             let periodeSelect = $('#periodeSelect')
                             coursSelect.empty().append(
-                                '<option value="">Select...</option>');
+                                '<option value="">Selectionner un cours</option>');
                             periodeSelect.empty().append(
-                                '<option value="">Select...</option>');
+                                '<option value="">Selectionner une periode</option>');
                             response.cours.forEach(function(cours) {
                                 coursSelect.append('<option value="' + cours.cours
                                     .id + '">' + cours.cours.nom + '</option>');
@@ -346,7 +346,7 @@
                     }
                 });
             } else {
-                $('#cours').empty().append('<option value="">Sélect...</option>');
+                $('#cours').empty().append('<option value="">Sélectionner un cours</option>');
             }
         });
 

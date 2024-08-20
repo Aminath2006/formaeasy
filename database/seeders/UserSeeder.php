@@ -36,7 +36,7 @@ class UserSeeder extends Seeder
             'sexe' => 'M',
             'phone' => '56565656',
             'adresse' => 'Joe',
-            'photo' => '1719853823.png',
+            'photo' => 'avatar-user.png',
             'created_at'    => Carbon::now(),
             'updated_at'    => Carbon::now(),
         ]);

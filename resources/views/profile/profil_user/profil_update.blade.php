@@ -56,6 +56,8 @@
                                         </div>
                                     @enderror
                                     <div class="mb-3">
+                                        <a class="btn btn-primary" href="{{ route('profile.index') }}"> Retour</a>
+
                                         <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>Mettre
                                             à jour</button>
                                     </div>

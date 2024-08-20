@@ -8,16 +8,14 @@
         <td>{{ $comptabiliter->payer }}</td>
         <td>{{ $comptabiliter->montant - $comptabiliter->payer }}</td>
         <td>
-                                                <span class="">
-                                                    <button class="btn btn-success btn-sm ms-2 payer "
-                                                            data-id="{{ $comptabiliter->id }}" data-bs-toggle="modal"
-                                                            data-bs-target="#staticBackdrop">Payer</button>
-                                                    <button data-id="{{ $comptabiliter->id }}" data-bs-toggle="modal"
-                                                            data-bs-target="#staticBackdrop"
-                                                            class="btn btn-info btn-sm me-2 details " title="Voir plus">
-                                                        <i class="fa fa-eye"></i>
-                                                    </button>
-                                                </span>
+            <span class="">
+                <button class="btn btn-success btn-sm ms-2 payer " data-id="{{ $comptabiliter->id }}"
+                    data-bs-toggle="modal" data-bs-target="#staticBackdrop">Payer</button>
+                <button data-id="{{ $comptabiliter->id }}" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
+                    class="btn btn-info btn-sm me-2 details " title="Voir plus">
+                    <i class="fa fa-eye"></i>
+                </button>
+            </span>
         </td>
     </tr>
 @empty

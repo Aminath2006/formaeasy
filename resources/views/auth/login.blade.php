@@ -7,16 +7,16 @@
             <div class="auth-full-page-content d-flex p-sm-5 p-4">
                 <div class="w-100">
                     <div class="d-flex flex-column h-100">
-                        <div class="mb-4 mb-md-5 text-center">
-                            <a href="" class="d-block auth-logo">
-                                <img src="/storage/customize/logo/logo.jpg" alt="" height="28"> <span
-                                    class="logo-txt">hougnilab</span>
-                            </a>
-                        </div>
+
                         <div class="auth-content my-auto">
+                            <div class="mb-4 mb-md-4 text-center">
+                                <a href="" class="d-block auth-logo">
+                                    <img src="/storage/customize/logo/logo.png" alt="" height="28">
+                                </a>
+                            </div>
                             <div class="text-center">
-                                <h5 class="mb-0">Welcome Back !</h5>
-                                <p class="text-muted mt-2">Sign in to continue to hougnilab.</p>
+                                <h5 class="mb-0">Bienvenue!</h5>
+                                <p class="text-muted mt-2">Connecter Vous pour accéder à Votre Compte.</p>
                             </div>
                             <form class="mt-4 pt-2" action="{{ route('login.store') }}" method="POST" novalidate>
                                 @csrf
@@ -31,12 +31,12 @@
                                 <div class="mb-3">
                                     <div class="d-flex align-items-start">
                                         <div class="flex-grow-1">
-                                            <label class="form-label">Password</label>
+                                            <label class="form-label">Mot de passe</label>
                                         </div>
                                         <div class="flex-shrink-0">
                                             <div class="">
-                                                <a href="{{ route('password.request') }}" class="text-muted">Forgot
-                                                    password?</a>
+                                                <a href="{{ route('password.request') }}" class="text-muted">Mot de
+                                                    passe oublié?</a>
                                             </div>
                                         </div>
                                     </div>
@@ -56,8 +56,8 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <button class="btn btn-primary w-100 waves-effect waves-light" type="submit">Log
-                                        In
+                                    <button class="btn btn-primary w-100 waves-effect waves-light" type="submit">Se
+                                        connecter
                                     </button>
                                 </div>
                             </form>
@@ -72,9 +72,7 @@
                                 <script>
                                     document.write(new Date().getFullYear())
                                 </script>
-                                hougnilab . Crafted with <i class="mdi mdi-heart text-danger"></i>
-                                by
-                                Themesbrand
+                                hougnilab
                             </p>
                         </div>
                     </div>

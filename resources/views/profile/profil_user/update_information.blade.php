@@ -50,7 +50,7 @@
                                         <label class="form-label">Nom</label>
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                             id="nom" name="nom" placeholder="Entrer nom"
-                                            value="{{ old('nom', $infopersonnel->nom) }}">
+                                            value="{{ old('nom', $infoUser->nom) }}">
                                         @error('nom')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
@@ -60,13 +60,15 @@
                                         <label class="form-label">Prénom</label>
                                         <input type="text" class="form-control @error('prenom') is-invalid @enderror"
                                             id="prenom" name="prenom" placeholder="Entrer Prénom"
-                                            value="{{ old('prenom', $infopersonnel->prenom) }}">
+                                            value="{{ old('prenom', $infoUser->prenom) }}">
                                         @error('prenom')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
 
                                     <div class="mb-3">
+                                        <a class="btn btn-primary" href="{{ route('profile.index') }}"> Retour</a>
+
                                         <button class="btn btn-primary waves-effect waves-light" type="submit">
                                             <i class="fa fa-save me-2"></i>Mettre à jour
                                         </button>

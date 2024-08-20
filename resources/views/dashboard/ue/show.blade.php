@@ -119,12 +119,7 @@
                     success: function (response) {
                         if (response.success) {
                             location.reload();
-                            setTimeout(function () {
-                                showNotification('success', 'Succès', response.message);
-
-
-                            )
-                                ; // Afficher après 1 seconde pour donner le temps à la page de se recharger
+                             // Afficher après 1 seconde pour donner le temps à la page de se recharger
                             }
                         else
                             {

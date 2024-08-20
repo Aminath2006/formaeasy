@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Cours;
-use App\Models\Module;
+use App\Http\Controllers\Controller;
 use App\Models\Formation;
+use App\Models\FormationModule;
+use App\Models\Module;
 use App\Models\PayerParTranche;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 
 class moduleController extends Controller
 {
@@ -25,11 +25,12 @@ class moduleController extends Controller
      */
     public function index()
     {
-        $modules = Module::paginate(5);
+        $modules = Module::with('formation_module.formationModuleCours.cours');
+        // dd($modules);
         $q = null ;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
-            $modules = Module::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
+            $modules = Module::with('formation_module.formationModuleCours.cours')->where('nom', 'LIKE', '%' . $q . '%');
 
         }
         if (isset($_GEt['reset'])) {
@@ -38,12 +39,13 @@ class moduleController extends Controller
         }
         if (isset($_GET['print'])) {
             $q = $_GET['search'];
-            $modules = Module::where('nom', 'LIKE', '%' . $q . '%')->paginate(8);
+            $modules = Module::with('formation_module.formationModuleCours.cours')->where('isdelete', false)->where('nom', 'LIKE', '%' . $q . '%')->get();
             $pdf = PDF::loadView('pdf.moduleList', compact('modules', 'q'))
                 ->setPaper('A4');
             return $pdf->download('ListeModules.pdf');
         }
 
+        $modules = $modules->where('isdelete', false)->paginate(10);
 
         return view('dashboard.module.index', compact('modules', 'q'));
     }
@@ -60,11 +62,15 @@ class moduleController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nom' => 'required|string|max:255|unique:modules,nom',
+            'nom' => 'required|string|max:255',
             'description' => 'required',
             'prix' => 'required|numeric',
         ]);
-
+        $modules = Module::where('nom', $request->nom)->where('isdelete', false)->where('prix', $request->prix)->first();
+        if ($modules) {
+            notify()->warning('Un module avec le même nom et prix existe déjà');
+            return back();
+        }
         $module = Module::create([
             'nom' => $request->nom,
             'description' => $request->description,
@@ -93,7 +99,7 @@ class moduleController extends Controller
      */
     public function show(Module $module)
     {
-        $formations = Formation::where('cloture', 0)->get();
+        $formations = Formation::where('cloture', true)->where('isdelete', false)->get();
 
         return view('dashboard.module.show', compact('module', 'formations'));
     }
@@ -103,13 +109,19 @@ class moduleController extends Controller
      */
     public function edit(Module $module)
     {
-        $modules = Module::All();
+        $modules = Module::where('isdelete', false)->paginate(10);
         $payerParTranche = PayerParTranche::query()->where('modules_id', $module->id)->get();
         $payerParTrancheExiste = false;
         if (sizeof($payerParTranche) > 0) {
             $payerParTrancheExiste = true;
         }
-
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
+            $modules = Module::with('formation_module.formationModuleCours.cours')->where('isdelete', false)->where('nom', 'LIKE', '%' . $q . '%')->get();
+            $pdf = PDF::loadView('pdf.moduleList', compact('modules', 'q'))
+                ->setPaper('A4');
+            return $pdf->download('ListeModules.pdf');
+        }
         return view('dashboard.module.edit', compact('module', 'modules', 'payerParTranche', 'payerParTrancheExiste'));
     }
 
@@ -124,6 +136,12 @@ class moduleController extends Controller
             'prix' => 'required|numeric',
 
         ]);
+
+        $modules = Module::where('nom', $request->nom)->where('isdelete', false)->where('prix', $request->prix)->first();
+        if ($modules->id != $module->id){
+            notify()->warning('Un module avec le même nom et prix existe déjà');
+            return back();
+        }
 
         $module->update(['nom' => $request->nom,
             'description' => $request->description,
@@ -154,8 +172,15 @@ class moduleController extends Controller
      */
     public function destroy(Module $module)
     {
-        $module->delete();
-        notify()->warning('Module deleted successfully.', 'Suppression');
+        $formation_module = FormationModule::where('formation_id', $module->id)->first();
+        if (!$formation_module) {
+            $module->isdelete = true;
+            $module->save();
+            notify()->success('Module Supprimer avec succès', 'Succès');
+            return redirect()->route('modules.index');
+        }
+
+        notify()->warning('Ce module ne peut être supprimer', 'Erreur');
 
         return redirect()->route('modules.index');
     }

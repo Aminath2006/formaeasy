@@ -91,19 +91,26 @@
                                             <td>{{ $emploi->periode->nom }}</td>
                                             <td>{{ $emploi->date_debut }}</td>
                                             <td>{{ $emploi->date_fin }}</td>
-                                            <td>
+                                            <td class="d-flex">
                                                 <a href="{{ route('afficher-emploie-du-temps', $emploi->id) }}"
-                                                    class="btn btn-primary btn-sm" title="Modifier emploie du temp">
+                                                    class="btn btn-primary btn-sm me-1" title="Modifier emploie du temp">
                                                     <i class="fa fa-edit"></i>
                                                 </a>
                                                 <a href="{{ route('show-emploie-du-temps', $emploi->id) }}"
-                                                   class="btn btn-primary btn-sm" title="voir emploie du temp">
+                                                   class="btn btn-primary btn-sm me-1" title="voir emploie du temp">
                                                     <i class="fa fa-eye"></i>
                                                 </a>
                                                 <a href="{{ route('pdf-emploie-du-temps', $emploi->id) }}"
-                                                    class="btn btn-primary btn-sm  "><i
+                                                    class="btn btn-primary btn-sm me-1  "><i
                                                         class=" fa fa-file-pdf "></i></a>
-
+                                                <form action="{{ route('delete-emploie-du-temps', $emploi->id) }}"
+                                                    method="post">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-sm me-1" title="Supprimer emploie du temp">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
                                             </td>
                                         </tr>
                                     @endforeach

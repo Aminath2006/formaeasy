@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Comptabilite;
-use App\Models\DetailsComptabiliter;
+use App\Models\Etudiant;
 use App\Models\Formation;
+use App\Models\Comptabilite;
 use Illuminate\Http\Request;
+use App\Models\DetailsComptabiliter;
 
 class ComptabiliterController extends Controller
 {
@@ -13,38 +14,47 @@ class ComptabiliterController extends Controller
     {
         $comptabiliters = Comptabilite::with('souscription')
             ->where('etudiants_id', $id)
-            ->where('solder', false)
+            ->where('solder', 0)
             ->get();
+        $etudiant = Etudiant::find($id);
         $formations = Formation::all();
         $html = view('dashboard.comptabiliter.comptabiliterList', compact('comptabiliters'))->render();
-        return view('dashboard.comptabiliter.index', compact('comptabiliters', 'id', 'formations', 'html'));
+        return view('dashboard.comptabiliter.index', compact('comptabiliters', 'id', 'formations', 'html', 'etudiant'));
     }
 
     public function getcomptabiliterformation(Request $request)
     {
         $request->validate([
-            'formation_id' => 'required|exists:formations,id',
+            'formation_id' => 'required',
             'etudiants_id' => 'required|exists:etudiants,id',
             'module_id' => 'nullable|exists:modules,id',
             'solder' => 'required',
         ]);
         if ($request->solder == 0) {
-            $comptabiliters = Comptabilite::with('souscription')
+            $query = Comptabilite::with('souscription')
                 ->where('etudiants_id', $request->get('etudiants_id'))
-                ->where('solder', false)
-                ->with('souscription.formation_module.formation')
-                ->get();
+                ->where('solder', false);
+            if ($request->formation_id === 'tout') {
+                $comptabiliters = $query->get();
+            } else {
+                $comptabiliters = $query->with('souscription.formation_module.formation')->get();;
+            }
         } elseif ($request->solder == 1) {
-            $comptabiliters = Comptabilite::with('souscription')
+            $query = Comptabilite::with('souscription')
                 ->where('etudiants_id', $request->get('etudiants_id'))
-                ->where('solder', true)
-                ->with('souscription.formation_module.formation')
-                ->get();
+                ->where('solder', true);
+            if ($request->formation_id === 'tout') {
+                $comptabiliters = $query->get();
+            } else {
+                $comptabiliters = $query->with('souscription.formation_module.formation')->get();;
+            }
         }
 
         $comptes = collect();
         foreach ($comptabiliters as $comptabiliter) {
-            if ($comptabiliter->souscription->formation_module->formation->id == $request->get('formation_id')) {
+            if ($request->formation_id === 'tout') {
+                $comptes->push($comptabiliter);
+            } elseif ($comptabiliter->souscription->formation_module->formation->id == $request->get('formation_id')) {
                 if (isset($request->module_id)) {
                     if ($comptabiliter->souscription->formation_module->module->id == $request->get('module_id')) {
                         $comptes->push($comptabiliter);
@@ -55,8 +65,11 @@ class ComptabiliterController extends Controller
             }
         }
         $comptabiliters = $comptes;
-        $html = view('dashboard.comptabiliter.comptabiliterFilteredList', compact('comptabiliters'))->render();
-
+        if ($request->solder == 0) {
+            $html = view('dashboard.comptabiliter.comptabiliterFilteredList', compact('comptabiliters'))->render();
+        } elseif ($request->solder == 1) {
+            $html = view('dashboard.comptabiliter.comptabiliterSolderFilteredList', compact('comptabiliters'))->render();
+        }
         return response()->json(['html' => $html, 'success' => true]);
     }
 
@@ -81,11 +94,11 @@ class ComptabiliterController extends Controller
                 'restante' => $comptabilite->montant - $montantTotale
             ]);
 
-            notify()->error('paiement éffectué avec  succes.' , 'error');
+            notify()->success('Paiement éffectué avec  succes.', 'success');
             return redirect()
                 ->route('get-comptabilite-etudiant', ['id' => $comptabilite->etudiants_id]);
         }
-        notify()->error('Error: Comptabilite not found or unable to update.', 'erreur');
+        notify()->error('Error: Comptabilite not found or unable to update.', 'Erreur');
 
         return redirect()->back();
     }
@@ -96,8 +109,18 @@ class ComptabiliterController extends Controller
             ->where('etudiants_id', $id)
             ->where('solder', true)
             ->get();
+
+        $etudiant = Etudiant::find($id); // Récupération de l'étudiant
+
         $formations = Formation::all();
 
-        return view('dashboard.comptabiliter.solder', compact('solders', 'id', 'formations'));
+        return view('dashboard.comptabiliter.solder', compact('solders', 'id', 'formations', 'etudiant'));
+    }
+
+    public function detailpaiement_destroy(Request $request) {
+        $detailcomptabilite = DetailsComptabiliter::find($request->id);
+        $detailcomptabilite->delete();
+        notify('Paiement annulé avec succès','Succes');
+        return redirect()->back();
     }
 }

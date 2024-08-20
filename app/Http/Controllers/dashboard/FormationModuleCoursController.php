@@ -24,7 +24,10 @@ class FormationModuleCoursController extends Controller
     public function getFormationByModule($moduleId)
     {
         $module = Module::findOrFail($moduleId);
-        $formations = $module->formations;
+        $formations = $module->formations()
+            ->where('formations.cloture', false)
+            ->where('formations.isdelete', false)
+            ->get();
 
 
         if ($formations) {

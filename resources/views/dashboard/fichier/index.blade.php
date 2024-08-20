@@ -129,21 +129,34 @@
                                                 <tr>
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $fichier->nom }}</td>
-                                                    <td>{{ $fichier->cours->nom }}</td>
+                                                    <td>{{ $fichier->cours }}</td>
                                                     <td>{{ $fichier->created_at->format('D, M Y') }}</td>
-                                                    <td class="d-flex justify-content-between">
-                                                        <span class="d-flex justify-content-between">
+                                                    <td class="d-flex ">
+                                                        <span class="d-flex ms-2">
                                                             <a target="blank" href="{{ '/storage/'.$fichier->file }}"
                                                                 class="btn btn-info btn-sm" title="Voir plus">
                                                                 <i class="fa fa-eye"></i>
                                                             </a>
                                                         </span>
-                                                        <span class="d-flex justify-content-between">
+                                                        <span class="d-flex ms-2">
                                                             <a download="" href="{{ '/storage/'.$fichier->file }}"
                                                                 class="btn btn-light btn-sm" title="Télécharger le fichier">
                                                                 <i class="fa fa-download"></i>
                                                             </a>
                                                         </span>
+                                                        <form class="ms-2"
+                                                              onsubmit="return confirm('Voulez-vous Vraiment Supprimer Cette Formation');"
+                                                              action="{{route('fichiers.destroy', $fichier->id)}}"
+                                                              method="post">
+                                                            @method('DELETE')
+                                                            @csrf
+                                                            <span class="d-flex justify-content-between">
+                                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                                    title="Supprimer l'épreuve">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                            </span>
+                                                        </form>
                                                     </td>
                                                 </tr>
                                             @endforeach

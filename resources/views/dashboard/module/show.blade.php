@@ -9,7 +9,7 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Détails du module</h4>
+                        <h4 class="mb-sm-0 font-size-18">{{$module->nom}}</h4>
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="{{ route('modules.index') }}">Modules</a></li>
@@ -21,29 +21,29 @@
             </div>
             <!-- end page title -->
 
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Module: {{ $module->nom }}</h4>
-                        </div>
-                        <div class="card-body">
-                            <b class="text-decoration-underline fs-5">Nom</b>
-                            <p>{{ $module->nom }}</p>
-                            <b class="text-decoration-underline fs-5">Description</b>
-                            <p>{{ $module->Description }}</p>
-                            <b class="text-decoration-underline fs-5">Prix</b>
-                            <p>{{ $module->prix }}</p>
-                            <a href="{{ route('modules.index') }}" class="btn btn-primary">Retour à la liste</a>
-                        </div>
-                    </div>
-                </div>
-            </div> <!-- end row -->
+            {{--            <div class="row">--}}
+            {{--                <div class="col-12">--}}
+            {{--                    <div class="card">--}}
+            {{--                        <div class="card-header">--}}
+            {{--                            <h4 class="card-title">Module: {{ $module->nom }}</h4>--}}
+            {{--                        </div>--}}
+            {{--                        <div class="card-body">--}}
+            {{--                            <b class="text-decoration-underline fs-5">Nom</b>--}}
+            {{--                            <p>{{ $module->nom }}</p>--}}
+            {{--                            <b class="text-decoration-underline fs-5">Description</b>--}}
+            {{--                            <p>{{ $module->Description }}</p>--}}
+            {{--                            <b class="text-decoration-underline fs-5">Prix</b>--}}
+            {{--                            <p>{{ $module->prix }}</p>--}}
+            {{--                            <a href="{{ route('modules.index') }}" class="btn btn-primary">Retour à la liste</a>--}}
+            {{--                        </div>--}}
+            {{--                    </div>--}}
+            {{--                </div>--}}
+            {{--            </div> <!-- end row -->--}}
 
             <div class="col-6 mb-3 ">
                 <div class="row">
                     <div class="col-5">
-                        <select name="" class="form-control" id="formation">
+                        <select name="" class="form-select" id="formation">
                             <option value="">Choisir une formation</option>
                         </select>
                     </div>
@@ -80,11 +80,11 @@
                 <div class="col-7">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Cours ajoutés à la formation <span id="formation-name"></span></h4>
+                            <h4 class="card-title">Cours ajoutés au Module <span id="formation-name"></span></h4>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class=" cours-add-table table table-bordered align-middle mb-0">
+                                <table id="cours-add" class=" cours-add-table table table-bordered align-middle mb-0">
                                     <thead>
                                     <tr>
                                         <th>N°</th>
@@ -120,7 +120,7 @@
             function fetchFormation(moduleId) {
                 if (moduleId) {
                     $.ajax({
-                        url: '/modules/' + moduleId + '/formation',
+                        url: '{{route('get-formation-by-module', ':id')}}'.replace(':id', moduleId),
                         type: 'GET',
                         dataType: 'json',
                         success: function (response) {
@@ -158,7 +158,7 @@
             function getCoursAddByModule(formationId, moduleId) {
                 $.ajax({
                     type: 'GET',
-                    url: '/get-cours-Add-by-module/',
+                    url: '{{route('get_cours_Add_by_module')}}',
                     data: {
                         moduleId: moduleId,
                         formationId: formationId,
@@ -186,7 +186,7 @@
                 if (moduleId && formationId) {
                     $.ajax({
                         type: 'GET',
-                        url: '/formation/modules/cours',
+                        url: '{{route('modules.cours')}}',
                         data: {
                             moduleId: moduleId,
                             formationId: formationId,
@@ -201,6 +201,7 @@
                                 });
                                 count = 1;
                             }
+
                             getCoursAddByModule(formationId, moduleId);
 
                         },
@@ -229,7 +230,7 @@
 
                 $.ajax({
                     type: 'POST',
-                    url: '/add/cours/module/formation',
+                    url: '{{route('add-cours-by-modules')}}',
                     data: {
                         coursId: coursId,
                         formationId: formationId,
@@ -241,7 +242,6 @@
                         if (response.success) {
                             updateButtonState(coursId, action);
                             getCoursAddByModule(formationId, moduleId);
-
                             showNotification('success', 'Succès', response.message);
                         } else {
                             showNotification('error', 'Erreur', 'Une erreur s\'est produite. Veuillez réessayer.');

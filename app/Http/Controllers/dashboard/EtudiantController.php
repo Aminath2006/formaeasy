@@ -10,6 +10,7 @@ use App\Models\Souscription;
 use Illuminate\Http\Request;
 use App\Models\FormationModule;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Models\FormationModuleCours;
 use Illuminate\Support\Facades\Response;
@@ -25,32 +26,51 @@ class EtudiantController extends Controller
 
     public function index()
     {
-        $q = request('search');
+        $searchTerm = request('search');
         $sort = request('sort');
         $reset = request('reset');
         $print = request('print');
 
-        $query = Etudiant::orderBy('id', 'desc')->with(['formation_module.formation', 'formation_module.module']);
-        $formation_modules = FormationModule::where('cloture', 0)->get();
+        $query = Etudiant::where('isdelete', 0)
+            ->with([
+                'formation_module' => function ($query) {
+                    $query->whereHas('formation', function ($query) {
+                        $query->where('cloture', 0);
+                    });
+                },
+                'formation_module.module'
+            ])
+            ->orderBy('id', 'desc');
 
-        if ($q) {
-            $query->where('nom', 'LIKE', '%' . $q . '%');
+        // Filtrage par recherche
+        if ($searchTerm) {
+            $query->where(function ($query) use ($searchTerm) {
+                $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . request('search') . '%')
+                    ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . request('search') . '%');
+            });
         }
 
+        // Réinitialisation de la recherche
         if ($reset) {
             return redirect()->route('etudiants.index');
         }
 
+        // Génération du PDF
         if ($print) {
             $etudiants = $query->get();
-            $pdf = PDF::loadView('pdf.etudiantsList', compact('etudiants', 'q'))->setPaper('A4');
+            $pdf = PDF::loadView('pdf.etudiantsList', compact('etudiants', 'searchTerm'))->setPaper('A4');
             return $pdf->download('ListeEtudiant.pdf');
         }
 
+        // Récupération des étudiants avec pagination
         $etudiants = $query->paginate(12);
 
-        return view('dashboard.etudiant.index', compact('etudiants', 'q', 'formation_modules'));
+        // Récupération des modules de formation
+        $formation_modules = FormationModule::where('cloture', 0)->get();
+
+        return view('dashboard.etudiant.index', compact('etudiants', 'searchTerm', 'formation_modules'));
     }
+
 
 
     public function create()
@@ -67,8 +87,38 @@ class EtudiantController extends Controller
             'telephone' => 'required|string|max:20',
             'niveau_etude' => 'required|string|max:255',
             'pays' => 'required|string|max:255',
-            'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validation du fichier photo
+            'photo' => 'required|image|mimes:jpeg,png,jpg|max:2048', // Validation du fichier photo
+        ], [
+            'nom.required' => 'Le nom est requis.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'prenom.required' => 'Le prénom est requis.',
+            'prenom.string' => 'Le prénom doit être une chaîne de caractères.',
+            'prenom.max' => 'Le prénom ne peut pas dépasser 255 caractères.',
+
+            'sexe.required' => 'Le sexe est requis.',
+            'sexe.string' => 'Le sexe doit être une chaîne de caractères.',
+            'sexe.in' => 'Le sexe doit être soit M (Masculin) ou F (Féminin).',
+
+            'telephone.required' => 'Le numéro de téléphone est requis.',
+            'telephone.string' => 'Le numéro de téléphone doit être une chaîne de caractères.',
+            'telephone.max' => 'Le numéro de téléphone ne peut pas dépasser 20 caractères.',
+
+            'niveau_etude.required' => 'Le niveau d\'étude est requis.',
+            'niveau_etude.string' => 'Le niveau d\'étude doit être une chaîne de caractères.',
+            'niveau_etude.max' => 'Le niveau d\'étude ne peut pas dépasser 255 caractères.',
+
+            'pays.required' => 'Le pays est requis.',
+            'pays.string' => 'Le pays doit être une chaîne de caractères.',
+            'pays.max' => 'Le pays ne peut pas dépasser 255 caractères.',
+
+            'photo.required' => 'La photo est requise.',
+            'photo.image' => 'Le fichier téléchargé doit être une image.',
+            'photo.mimes' => 'La photo doit être au format jpeg, png, jpg, ou gif.',
+            'photo.max' => 'La photo ne peut pas dépasser 2 Mo.',
         ]);
+
         // Génération du numéro matricule
         $date = now()->format('Ymd'); // Format YYYYMMDD
         $uid = random_int(0, 999); // Génération d'un identifiant unique avec 3 chiffres
@@ -79,7 +129,7 @@ class EtudiantController extends Controller
         if ($request->hasFile('photo')) {
             $photo = $request->file('photo');
             $nom_fichier = time() . '_' . $photo->getClientOriginalName();
-            $chemin = $photo->storeAs('public/images', $nom_fichier); // Stockage du fichier dans le dossier public/images
+            $chemin = $photo->storeAs('public/etudiants', $nom_fichier); // Stockage du fichier dans le dossier public/etudiants
             $validatedData['photo'] = $nom_fichier; // Enregistrement du nom du fichier dans la base de données
         }
 
@@ -142,46 +192,46 @@ class EtudiantController extends Controller
     }
 
 
-    // public function getBadgeEtudiants($id) {
-    //     // Récupérer les informations de l'étudiant avec l'ID donné
-    //     $etudiant = Etudiant::findOrFail($id);
-
-    //     // Générer le contenu du QR code en utilisant les informations de l'étudiant
-    //     $info = "Nom: {$etudiant->nom}\nPrénom: {$etudiant->prenom}\nSexe: {$etudiant->sexe}\nTéléphone: {$etudiant->telephone}\nNiveau d'étude: {$etudiant->niveau_etude}\nPays: {$etudiant->pays}";
-
-    //     // Générer le QR code avec les informations de l'étudiant
-    //     $qrcode = QrCode::size(200)->generate($info);
-
-    //     // Envoyer le QR code généré à la vue
-    //     return view('dashboard.etudiant.simple-qrcode', compact('qrcode'));
-    // }
-
-
-
     public function show(Etudiant $etudiant)
     {
-        $formations = Formation::all();
+        // Récupérer les formations non clôturées
+        $formations = Formation::where('cloture', 0)->get();
+
+        // Obtenir les données regroupées par formation
         $donneesRegroupes = $this->getFormations($etudiant);
+
+        // Retourner la vue avec les données
         return view('dashboard.etudiant.show', compact('etudiant', 'formations', 'donneesRegroupes'));
     }
 
     public function getFormations(Etudiant $etudiant)
     {
+        // Récupérer les souscriptions de l'étudiant avec les relations nécessaires
         $donnees = Souscription::query()
             ->where('etudiants_id', $etudiant->id)
-            ->with('formation_module.formation')
-            ->with('formation_module.module')
+            ->with(['formation_module.formation', 'formation_module.module'])
             ->orderByDesc('id')
             ->get();
 
+        // Initialiser le tableau pour regrouper les données par formation
         $donneesRegroupes = [];
+
+        // Parcourir chaque souscription
         foreach ($donnees as $donnee) {
-            $formationId = $donnee->formation_module->formation->id; // Access the formation id through the relationship
+            // Accéder à l'ID de la formation via la relation formation_module
+            $formationId = $donnee->formation_module->formation->id;
+
+            // Vérifier si la formation a déjà été ajoutée au tableau regroupé
             if (!isset($donneesRegroupes[$formationId])) {
+                // Si non, initialiser le tableau pour cette formation
                 $donneesRegroupes[$formationId] = [];
             }
+
+            // Ajouter la souscription au tableau de la formation correspondante
             $donneesRegroupes[$formationId][] = $donnee;
         }
+
+        // Retourner les données regroupées
         return $donneesRegroupes;
     }
 
@@ -208,14 +258,29 @@ class EtudiantController extends Controller
 
     public function filter_by_fm(Request $request)
     {
-        $formation_module_id  = $request['fm_id'];
-        $etudiants = Etudiant::whereHas('souscription', function ($query) use ($formation_module_id) {
-            $query->where('souscriptions.formation_module_id', $formation_module_id);
-        })->paginate(2);
+        $etudiants = [];
+        $formation_module_id = $request->input('fm_id');
+        $allEtudiants = Etudiant::where('isdelete', false)->get();
+        foreach ($allEtudiants as $etudiant) {
+            $query = Souscription::where('etudiants_id', $etudiant->id);
+            if ($formation_module_id !== null) {
+                $query->where('formation_module_id', $formation_module_id)
+                    ->with(['formation_module.formation', 'formation_module.module']);
+            }
+            $souscription = $query->get();
+
+            if (sizeof($souscription) > 0) {
+                $etudiants[] = [
+                    'etudiant' => $etudiant,
+                    'souscription' => $souscription
+                ];
+            }
+        }
         $html = view('dashboard.etudiant.listEtudiants', compact('etudiants'))->render();
 
-        return response()->json(['html' => $html, 'success' => true]);
+        return response()->json(['html' => $html, 'success' => true,]);
     }
+
 
     public function getModules(Request $request)
     {
@@ -294,10 +359,46 @@ class EtudiantController extends Controller
             'pays' => 'required|string|max:255',
             'telephone' => 'required|string|max:20',
             'niveau_etude' => 'required|string|max:255',
+            'photo' => 'image|mimes:jpeg,png,jpg|max:2048',
+        ], [
+            'nom.required' => 'Le nom est requis.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'prenom.required' => 'Le prénom est requis.',
+            'prenom.string' => 'Le prénom doit être une chaîne de caractères.',
+            'prenom.max' => 'Le prénom ne peut pas dépasser 255 caractères.',
+
+            'sexe.required' => 'Le sexe est requis.',
+            'sexe.string' => 'Le sexe doit être une chaîne de caractères.',
+            'sexe.in' => 'Le sexe doit être soit M (Masculin) ou F (Féminin).',
+
+            'telephone.required' => 'Le numéro de téléphone est requis.',
+            'telephone.string' => 'Le numéro de téléphone doit être une chaîne de caractères.',
+            'telephone.max' => 'Le numéro de téléphone ne peut pas dépasser 20 caractères.',
+
+            'niveau_etude.required' => 'Le niveau d\'étude est requis.',
+            'niveau_etude.string' => 'Le niveau d\'étude doit être une chaîne de caractères.',
+            'niveau_etude.max' => 'Le niveau d\'étude ne peut pas dépasser 255 caractères.',
+
+            'pays.required' => 'Le pays est requis.',
+            'pays.string' => 'Le pays doit être une chaîne de caractères.',
+            'pays.max' => 'Le pays ne peut pas dépasser 255 caractères.',
+
+            'photo.image' => 'Le fichier téléchargé doit être une image.',
+            'photo.mimes' => 'La photo doit être au format jpeg, png, jpg, ou gif.',
+            'photo.max' => 'La photo ne peut pas dépasser 2 Mo.',
         ]);
 
+        if ($request->hasFile('photo')) {
+            $photo = $request->file('photo');
+            $nom_fichier = time() . '_' . $photo->getClientOriginalName();
+            $chemin = $photo->storeAs('public/etudiants', $nom_fichier); // Stockage du fichier dans le dossier public/etudiants
+            $validatedData['photo'] = $nom_fichier; // Enregistrement du nom du fichier dans la base de données
+        }
+
         $etudiant->update($validatedData);
-        notify()->success('Étudiant mis à jour avec succès', 'Succès');
+        notify()->success('Informations Étudiant mis à jour avec succès', 'Succès');
 
         return redirect()->route('etudiants.index');
     }
@@ -305,8 +406,16 @@ class EtudiantController extends Controller
 
     public function destroy(Etudiant $etudiant)
     {
-        $etudiant->delete();
-        notify()->warning('Etudiant Supprimer', 'Suppression');
+        $souscription = Souscription::where('etudiants_id', $etudiant->id)->first();
+
+        if (!$souscription) {
+            $etudiant->isdelete = true;
+            $etudiant->save();
+            notify()->success('Etudiant Supprimer avec succès', 'Succès');
+            return redirect()->route('etudiants.index');
+        }
+
+        notify()->warning('L\'étudiant(e) ' . $etudiant->nom . ' ' . $etudiant->prenom . ' ne peut être supprimé(e)', 'Erreur');
 
         return redirect()->route('etudiants.index');
     }
@@ -406,5 +515,34 @@ class EtudiantController extends Controller
             $details,
             $reste
         ];
+    }
+
+    public function statusAbondonner(Request $request)
+    {
+        $validateData = $request->validate([
+            'formation_module' => 'required|exists:formation_module,id',
+            'etudiant_id' => 'required|exists:etudiants,id',
+        ]);
+
+        // Récupération de la souscription spécifique
+        $souscription = Souscription::where('etudiants_id', $request->etudiant_id)
+            ->where('formation_module_id', $request->formation_module)
+            ->first();
+
+        if ($souscription) {
+            // Inversion de l'état de l'abandon
+            $souscription->update(['abandonner' => !$souscription->abandonner]);
+
+            // Détermination du message de succès
+            $message = $souscription->abandonner ? 'abandonné' : 'repris';
+
+            // Notification de succès
+            notify()->success('Module ' . $message . ' avec succès.', 'Succès');
+        } else {
+            // Gestion du cas où la souscription n'est pas trouvée
+            notify()->error('Souscription non trouvée.', 'Erreur');
+        }
+
+        return redirect()->back();
     }
 }

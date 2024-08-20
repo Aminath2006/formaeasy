@@ -36,7 +36,7 @@
                         <div class="d-flex flex-row align-items-center justify-content-between">
                             <div class="col-md">
                                 <div class="row">
-                                    <div class="col-8">
+                                    <div class="col-7">
                                         <div class="position-relative">
                                             <input type="text" name="search"
                                                 @if (isset($q)) value="{{ $q }}" @endif
@@ -46,11 +46,11 @@
                                             </button>
                                         </div>
                                     </div>
-                                    <div class="col-1">
+                                    <div class="col-3">
                                         <div class="d-flex align-items-center">
                                             <button class="btn btn-primary" title="Réinitialiser le Filtre"
                                                 type="submit" name="reset">
-                                                <i class="fa fa-sync-alt"></i>
+                                                <i class="fa fa-sync-alt me-2"></i>Réinitialiser
                                             </button>
                                         </div>
                                     </div>
@@ -58,9 +58,9 @@
                             </div>
                             <div class="col-md">
                                 <div class="row d-flex justify-content-end">
-                                    <div class="col-md-8">
+                                    <div class="col-md-7">
                                         <select id="formation-module-select" class="form-select">
-                                            <option value="all">Filtrer Par " Formation | Module "</option>
+                                            <option value="">Tout les modules</option>
                                             @foreach ($formation_modules as $formation_module)
                                                 <option value="{{ $formation_module->id }}">
                                                     {{ $formation_module->formation->nom . ' | ' . $formation_module->module->nom }}
@@ -68,11 +68,11 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="mx-3 row col-1">
+                                    <div class="mr-2 col-3">
                                         <div class="d-flex align-items-center">
-                                            <button class="btn btn-sm btn-light waves-effect waves-light me-2"
+                                            <button class="btn btn-light waves-effect waves-light ml-2"
                                                 title="Exporter" type="submit" name="print">
-                                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                                <i class="bi bi-file-earmark-pdf-fill me-2"></i>Exporter
                                             </button>
                                         </div>
                                     </div>
@@ -83,7 +83,6 @@
 
                     <div class="table-responsive">
                         <table id="etudiant-table" class="table table-bordered align-middle mb-0">
-
                             <thead>
                                 <tr>
                                     <th>N°</th>
@@ -184,12 +183,11 @@
             },
             success: function(response) {
                 if (response.success) {
-                    $('#etudiants_body').empty().append(response.html);
-                    showNotification('success', 'Succès', 'Filtrage Effectué Avec Succès')
+                    $('#etudiants_body').empty()
+                    $('#etudiants_body').html(response.html);
 
                 } else {
                     showNotification('error', 'Erreur', 'Erreur Lors Du Filtrage')
-
                 }
             },
             error: function(data) {

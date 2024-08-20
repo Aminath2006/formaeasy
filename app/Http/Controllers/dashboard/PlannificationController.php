@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
+use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Formation;
-use App\Models\Plannification;
 use Illuminate\Http\Request;
+use App\Models\Plannification;
+use App\Http\Controllers\Controller;
 
 class PlannificationController extends Controller
 {
     public function index()
     {
-        $plannifications = Plannification::all();
+        $plannifications = Plannification::pluck('date_debut', 'date_fin');
         $formations = Formation::where('cloture', 0)->get();
         return view('dashboard.plannification.index', compact('plannifications', 'formations'));
     }
@@ -34,7 +35,7 @@ class PlannificationController extends Controller
             'nom' => $request['nom'],
             'date_debut' => $request['date_debut'],
             'date_fin' => $request['date_fin'],
-            'is_sous_plannification' => $request['is_sous_plannification'],
+            'is_sous_plannification' => $request['is_sous_plannification'] == '' ? false :  $request['is_sous_plannification'],
             'sous_plannification_id' => $request['sous_plannification_id'],
             'formation_id' => $request['formation_id'],
         ]);
@@ -44,7 +45,6 @@ class PlannificationController extends Controller
 
     public function show($id)
     {
-
     }
 
     public function info(Plannification $plannification)
@@ -65,8 +65,6 @@ class PlannificationController extends Controller
 
                     ];
             }
-
-
         }
         $html = view('dashboard.plannification.sousPlannification', compact('plannification', 'sous_plannifications'))->render();
         return response()->json(['html' => $html]);
@@ -87,7 +85,6 @@ class PlannificationController extends Controller
                 'date_debut' => $request['date_debut'],
                 'date_fin' => $request['date_fin'],
             ]);
-
         } else {
             $grandPlannification = Plannification::find($request->input('plannification_id'));
             $plannification = Plannification::create([
@@ -102,7 +99,6 @@ class PlannificationController extends Controller
         notify()->success('Plannification Editer Avec Success', 'Succès');
 
         return redirect()->back();
-
     }
 
     public function update(Request $request, Plannification $plannification)
@@ -110,9 +106,9 @@ class PlannificationController extends Controller
         //
     }
 
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        $plannification = Plannification::find($id);
+        $plannification = Plannification::find($request->plannifId);
 
         if ($plannification) {
             $plannification->delete();
@@ -122,17 +118,28 @@ class PlannificationController extends Controller
         }
     }
 
-    public function getPlannification($formation_id)
+    public function getPlannification(Request $request)
     {
-        $plannifications = Plannification::where('formation_id', $formation_id)->where('is_sous_plannification', 0)->get();
-        if ($plannifications->isEmpty()) {
-            return response()->json(['html' => '<tr><td colspan="4">Aucune plannification trouvée pour cette formation.</td></tr>']);
-        }
+        $formationinfos = Formation::findOrFail($request->formation_id);
+        $plannifications = Plannification::where('formation_id', $request->formation_id)
+            ->where('is_sous_plannification', 0)
+            ->get(['date_debut', 'date_fin']); // Sélectionne uniquement les colonnes date_debut et date_fin
 
+        if ($plannifications->isEmpty()) {
+            return response()->json(['message' => 'Aucune plannification trouvée pour cette formation.']);
+        }
         $html = view('dashboard.plannification.listplannification', compact('plannifications'))->render();
         $html2 = view('dashboard.plannification.listplannificationformationselect', compact('plannifications'))->render();
-        return response()->json(['html' => $html, 'html2' => $html2]);
+
+        return response()->json([
+            'html' => $html,
+            'html2' => $html2,
+            'formationinfos' => $formationinfos,
+            'plannifications' => $plannifications
+        ]);
     }
+
+
 
     public function getFormationInfo($formation_id)
     {
@@ -149,5 +156,15 @@ class PlannificationController extends Controller
         ]);
     }
 
+    public function getPlannificationPdf($formation_id)
+    {
 
+        $formation = Formation::find($formation_id);
+        
+        $plannifications = Plannification::where('formation_id', $formation_id)->where('is_sous_plannification', 0)->get();
+
+        $pdf = PDF::loadView('pdf.plannification', compact('plannifications', 'formation'))->setPaper('A4');
+
+        return $pdf->download('plannification.pdf');
+    }
 }

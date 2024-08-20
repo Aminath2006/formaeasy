@@ -17,7 +17,7 @@ class FormationModuleCoursPersonnel extends Model
     }
 
     public function personnel () {
-        return $this->belongsTo(Personnel::class);
+        return $this->belongsTo(Personnel::class, 'personnels_id');
     }
 
 }

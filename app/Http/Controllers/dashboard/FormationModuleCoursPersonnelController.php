@@ -2,17 +2,16 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Cours;
-use App\Models\Module;
-use App\Models\Formation;
-use App\Models\Personnel;
-use Illuminate\Http\Request;
-use App\Models\FormationModule;
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
-use App\Models\FormationModuleCours;
+use App\Models\Cours;
+use App\Models\EmploiDuTemps;
+use App\Models\Formation;
 use App\Models\Formation_Module_Cours;
+use App\Models\FormationModule;
+use App\Models\FormationModuleCours;
 use App\Models\FormationModuleCoursPersonnel;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class FormationModuleCoursPersonnelController extends Controller
 {
@@ -111,12 +110,14 @@ class FormationModuleCoursPersonnelController extends Controller
         }
 
         // Vérifier si le cours est déjà associé à un autre personnel
-        $existingAssociation = FormationModuleCoursPersonnel::where('form_mod_cours_id', $formationModuleCours->id)
+        $existingAssociation = FormationModuleCoursPersonnel::with('personnel')
+            ->where('form_mod_cours_id', $formationModuleCours->id)
             ->where('personnels_id', '!=', $validation['personnelId']) // Vérifier pour un autre personnel
             ->first();
 
         if ($existingAssociation) {
-            return response()->json(['message' => 'Ce cours est déjà associé à un autre personnel', 'success' => false]);
+            $nompersonnel = $existingAssociation->personnel->nom . ' ' .$existingAssociation->personnel->prenom;
+            return response()->json(['message' => 'Ce cours est déjà associé au personnel ' . $nompersonnel, 'success' => false]);
         }
 
         $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::where('form_mod_cours_id', $formationModuleCours->id)
@@ -126,15 +127,38 @@ class FormationModuleCoursPersonnelController extends Controller
         DB::beginTransaction();
         try {
             if ($formationModuleCoursPersonnel) {
-                $formationModuleCoursPersonnel->delete();
-                $message = 'Cours supprimé avec succès';
-                $action = 'delete';
+
+                $formationModule = FormationModule::where('module_id', $validation['moduleId'])
+                    ->where('formation_id', $validation['formationId'])
+                    ->first();
+                $emploie_du_temps = EmploiDuTemps::where('formation_module_id', $formationModule->id)->with('details')->get();
+                if ($emploie_du_temps->isEmpty()) {
+                    // Si aucun emploi du temps, suppression de l'association
+                    $formationModuleCoursPersonnel->delete();
+                    $message = 'Cours supprimé avec succès';
+                    $action = 'delete';
+                } else {
+                    // Si l'emploi du temps existe, vérification des détails
+                    foreach ($emploie_du_temps as $emploie_du_temp) {
+                        foreach ($emploie_du_temp->details as $detail) {
+                            if ($detail->cours_id == $validation['coursId']) {
+                                // Si le cours est lié à l'emploi du temps, retour d'un message d'erreur
+                                return response()->json(['message' => 'Ce Cours est déja Lié a un emploie du temps.', 'success' => false]);
+                            }
+                        }
+                    }
+                    // Si aucun lien trouvé, vous pouvez supprimer
+                    $formationModuleCoursPersonnel->delete();
+                    $message = 'Cours supprimé avec succès';
+                    $action = 'delete';
+                }
+
             } else {
                 FormationModuleCoursPersonnel::create([
                     'form_mod_cours_id' => $formationModuleCours->id,
                     'personnels_id' => $validation['personnelId']
                 ]);
-                $message = 'Cours affecté à l\'personnel avec succès';
+                $message = 'Cours affecté au personnel avec succès';
                 $action = 'add';
             }
             DB::commit();

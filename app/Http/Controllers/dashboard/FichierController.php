@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Fichier;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Fichier;
 use App\Models\FormationModuleCoursPersonnel;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class FichierController extends Controller
 {
@@ -21,7 +21,19 @@ class FichierController extends Controller
      */
     public function index()
     {
-        $fichiers = Fichier::all();
+        $fichierss = Fichier::where('isdelete', false)->with('formation_module_cours_personnels')->get();
+        $fichiers = collect();
+        foreach ($fichierss as $fichier) {
+            if ($fichier->formation_module_cours_personnels->personnels_id == Auth::user()->personnel_id) {
+                $fichier->cours = $fichier->formation_module_cours_personnels->formation_module_cours->cours;
+                $fichiers->push($fichier);
+
+            }
+        }
+
+        foreach ($fichiers as $fichier) {
+            $fichier->cours = $fichier->formation_module_cours_personnels->formation_module_cours->formation_module->formation->nom . ' | ' . $fichier->formation_module_cours_personnels->formation_module_cours->formation_module->module->nom . '|' . $fichier->formation_module_cours_personnels->formation_module_cours->cours->nom;
+        }
         $formation_module_cours_personnels = FormationModuleCoursPersonnel::where('personnels_id', Auth::user()->personnel_id)
             ->where('cloture', 0)
             ->with(['formation_module_cours.formation_module.module', 'formation_module_cours.formation_module.formation', 'formation_module_cours.cours'])
@@ -35,7 +47,7 @@ class FichierController extends Controller
             $formationName = $fmc->formation_module->formation->nom;
             $cours[] = [
                 'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
-                'id' => $fmc->id
+                'id' => $fmc_personnel->id
             ];
         }
 
@@ -77,7 +89,7 @@ class FichierController extends Controller
             $fichier = new Fichier();
             $fichier->nom = $request->input('nom');
             $fichier->file = $filePath;
-            $fichier->formation_module_cours_id = $request->input('cours');
+            $fichier->formation_module_cours_personnels_id = $request->input('cours');
             $fichier->save();
 
             notify()->success('Cours Ajouter Avec Succès', 'Succès');
@@ -116,8 +128,12 @@ class FichierController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Fichier $fichier)
     {
-        //
+
+        $fichier->isdelete = true;
+        $fichier->save();
+        notify('Fichier Supprimer Avec Success', 'Succes');
+        return redirect()->back();
     }
 }

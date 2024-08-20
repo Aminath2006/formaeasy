@@ -44,7 +44,7 @@
                     </div>
                     <div class="card-body d-flex justify-content-between">
                         <div class="img-responsive overflow-auto w-auto" style="max-width: 81%; margin:auto">
-                            <img src="{{ asset('storage/images/' . $etudiant->photo) }}"
+                            <img src="{{ asset('storage/etudiants/' . $etudiant->photo) }}"
                                 alt="Photo de l'etudiant {{ $etudiant->nom }}" class="img-fluid">
                         </div>
                     </div>
@@ -85,25 +85,35 @@
             <div class="col-6">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste des formations </h4>
+                        <h4 class="card-title">Liste des formations</h4>
                     </div>
-                    <div class="card-body">
-                        <div class="">
+                    <div class="card-body d-flex flex-row overflow-auto">
+                        @if (empty($donneesRegroupes))
+                            <p>Aucune formation trouvée.</p>
+                        @else
                             @foreach ($donneesRegroupes as $formationId => $donneesFormation)
-                                <p>{{ $donneesFormation[0]->formation_module->formation->nom }}</p>
-                                <ul>
-                                    @foreach ($donneesFormation as $donnee)
-                                        <li>
-                                            <span
-                                                class="badge bg-info">{{ $donnee->formation_module->module->nom }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
+                                <div class="mb-2 mx-2">
+                                    <div class="mb-3">
+                                        <h5>Formation: {{ $donneesFormation[0]->formation_module->formation->nom }}
+                                        </h5>
+                                    </div>
+                                    <div class="mb-3">
+                                        @foreach ($donneesFormation as $donnee)
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="mx-2">
+                                                    <h6>Module: {{ $donnee->formation_module->module->nom }}</h6>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
                             @endforeach
-                        </div>
+                        @endif
+
                     </div>
                 </div>
             </div>
+
 
         </div>
         <div class=" mb-3 d-flex justify-content-between ">
@@ -156,27 +166,31 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-bordered align-middle mb-0">
+                        <table id="moduleTable" class="table table-bordered align-middle mb-0">
                             <thead>
                                 <tr>
-                                    <th>N°</th>
+
                                     <th>Formation</th>
                                     <th>Modules</th>
+                                    <th>Prix</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody id="module-add">
-
+                                <!-- Les lignes seront ajoutées ici dynamiquement -->
                             </tbody>
                         </table>
                     </div> <!-- end table-responsive-->
                 </div>
             </div>
             <div class="d-flex justify-content-end">
-                <div class="ms-4">
+                <div class="mx-2 ">
                     <a href="{{ route('get-comptabilite-etudiant', ['id' => $etudiant->id]) }}"
                         class="btn btn-success">Faire un versement</a>
                 </div>
-                <form action="{{ route('add-etudiant-module') }}" method="POST">
+                <form action="{{ route('add-etudiant-module') }}"
+                    onsubmit="return confirm('Cette action est definitive et ne pourra pas etre annulé.');"
+                    method="POST" class="d-none" id="add-etudiant-module-form">
                     @csrf
                     @method('POST')
                     <input type="hidden" id="etudiant_id" name="etudiant_id" value="{{ $etudiant->id }}">
@@ -191,9 +205,12 @@
 </div> <!-- container-fluid -->
 </div>
 
-
-<!-- Button trigger modal -->
-
+<form action="{{ route('status-abondonner') }}" id="abondonner-form" method="post">
+    @csrf
+    @method('POST')
+    <input type="hidden" id="etudiant_id" name="etudiant_id" value="{{ $etudiant->id }}">
+    <input type="hidden" name="formation_module" id="formation_module">
+</form>
 
 <!-- Modal -->
 
@@ -242,6 +259,8 @@
         });
     }
 
+
+
     function getModulesEtudiant(etudiantId) {
         $.ajax({
             type: 'GET',
@@ -256,41 +275,56 @@
         });
     }
 
+    function reprendreAbandonnerModule(formation_module) {
+        $('#formation_module').val(formation_module);
+        $('#abondonner-form').submit();
+    }
+
     function updateModulesSelectionnes() {
-        $('#module-add').empty();
-        modulesSelectionnes.forEach(function (module, index) {
+        $('#module-add').empty(); // Vider le contenu de la table avant d'ajouter de nouvelles lignes
+
+        // Ajouter dynamiquement les lignes à la table
+        modulesSelectionnes.forEach(function(module, index) {
             let formationName;
             let moduleName;
             let modulePrice;
 
-            // Check if the module object has a 'formation_module' property
+            // Vérification de la présence de la propriété 'formation_module'
             if (module.formation_module) {
+                formation_module = module.formation_module.id;
                 formationName = module.formation_module.formation.nom;
                 moduleName = module.formation_module.module.nom;
                 modulePrice = module.formation_module.module.prix;
             } else {
-                // Otherwise, assume it has 'formation' and 'modules' properties directly
+                // Sinon, supposons qu'il y a des propriétés 'formation' et 'modules' directement
                 formationName = module.formation.nom;
                 moduleName = module.modules.nom;
                 modulePrice = module.modules.prix;
             }
 
+            // Ajouter la ligne dans la table
             $('#module-add').append(`
             <tr>
-                <td>${index + 1}</td>
                 <td>${formationName}</td>
-                <td>${moduleName} ${modulePrice}</td>
+                <td>${moduleName}</td>
+                <td>${modulePrice}</td>
+                <td>
+                    <button class="btn btn-success btn-sm" title ="Reprendre" data-id="${formation_module}" onclick="reprendreAbandonnerModule(${formation_module})" ><i class="fa fa-play"></i></button>
+                    <button class="btn btn-danger btn-sm" title ="Abandonner" data-id="${formation_module}" onclick="reprendreAbandonnerModule(${formation_module})"><i class="fa fa-pause"></i></button>
+                </td>
             </tr>
         `);
         });
 
+        // Calculer le coût total
         let coutTotal = calculerCoutTotalFormations();
         $('#cout-total').val(coutTotal);
+
     }
 
     function calculerCoutTotalFormations() {
         let coutTotal = 0;
-        modulesSelectionnes.forEach(function (item) {
+        modulesSelectionnes.forEach(function(item) {
             let modulePrice;
 
             // Check if the module object has a 'formation_module' property
@@ -311,22 +345,22 @@
 
     $('#select-formation').change(function() {
         var formationId = $(this).val();
+        if (formationId != '') {
+            $('#add-etudiant-module-form').removeClass('d-none').addClass('d-flex');
+        }
         getModules(formationId, etudiant);
     });
 
     $('body').on('click', '.selectedModule', function() {
         let module = $(this).attr('data-module');
         let formation = $('#select-formation').val();
-        console.log('Module:', module);
-        console.log('Formation:', formation);
 
         if ($(this).hasClass('btn-primary')) {
-            console.log('Button is btn-primary');
+            
             getModuleformation(module, formation);
             $(this).removeClass('btn-primary').addClass('btn-danger');
             $(this).html('<i class="fa fa-minus"></i>');
         } else if ($(this).hasClass('btn-danger')) {
-            console.log('Button is btn-danger');
             let index = modulesSelectionnes.findIndex(item => item.modules.id === parseInt(module) && item
                 .formation.id === parseInt(formation));
             if (index !== -1) {
@@ -337,7 +371,6 @@
             updateModulesSelectionnes();
         }
     });
-
 
     getModulesEtudiant(etudiant);
 

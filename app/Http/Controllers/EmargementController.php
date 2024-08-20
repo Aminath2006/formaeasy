@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Customize;
 use App\Models\Emargement;
 use App\Models\FormationModuleCoursPersonnel;
+use App\Models\Personnel;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -33,7 +34,11 @@ class EmargementController extends Controller
                 'id' => $fmc->id
             ];
         }
-        return view('dashboard.emargement.index', compact('emargements', 'formation_module_cours_personnels', 'cours'));
+        foreach ($emargements as $emargement) {
+            $emargement->cours = $emargement->formation_module_cours->formation_module->formation->nom . ' | ' . $emargement->formation_module_cours->formation_module->module->nom . ' | ' . $emargement->formation_module_cours->cours->nom;
+        }
+        $personnel = Personnel::findOrFail(Auth::user()->personnel_id);
+        return view('dashboard.emargement.index', compact('emargements', 'formation_module_cours_personnels', 'cours', 'personnel'));
     }
 
     public function nonPayer()
@@ -142,5 +147,30 @@ class EmargementController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function filter(Request $request)
+    {
+        if ($request->fmc_id == 'all') {
+            $emargements = Emargement::where('personnels_id', $request['personnel_id']);
+        } else {
+
+            $request->validate([
+                'fmc_id' => 'required|exists:formation_module_cours,id',
+                'personnel_id' => 'required|exists:personnels,id',
+            ]);
+            $emargements = Emargement::where('personnels_id', $request['personnel_id'])->where('formation_module_cours_id', $request['fmc_id']);
+
+        }
+
+        $emargements = $emargements->with('paiement')->get();
+
+
+        foreach ($emargements as $emargement) {
+            $emargement->cours = $emargement->formation_module_cours->formation_module->formation->nom . ' | ' . $emargement->formation_module_cours->formation_module->module->nom . ' | ' . $emargement->formation_module_cours->cours->nom;
+        }
+        $html = view('dashboard.emargement.filter', compact('emargements'))->render();
+
+        return response()->json(['html' => $html, 'success' => true]);
     }
 }

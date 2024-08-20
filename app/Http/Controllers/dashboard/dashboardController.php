@@ -26,7 +26,6 @@ class dashboardController extends Controller
         return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount'));
     }
 
-
     public function create_customization()
     {
         $storagePath = storage_path('app/public/customize');

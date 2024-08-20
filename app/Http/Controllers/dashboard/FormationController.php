@@ -4,6 +4,7 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Models\Formation;
+use App\Models\FormationModule;
 use App\Models\Module;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -24,12 +25,12 @@ class FormationController extends Controller
      */
     public function index()
     {
-        $formations = Formation::with('modules')->paginate(5);
+        $formations = Formation::with('modules');
         $modules = Module::all();
         $q = null;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
-            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->paginate(5);
+            $formations = $formations->where('nom', 'LIKE', '%' . $q . '%');
         }
         if (isset($_GEt['reset'])) {
             $_GET['search'] = null;
@@ -37,11 +38,13 @@ class FormationController extends Controller
         }
         if (isset($_GET['print'])) {
             $q = $_GET['search'];
-            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->paginate(5);
+            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->where('isdelete', false)->paginate(10);
             $pdf = PDF::loadView('pdf.formationList', compact('formations', 'q'))
                 ->setPaper('A4');
             return $pdf->download('ListeFormations.pdf');
         }
+
+        $formations = $formations->where('isdelete', false)->paginate(10);
         return view('dashboard.formation.index', compact('formations', 'modules', 'q'));
     }
 
@@ -75,7 +78,7 @@ class FormationController extends Controller
      */
     public function show(Formation $formation)
     {
-        $modules = Module::all();
+        $modules = Module::where('isdelete', false)->get();
         $formation->load('modules');
         $formationRessources = Formation::with('ressources')->findOrFail($formation->id);
         foreach ($modules as $module) {
@@ -91,8 +94,12 @@ class FormationController extends Controller
      */
     public function edit(Formation $formation)
     {
+        if ($formation->cloture == true) {
+            notify()->warning('Cette Formation Est Déjà cloturé');
+            return redirect()->back();
+        }
         $modules = Module::all();
-        $formations = Formation::all();
+        $formations = Formation::paginate(10);
         return view('dashboard.formation.edit', compact('formation', 'formations', 'modules'));
     }
 
@@ -101,6 +108,10 @@ class FormationController extends Controller
      */
     public function update(Request $request, Formation $formation)
     {
+        if ($formation->cloture == true) {
+            notify()->warning('Cette Formation Est Déjà cloturé');
+            return redirect()->back();
+        }
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'Description' => 'nullable|string|max:255',
@@ -120,16 +131,25 @@ class FormationController extends Controller
         return redirect()->route('formations.index');
     }
 
-
     /**
      * Remove the specified resource from storage.
      */
     public function destroy($id)
     {
         $formation = Formation::findOrFail($id);
-        $formation->delete();
+        if ($formation->cloture == true) {
+            notify()->warning('Cette Formation Est Déjà cloturé');
+            return redirect()->back();
+        }
+        $formation_module = FormationModule::where('formation_id', $formation->id)->first();
+        if (!$formation_module) {
+            $formation->isdelete = true;
+            $formation->save();
+            notify()->success('Formation Supprimer avec succès', 'Succès');
+            return redirect()->route('formations.index');
+        }
 
-        notify()->success('Formation Supprimer avec succès', 'Succès');
+        notify()->warning('Cette formation ne peut être supprimer', 'Erreur');
 
         return redirect()->route('formations.index');
     }
@@ -201,59 +221,84 @@ class FormationController extends Controller
     {
         $formation_id = $formation->id;
 
+        // Charge la formation avec les modules et le nombre de souscriptions
         $formation = Formation::with(['modules' => function ($query) {
             $query->withCount('souscriptions');
         }])->find($formation_id);
-        $data = [];
-        $formation_modules = $formation->formation_module;
 
-        $totalEtudiants = $formation->formation_module()
-            ->join('souscriptions', 'formation_module.id', '=', 'souscriptions.formation_module_id')
-            ->distinct('souscriptions.etudiants_id')
-            ->count('souscriptions.etudiants_id');
+        $modules = [];
+        $totalInscriptionsCount = 0;
+        $totalMontantTotalAEncaissser = 0;
+        $totalPaidPrice = 0;
 
-        $totalPrice = $formation->formation_module()
-            ->join('modules', 'formation_module.module_id', '=', 'modules.id')
-            ->sum('modules.prix');
-
-        // Calculer le prix total en rejoignant les tables et en sommant les prix des modules
-        $realPrice = $formation->formation_module()
-            ->join('modules', 'formation_module.module_id', '=', 'modules.id')
-            ->join('souscriptions', 'formation_module.id', '=', 'souscriptions.formation_module_id')
-            ->sum('modules.prix');;
-
-
-        // Sous-requête pour obtenir les dernières entrées de la table comptabilité
-        $latestComptabilites = DB::table('comptabilites as c1')
-            ->select('c1.*')
-            ->join(DB::raw('(SELECT etudiants_id, souscriptions_id, MAX(id) AS max_id FROM comptabilites GROUP BY etudiants_id, souscriptions_id) as c2'), function ($join) {
-                $join->on('c1.etudiants_id', '=', 'c2.etudiants_id')
-                    ->on('c1.souscriptions_id', '=', 'c2.souscriptions_id')
-                    ->on('c1.id', '=', 'c2.max_id');
-            });
-
-        // Calculer le prix total en rejoignant les dernières entrées avec les autres tables
-        $paidPrice = DB::table('formations as f')
-            ->join('formation_module as fm', 'f.id', '=', 'fm.formation_id')
-            ->join('souscriptions as s', 'fm.id', '=', 's.formation_module_id')
-            ->joinSub($latestComptabilites, 'latest_comptabilites', function ($join) {
-                $join->on('s.id', '=', 'latest_comptabilites.souscriptions_id');
-            })
-            ->where('f.id', $formation_id)
-            ->sum('latest_comptabilites.payer');
-
-        $data['totalEtudiants'] = $totalEtudiants;
-        $data['totalPrice'] = $totalPrice;
-        $data['paidPrice'] = $paidPrice;
-        $data['modules'] = [];
+        // Itération sur chaque module de la formation
         foreach ($formation->modules as $module) {
-            $data['modules'][] = [
+            $montant_total_payer = 0;
+
+            foreach ($module->souscriptions as $souscription) {
+                if ($souscription->comptabilite && $souscription->comptabilite->detailComptabilite) {
+                    $montant_total_payer += $souscription->comptabilite->detailComptabilite->sum('payer');
+                }
+            }
+
+            $modules[] = [
                 'module' => $module->nom,
                 'prix' => $module->prix,
                 'inscriptions_count' => $module->souscriptions_count,
-                'montant_total_a_encaissser' => $module->prix * $data['totalEtudiants'],
+                'montant_total_a_encaissser' => $module->prix * $module->souscriptions_count,
+                'montant_total_payer' => $montant_total_payer,
             ];
+
+            // Calcul des totaux
+            $totalInscriptionsCount += $module->souscriptions_count;
+            $totalMontantTotalAEncaissser += $module->prix * $module->souscriptions_count;
+            $totalPaidPrice += $montant_total_payer;
         }
-        return view('dashboard.formation.rapport', compact('data', 'formation'));
+
+        return view('dashboard.formation.rapport', compact('modules', 'formation', 'totalInscriptionsCount', 'totalMontantTotalAEncaissser', 'totalPaidPrice'));
+    }
+    public function rapportpdf(Formation $formation)
+    {
+        $formation_id = $formation->id;
+
+        // Charge la formation avec les modules et le nombre de souscriptions
+        $formation = Formation::with(['modules' => function ($query) {
+            $query->withCount('souscriptions');
+        }])->find($formation_id);
+
+        $modules = [];
+        $totalInscriptionsCount = 0;
+        $totalMontantTotalAEncaissser = 0;
+        $totalPaidPrice = 0;
+
+        // Itération sur chaque module de la formation
+        foreach ($formation->modules as $module) {
+            $montant_total_payer = 0;
+
+            foreach ($module->souscriptions as $souscription) {
+                if ($souscription->comptabilite && $souscription->comptabilite->detailComptabilite) {
+                    $montant_total_payer += $souscription->comptabilite->detailComptabilite->sum('payer');
+                }
+            }
+
+            $modules[] = [
+                'module' => $module->nom,
+                'prix' => $module->prix,
+                'inscriptions_count' => $module->souscriptions_count,
+                'montant_total_a_encaissser' => $module->prix * $module->souscriptions_count,
+                'montant_total_payer' => $montant_total_payer,
+            ];
+
+            // Calcul des totaux
+            $totalInscriptionsCount += $module->souscriptions_count;
+            $totalMontantTotalAEncaissser += $module->prix * $module->souscriptions_count;
+            $totalPaidPrice += $montant_total_payer;
+        }
+
+        // Génération du PDF
+        $pdf = PDF::loadView('pdf.rapportFormation', compact('modules', 'formation', 'totalInscriptionsCount', 'totalMontantTotalAEncaissser', 'totalPaidPrice'))
+            ->setPaper('A4');
+
+        return $pdf->download('RapportFormation.pdf');
     }
 }

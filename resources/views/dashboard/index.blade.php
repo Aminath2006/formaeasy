@@ -23,7 +23,7 @@
             <!-- end page title -->
 
             <div class="row">
-                <div class="col-xl-6 col-md-6">
+                <div class="col-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->
@@ -36,20 +36,13 @@
                                     </h4>
                                 </div>
 
-                                <div class="col-6">
-                                    <div id="mini-chart1" data-colors='["#5156be"]' class="apex-charts mb-2">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="text-nowrap">
-                                <span class="badge bg-soft-success text-success">+$20.9k</span>
-                                <span class="ms-1 text-muted font-size-13">Since last week</span>
+
                             </div>
                         </div><!-- end card body -->
                     </div><!-- end card -->
                 </div><!-- end col -->
 
-                <div class="col-xl-6 col-md-6">
+                <div class="col-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->
@@ -61,20 +54,14 @@
                                         <span class="counter-value" data-target="{{ $moduleCount > 0 ? $moduleCount : 0 }}">0</span>
                                     </h4>
                                 </div>
-                                <div class="col-6">
-                                    <div id="mini-chart2" data-colors='["#5156be"]' class="apex-charts mb-2">
-                                    </div>
-                                </div>
+
                             </div>
-                            <div class="text-nowrap">
-                                <span class="badge bg-soft-danger text-danger">-29 Trades</span>
-                                <span class="ms-1 text-muted font-size-13">Since last week</span>
-                            </div>
+
                         </div><!-- end card body -->
                     </div><!-- end card -->
                 </div><!-- end col-->
 
-                <div class="col-xl-6 col-md-6">
+                <div class="col-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->
@@ -86,20 +73,13 @@
                                         <span class="counter-value" data-target="{{ $coursCount > 0 ? $coursCount : 0 }}">0</span>
                                     </h4>
                                 </div>
-                                <div class="col-6">
-                                    <div id="mini-chart3" data-colors='["#5156be"]' class="apex-charts mb-2">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="text-nowrap">
-                                <span class="badge bg-soft-success text-success">+ $2.8k</span>
-                                <span class="ms-1 text-muted font-size-13">Since last week</span>
+
                             </div>
                         </div><!-- end card body -->
                     </div><!-- end card -->
                 </div><!-- end col -->
 
-                <div class="col-xl-6 col-md-6">
+                <div class="col-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->
@@ -111,14 +91,7 @@
                                         <span class="counter-value" data-target="{{ $inscritCount > 0 ? $inscritCount : 0 }}">0</span>
                                     </h4>
                                 </div>
-                                <div class="col-6">
-                                    <div id="mini-chart4" data-colors='["#5156be"]' class="apex-charts mb-2">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="text-nowrap">
-                                <span class="badge bg-soft-success text-success">+2.95%</span>
-                                <span class="ms-1 text-muted font-size-13">Since last week</span>
+
                             </div>
                         </div><!-- end card body -->
                     </div><!-- end card -->

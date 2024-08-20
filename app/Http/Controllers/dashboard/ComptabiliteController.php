@@ -21,7 +21,6 @@ class ComptabiliteController extends Controller
             $details = array_filter($details, function ($detail) use ($q) {
                 return strpos(strtolower($detail['etudiant']), strtolower($q)) !== false;
             });
-
         }
         if (isset($_GEt['reset'])) {
             $_GET['search'] = null;
@@ -33,9 +32,9 @@ class ComptabiliteController extends Controller
             $details = array_filter($details, function ($detail) use ($q) {
                 return strpos(strtolower($detail['etudiant']), strtolower($q)) !== false;
             });
-//            $pdf = PDF::loadView('pdf.formationList', compact('formations', 'q'))
-//                ->setPaper('A4');
-//            return $pdf->download('ListeFormations.pdf');
+            //            $pdf = PDF::loadView('pdf.formationList', compact('formations', 'q'))
+            //                ->setPaper('A4');
+            //            return $pdf->download('ListeFormations.pdf');
         }
         $formations = Formation::all();
         return view('dashboard.comptabiliter.show', compact('details', 'q', 'formations'));
@@ -48,23 +47,20 @@ class ComptabiliteController extends Controller
             ->with('etudiants')
             ->with('detailComptabilite')
             ->with('souscription.formation_module.formation')->with('souscription.formation_module.module')->get();
-
         $details = [];
+        // dd($comptabilite);
         foreach ($comptabilite as $comp) {
             $details[] = [
                 'id' => $comp->etudiants->id,
-                'etudiant' => $comp->etudiants->nom,
+                'etudiant' => $comp->etudiants->nom . ' ' . $comp->etudiants->prenom ,
                 'scolarité' => $comp->montant,
                 'somme payé' => $comp->detailComptabilite->first()->payer ?? 0,
                 'somme restante' => $comp->detailComptabilite->first()->restante ?? 0,
                 'formation' => $comp->souscription->formation_module->formation->nom,
                 'module' => $comp->souscription->formation_module->module->nom,
             ];
-
-
         }
         return view('dashboard.comptabiliter.currentdate', compact('details'));
-
     }
 
     public function filterdetail(Request $request)
@@ -131,13 +127,11 @@ class ComptabiliteController extends Controller
                 'total_payer' => $totalPayer,
                 'total_restant' => $totalRestant,
             ];
-
         }
         $html = view('dashboard.comptabiliter.detailsList', compact('details'))->render();
         return response()->json(['html' => $html]);
-
-
     }
+
     public function getComptabiliteDetails()
     {
         $etudiants = Etudiant::with([
@@ -153,8 +147,8 @@ class ComptabiliteController extends Controller
             $totalRestant = 0;
 
             foreach ($etudiant->souscription as $souscription) {
-                $formation = $souscription->formation->nom ?? 'N/A';
-                $module = $souscription->module->nom ?? 'N/A';
+                $formation = $souscription->formation_module->formation->nom ?? 'N/A';
+                $module = $souscription->formation_module->module->nom ?? 'N/A';
 
                 // Trouver la dernière comptabilité pour chaque souscription
                 $lastComptabilite = $etudiant->comptabilite
@@ -175,7 +169,7 @@ class ComptabiliteController extends Controller
             // Stocker les détails de l'étudiant
             $details[] = [
                 'id' => $etudiant->id,
-                'etudiant' => $etudiant->nom, // Assurez-vous que le modèle Etudiant a une propriété 'nom'
+                'etudiant' => $etudiant->nom . ' ' . $etudiant->prenom, // Assurez-vous que le modèle Etudiant a une propriété 'nom'
                 'total_scolarite' => $totalScolarite,
                 'total_payer' => $totalPayer,
                 'total_restant' => $totalRestant,

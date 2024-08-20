@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('modules', function (Blueprint $table) {
             $table->id();
-            $table->string('nom')->unique();
-            $table->string('Description');
+            $table->string('nom');
+            $table->string('description');
             $table->timestamps();
         });
     }

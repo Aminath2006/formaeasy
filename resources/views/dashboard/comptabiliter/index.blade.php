@@ -20,7 +20,8 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0 font-size-18">Étudiants</h4>
+                    <h4 class="mb-sm-0 font-size-18">Facture en cours pour l'etudiant :
+                        {{ $etudiant->nom . ' ' . $etudiant->prenom }}</h4>
 
                     <div class="page-title-right">
                         <ol class="breadcrumb m-0">
@@ -37,28 +38,36 @@
         <div class="row">
             <div class="col-12">
                 <div class="card">
-                    <div class="card-header d-flex align-items-center justify-content-between">
-                        <button class="btn btn-success h4" type="button"> Facture en cours </button>
-                        <div class="form-group">
-                            <select id="formation-select" class="form-select">
-                                <option value="{{null}}">Sélectionner Une Formation</option>
-                                @foreach($formations as $formation)
-                                    <option value="{{$formation->id}}">{{$formation->nom}}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <select id="module-select" class="form-select">
-                                <option value="{{null}}">Sélectionner Un Module</option>
-                            </select>
-                        </div>
-                        <a class="btn btn-info h4" href="{{ route('solder-comptabilite-etudiants', $id) }}"><i
-                                type="button"></i>Facture soldée</a>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class=" compte-table table table-bordered align-middle mb-0">
+                    <div class="card-header">
+                        <div class="row">
+                            <div class="col-md-5 my-1">
+                                <select id="formation-select" class="form-select w-100">
+                                    <option value="tout">Tous les formations</option>
+                                    @foreach ($formations as $formation)
+                                        <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
 
+                            <div class="col-md-5 my-1">
+                                <select id="module-select" class="form-select w-100">
+                                    <option value="{{ null }}">Sélectionner un module</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md d-flex justify-content-end my-1">
+                                <a class="btn btn-info" href="{{ route('solder-comptabilite-etudiants', $id) }}">
+                                    <i class="fas fa-file-invoice-dollar me-2"></i>Voir les factures soldées
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card-body">
+                        <div class="table-responsive" id="table">
+                            <table class=" compte-table table table-bordered align-middle mb-0">
                                 <thead>
                                     <tr>
                                         <th>N°</th>
@@ -104,7 +113,7 @@
                         </div> <!-- end table-responsive-->
                     </div>
                 </div>
-                <input type="hidden" name="etudiants_id" id="etudiants_id" value="{{$id}}">
+                <input type="hidden" name="etudiants_id" id="etudiants_id" value="{{ $id }}">
             </div>
 
 
@@ -136,7 +145,6 @@
 
 <script>
     function getComptabiliter(comptabiliter) {
-        alert(comptabiliter)
         $.ajax({
             type: 'GET',
             url: '{{ route('get-comptabiliter', ':id') }}'.replace(':id', comptabiliter),
@@ -173,7 +181,7 @@
     }
 
     $('.payer').on('click', function() {
-        let comptabiliter = $(this).attr('data-id')
+        let comptabiliter = $(this).data('id')
         $('.modal-body').empty();
         $('.modal-body').append('<div class="loader-container"> <div class="loader"></div></div>')
         $('#titre-formation').text('')
@@ -181,7 +189,7 @@
     })
 
     $('.details').on('click', function() {
-        let comptabiliter = $(this).attr('data-id')
+        let comptabiliter = $(this).data('id')
         $('.modal-body').empty();
         $('.modal-body').append('<div class="loader-container"> <div class="loader"></div></div>')
         $('#titre-formation').text('')
@@ -200,31 +208,37 @@
 
     var table = $('.compte-table').DataTable();
 
-    $(document).ready(function () {
+    $(document).ready(function() {
         // Changement de la formation sélectionnée
-        $('#formation-select').change(function () {
+        $('#formation-select').change(function() {
+            $('#module-select').empty();
+            $('#module-select').append(
+                '<option value="">Choisir un module</option>');
             var formation_id = $(this).val();
             var etudiants_id = $('#etudiants_id').val(); // Assurez-vous de récupérer la valeur ici
-            if (formation_id) {
+            if (formation_id !== 'tout') {
                 $.ajax({
-                    url: "{{ route('get-modules-for-personnel', ':formation_id') }}".replace(':formation_id', formation_id),
+                    url: "{{ route('get-modules-for-personnel', ':formation_id') }}".replace(
+                        ':formation_id', formation_id),
                     type: "GET",
                     dataType: "json",
-                    success: function (response) {
+                    success: function(response) {
                         $('#module-select').empty();
-                        $('#module-select').append('<option value="">Choisir un module</option>');
-                        $.each(response.modules, function (key, module) {
-                            $('#module-select').append('<option value="' + module.id + '">' + module.nom + '</option>');
+                        $('#module-select').append(
+                            '<option value="">Choisir un module</option>');
+                        $.each(response.modules, function(key, module) {
+                            $('#module-select').append('<option value="' + module
+                                .id + '">' + module.nom + '</option>');
                         });
                     },
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         console.error('Erreur lors de la récupération des modules:', error);
                     }
                 });
-                getcomptabiliterformation(formation_id, etudiants_id);
             }
+            getcomptabiliterformation(formation_id, etudiants_id);
         });
-        $('#module-select').change(function () {
+        $('#module-select').change(function() {
             var formation_id = $('#formation-select').val();
             var module_id = $(this).val();
             var etudiants_id = $('#etudiants_id').val(); // Assurez-vous de récupérer la valeur ici
@@ -241,18 +255,16 @@
                 data: {
                     'formation_id': formation_id,
                     'etudiants_id': etudiants_id,
-                    '_token': '{{csrf_token()}}',
+                    '_token': '{{ csrf_token() }}',
                     'solder': 0,
                     'module_id': module_id
                 },
-                success: function (response) {
-                    table.destroy();
-                    $('#compte-body').empty();
-                    $('#compte-body').append(response.html);
-                    table = $('.compte-table').DataTable();
+                success: function(response) {
+                    $('#table').empty();
+                    $('#table').append(response.html);
 
                 },
-                error: function (xhr, status, error) {
+                error: function(xhr, status, error) {
                     console.error('Erreur lors de la récupération des modules:', error);
                 }
             });

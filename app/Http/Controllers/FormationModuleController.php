@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Formation;
+use App\Models\FormationModule;
 use App\Models\Module;
 use Illuminate\Http\Request;
 
@@ -46,8 +47,16 @@ class FormationModuleController extends Controller
         $attacher=false;
         if ($formation->modules()->where('module_id', $moduleId)->exists())
         {
-            $formation->modules()->detach($moduleId);
+            $formation_module = FormationModule::where([['module_id', $moduleId], ['formation_id', $formationId]])->with('souscriptions')->first();
+            if ($formation_module && $formation_module->souscription)
+            {
+               $message='Ce Module ne peut pas être retiré';
+            }
+            else{
+                $formation->modules()->detach($moduleId);
             $message='Module retiré avec succès.';
+            }
+
         }else{
             $formation->modules()->attach($moduleId);
             $attacher=true;

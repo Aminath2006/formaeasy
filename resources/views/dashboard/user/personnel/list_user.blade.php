@@ -35,12 +35,33 @@
                     <div class="card">
                         <div class="card-header">
                             <div class="row d-flex align-items-center justify-content-between">
-                                <div class="col-3">
+                                <div class="col-8">
                                     <h4 class="card-title">Liste des personnels utilisateurs</h4>
                                 </div>
-                                <div class="col-3">
-                                    <input type="text" id="search" class="form-control" placeholder="Search Users..."
-                                        onfocus="this.value='' ">
+                                <div class="col-2 text-right">
+                                    <form action="{{ route('user.searchlist') }}" class="app-search d-none d-lg-block">
+                                        <div class="col">
+                                            <div class="position-relative">
+                                                <input type="hidden" name="type" value="personnel">
+                                                <input type="text" id="search" name="search" class="form-control"
+                                                    placeholder="Rechercher un utilisateur">
+                                                <button class="btn btn-primary" type="submit"><i
+                                                        class="bx bx-search-alt align-middle"></i></button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <div class="col-2 text-right">
+                                    <form action="{{ route('user.list-personnel-pdf') }}" method="post">
+                                        @csrf
+                                        <input type="hidden" name="q" id="q">
+                                        <button class="btn btn-light waves-effect waves-light me-2" title="Exporter"
+                                            type="submit" name="print">
+                                            <i class="bi bi-file-earmark-pdf-fill"></i>
+                                            <span>Exporter</span>
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -117,25 +138,6 @@
     <script>
         var type = 'personnel';
         $(document).ready(function() {
-            $("#search").on("keyup", function() {
-                var query = $(this).val();
-                $.ajax({
-                    url: "{{ route('user.searchlist') }}",
-                    type: 'GET',
-                    data: {
-                        search: query,
-                        type: type
-                    },
-                    success: function(response) {
-                        $('#list-personnel').empty().append(response.html);
-                    },
-                    error: function(xhr, status, error) {
-                        showNotification('error', 'Erreur', "Une erreur s'est produite lors de la recherche.");
-
-                    }
-                });
-            });
-
             $('#personnel-table').DataTable({
                 searching: false,
                 lengthChange: false,
@@ -177,7 +179,8 @@
                         }
                     },
                     error: function(xhr, status, error) {
-                        showNotification('error', 'Erreur', "Une erreur s'est produite. Veuillez réessayer.");
+                        showNotification('error', 'Erreur',
+                            "Une erreur s'est produite. Veuillez réessayer.");
 
                     }
                 });
