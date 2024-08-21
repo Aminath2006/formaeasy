@@ -110,11 +110,15 @@ class PlannificationController extends Controller
     {
         $plannification = Plannification::find($request->plannifId);
 
-        if ($plannification) {
+        try {
+            $plannification = Plannification::findOrFail($request->id);
             $plannification->delete();
+
             return response()->json(['success' => true, 'message' => 'Plannification supprimée avec succès.']);
-        } else {
-            return response()->json(['success' => false, 'error' => 'Plannification introuvable.']);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['success' => false, 'error' => 'Plannification introuvable.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'error' => 'Une erreur s\'est produite.'], 500);
         }
     }
 
@@ -160,7 +164,7 @@ class PlannificationController extends Controller
     {
 
         $formation = Formation::find($formation_id);
-        
+
         $plannifications = Plannification::where('formation_id', $formation_id)->where('is_sous_plannification', 0)->get();
 
         $pdf = PDF::loadView('pdf.plannification', compact('plannifications', 'formation'))->setPaper('A4');
