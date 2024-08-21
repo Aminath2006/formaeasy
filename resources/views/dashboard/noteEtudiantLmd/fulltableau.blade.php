@@ -14,7 +14,7 @@
         </tr>
     </thead>
     <tbody>
-    @foreach ($noteEtudiants as $etudiant)
+    @forelse ($noteEtudiants as $etudiant)
         <tr>
             <td>{{ $etudiant['id'] }}</td>
             <td>{{ $etudiant['nom'] }}</td>
@@ -29,9 +29,11 @@
                 </button>
             </td>
         </tr>
-    @endforeach
-
-
+    @empty
+        <tr>
+            <td colspan="4">Aucun etudiants n'a été inscrit.</td>
+        </tr>
+    @endforelse
     </tbody>
 </table>
 

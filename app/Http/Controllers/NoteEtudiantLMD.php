@@ -68,7 +68,7 @@ class NoteEtudiantLMD extends Controller
         $filtre = $request->input('filtre');
         $TabtypeNotes = Note_Formule::all();
         $typeNotes = $TabtypeNotes->slice(0, $TabtypeNotes->count() - 1);
-       // $typeNotes = $TabtypeNotes;
+        // $typeNotes = $TabtypeNotes;
         $formationModuleCoursPersonnel = FormationModuleCoursPersonnel::with([
             'formation_module_cours.formation_module.formation',
             'formation_module_cours.formation_module.module',
@@ -171,12 +171,12 @@ class NoteEtudiantLMD extends Controller
             $etudiantNotes = $resultAvecMoynne;
         }
 
-            $calculeMoyenne = false;
-            $verification = ValidationUeEtudiant::where('bulletins_id',$bulletinId)->get();
-            if (sizeof($verification) > 0)
-            {
-               $calculeMoyenne=true;
-            }
+        $calculeMoyenne = false;
+        $verification = ValidationUeEtudiant::where('bulletins_id',$bulletinId)->get();
+        if (sizeof($verification) > 0)
+        {
+            $calculeMoyenne=true;
+        }
 
         $html = view('dashboard.noteEtudiantLmd.tableNoteEnseignant', compact('etudiantNotes','typeNotes'))->render();
 
@@ -624,7 +624,7 @@ class NoteEtudiantLMD extends Controller
             $decisionJury = '-';
         }
 
-       // $typenote = $typeNotes[sizeof($typeNotes)-2] ;
+        // $typenote = $typeNotes[sizeof($typeNotes)-2] ;
 
         $html = view('dashboard.noteEtudiantLmd.tableNoteEtudiant', compact('dataUes','decisionJury','typeNotes'))->render();
         return Response::json(['html' => $html, 'success' => true,'retour'=>$dataUes ]);
@@ -807,7 +807,7 @@ class NoteEtudiantLMD extends Controller
             notify()->warning('Vous N\'êtes pas Un etudiant ' , 'Page Non Accessible');
             return redirect()->back();
         }
-       // Récupération des données de souscription liées aux modules de formation
+        // Récupération des données de souscription liées aux modules de formation
         $donnees = Souscription::query()
             ->where('etudiants_id', Auth::user()->etudiant_id)
             ->with('formation_module.formation')

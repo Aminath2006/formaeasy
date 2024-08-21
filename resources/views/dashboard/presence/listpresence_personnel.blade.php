@@ -108,7 +108,7 @@
                                 </div>
                             </form>
                             <button id="download" class="btn btn-light mx-2">
-                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                <i class="bi bi-file-earmark-pdf-fill"></i>Exporter
                             </button>
                         </div>
                         <div class="table-responsive">

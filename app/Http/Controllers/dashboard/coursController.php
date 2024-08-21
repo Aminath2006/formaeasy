@@ -58,7 +58,7 @@ class coursController extends Controller
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string'
         ]);
-        $cours = Cours::where([['is_delete', false], ['nom', $request->nom]]);
+        $cours = Cours::where([['isdelete', false], ['nom', $request->nom]])->first();
         if ($cours) {
             notify()->warning('Un cours avec le même nom et  existe déjà');
             return back();

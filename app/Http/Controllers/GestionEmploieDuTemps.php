@@ -32,7 +32,7 @@ class GestionEmploieDuTemps extends Controller
 
     public function voirPlus($id)
     {
-        $emploiDuTemps = EmploiDuTemps::with('details')->findOrFail($id); // Supposant que vous avez une relation `details` dans votre modèle EmploiDuTemps
+        $emploiDuTemps = EmploiDuTemps::with('details')->findOrFail($id); // Supposant que vous avez une relation details dans votre modèle EmploiDuTemps
 
         return view('emploi-du-temps.pdf', compact('emploiDuTemps'));
     }
@@ -341,7 +341,11 @@ class GestionEmploieDuTemps extends Controller
     }
 
     public function filterEmploisDuTemps_personnel(Request $request)
+<<<<<<< HEAD
+    {
+=======
     { 
+>>>>>>> 2e24de6ba65c2f04f89c06d92437969d144058bf
         $emploisDuTemps = [];
 
         if ($request->input('module_id') == '0') {

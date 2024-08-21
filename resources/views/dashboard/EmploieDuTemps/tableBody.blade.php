@@ -8,12 +8,20 @@
         <td>{{ $emploi->date_fin }}</td>
         <td class="d-flex">
             <a href="{{ route('show-emploie-du-temps', $emploi->id) }}" class="btn btn-primary btn-sm me-1"
+<<<<<<< HEAD
+               title="voir emploie du temp">
+=======
                 title="voir emploie du temp">
+>>>>>>> 2e24de6ba65c2f04f89c06d92437969d144058bf
                 <i class="fa fa-eye"></i>
             </a>
             @can('modifier-emploie-du-temps')
                 <a href="{{ route('afficher-emploie-du-temps', $emploi->id) }}" class="btn btn-primary btn-sm me-1"
+<<<<<<< HEAD
+                   title="Modifier emploie du temp">
+=======
                     title="Modifier emploie du temp">
+>>>>>>> 2e24de6ba65c2f04f89c06d92437969d144058bf
                     <i class="fa fa-edit"></i>
                 </a>
                 <form action="{{ route('delete-emploie-du-temps', $emploi->id) }}" method="post">

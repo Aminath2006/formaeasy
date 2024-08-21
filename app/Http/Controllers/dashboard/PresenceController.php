@@ -212,7 +212,7 @@ class PresenceController extends Controller
         }
 
         // Récupération des résultats
-        $presences = $query->paginate(5);
+        $presences = $query->paginate(20);
 
         // Vérification si des résultats ont été trouvés
         if ($presences->isEmpty()) {
@@ -360,7 +360,7 @@ class PresenceController extends Controller
         $query->where('personnels_id', $currentPersonnelId);
 
         // Récupération des résultats
-        $presences = $query->paginate(5);
+        $presences = $query->paginate(20);
 
         // Vérification si des résultats ont été trouvés
         if ($presences->isEmpty()) {

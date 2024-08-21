@@ -351,7 +351,7 @@
 
                         } else {
                             // Afficher un message d'erreur si la requête échoue
-                            showNotification('error', 'Erreur', response.message);
+                            showNotification('error', 'Attention', response.message);
 
                         }
                         getCoursByModuleforPersonnel(formationId, moduleId, personnelId);
