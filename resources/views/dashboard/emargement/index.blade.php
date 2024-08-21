@@ -101,7 +101,7 @@
                                         <div class="col-md-4">
                                             <select required
                                                     class="form-select @error('cours') is-invalid @enderror"
-                                                    name="cours" id="cours">
+                                                    name="cours" id="coursr">
                                                 @if(isset($current))
                                                     <option value="{{ $current->id }}">{{ $current->nom }}</option>
                                                 @endif
