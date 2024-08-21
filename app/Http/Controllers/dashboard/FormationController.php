@@ -227,17 +227,22 @@ class FormationController extends Controller
         }])->find($formation_id);
 
         $modules = [];
+
         $totalInscriptionsCount = 0;
         $totalMontantTotalAEncaissser = 0;
         $totalPaidPrice = 0;
+        $totalAbandonner = 0;
 
         // Itération sur chaque module de la formation
         foreach ($formation->modules as $module) {
             $montant_total_payer = 0;
-
+            $abandonner = 0;
             foreach ($module->souscriptions as $souscription) {
                 if ($souscription->comptabilite && $souscription->comptabilite->detailComptabilite) {
                     $montant_total_payer += $souscription->comptabilite->detailComptabilite->sum('payer');
+                }
+                if ($souscription->abandonner === 1) {
+                    $abandonner += 1;
                 }
             }
 
@@ -245,6 +250,7 @@ class FormationController extends Controller
                 'module' => $module->nom,
                 'prix' => $module->prix,
                 'inscriptions_count' => $module->souscriptions_count,
+                'inscrit_total_abandonnes' => $abandonner,
                 'montant_total_a_encaissser' => $module->prix * $module->souscriptions_count,
                 'montant_total_payer' => $montant_total_payer,
             ];
@@ -253,9 +259,10 @@ class FormationController extends Controller
             $totalInscriptionsCount += $module->souscriptions_count;
             $totalMontantTotalAEncaissser += $module->prix * $module->souscriptions_count;
             $totalPaidPrice += $montant_total_payer;
+            $totalAbandonner += $abandonner;
         }
 
-        return view('dashboard.formation.rapport', compact('modules', 'formation', 'totalInscriptionsCount', 'totalMontantTotalAEncaissser', 'totalPaidPrice'));
+        return view('dashboard.formation.rapport', compact('modules', 'formation', 'totalInscriptionsCount', 'totalMontantTotalAEncaissser', 'totalPaidPrice', 'totalAbandonner'));
     }
     public function rapportpdf(Formation $formation)
     {
@@ -267,17 +274,22 @@ class FormationController extends Controller
         }])->find($formation_id);
 
         $modules = [];
+
         $totalInscriptionsCount = 0;
         $totalMontantTotalAEncaissser = 0;
         $totalPaidPrice = 0;
+        $totalAbandonner = 0;
 
         // Itération sur chaque module de la formation
         foreach ($formation->modules as $module) {
             $montant_total_payer = 0;
-
+            $abandonner = 0;
             foreach ($module->souscriptions as $souscription) {
                 if ($souscription->comptabilite && $souscription->comptabilite->detailComptabilite) {
                     $montant_total_payer += $souscription->comptabilite->detailComptabilite->sum('payer');
+                }
+                if ($souscription->abandonner === 1) {
+                    $abandonner += 1;
                 }
             }
 
@@ -285,6 +297,7 @@ class FormationController extends Controller
                 'module' => $module->nom,
                 'prix' => $module->prix,
                 'inscriptions_count' => $module->souscriptions_count,
+                'inscrit_total_abandonnes' => $abandonner,
                 'montant_total_a_encaissser' => $module->prix * $module->souscriptions_count,
                 'montant_total_payer' => $montant_total_payer,
             ];
@@ -293,10 +306,12 @@ class FormationController extends Controller
             $totalInscriptionsCount += $module->souscriptions_count;
             $totalMontantTotalAEncaissser += $module->prix * $module->souscriptions_count;
             $totalPaidPrice += $montant_total_payer;
+            $totalAbandonner += $abandonner;
         }
 
+
         // Génération du PDF
-        $pdf = PDF::loadView('pdf.rapportFormation', compact('modules', 'formation', 'totalInscriptionsCount', 'totalMontantTotalAEncaissser', 'totalPaidPrice'))
+        $pdf = PDF::loadView('pdf.rapportFormation', compact('modules', 'formation', 'totalAbandonner', 'totalInscriptionsCount', 'totalMontantTotalAEncaissser', 'totalPaidPrice'))
             ->setPaper('A4');
 
         return $pdf->download('RapportFormation.pdf');

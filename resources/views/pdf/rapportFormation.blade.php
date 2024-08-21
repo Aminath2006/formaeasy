@@ -62,6 +62,7 @@
             <tr>
                 <th>Modules | Prix</th>
                 <th>Nombre Total Étudiants Inscrits</th>
+                <th>Nombre total etudiants abandonnés</th>
                 <th>Somme Totale à Comptabiliser</th>
                 <th>Somme Totale Comptabilisée</th>
             </tr>
@@ -70,7 +71,8 @@
             @foreach ($modules as $module)
                 <tr>
                     <td>{{ $module['module'] }} | {{ $module['prix'] }} </td>
-                    <td class="inscriptions-count">{{ $module['inscriptions_count'] }}</td>
+                    <td class="inscriptions-count">{{ $module['inscriptions_count'] }}</td> 
+                    <td>{{ $module['inscrit_total_abandonnes'] }}</td>
                     <td class="montant-total-a-encaissser">
                         {{ $module['montant_total_a_encaissser'] }}
                     </td>
@@ -82,6 +84,7 @@
             <tr>
                 <td><strong>Total</strong></td>
                 <td>{{ $totalInscriptionsCount }}</td>
+                <td>{{ $totalAbandonner }}</td>
                 <td>{{ $totalMontantTotalAEncaissser }}</td>
                 <td>{{ $totalPaidPrice }}</td>
             </tr>

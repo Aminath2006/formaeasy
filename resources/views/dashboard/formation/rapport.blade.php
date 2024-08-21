@@ -64,6 +64,7 @@
                                     <tr>
                                         <th>Modules | Prix</th>
                                         <th>Nombre total étudiants inscrits</th>
+                                        <th>Nombre total etudiants abandonnés</th>
                                         <th>Somme totale à comptabiliser</th>
                                         <th>Somme totale comptabilisée</th>
                                     </tr>
@@ -73,6 +74,7 @@
                                         <tr>
                                             <td>{{ $module['module'] }} | {{ $module['prix'] }}</td>
                                             <td>{{ $module['inscriptions_count'] }}</td>
+                                            <td>{{ $module['inscrit_total_abandonnes'] }}</td>
                                             <td>{{ $module['montant_total_a_encaissser'] }}</td>
                                             <td>{{ $module['montant_total_payer'] }}</td>
                                         </tr>
@@ -80,6 +82,7 @@
                                     <tr>
                                         <td>Total</td>
                                         <td>{{ $totalInscriptionsCount }}</td>
+                                        <td>{{ $totalAbandonner }}</td>
                                         <td>{{ $totalMontantTotalAEncaissser }}</td>
                                         <td>{{ $totalPaidPrice }}</td>
                                     </tr>
