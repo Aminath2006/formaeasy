@@ -341,11 +341,7 @@ class GestionEmploieDuTemps extends Controller
     }
 
     public function filterEmploisDuTemps_personnel(Request $request)
-<<<<<<< HEAD
     {
-=======
-    { 
->>>>>>> 2e24de6ba65c2f04f89c06d92437969d144058bf
         $emploisDuTemps = [];
 
         if ($request->input('module_id') == '0') {

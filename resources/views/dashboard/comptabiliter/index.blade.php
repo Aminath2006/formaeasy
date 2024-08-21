@@ -64,7 +64,6 @@
 
                     </div>
 
-
                     <div class="card-body">
                         <div class="table-responsive" id="table">
                             <table class=" compte-table table table-bordered align-middle mb-0">

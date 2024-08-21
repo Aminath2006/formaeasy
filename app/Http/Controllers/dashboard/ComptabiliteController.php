@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
-use App\Models\Comptabilite;
 use App\Models\Etudiant;
 use App\Models\Formation;
+use App\Models\Comptabilite;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Models\DetailsComptabiliter;
 use Illuminate\Support\Facades\Auth;
 
 class ComptabiliteController extends Controller
@@ -42,24 +43,34 @@ class ComptabiliteController extends Controller
 
     public function currentDayComptabilite()
     {
-        $comptabilite = comptabilite::where('date_paiement', date('Y-m-d'))
-            ->where('insert_by', Auth::user()->id)
-            ->with('etudiants')
-            ->with('detailComptabilite')
-            ->with('souscription.formation_module.formation')->with('souscription.formation_module.module')->get();
+        // Récupération des enregistrements comptables pour la date actuelle
+        $comptabilite = DetailsComptabiliter::whereDate('created_at', date('Y-m-d'))
+            ->with([
+                'comptabilite',
+                'comptabilite.etudiants',
+                'comptabilite.souscription.formation_module.formation',
+                'comptabilite.souscription.formation_module.module'
+            ])
+            ->get();
+
         $details = [];
-        // dd($comptabilite);
+
+        // Parcours des résultats pour construire le tableau $details
         foreach ($comptabilite as $comp) {
             $details[] = [
-                'id' => $comp->etudiants->id,
-                'etudiant' => $comp->etudiants->nom . ' ' . $comp->etudiants->prenom ,
-                'scolarité' => $comp->montant,
-                'somme payé' => $comp->detailComptabilite->first()->payer ?? 0,
-                'somme restante' => $comp->detailComptabilite->first()->restante ?? 0,
-                'formation' => $comp->souscription->formation_module->formation->nom,
-                'module' => $comp->souscription->formation_module->module->nom,
+                'id_detail' => $comp->id,
+                'etudiant' => $comp->comptabilite->etudiants->nom . ' ' . $comp->comptabilite->etudiants->prenom,
+                'scolarite' => $comp->comptabilite->montant,
+                'somme_paye' => $comp->payer ?? 0,
+                'somme_restante' => $comp->restante ?? 0,
+                'formation' => $comp->comptabilite->souscription->formation_module->formation->nom,
+                'module' => $comp->comptabilite->souscription->formation_module->module->nom,
+                'id_comptabilite' => $comp->comptabilite->id
             ];
+
         }
+
+        // Affichage de la vue avec les détails comptables pour la date actuelle
         return view('dashboard.comptabiliter.currentdate', compact('details'));
     }
 
