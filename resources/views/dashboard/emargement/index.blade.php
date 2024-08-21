@@ -96,7 +96,7 @@
 
 
                                     </div>
-                                    <form action="{{route('emargements.filter.personnel')}}" method="POST"
+                                    <form action="{{route('emargements.filter')}}" method="POST"
                                           class="row mb-3">
                                         <div class="col-md-4">
                                             <select required
@@ -153,33 +153,6 @@
                         </div>
                         <div class="card-body">
 
-                            <div class=" d-flex flex-row mb-2">
-                                <div class="col-md-3">
-                                    <label>
-                                        Filtrer Par Cours
-                                    </label>
-                                    <select required class="form-select @error('cours') is-invalid @enderror"
-                                            name="cours-select" id="cours-select">
-                                        <option value="all">Tous Les Cours</option>
-                                        @foreach ($cours as $cour)
-                                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('cours')
-                                    <div class="my-4">
-                                        <span class="alert alert-danger">{{ $message }}</span>
-                                    </div>
-                                    @enderror
-                                </div>
-                                <div class="col-1 ms-2" >
-                                    <button  style="margin-top: 29px;" data-bs-toggle="modal"
-                                            data-bs-target="#staticBackdrop" class="btn btn-sm btn-primary">
-                                        <i class="fa fa-plus-square"></i>
-                                        <span> Ajouter</span>
-                                    </button>
-
-                                </div>
-                            </div>
                             <div class="table-responsive">
                                 <table id="emargement-table" class="table table-bordered align-middle mb-0">
 

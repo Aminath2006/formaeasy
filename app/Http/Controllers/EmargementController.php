@@ -122,8 +122,8 @@ class EmargementController extends Controller
     {
         $emargements = Emargement::with('formation_module_cours')->with('paiement');
 
-        if ($request->fmc_id != 'all') {
-            $emargements = $emargements->where('formation_module_cours_id', $request['fmc_id']);
+        if ($request->cours != 'all') {
+            $emargements = $emargements->where('formation_module_cours_id', $request['cours']);
         }
 
         if ($request['date-debut'] && $request['date-fin']) {
@@ -152,6 +152,7 @@ class EmargementController extends Controller
         $personnel = Personnel::findOrFail(Auth::user()->personnel_id);
          $current = FormationModuleCours::findOrFail($request['cours']);
         $current->nom = $current->formation_module->formation->nom .' | '. $current->formation_module->module->nom .' | '. $current->cours->nom ;
+
         return view('dashboard.emargement.index', compact('emargements', 'formation_module_cours_personnels', 'cours', 'personnel',  'current'));
     }
 
