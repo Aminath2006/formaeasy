@@ -78,34 +78,81 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <div class="row d-flex justify-content-between">
-                                <div class="col-5">
+                            <div class="row d-flex ">
+                                <div class="col-md-4">
                                     <h4 class="card-title">Liste des Emargements</h4>
                                 </div>
-                                <div class="col-md-4">
-                                    <select required class="form-select @error('cours') is-invalid @enderror"
-                                            name="cours-select" id="cours-select">
-                                        <option value="all">Tous Les Cours</option>
-                                        @foreach ($cours as $cour)
-                                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('cours')
-                                    <div class="my-4">
-                                        <span class="alert alert-danger">{{ $message }}</span>
-                                    </div>
-                                    @enderror
-                                </div>
-                                <div class="col-1">
-                                    <button data-bs-toggle="modal"
-                                            data-bs-target="#staticBackdrop" class="btn btn-sm btn-primary btn-success">
-                                        <i class="fa fa-plus-square"></i>
-                                    </button>
+                                <div class="col-md-8">
+                                    <div class="row mb-2">
+                                        <div class="col-md-4">
+                                            <h6>Filtrer Par Cours</h6>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6>Filtrer Par Periode: Date Début</h6>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6>Filtrer Par Periode: Date Fin</h6>
+                                        </div>
 
+
+                                    </div>
+                                    <form action="{{route('emargements.filter')}}" method="POST"
+                                          class="row mb-3">
+                                        <div class="col-md-4">
+                                            <select required
+                                                    class="form-select @error('cours') is-invalid @enderror"
+                                                    name="cours" id="coursr">
+                                                @if(isset($current))
+                                                    <option value="{{ $current->id }}">{{ $current->nom }}</option>
+                                                @endif
+                                                <option value="all">Tous Les Cours</option>
+
+                                                @foreach ($cours as $cour)
+                                                    <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('cours')
+                                            <div class="my-4">
+                                                <span class="alert alert-danger">{{ $message }}</span>
+                                            </div>
+                                            @enderror
+                                        </div>
+                                        <div class="col-8">
+
+                                            @csrf
+                                            <div class="row">
+                                                <div class="col-md-5">
+                                                    <input type="date" value="all" class="form-control"
+                                                           name="date-debut" id="date-debut">
+                                                    @error('date-debut')
+                                                    <div class="my-4">
+                                                        <span class="alert alert-danger">{{ $message }}</span>
+                                                    </div>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <input class="form-control" value="all" type="date"
+                                                           name="date-fin"
+                                                           id="date-fin">
+                                                    @error('date-fin')
+                                                    <div class="my-4">
+                                                        <span class="alert alert-danger">{{ $message }}</span>
+                                                    </div>
+                                                    @enderror
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <button type="submit" class="btn-sm btn-primary btn">Filtrer
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
                                 </div>
+
                             </div>
                         </div>
                         <div class="card-body">
+
                             <div class="table-responsive">
                                 <table id="emargement-table" class="table table-bordered align-middle mb-0">
 
@@ -115,7 +162,7 @@
                                         <th>Cours</th>
                                         <th>Durée</th>
                                         <th>Jour</th>
-                                        <th>Payé</th>
+                                        <th>Paiement Comfirmer</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -125,7 +172,7 @@
                                         </tr>
                                     @else
                                         @foreach ($emargements as $emargement)
-                                            <tr class="text-center">
+                                            <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $emargement->cours }} </td>
                                                 <td>{{ $emargement->duration }}</td>
@@ -207,7 +254,7 @@
                             <div class="row mb-1">
                                 <div class="col-md-12">
                                     <label for="duration" class="form-label">Durée (hh:mm)</label>
-                                    <input type="text" pattern="^([0-9]{1,2}):([0-9]{2})$" required
+                                    <input type="time" min="07:00" max="21:00" required
                                            class="form-control @error('duration') is-invalid @enderror"
                                            name="duration" id="duration" placeholder="hh:mm">
                                     @error('duration')
@@ -220,7 +267,7 @@
 
                             <div class="d-flex ">
                                 <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
-                                    <i class="fa fa-plus-circle"></i> Ajouter
+                                    Enrégistrer
                                 </button>
                             </div>
                         </div> <!-- end container -->
@@ -255,62 +302,7 @@
     </script>
 
     <script>
-        // Example starter JavaScript for disabling form submissions if there are invalid fields
-        (function () {
-            'use strict'
 
-            // Fetch all the forms we want to apply custom Bootstrap validation styles to
-            var forms = document.querySelectorAll('.needs-validation')
-
-            // Loop over them and prevent submission
-            Array.prototype.slice.call(forms)
-                .forEach(function (form) {
-                    form.addEventListener('submit', function (event) {
-                        if (!form.checkValidity()) {
-                            event.preventDefault()
-                            event.stopPropagation()
-                        }
-
-                        form.classList.add('was-validated')
-                    }, false)
-                })
-        })()
-
-
-        $('#cours-select').on('change', function () {
-            let cours_id = $(this).val();
-            if (cours_id) {
-                filter(cours_id);
-            } else {
-                $('#epreuve-tbody').html('');
-            }
-
-        });
-
-
-        function filter(cours_id) {
-            $.ajax({
-                url: "{{ route('emargements.filter') }}",
-                type: "POST",
-                data: {
-                    _token: "{{ csrf_token() }}",
-                    fmc_id: cours_id,
-                    personnel_id: "{{$personnel->id}}"
-                },
-                dataType: "json",
-                success: function (response) {
-                    if (response.success) {
-                        $('#emargement-table').empty().append(response.html);
-
-                    } else {
-
-                    }
-                },
-                error: function (xhr, status, error) {
-                    console.error('Erreur lors de la sélection des cours:', error);
-                }
-            });
-        }
     </script>
 
 @endsection

@@ -262,8 +262,9 @@
                         <li><a href="{{ Route('emargements.index') }}" data-key="t-formule-note">Liste
                                 Emargements</a>
                         </li>
-                        <li><a href="{{ Route('emargements.nonPayer') }}" data-key="t-formule-note">Emargements Non
-                                Payé</a></li>
+                        <li><a href="{{ Route('emargements.personnel') }}" data-key="t-formule-note">Mes Emargements</a>
+                        </li>
+                        <li><a href="{{ Route('emargements.nonPayer') }}" data-key="t-formule-note">Emargements du mois</a></li>
                     </ul>
                 </li>
             @endcan

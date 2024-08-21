@@ -43,8 +43,8 @@ class BulletinController extends Controller
 
         Bulletins::create($data);
 
-        return redirect()->route('bulletins.index')
-            ->with('success', 'Bulletin créé avec succès.');
+        notify()->success('Bulletin Ajouter Avec Succes');
+        return redirect()->route('bulletins.index');
     }
 
     public function show($id)
@@ -80,9 +80,9 @@ class BulletinController extends Controller
         ];
 
         $bulletin->update($data);
+        notify()->success('Bulletin Modifier Avec Succes');
 
-        return redirect()->route('bulletins.index')
-            ->with('success', 'Bulletin mis à jour avec succès.');
+        return redirect()->route('bulletins.index');
     }
 
     public function destroy($id)
