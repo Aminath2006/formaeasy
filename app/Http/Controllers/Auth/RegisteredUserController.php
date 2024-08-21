@@ -287,13 +287,15 @@ class RegisteredUserController extends Controller
     public function listUserPersonnel()
     {
         $personnels = Personnel::whereHas('user')->get();
-        return view('dashboard.user.personnel.list_user', compact('personnels'));
+        $search = '';
+        return view('dashboard.user.personnel.list_user', compact('personnels', 'search'));
     }
 
     public function listUserEtudiant()
     {
         $etudiants = Etudiant::whereHas('user')->get();
-        return view('dashboard.user.etudiant.list_user', compact('etudiants'));
+        $search = '';
+        return view('dashboard.user.etudiant.list_user', compact('etudiants', 'search'));
     }
 
     public function searchlist(Request $request)
@@ -304,48 +306,50 @@ class RegisteredUserController extends Controller
                 $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
                     ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%');
             })->get();
-            return view('dashboard.user.personnel.list_user', compact('personnels'));
+            $search = $request->search;
+            return view('dashboard.user.personnel.list_user', compact('personnels', 'search'));
         } elseif ($request->type === 'etudiant') {
             $etudiants = Etudiant::whereHas('user', function ($query) use ($request) {
                 $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
                     ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%');
             })->get();
-            return view('dashboard.user.etudiant.list_user', compact('etudiants'));
+            $search = $request->search;
+            return view('dashboard.user.etudiant.list_user', compact('etudiants', 'search'));
         }
     }
 
     public function listUserEtudiantPdf(Request $request)
     {
-        $etudiants = Etudiant::whereHas('user');
+        $q = $request->input('q', '');
 
-        if ($request->q) {
-            $q = $request->q;
-            $etudiants = $etudiants->where(function ($query) use ($q) {
-                $query->where('nom', 'LIKE', '%' . $q . '%')
-                    ->orWhere('prenom', 'LIKE', '%' . $q . '%');
-            });
-        }
+        $etudiants = Etudiant::whereHas('user', function ($query) use ($q) {
+            if (!empty($q)) {
+                $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $q . '%')
+                    ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $q . '%');
+            }
+        })->get();
 
-        $etudiants = $etudiants->get();
         $pdf = PDF::loadView('pdf.listUserEtudiant', compact('etudiants'))
             ->setPaper('A4');
+
         return $pdf->download('listUserEtudiant.pdf');
     }
 
+
     public function listUserPersonnelPdf(Request $request)
     {
-        $personnels = Personnel::whereHas('user');
-        if ($request->q) {
-            $q = $request->q;
-            $personnels = $personnels->where(function ($query) use ($q) {
-                $query->where('nom', 'LIKE', '%' . $q . '%')
-                    ->orWhere('prenom', 'LIKE', '%' . $q . '%');
-            });
-        }
+        $q = $request->input('q', '');
 
-        $personnels = $personnels->get();
+        $personnels = Personnel::whereHas('user', function ($query) use ($q) {
+            if (!empty($q)) {
+                $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $q . '%')
+                    ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $q . '%');
+            }
+        })->get();
+
         $pdf = PDF::loadView('pdf.listUserPersonnel', compact('personnels'))
             ->setPaper('A4');
+
         return $pdf->download('listUserPersonnel.pdf');
     }
 }
