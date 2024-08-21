@@ -391,9 +391,8 @@
                 },
                 success: function(response) {
                     if (response.success) {
-                        refreshTable(formation_id);
                         showNotification('success', 'Succès', response.message);
-
+                        refreshTable(formation_id);
                     } else {
                         showNotification('error', 'Erreur', response.message);
                     }
@@ -413,7 +412,7 @@
                 },
                 success: function(response) {
                     table.destroy();
-                    $('#plannification-list').html(response.html);
+                    $('#plannification-list').empty().html(response.html);
                     table = $('.plannification-table').DataTable();
                     $('#plan_select').empty().append(response.html2);
                 },
