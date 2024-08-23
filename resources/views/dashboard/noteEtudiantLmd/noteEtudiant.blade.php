@@ -65,7 +65,7 @@
                                     <input type="hidden" name="bulletins" id="bulletins" value="" >
 
                                 </form>
-                                <button id="exporter"   class="btn btn-primary d-none " style="height: 40px" >
+                                <button id="exporter"   class="btn btn-light d-none " style="height: 40px" >
                                     <i class="bi bi-file-earmark-pdf-fill"></i> Exporter
                                 </button>
                             </div>

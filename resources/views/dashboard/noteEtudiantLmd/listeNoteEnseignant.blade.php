@@ -51,8 +51,7 @@
 
 
                     <div class="col-3">
-                        <button class="btn btn-primary" id="generer" type="button">
-                            <i class="fa fa-sync-alt mx-2"></i>Générer</button>
+                        <button class="btn btn-primary" id="generer" type="button">Générer</button>
                     </div>
 
                     <div class="col-3 d-flex justify-content-evenly">
@@ -63,7 +62,7 @@
                             <input type="hidden" class="" id="bulletins_idInput" name="bulletins_idInput">
                             <input type="hidden" class="" id="moyenneInput" name="moyenneInput">
                             <input type="hidden" name="filtreInput" id="filtreInput">
-                            <button class="btn btn-primary "  id="exporter" type="submit"><i class="fa fa-file-pdf me-2"></i>Exporter</button>
+                            <button class="btn btn-light "  id="exporter" type="submit"><i class="fa fa-file-pdf me-2"></i>Exporter</button>
                         </form>
                     </div>
                 </div>

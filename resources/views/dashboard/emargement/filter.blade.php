@@ -16,12 +16,12 @@
         </tr>
     @else
         @foreach ($emargements as $emargement)
-            <tr class="text-center">
+            <tr >
                 <td>{{ $loop->iteration }}</td>
                 <td>{{ $emargement->cours }} </td>
                 <td>{{ $emargement->duration }}</td>
                 <td>{{ $emargement->created_at }}</td>
-                <td>@if($emargement->paid == 1)
+                <td class="text-center">@if($emargement->paid == 1)
                         @if($emargement->paiement->status == 1)
                             <i class="bi bi-check text-success fs-3"></i>
                         @else

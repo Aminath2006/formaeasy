@@ -41,8 +41,7 @@ class NoteEtudiantController extends Controller
                 'formation_module_cours.cours' ])
             ->get()  ;
         $note_types = Note_Formule::whereNull('formule')->get();
-        $bulletins = Bulletins::all();
-
+        $bulletins = Bulletins::where('isdelete', false)->get();
         return view('dashboard.noteetudiant.index', compact('modules', 'note_types','bulletins'));
     }
 
@@ -56,7 +55,7 @@ class NoteEtudiantController extends Controller
                 'formation_module_cours.cours' ])
             ->get()  ;
         $note_types = Note_Formule::all();
-        $bulletins = Bulletins::all();
+        $bulletins = Bulletins::where('isdelete', false)->get();
         return view('dashboard.noteetudiant.listeNoteEnseignant', compact('modules', 'note_types','bulletins'));
     }
 

@@ -122,11 +122,11 @@
                             <input type="hidden" value="" name="jours_id" id="jour_id">
                             <input type="hidden" value="ouvrir" name="type">
                             <div class="col-4">
-                                <input class="form-control" type="time" name="ouvert" id="ouvert">
+                                <input class="form-control" required type="time" name="ouvert" id="ouvert">
 
                             </div>
                             <div class="col-4">
-                                <input class="form-control" type="time" name="fermer" id="fermer">
+                                <input class="form-control" required type="time" name="fermer" id="fermer">
                             </div>
 
                             <div class="col-4">

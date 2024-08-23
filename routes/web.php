@@ -316,7 +316,10 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('/emargements')->name('emargements.')->controller(EmargementController::class)->group(function () {
         Route::get('/personnel/non-payer', 'nonPayer')->name('nonPayer');
+        Route::get('/personnel/view', 'personnel_view')->name('personnel');
+        Route::post('/personnel/payer/filter', 'nonPayerFilter')->name('nonpayer.filter');
         Route::post('/filter', 'filter')->name('filter');
+        Route::post('/filter/personnel', 'filterPersonnel')->name('filter.personnel');
     });
     Route::resource('/paiements', PaiementController::class);
     Route::resource('/roles', RoleController::class);

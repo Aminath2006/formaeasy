@@ -26,14 +26,15 @@ class NoteEtudiantLMD extends Controller
 {
     public function index()
     {
-        $modules = FormationModuleCoursPersonnel::query()->
-        where('personnels_id',Auth::user()->personnel_id)
+        $modules = FormationModuleCoursPersonnel::query()
+            ->where('cloture', 0)
+            ->where('personnels_id',Auth::user()->personnel_id)
             ->with([ 'formation_module_cours.formation_module.formation',
                 'formation_module_cours.formation_module.module',
                 'formation_module_cours.cours' ])
             ->get()  ;
         $note_types = Note_Formule::whereNull('formule')->get();
-        $tabBulletins = Bulletins::all();
+        $tabBulletins = Bulletins::where('isdelete', 0);
         $bulletins = [];
         foreach ($tabBulletins as $bulletin)
         {
@@ -52,12 +53,13 @@ class NoteEtudiantLMD extends Controller
     {
         $modules = FormationModuleCoursPersonnel::query()->
         where('personnels_id',Auth::user()->personnel_id)
+            ->where('cloture', 0)
             ->with([ 'formation_module_cours.formation_module.formation',
                 'formation_module_cours.formation_module.module',
                 'formation_module_cours.cours' ])
             ->get()  ;
         $note_types = Note_Formule::all();
-        $bulletins = Bulletins::all();
+        $bulletins = Bulletins::where('isdelete', false)->get();
         return view('dashboard.noteEtudiantLmd.listeNoteEnseignant', compact('modules', 'note_types','bulletins'));
     }
 
@@ -74,7 +76,7 @@ class NoteEtudiantLMD extends Controller
             'formation_module_cours.formation_module.module',
             'formation_module_cours.cours',
             'formation_module_cours.formation_module'
-        ])->where('id', $moduleIdInput)->first();
+        ])->where('cloture', 0)->where('id', $moduleIdInput)->first();
 
         if ($formationModuleCoursPersonnel) {
             $formationId = $formationModuleCoursPersonnel->formation_module_cours->formation_module->formation->id;
@@ -201,7 +203,7 @@ class NoteEtudiantLMD extends Controller
             'formation_module_cours.formation_module.module',
             'formation_module_cours.cours',
             'formation_module_cours.formation_module'
-        ])->where('id', $moduleIdInput)->first();
+        ])->where('cloture', 0)->where('id', $moduleIdInput)->first();
 
         if ($formationModuleCoursPersonnel) {
             $formationId = $formationModuleCoursPersonnel->formation_module_cours->formation_module->formation->id;
@@ -254,7 +256,7 @@ class NoteEtudiantLMD extends Controller
             'formation_module_cours.formation_module.module',
             'formation_module_cours.cours',
             'formation_module_cours.formation_module'
-        ])->where('id', $moduleIdInput)->first();
+        ])->where('cloture', 0)->where('id', $moduleIdInput)->first();
 
 
         foreach ($noteEtudiantsData as $noteEtudiantData) {
@@ -496,6 +498,7 @@ class NoteEtudiantLMD extends Controller
             $moduleId = $_GET['moduleid'];
 
             $formationModule = FormationModule::where('formation_id', $formationId)
+                ->where('cloture', 0)
                 ->where('module_id', $moduleId)
                 ->with(['souscriptions.etudiant']) // Charger les souscriptions et les étudiants associés
                 ->get();
@@ -523,8 +526,8 @@ class NoteEtudiantLMD extends Controller
         $etudiantId = $request->input('etudiantId');
         $typeNotes = Note_Formule::all();
         $bulletins = $request->input('bulletins');
-        $fm = FormationModule::query()->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
-        $fMC = FormationModuleCours::query()->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
+        $fm = FormationModule::query()->where('cloture', 0)->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
+        $fMC = FormationModuleCours::query()->where('cloture', 0)->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
         $etudiantselect = Etudiant::find($etudiantId);
         $formation = Formation::find($formationId);
         $module = Module::find($moduleId);
@@ -543,11 +546,12 @@ class NoteEtudiantLMD extends Controller
             $dataCourUE = [];
 
 
-            $fmcues= FormationModuleCoursUE::where('UE_id',$use->id)->get();
+            $fmcues= FormationModuleCoursUE::where('UE_id',$use->id)->where('cloture', 0)->get();
             foreach($fmcues as $fmcue)
             {   $notesCours = [];
                 $fmc =  FormationModuleCours::with(['cours','formation_module.formation','formation_module.module'])
                     ->where('id',$fmcue->formation_module_cours_id)
+                    ->where('cloture', 0)
                     ->first();
                 $coefficients = Coefficient::query()
                     ->where('formation_module_cours_id',$fmcue->formation_module_cours_id)
@@ -674,7 +678,7 @@ class NoteEtudiantLMD extends Controller
 
             foreach($ues as $use )
             {
-                $fmcues = FormationModuleCoursUE::where('UE_id', $use->id)->get();
+                $fmcues = FormationModuleCoursUE::where('UE_id', $use->id)->where('cloture', 0)->get();
                 $dataCourUE = [];
                 $totalsCredit = 0;
                 if (!$fmcues) {
@@ -684,6 +688,7 @@ class NoteEtudiantLMD extends Controller
                 foreach($fmcues as $fmcue)
                 {
                     $fmc = FormationModuleCours::with(['cours', 'formation_module.formation', 'formation_module.module'])
+                        ->where('cloture', 0)
                         ->where('id', $fmcue->formation_module_cours_id)
                         ->first();
                     $coefficients = Coefficient::where('formation_module_cours_id', $fmcue->formation_module_cours_id)->first();
@@ -789,12 +794,12 @@ class NoteEtudiantLMD extends Controller
         $moduleId = $_GET['moduleidInput'];
         $etudiantId = $_GET['etudiantId'];
         $typeNotes = Note_Formule::all();
-        $fm = FormationModule::query()->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
-        $fMC = FormationModuleCours::query()->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
+        $fm = FormationModule::query()->where('cloture', 0)->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
+        $fMC = FormationModuleCours::query()->where('cloture', 0)->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
         $etudiantselect = Etudiant::find($etudiantId);
         $formation = Formation::find($formationId);
         $module = Module::find($moduleId);
-        $bulletins = Bulletins::all();
+        $bulletins = Bulletins::where('isdelete', false)->get();
 
         return view('dashboard.noteEtudiantLmd.noteEtudiant',
             compact('formation','module','typeNotes','etudiantselect','bulletins'));
@@ -829,7 +834,7 @@ class NoteEtudiantLMD extends Controller
         $etudiantId = Auth::user()->etudiant_id;
         $typeNotes = Note_Formule::all();
         $etudiantselect = Etudiant::find($etudiantId);
-        $bulletins = Bulletins::all();
+        $bulletins = Bulletins::where('isdelete', false)->get();
 
         return view('dashboard.noteEtudiantLmd.noteEtudiantFormationModule',
             compact('fm', 'typeNotes', 'etudiantId', 'etudiantselect', 'bulletins'));
