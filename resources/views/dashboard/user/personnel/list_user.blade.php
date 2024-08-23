@@ -35,15 +35,17 @@
                     <div class="card">
                         <div class="card-header">
                             <div class="row d-flex align-items-center justify-content-between">
-                                <div class="col-8">
+                                <div class="col-7">
                                     <h4 class="card-title">Liste des personnels utilisateurs</h4>
                                 </div>
-                                <div class="col-2 text-right">
+
+                                <div class="col-3">
                                     <form action="{{ route('user.searchlist') }}" class="app-search d-none d-lg-block">
                                         <div class="col">
                                             <div class="position-relative">
                                                 <input type="hidden" name="type" value="personnel">
                                                 <input type="text" id="search" name="search" class="form-control"
+                                                    value="{{ old('search', $search) }}"
                                                     placeholder="Rechercher un utilisateur">
                                                 <button class="btn btn-primary" type="submit"><i
                                                         class="bx bx-search-alt align-middle"></i></button>
@@ -51,17 +53,17 @@
                                         </div>
                                     </form>
                                 </div>
-
                                 <div class="col-2 text-right">
-                                    <form action="{{ route('user.list-personnel-pdf') }}" method="post">
+                                    <form action="{{ route('user.list-personnel-pdf') }}" id="pdfForm" method="post">
                                         @csrf
                                         <input type="hidden" name="q" id="q">
-                                        <button class="btn btn-light waves-effect waves-light me-2" title="Exporter"
+                                        <button class="btn btn-light waves-effect waves-light" title="Exporter"
                                             type="submit" name="print">
                                             <i class="bi bi-file-earmark-pdf-fill"></i>
                                             <span>Exporter</span>
                                         </button>
                                     </form>
+
                                 </div>
                             </div>
                         </div>
@@ -137,12 +139,25 @@
 @section('scripts')
     <script>
         var type = 'personnel';
+
         $(document).ready(function() {
             $('#personnel-table').DataTable({
                 searching: false,
                 lengthChange: false,
                 info: false,
                 paging: false,
+            });
+
+            $('#pdfForm').on('submit', function(e) {
+                e.preventDefault(); // Empêche la soumission par défaut du formulaire
+
+                var q = $('#search').val();
+
+                if (q != '') {
+                    $('#q').val(q);
+                }
+
+                this.submit(); // Soumet le formulaire une seule fois
             });
 
             $('body').on('click', '.statuscompte', function() {

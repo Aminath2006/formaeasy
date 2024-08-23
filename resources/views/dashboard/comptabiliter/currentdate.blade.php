@@ -7,16 +7,6 @@
 <div class="page-content">
     <div class="container-fluid">
 
-        @if (session('success') || session('error'))
-            <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
-                role="alert">
-                <i class="mdi mdi-check-all me-2"></i>
-                {{ session('success') ?? session('error') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        @endif
-
-
         <!-- start page title -->
         <div class="row">
             <div class="col-12">
@@ -59,34 +49,48 @@
                                 </thead>
                                 <tbody>
 
-                                    @foreach ($details as $detail)
+                                    @forelse ($details as $detail)
                                         <tr>
                                             <td>{{ $detail['etudiant'] }}</td>
                                             <td>{{ $detail['formation'] }}</td>
                                             <td>{{ $detail['module'] }}</td>
-                                            <td>{{ $detail['scolarité'] }}</td>
-                                            <td>{{ $detail['somme payé'] }}</td>
-                                            <td>{{ $detail['somme restante'] }}</td>
-                                            <td>
+                                            <td>{{ $detail['scolarite'] }}</td>
+                                            <td>{{ $detail['somme_paye'] }}</td>
+                                            <td>{{ $detail['somme_restante'] }}</td>
+                                            <td class="d-flex flex-row">
                                                 <span class=" ">
-                                                    <a href="{{ route('get-comptabilite-etudiant', $detail['id']) }}"
-                                                        class="btn btn-info btn-sm" title="Voir plus">
+                                                    <a href="{{ route('get-comptabilite-etudiant', $detail['id_comptabilite']) }}"
+                                                        class="btn btn-info btn-sm me-1" title="Voir plus">
                                                         <i class="fa fa-eye"></i>
                                                     </a>
                                                 </span>
+                                                <form action="{{ route('detailpaiement.destroy') }}"
+                                                    onsubmit="return confirm('Voulez-vous vraiment annuler ce paiement ?');"
+                                                    method="post">
+                                                    @csrf
+                                                    <input type="hidden" name="id_comptabilite" value="{{ $detail['id_comptabilite'] }}">
+                                                    <input type="hidden" name="id_detailcomptabilite" value="{{ $detail['id_detail'] }}">
+                                                    <button type="submit"
+                                                        class="btn btn-danger waves-effect waves-light btn-sm me-1"
+                                                        title="Annuler le paiement">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
                                             </td>
                                         </tr>
-                                    @endforeach
+                                    @empty
+                                        <tr>
+                                            <td colspan="7" class="text-center">Aucune donnée disponible</td>
+                                        </tr>
+                                    @endforelse
+
                                 </tbody>
                             </table>
                         </div> <!-- end table-responsive-->
                     </div>
 
                 </div>
-
             </div>
-
-
         </div> <!-- end row -->
     </div> <!-- container-fluid -->
 </div>

@@ -62,7 +62,7 @@
                                 <div class="col-md-4 d-flex">
                                     <button class="btn btn-light waves-effect waves-light me-2" title="Exporter"
                                         type="submit" name="print">
-                                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                                        <i class="bi bi-file-earmark-pdf-fill me-2"></i>Exporter
                                     </button>
                                 </div>
                                 <div class="col-6">
@@ -78,12 +78,12 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-2">
+                                            <div class="col-4">
                                                 <div class="row d-flex align-items-center justify-content-between">
-                                                    <div class="col-6">
+                                                    <div class="col">
                                                         <button class="btn btn-primary" title="Réinitialiser le Filtre"
                                                             type="submit" name="reset"><i class="fa fa-sync-alt">
-                                                            </i></button>
+                                                            </i>Reinitialiser</button>
                                                     </div>
 
                                                 </div>

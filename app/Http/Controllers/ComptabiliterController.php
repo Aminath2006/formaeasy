@@ -117,10 +117,37 @@ class ComptabiliterController extends Controller
         return view('dashboard.comptabiliter.solder', compact('solders', 'id', 'formations', 'etudiant'));
     }
 
-    public function detailpaiement_destroy(Request $request) {
-        $detailcomptabilite = DetailsComptabiliter::find($request->id);
+    public function annulerPaiement(Request $request)
+    {
+        // Validation des données de la requête
+        $request->validate([
+            'id_detailcomptabilite' => 'required|integer|exists:details_comptabiliters,id',
+            'id_comptabilite' => 'required|integer|exists:comptabilites,id',
+        ]);
+
+        // Récupération des enregistrements avec findOrFail pour gérer les erreurs
+        $detailcomptabilite = DetailsComptabiliter::findOrFail($request->id_detailcomptabilite);
+        $comptabilite = Comptabilite::findOrFail($request->id_comptabilite);
+
+        // Calcul du montant total après suppression
+        $montantTotal = $comptabilite->payer - $detailcomptabilite->payer;
+
+        // Déterminer si le paiement est soldé
+        $solder = ($montantTotal >= $comptabilite->montant);
+
+        // Mise à jour de l'enregistrement de Comptabilite
+        $comptabilite->update([
+            'payer' => $montantTotal,
+            'solder' => $solder
+        ]);
+
+        // Suppression de l'enregistrement de DetailsComptabiliter
         $detailcomptabilite->delete();
-        notify('Paiement annulé avec succès','Succes');
+
+        // Notification de succès
+        notify('Paiement annulé avec succès', 'Succès');
+
+        // Redirection vers la page précédente avec un message de succès
         return redirect()->back();
     }
 }

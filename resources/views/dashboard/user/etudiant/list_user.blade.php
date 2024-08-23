@@ -36,15 +36,16 @@
                     <div class="card">
                         <div class="card-header">
                             <div class="row d-flex align-items-center justify-content-between">
-                                <div class="col-8">
+                                <div class="col-7">
                                     <h4 class="card-title">Liste des etudiants utilisateurs </h4>
                                 </div>
-                                <div class="col-2 text-right">
+                                <div class="col-3">
                                     <form action="{{ route('user.searchlist') }}" class="app-search d-none d-lg-block">
                                         <div class="col">
                                             <div class="position-relative">
                                                 <input type="hidden" name="type" value="etudiant">
                                                 <input type="text" id="search" name="search" class="form-control"
+                                                    value="{{ old('search', $search) }}"
                                                     placeholder="Rechercher un utilisateur">
                                                 <button class="btn btn-primary" type="submit"><i
                                                         class="bx bx-search-alt align-middle"></i></button>
@@ -52,14 +53,13 @@
                                         </div>
                                     </form>
                                 </div>
-                                <div class="col-1">
-                                    <form action="{{ route('user.list-etudiant-pdf') }}" method="post">
+                                <div class="col-2 text-right">
+                                    <form action="{{ route('user.list-etudiant-pdf') }}" id="pdfForm" method="post">
                                         @csrf
                                         <input type="hidden" name="q" id="q">
-                                        <button class="btn btn-sm btn-light waves-effect waves-light me-2" title="Exporter"
+                                        <button class="btn btn-light waves-effect waves-light" title="Exporter"
                                             type="submit" name="print">
-                                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                                            <span>Exporter</span>
+                                            <i class="fa fa-file-pdf me-2"></i> Exporter
                                         </button>
                                     </form>
 
@@ -145,50 +145,60 @@
             paging: false,
         });
 
+        $('#pdfForm').on('submit', function(e) {
+            e.preventDefault(); // Empêche la soumission par défaut du formulaire
+
+            var q = $('#search').val();
+
+            if (q != '') {
+                $('#q').val(q);
+            }
+
+            this.submit(); // Soumet le formulaire une seule fois
+        });
 
         $('body').on('click', '.statuscompte', function() {
-        var etudiant_id = $(this).data('etudiant');
-        var $this = $(this);
-        var action = $this.hasClass('btn-success') ? 'remove' : 'add';
+            var etudiant_id = $(this).data('etudiant');
+            var $this = $(this);
+            var action = $this.hasClass('btn-success') ? 'remove' : 'add';
 
-        $.ajax({
-            type: 'POST',
-            url: "{{ route('user.status-compte') }}",
-            data: {
-                etudiant_id: etudiant_id,
-                type: type,
-                _token: '{{ csrf_token() }}'
-            },
-            success: function(response) {
-                if (response.success) {
-                    if (response.is_active) {
-                        $(`#active${etudiant_id}`).addClass('hiddenElement');
-                        $(`#desactive${etudiant_id}`).removeClass('hiddenElement');
-                        $(`.status${etudiant_id}`).empty();
-                        $(`.status${etudiant_id}`).append(
-                            '<span class="badge h4 bg-success">Actif</span>');
+            $.ajax({
+                type: 'POST',
+                url: "{{ route('user.status-compte') }}",
+                data: {
+                    etudiant_id: etudiant_id,
+                    type: type,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    if (response.success) {
+                        if (response.is_active) {
+                            $(`#active${etudiant_id}`).addClass('hiddenElement');
+                            $(`#desactive${etudiant_id}`).removeClass('hiddenElement');
+                            $(`.status${etudiant_id}`).empty();
+                            $(`.status${etudiant_id}`).append(
+                                '<span class="badge h4 bg-success">Actif</span>');
+                        } else {
+                            $(`#active${etudiant_id}`).removeClass('hiddenElement');
+                            $(`#desactive${etudiant_id}`).addClass('hiddenElement');
+                            $(`.status${etudiant_id}`).empty();
+                            $(`.status${etudiant_id}`).append(
+                                '<span class="badge h4 bg-danger">Inactif</span>');
+                        }
+
+                        showNotification('success', 'Succès', response.message);
+
                     } else {
-                        $(`#active${etudiant_id}`).removeClass('hiddenElement');
-                        $(`#desactive${etudiant_id}`).addClass('hiddenElement');
-                        $(`.status${etudiant_id}`).empty();
-                        $(`.status${etudiant_id}`).append(
-                            '<span class="badge h4 bg-danger">Inactif</span>');
+                        showNotification('error', 'Erreur', response.message);
+
                     }
-
-                    showNotification('success', 'Succès', response.message);
-
-                } else {
-                    showNotification('error', 'Erreur', response.message);
+                },
+                error: function(xhr, status, error) {
+                    showNotification('error', 'Erreur',
+                        "Une erreur s'est produite. Veuillez réessayer.");
 
                 }
-            },
-            error: function(xhr, status, error) {
-                showNotification('error', 'Erreur',
-                    "Une erreur s'est produite. Veuillez réessayer.");
-
-            }
-        });
-        });
+            });
         });
     </script>
 @endsection
