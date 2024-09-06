@@ -35,7 +35,7 @@
                             <div class="card-body">
                                 <div class="container">
                                     <div class="mb-2">
-                                        <label for="nom" class="form-label">Nom</label>
+                                        <label for="nom" class="form-label">Nom <span class="text-danger" >*</span></label>
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                             value="{{ old('nom', $formation->nom) }}" name="nom" id="nom"
                                             placeholder="Nom de la formation">
@@ -46,10 +46,10 @@
                                         @enderror
                                     </div>
                                     <div class="mb-2">
-                                        <label for="description" class="form-label">Description</label>
-                                        <textarea class="form-control @error('Description') is-invalid @enderror" name="Description" id="description"
-                                            placeholder="Description de la formation">{{ old('Description', $formation->Description) }}</textarea>
-                                        @error('Description')
+                                        <label for="description" class="form-label">Description <span class="text-danger" >*</span></label>
+                                        <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description"
+                                            placeholder="Description de la formation">{{ old('description', $formation->Description) }}</textarea>
+                                        @error('description')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
                                             </div>
@@ -57,7 +57,7 @@
                                     </div>
 
                                     <div class="mb-2">
-                                        <label for="date_debut" class="form-label">Date de début</label>
+                                        <label for="date_debut" class="form-label">Date de début <span class="text-danger" >*</span></label>
                                         <input type="date" class="form-control @error('date_debut') is-invalid @enderror"
                                             value="{{ old('date_debut', $formation->date_debut) }}" name="date_debut"
                                             id="date_debut">
@@ -69,7 +69,7 @@
                                     </div>
 
                                     <div class="mb-2">
-                                        <label for="date_fin" class="form-label">Date de fin</label>
+                                        <label for="date_fin" class="form-label">Date de fin <span class="text-danger" >*</span> </label>
                                         <input type="date" class="form-control @error('date_fin') is-invalid @enderror"
                                             value="{{ old('date_fin', $formation->date_fin) }}" name="date_fin"
                                             id="date_fin">
@@ -90,67 +90,51 @@
                         </form> <!-- end form -->
                     </div>
                 </div> <!-- end col -->
-            <div class="col-md-8">
-                <div class="card">
-                    <div class="card-header">
-                        <h4 class="card-title">Liste des formations</h4>
-
-                    </div>
-
-                    <div class="card-body">
-                        <div class="row d-flex align-items-center justify-content-between">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Liste des formations </h4>
+                        </div>
+                        <div class="card-body">
                             <form class="app-search d-none d-lg-block">
-
                                 <div class="row">
-                                    <div class="col-7">
-                                        <div class="row">
+                                    <div class="col-9 row">
+                                        <div class="col-8">
+                                            <div class="position-relative">
+                                                <input type="text" name="search"
+                                                       @if (isset($q)) value = "{{ $q }}" @endif
+                                                       class="form-control" placeholder="Search...">
+                                                <button class="btn btn-primary" name="sort" type="submit"><i
+                                                        class="bx bx-search-alt align-middle"></i></button>
+                                            </div>
+                                        </div>
 
-
-                                            <div class="row">
-                                                <div class="col-8">
-                                                    <div class="position-relative">
-                                                        <input type="text" name="search"
-                                                            @if (isset($q)) value = "{{ $q }}" @endif
-                                                            class="form-control" placeholder="Search...">
-                                                        <button class="btn btn-primary" name="sort" type="submit"><i
-                                                                class="bx bx-search-alt align-middle"></i></button>
-                                                    </div>
+                                        <div class="col-4">
+                                            <div class="row d-flex align-items-center justify-content-between">
+                                                <div class="col-6">
+                                                    <button
+                                                        class="btn btn-primary btn btn-sm  waves-effect waves-lightme-2"
+                                                        title="Réinitialiser le Filtre" type="submit"
+                                                        name="reset"><i class="fa fa-sync-alt"> </i>
+                                                        <span>Réinitialiser</span>
+                                                    </button>
                                                 </div>
 
-                                                <div class="col-4">
-                                                    <div class="row d-flex align-items-center justify-content-between">
-                                                        <div class="col-6">
-                                                            <button
-                                                                class="btn btn-primary btn btn-sm  waves-effect waves-lightme-2"
-                                                                title="Réinitialiser le Filtre" type="submit"
-                                                                name="reset"><i class="fa fa-sync-alt"> </i>
-                                                                <span>Réinitialiser</span>
-                                                            </button>
-                                                        </div>
-
-                                                    </div>
-                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-5">
+                                    <div class="col-3">
                                         <button class="btn btn-sm btn-light waves-effect waves-light me-2"
-                                            title="Exporter" type="submit" name="print">
-                                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                                            <span>Exporter</span>
+                                                title="Exporter" type="submit" name="print">
+                                            <i class="bi bi-file-earmark-pdf-fill"></i>Exporter
                                         </button>
 
                                     </div>
-
                                 </div>
                             </form>
-
-
-                        </div>
-
-                        <div class="table-responsive">
-                            <table class="table table-bordered align-middle mb-0">
-                                <thead>
+                            <div class="table-responsive">
+                                <table class="table table-bordered align-middle mb-0">
+                                    <thead>
                                     <tr>
                                         <th>N°</th>
                                         <th>Nom</th>
@@ -159,8 +143,8 @@
                                         <th>Module</th>
                                         <th>Actions</th>
                                     </tr>
-                                </thead>
-                                <tbody>
+                                    </thead>
+                                    <tbody>
                                     @if ($formations->isEmpty())
                                         <tr>
                                             <td colspan="8" class="text-center">Aucune donnée dans le tableau</td>
@@ -168,7 +152,7 @@
                                     @else
                                         @foreach ($formations as $formation)
                                             <tr>
-                                                <td>{{ $loop->iteration}}</td>
+                                                <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $formation->nom }}</td>
                                                 <td>{{ $formation->date_debut }}</td>
                                                 <td>{{ $formation->date_fin }}</td>
@@ -185,25 +169,26 @@
                                                 <td>
                                                     <span class="d-flex">
                                                         <a href="{{ route('formations.show', $formation->id) }}"
-                                                            class="btn btn-info btn-sm " title="Voir plus">
+                                                           class="btn btn-info btn-sm " title="Voir plus">
                                                             <i class="fa fa-eye"></i>
                                                         </a>
-                                                         @if($formation->cloture == 0)
-                                                        <a href="{{ route('formations.edit', $formation->id) }}"
-                                                            class="btn btn-primary btn-sm ms-2"
-                                                            title="Modifier la formation">
-                                                            <i class="fa fa-edit"></i>
-                                                        </a>
-                                                        <form
-                                                            action="{{ route('formations.destroy', $formation->id) }}"
-                                                            method="post" class="ms-2" onsubmit="return confirm('Voulez-vous Vraiment Supprimer Cette Formation');" >
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm"
-                                                                title="Supprimer la formation" >
-                                                                <i class="fa fa-trash"></i>
-                                                            </button>
-                                                        </form>
+                                                        @if ($formation->cloture == 0)
+                                                            <a href="{{ route('formations.edit', $formation->id) }}"
+                                                               class="btn btn-primary btn-sm ms-2"
+                                                               title="Modifier la formation">
+                                                                <i class="fa fa-edit"></i>
+                                                            </a>
+                                                            <form
+                                                                action="{{ route('formations.destroy', $formation->id) }}"
+                                                                method="post" class="ms-2"
+                                                                onsubmit="return confirm('Voulez-vous Vraiment Supprimer Cette Formation');">
+                                                                @csrf
+                                                                @method('DELETE')
+                                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                                        title="Supprimer la formation">
+                                                                    <i class="fa fa-trash"></i>
+                                                                </button>
+                                                            </form>
                                                         @endif
                                                         <form
                                                             action="{{ route('formations.cloture', $formation->id) }}"
@@ -211,7 +196,7 @@
                                                             @csrf
                                                             @method('POST')
                                                             <button type="submit"
-                                                                @if ($formation->cloture == 0) title="Cloturer La Formation"
+                                                                    @if ($formation->cloture == 0) title="Cloturer La Formation"
                                                                     class="btn  btn-sm btn-dark">
                                                                 <i class="fa fa-lock"></i>
 
@@ -219,42 +204,41 @@
                                                                     title="Ouvrir La Formation" class="btn  btn-sm
                                                                     btn-success ">
 
-                                                                    <i class="fa fa-unlock"></i>
-
-                                                                @endif
+                                                                    <i class="fa fa-unlock"></i> @endif
                                                                 </button>
                                                         </form>
-
-                                                            @if($formation->cloture == 1)
+                                                        @if ($formation->cloture == 1)
                                                             <form
                                                                 action="{{ route('formations.rapport', $formation->id) }}"
                                                                 method="post" class="ms-2">
-                                                            @csrf
-                                                            <button class="btn btn-sm btn-light waves-effect waves-light me-2"
+                                                                @csrf
+                                                                <button
+                                                                    class="btn btn-sm btn-light waves-effect waves-light me-2"
                                                                     title="Voir le rapport" type="submit"
                                                                     name="print">
-                                                                <i class="fa fa-file-alt"></i>
-                                                            </button>
-                                                        </form>
+                                                                    <i class="fa fa-file-alt"></i>
+                                                                </button>
+                                                            </form>
                                                         @endif
+
                                                     </span>
 
                                                 </td>
 
                                             </tr>
                                         @endforeach
-                                    @endif
-                                </tbody>
 
-                            </table>
-                             <div class="mt-2">
-                                {{ $formations->links() }}
+                                    @endif
+                                    </tbody>
+                                </table>
+                                <div class="mt-2">
+                                    {{ $formations->links() }}
+                                </div>
                             </div>
-                        </div> <!-- end table-responsive-->
+                        </div>
+                        <!-- end table-responsive-->
                     </div>
-                </div>
-                <!-- end card -->
-            </div> <!-- end col -->
+                </div> <!-- end col -->
             </div> <!-- end row -->
         </div> <!-- container-fluid -->
     </div>

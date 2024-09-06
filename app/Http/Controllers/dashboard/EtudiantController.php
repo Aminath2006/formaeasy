@@ -24,12 +24,9 @@ class EtudiantController extends Controller
         $this->middleware('permission:modifier-etudiant')->only(['edit', 'update', 'show']);
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $searchTerm = request('search');
-        $sort = request('sort');
-        $reset = request('reset');
-        $print = request('print');
+        //dd($request->input('formation-module-select'));
 
         $query = Etudiant::where('isdelete', 0)
             ->with([
@@ -42,25 +39,53 @@ class EtudiantController extends Controller
             ])
             ->orderBy('id', 'desc');
 
-        // Filtrage par recherche
-        if ($searchTerm) {
-            $query->where(function ($query) use ($searchTerm) {
-                $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . request('search') . '%')
-                    ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . request('search') . '%');
-            });
-        }
-
         // Réinitialisation de la recherche
-        if ($reset) {
+        if (isset($_GET['reset'])) {
             return redirect()->route('etudiants.index');
         }
 
+
+        if (isset($_GET['filtre'])) {
+
+            $formation_module_id = $request->input('formation-module-select');
+            if ($formation_module_id !== null ) {
+
+                $query->whereHas('souscription', function($query) use ($formation_module_id) {
+                    $query->where('formation_module_id', $formation_module_id);
+                });
+            }
+            if ($request->input('search'))
+            {
+                $searchTerm = $request->input('search');
+                $query->where(function ($query) use ($searchTerm) {
+                    $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $searchTerm . '%')
+                        ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $searchTerm . '%');
+                });
+            }
+        }
+
         // Génération du PDF
-        if ($print) {
+        if (isset($_GET['print'])) {
+            $formation_module_id = $request->input('formation-module-select');
+            if ($formation_module_id !== null ) {
+
+                $query->whereHas('souscription', function($query) use ($formation_module_id) {
+                    $query->where('formation_module_id', $formation_module_id);
+                });
+            }
+            if ($request->input('search'))
+            {
+                $searchTerm = $request->input('search');
+                $query->where(function ($query) use ($searchTerm) {
+                    $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $searchTerm . '%')
+                        ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $searchTerm . '%');
+                });
+            }
             $etudiants = $query->get();
-            $pdf = PDF::loadView('pdf.etudiantsList', compact('etudiants', 'searchTerm'))->setPaper('A4');
+            $pdf = PDF::loadView('pdf.etudiantsList', compact('etudiants' ))->setPaper('A4');
             return $pdf->download('ListeEtudiant.pdf');
         }
+
 
         // Récupération des étudiants avec pagination
         $etudiants = $query->paginate(12);
@@ -68,7 +93,7 @@ class EtudiantController extends Controller
         // Récupération des modules de formation
         $formation_modules = FormationModule::where('cloture', 0)->get();
 
-        return view('dashboard.etudiant.index', compact('etudiants', 'searchTerm', 'formation_modules'));
+        return view('dashboard.etudiant.index', compact('etudiants', 'formation_modules'));
     }
 
 
@@ -415,7 +440,7 @@ class EtudiantController extends Controller
             return redirect()->route('etudiants.index');
         }
 
-        notify()->warning('L\'étudiant(e) ' . $etudiant->nom . ' ' . $etudiant->prenom . ' ne peut être supprimé(e)', 'Erreur');
+        notify()->error('L\'étudiant(e) ' . $etudiant->nom . ' ' . $etudiant->prenom . ' ne peut être supprimé(e)', 'Erreur');
 
         return redirect()->route('etudiants.index');
     }
@@ -528,6 +553,8 @@ class EtudiantController extends Controller
         $souscription = Souscription::where('etudiants_id', $request->etudiant_id)
             ->where('formation_module_id', $request->formation_module)
             ->first();
+
+
 
         if ($souscription) {
             // Inversion de l'état de l'abandon

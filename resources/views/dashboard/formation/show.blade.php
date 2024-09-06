@@ -55,42 +55,42 @@
                     {{--                        </div>--}}
 
                     {{--                    </div>--}}
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-header">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <h4 class="card-title">Ressources liées</h4>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <select class="form-control @error('type') is-invalid @enderror" name="type"
-                                                id="type">
-                                            <option value="">Choisir un type</option>
-                                            <option value="financier">Financier</option>
-                                            <option value="materiel">Matériel</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <table id="ressource-table" class="table table-bordered align-middle mb-0">
-                                    <thead>
-                                    <tr>
-                                        <th>N°</th>
-                                        <th>Nom</th>
-                                        <th>Description</th>
-                                        <th>Prix</th>
-                                        <th>Type</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody id="ressource">
+{{--                    <div class="col-12">--}}
+{{--                        <div class="card">--}}
+{{--                            <div class="card-header">--}}
+{{--                                <div class="row">--}}
+{{--                                    <div class="col-md-6">--}}
+{{--                                        <h4 class="card-title">Ressources liées</h4>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="col-md-6">--}}
+{{--                                        <select class="form-control @error('type') is-invalid @enderror" name="type"--}}
+{{--                                                id="type">--}}
+{{--                                            <option value="">Choisir un type</option>--}}
+{{--                                            <option value="financier">Financier</option>--}}
+{{--                                            <option value="materiel">Matériel</option>--}}
+{{--                                        </select>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="card-body">--}}
+{{--                                <table id="ressource-table" class="table table-bordered align-middle mb-0">--}}
+{{--                                    <thead>--}}
+{{--                                    <tr>--}}
+{{--                                        <th>N°</th>--}}
+{{--                                        <th>Nom</th>--}}
+{{--                                        <th>Description</th>--}}
+{{--                                        <th>Prix</th>--}}
+{{--                                        <th>Type</th>--}}
+{{--                                    </tr>--}}
+{{--                                    </thead>--}}
+{{--                                    <tbody id="ressource">--}}
 
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
+{{--                                    </tbody>--}}
+{{--                                </table>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
 
-                    </div>
+{{--                    </div>--}}
                 </div>
                 <div class="col-4">
                 </div> <!-- end row -->
@@ -119,7 +119,7 @@
                                                 <td>{{ $module->nom }}</td>
                                                 <td>{{ $module->prix }}</td>
                                                 <td>
-                                                    <button id="ligne1{{ $module->id }}"
+                                                    <button id="lignes{{ $module->id }}"
                                                             data-module="{{ $module->id }}"
                                                             data-formation="{{ $formation->id }}"
                                                             class="btn btn-primary btn-sm selectedModule @if ($module->existe) hiddenElement @endif "
@@ -152,7 +152,7 @@
                                     <table id="module-add-table" class="table table-bordered align-middle mb-0">
                                         <thead>
                                         <tr>
-                                            <th>N°</th>
+                                            <th style="width: 50px" >N°</th>
                                             <th>Nom</th>
 
                                         </tr>
@@ -164,7 +164,6 @@
                                                 <td> {{ $module->nom }} </td>
                                             </tr>
                                         @endforeach
-
                                         </tbody>
                                     </table>
                                 </div> <!-- end table-responsive-->
@@ -212,12 +211,13 @@
                         },
                         success: function (response) {
                             // Afficher un message de succès
+
                             if (response.attacher) {
-                                $('#ligne1' + module).addClass('hiddenElement');
+                                $('#lignes' + module).addClass('hiddenElement');
                                 $('#ligne' + module).removeClass('hiddenElement');
                             } else {
                                 $('#ligne' + module).addClass('hiddenElement');
-                                $('#ligne1' + module).removeClass('hiddenElement');
+                                $('#lignes' + module).removeClass('hiddenElement');
                             }
 
                             getModules(formation);
@@ -231,34 +231,37 @@
                         }
                     })
                 })
-                var ressources = $('#ressource-table').DataTable({});
 
-                $('#type').change(function () {
-                    var type_ressource = $(this).val();
-                    var formation_id = {{ $formation->id }};
-
-                    if (formation_id && type_ressource) {
-                        $.ajax({
-                            url: "{{ route('get-ressources-by-type-for-formation') }}",
-                            type: "GET",
-                            data: {
-                                _token: "{{ csrf_token() }}",
-                                formationId: formation_id,
-                                type: type_ressource, // Assurez-vous que type_ressource contient la valeur attendue
-                            },
-                            success: function (response) {
-                                ressources.destroy();
-                                $('#ressource').empty();
-                                $('#ressource').append(response.html);
-                                var ressources = $('#ressource-table').DataTable({});
-                            },
-                            error: function (xhr, status, error) {
-                                console.error('Erreur lors de la récupération des ressources:', error);
-                            }
-                        });
-                    }
-                });
-                $('#module-table').DataTable({});
+                    $('#module-table').DataTable({});
                 $('#module-add-table').DataTable({});
+
+                {{--var ressources = $('#ressource-table').DataTable({});--}}
+
+                {{--$('#type').change(function () {--}}
+                {{--    var type_ressource = $(this).val();--}}
+                {{--    var formation_id = {{ $formation->id }};--}}
+
+                {{--    if (formation_id && type_ressource) {--}}
+                {{--        $.ajax({--}}
+                {{--            url: "{{ route('get-ressources-by-type-for-formation') }}",--}}
+                {{--            type: "GET",--}}
+                {{--            data: {--}}
+                {{--                _token: "{{ csrf_token() }}",--}}
+                {{--                formationId: formation_id,--}}
+                {{--                type: type_ressource, // Assurez-vous que type_ressource contient la valeur attendue--}}
+                {{--            },--}}
+                {{--            success: function (response) {--}}
+                {{--                ressources.destroy();--}}
+                {{--                $('#ressource').empty();--}}
+                {{--                $('#ressource').append(response.html);--}}
+                {{--                var ressources = $('#ressource-table').DataTable({});--}}
+                {{--            },--}}
+                {{--            error: function (xhr, status, error) {--}}
+                {{--                console.error('Erreur lors de la récupération des ressources:', error);--}}
+                {{--            }--}}
+                {{--        });--}}
+                {{--    }--}}
+                {{--});--}}
+
             </script>
 @endsection

@@ -65,20 +65,15 @@ class AjaxController extends Controller
         $message = 'module ajouté avec succès';
 
         foreach ($tabformation as $item) {
-            $formationId = null;
-            $moduleId = null;
-            $modulePrice = null;
+            $formationId = $item['formation_module']['formation']['id'];
+            $moduleId = $item['formation_module']['module']['id'];
+            $modulePrice = $item['montant'];
+            $montantApayer = $item['montantApayer'];
+            $reductionId = null;
 
             // Check if the module object has a 'formation_module' property
-            if (isset($item['formation_module'])) {
-                $formationId = $item['formation_module']['formation']['id'];
-                $moduleId = $item['formation_module']['module']['id'];
-                $modulePrice = $item['formation_module']['module']['prix'];
-            } else {
-                // Otherwise, assume it has 'formation' and 'modules' properties directly
-                $formationId = $item['formation']['id'];
-                $moduleId = $item['modules']['id'];
-                $modulePrice = $item['modules']['prix'];
+            if (isset($item['reduction'])) {
+                $reductionId = $item['reduction']['id'];
             }
 
             // Vérifier si la souscription existe déjà
@@ -101,8 +96,9 @@ class AjaxController extends Controller
                 // Maintenant, créer la comptabilité associée à cette souscription
                 Comptabilite::create([
                     'etudiants_id' => $etudiantId,
-                    'montant' => $modulePrice,
+                    'montant' => $montantApayer,
                     'solder' => false,
+                    'reduction_id'=>$reductionId,
                     'date_paiement' => $aujourdHuiFormate,
                     'souscriptions_id' => $souscription->id,
                     'payer' => 0,
@@ -117,6 +113,11 @@ class AjaxController extends Controller
     {
         $donnees = Souscription::query()
             ->where('etudiants_id', $id)
+            ->whereHas('formation_module', function($query) {
+                $query->where('cloture', false);
+            })
+            ->with('comptabilite')
+            ->with('comptabilite.reduction')
             ->orderByDesc('id')
             ->get();
 

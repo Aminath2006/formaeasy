@@ -90,7 +90,7 @@ class BulletinController extends Controller
     {
         $notes = NoteEtudiant::where('bulletins_id', $id)->first();
         if ($notes) {
-            notify()->warning('Ce bulletin ne peut-être supprimer', 'Suppression');
+            notify()->error('Ce bulletin ne peut-être supprimer', 'Suppression');
             return redirect()->route('bulletins.index');
         }
         $bulletin = Bulletins::findOrFail($id);

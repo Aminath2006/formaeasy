@@ -161,7 +161,7 @@ class PersonnelController extends Controller
     {
         $formation_module_cours_personnel = FormationModuleCoursPersonnel::Where('personnels_id', $personnel->id)->get();
         if ($formation_module_cours_personnel->isNotEmpty()) {
-            notify()->warning('Ce Personnel ne peut pas être supprimé.', 'Suppression');
+            notify()->error('Ce Personnel ne peut pas être supprimé.', 'Suppression');
         } else {
             $personnel->isdelete = true;
             $personnel->save();

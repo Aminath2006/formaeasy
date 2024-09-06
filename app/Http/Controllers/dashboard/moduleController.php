@@ -47,6 +47,7 @@ class moduleController extends Controller
 
         $modules = $modules->where('isdelete', false)->paginate(10);
 
+
         return view('dashboard.module.index', compact('modules', 'q'));
     }
 
@@ -63,12 +64,21 @@ class moduleController extends Controller
     {
         $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'required',
+            'description' => 'nullable',
             'prix' => 'required|numeric',
+        ], [
+            'nom.required' => 'Le nom est obligatoire.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'description.string' => 'La description doit être une chaîne de caractères.',
+
+            'prix.required' => 'le prix est obligatoire.',
+            'prix.numeric' => 'le prix doit être un nombre.',
         ]);
-        $modules = Module::where('nom', $request->nom)->where('isdelete', false)->where('prix', $request->prix)->first();
+        $modules = Module::where('nom', trim($request->nom))->where('isdelete', false)->where('prix', trim($request->prix))->first();
         if ($modules) {
-            notify()->warning('Un module avec le même nom et prix existe déjà');
+            notify()->error('Un module avec le même nom et prix existe déjà');
             return back();
         }
         $module = Module::create([
@@ -132,14 +142,23 @@ class moduleController extends Controller
     {
         $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'nullable|string',
             'prix' => 'required|numeric',
 
+        ], [
+            'nom.required' => 'Le nom est obligatoire.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'description.string' => 'La description doit être une chaîne de caractères.',
+
+            'prix.required' => 'le prix est obligatoire.',
+            'prix.numeric' => 'le prix doit être un nombre.',
         ]);
 
-        $modules = Module::where('nom', $request->nom)->where('isdelete', false)->where('prix', $request->prix)->first();
+        $modules = Module::where('nom', trim($request->nom))->where('isdelete', false)->where('prix', $request->prix)->first();
         if ($modules->id != $module->id){
-            notify()->warning('Un module avec le même nom et prix existe déjà');
+            notify()->error('Un module avec le même nom et prix existe déjà');
             return back();
         }
 
@@ -162,7 +181,7 @@ class moduleController extends Controller
             }
         }
 
-        notify()->success('Module updated successfully.', 'Erreur');
+        notify()->success('module mise à jour avec succès', 'Succès');
 
         return redirect()->route('modules.index');
     }
@@ -172,7 +191,8 @@ class moduleController extends Controller
      */
     public function destroy(Module $module)
     {
-        $formation_module = FormationModule::where('formation_id', $module->id)->first();
+        $formation_module = FormationModule::where('module_id', $module->id)->where('isdelete', false)->first();
+
         if (!$formation_module) {
             $module->isdelete = true;
             $module->save();
@@ -180,9 +200,14 @@ class moduleController extends Controller
             return redirect()->route('modules.index');
         }
 
-        notify()->warning('Ce module ne peut être supprimer', 'Erreur');
+        notify()->error('Ce module est déja relié a une formation', 'Erreur');
 
         return redirect()->route('modules.index');
+    }
+
+    public function courmodulePdf ()
+    {
+
     }
 
 }

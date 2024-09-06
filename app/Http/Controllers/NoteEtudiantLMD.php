@@ -809,7 +809,7 @@ class NoteEtudiantLMD extends Controller
     {
 
         if (Auth::user()->etudiant_id === 0 || Auth::user()->etudiant_id == null){
-            notify()->warning('Vous N\'êtes pas Un etudiant ' , 'Page Non Accessible');
+            notify()->error('Vous N\'êtes pas Un etudiant ' , 'Page Non Accessible');
             return redirect()->back();
         }
         // Récupération des données de souscription liées aux modules de formation

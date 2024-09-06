@@ -83,6 +83,17 @@
                             <h4 class="card-title">Cours ajoutés au Module <span id="formation-name"></span></h4>
                         </div>
                         <div class="card-body">
+                            <form action="{{ route('generer-pdf-cours-by-moduless') }}" id="exportForm" method="post" class="mb-2">
+                                @csrf
+                                <input type="hidden" name="moduleIdInput" id="moduleIdInput" >
+                                <input type="hidden" name="formationIdInput" id="formationIdInput" >
+
+                                <button class="btn  btn-light waves-effect waves-light me-2"
+                                        title="Exporter" type="submit" name="print">
+                                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                                    <span>Exporter</span>
+                                </button>
+                            </form>
                             <div class="table-responsive">
                                 <table id="cours-add" class=" cours-add-table table table-bordered align-middle mb-0">
                                     <thead>
@@ -214,10 +225,10 @@
 
             function updateButtonState(coursId, action) {
                 if (action === 'add') {
-                    $(`#ligne1${coursId}`).addClass('hiddenElement');
+                    $(`#lignes${coursId}`).addClass('hiddenElement');
                     $(`#ligne${coursId}`).removeClass('hiddenElement');
                 } else {
-                    $(`#ligne1${coursId}`).removeClass('hiddenElement');
+                    $(`#lignes${coursId}`).removeClass('hiddenElement');
                     $(`#ligne${coursId}`).addClass('hiddenElement');
                 }
             }
@@ -306,6 +317,18 @@
                 $('#coefficient' + coefficientId).text(nouveauxCoefficient);
                 $('#moyenne' + coefficientId).text(nouvelleMoyenne);
 
+            });
+
+            $('#exportForm').on('submit', function(event) {
+                // Charger les valeurs des filtres dans les champs cachés
+                if (!$('#formation').val()) {
+                    showNotification('error', 'Erreur', 'Vous devez choisir une formation.');
+                    event.preventDefault(); // Empêcher la soumission du formulaire
+                    return;
+                }
+
+                $('#moduleIdInput').val($('#module').val());
+                $('#formationIdInput').val($('#formation').val());
             });
 
 

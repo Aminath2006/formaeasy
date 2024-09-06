@@ -215,7 +215,7 @@ class UEController extends Controller
     public function destroy(UE $ue)
     {
         $ue->delete();
-                notify()->warning('UE Supprimé Avec Success', 'Suppression');
+                notify()->error('UE Supprimé Avec Success', 'Suppression');
 
         return redirect()->route('ue.index');
     }

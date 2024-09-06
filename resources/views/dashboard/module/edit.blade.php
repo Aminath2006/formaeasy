@@ -36,7 +36,7 @@
                             <div class="card-body">
                                 <div class="container">
                                     <div class="row mb-2">
-                                        <label for="nom" class="form-label">Nom </label>
+                                        <label for="nom" class="form-label">Nom <span class="text-danger" >*</span> </label>
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                             value="{{ old('nom', $module->nom) }}" name="nom" id="nom"
                                             placeholder="Nom du module">
@@ -47,7 +47,7 @@
                                         @enderror
                                     </div>
                                     <div class="row mb-2">
-                                        <label for="description" class="form-label">Description</label>
+                                        <label for="description" class="form-label">Description  </label>
                                         <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description"
                                             placeholder="description du module">{{ old('description', $module->description) }}</textarea>
                                         @error('description')
@@ -58,7 +58,7 @@
                                     </div>
                                     <div class="row mb-1">
                                         <div class="col-md-12">
-                                            <label for="prix" class="form-label">Prix</label>
+                                            <label for="prix" class="form-label">Prix <span class="text-danger" >*</span> </label>
                                             <input type="number"
                                                    class="form-control @error('prix') is-invalid @enderror"
                                                 value="{{ old('prix', $module->prix) }}" name="prix" id="prix"
@@ -132,7 +132,7 @@
 
                                 <button class="btn btn-primary waves-effect waves-light me-2" type="submit">
                                     <i class="fa fa-save"></i>
-                                    Enregistrer
+                                    Mettre à jour
                                 </button>
                             </div>
                         </form> <!-- end form -->
@@ -145,48 +145,40 @@
                             <h4 class="card-title">Liste des modules</h4>
                         </div>
                         <div class="card-body">
-                            <div class="row d-flex align-items-center justify-content-between">
-                                <form class="app-search d-none d-lg-block">
-
-                                    <div class="col-2">
-                                        <button class="btn btn-sm btn-light waves-effect waves-light me-2"
-                                                title="Exporter" type="submit" name="print">
-                                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                                            <span>Exporter</span>
-                                        </button>
-
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="row">
-
-
-                                            <div class="row">
-                                                <div class="col-8">
-                                                    <div class="position-relative">
-                                                        <input type="text" name="search"
-                                                               @if (isset($q)) value = "{{ $q }}" @endif
-                                                               class="form-control" placeholder="Search...">
-                                                        <button class="btn btn-primary" name="sort" type="submit"><i
-                                                                class="bx bx-search-alt align-middle"></i></button>
-                                                    </div>
+                            <div class="row d-flex align-items-center justify-content-between ms-1 ">
+                                <form class=" app-search d-none d-lg-block">
+                                    <div class="row">
+                                        <div class="col-9 row">
+                                            <div class="col-8">
+                                                <div class="position-relative">
+                                                    <input type="text" name="search"
+                                                           @if (isset($q)) value = "{{ $q }}" @endif
+                                                           class="form-control" placeholder="Search...">
+                                                    <button class="btn btn-primary" name="sort" type="submit"><i
+                                                            class="bx bx-search-alt align-middle"></i></button>
                                                 </div>
+                                            </div>
 
-                                                <div class="col-2">
-                                                    <div class="row d-flex align-items-center justify-content-between">
-                                                        <div class="col-6">
-                                                            <button class="btn btn-primary"
-                                                                    title="Réinitialiser le Filtre" type="submit"
-                                                                    name="reset"><i class="fa fa-sync-alt"> </i>
-                                                            </button>
-                                                        </div>
-
-                                                    </div>
+                                            <div class="col-2">
+                                                <div class="">
+                                                    <button class="btn btn-primary"
+                                                            title="Réinitialiser le Filtre" type="submit"
+                                                            name="reset"><i class="fa fa-sync-alt"> </i>
+                                                        <span>Réinitialiser</span>
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
+                                        <div class="col-3">
+                                            <button class="btn btn-sm btn-light waves-effect waves-light me-2"
+                                                    title="Exporter" type="submit" name="print">
+                                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                                <span>Exporter</span>
+                                            </button>
+
+                                        </div>
                                     </div>
                                 </form>
-
 
                             </div>
                             <div class="table-responsive">

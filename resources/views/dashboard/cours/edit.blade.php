@@ -38,7 +38,7 @@
                             <div class="container">
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="nom" class="form-label">Nom</label>
+                                        <label for="nom" class="form-label">Nom <span class="text-danger" >*</span></label>
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                             value="{{ old('nom', $cour->nom) }}" name="nom" id="nom"
                                             placeholder="Nom du module">

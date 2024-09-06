@@ -31,6 +31,8 @@ use App\Http\Controllers\NoteEtudiantLMD;
 use App\Http\Controllers\PaiementController;
 use App\Http\Controllers\PdfNoteEtudiant;
 use App\Http\Controllers\ProfileController;
+
+use App\Http\Controllers\ReductionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SalleController;
 use App\Http\Controllers\UserController;
@@ -71,6 +73,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // CRUD Module
+    Route::post('/generer/pdf/cours/modules/formation', [FormationModuleCoursController::class, 'genererPdfCoursByModule'])->name('generer-pdf-cours-by-moduless')->middleware(['permission:modifier-module']);
     Route::resource('modules', ModuleController::class)->middleware(['permission:ajouter-module'])->middleware(['permission:modifier-module'])->middleware(['permission:supprimer-module']);
     Route::get('/modules/{moduleId}/formation', [FormationModuleCoursController::class, 'getFormationByModule'])->name('get-formation-by-module')->middleware(['permission:modifier-module']);
     Route::get('formation/modules/cours', [FormationModuleCoursController::class, 'getCoursByModule'])->name('modules.cours')->middleware(['permission:modifier-module']);
@@ -126,6 +129,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/get-ressources-by-type-for-formation', [ressourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation')->middleware(['permission:ajouter-ressource']);
     Route::get('/ressource/journalier', [ressourceController::class, 'ressourceJournalier'])->name('ressource.create')->middleware(['permission:ajouter-ressource']);
     Route::get('/ressource/journalier/get', [ressourceController::class, 'getRessourceJournalier'])->name('get.ressource.journalier')->middleware(['permission:ajouter-ressource']);
+    Route::get('/ressource/pdf', [ressourceController::class, 'pdfressource'])->name('pdf-ressources')->middleware(['permission:ajouter-ressource']);
+    Route::get('/ressource/journalier/pdf', [ressourceController::class, 'pdfressourceJournalier'])->name('get-ressource-journalier-dpf')->middleware(['permission:ajouter-ressource']);
 
     // CRUD plannification
     Route::resource('plannification', PlannificationController::class)->middleware(['permission:ajouter-plannification'])->middleware(['permission:modifier-plannification'])->middleware(['permission:supprimer-plannification']);
@@ -183,7 +188,7 @@ Route::middleware('auth')->group(function () {
     // CRUD Etudiant
     Route::resource('etudiants', EtudiantController::class)->middleware(['permission:modifier-etudiant'])->middleware(['permission:ajouter-etudiant'])->middleware(['permission:supprimer-etudiant']);
     Route::post('filter_by_formation_module', [EtudiantController::class, 'filter_by_fm'])->name('etudiant.filter_by_formation_module');
-    Route::get('create', [EtudiantController::class, 'create'])->name('etudiants.create');
+    //Route::get('create', [EtudiantController::class, 'create'])->name('etudiants.create');
     Route::post('/add/module/etudiant', [AjaxController::class, 'addEtudiantModule'])->name('add-etudiant-module')->middleware(['permission:modifier-etudiant']);
     Route::post('/modules/formation', [AjaxController::class, 'listeModule'])->name('get-modules-formation')->middleware(['permission:modifier-etudiant']);
     Route::post('/ajax/modules/formation', [AjaxController::class, 'AjaxgetModuleFormation'])->name('ajax-get-modules-formation')->middleware(['permission:modifier-etudiant']);
@@ -311,6 +316,13 @@ Route::middleware('auth')->group(function () {
     Route::resource('/ue', UEController::class)->middleware(['permission:ajouter-ue']);
     Route::post('/ue/addCours', [UEController::class, 'addOrDeleteCoursUE'])->name('ue.addCoursUE')->middleware(['permission:modifier-ue']);
     Route::post('/ue/filter', [UEController::class, 'filter'])->name('ue.filter');
+
+    //resources
+    Route::resource('reductions', ReductionController::class);
+   // Route::get('/reductions/active', [ReductionController::class, 'getActiveReductions'])->name('reductions-active');
+    Route::get('/liste/reductions', [ReductionController::class, 'listeReduction'])->name('liste-reductions');
+
+
 
     Route::resource('/emargements', EmargementController::class)->middleware(['permission:emargement']);
 

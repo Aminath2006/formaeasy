@@ -3,7 +3,7 @@
         <td>{{ $loop->iteration }}</td>
         <td>{{ $cour->nom }}</td>
         <td>
-            <button id="ligne1{{ $cour->id }}" data-cours="{{ $cour->id }}"
+            <button id="lignes{{ $cour->id }}" data-cours="{{ $cour->id }}"
                 class="btn btn-primary btn-sm selectedcours @if ($cour->existe) hiddenElement @endif"
                 title="Ajouter cours">
                 <i class="fa fa-plus"></i>

@@ -17,6 +17,13 @@
                 <!-- Chronologie -->
                 <li class="menu-title mt-2" data-key="t-element">Chronologie</li>
 
+                <li>
+                    <a href="{{route('reductions.index')}}">
+                        <i data-feather="monitor"></i>
+                        <span data-key="t-formations">Reductions</span>
+                    </a>
+                </li>
+
                 <!-- Formation (écoles, universités, centres de formation) -->
                 @can('ajouter-formation')
                     <li>
@@ -64,12 +71,13 @@
                     <li>
                         <a href="javascript: void(0);" class="has-arrow">
                             <i data-feather="package"></i>
-                            <span data-key="t-tables">Ressources</span>
+                            <span data-key="t-tables">Dépenses</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('ressources.index') }}" data-key="t-formule-note">Ajouter une
-                                    Ressource</a></li>
-                            <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">Ressources
+                            <li><a href="{{ Route('ressources.index') }}" data-key="t-formule-note">Liste des
+                                    dépenses</a></li>
+                            <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">
+                                    Dépenses
                                     Journalières</a></li>
                         </ul>
                     </li>
@@ -235,21 +243,21 @@
                         </ul>
                     </li>
                 @endcan
-                @can('ajouter-ressource')
-                    <!-- Ressources pour les cours et autres -->
-                    <li>
-                        <a href="javascript: void(0);" class="has-arrow">
-                            <i data-feather="package"></i>
-                            <span data-key="t-tables">Ressources</span>
-                        </a>
-                        <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('ressources.index') }}" data-key="t-formule-note">Ajouter une
-                                    Ressource</a></li>
-                            <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">Ressources
-                                    Journalières</a></li>
-                        </ul>
-                    </li>
-                @endcan
+{{--                @can('ajouter-ressource')--}}
+{{--                    <!-- Ressources pour les cours et autres -->--}}
+{{--                    <li>--}}
+{{--                        <a href="javascript: void(0);" class="has-arrow">--}}
+{{--                            <i data-feather="package"></i>--}}
+{{--                            <span data-key="t-tables">Ressources</span>--}}
+{{--                        </a>--}}
+{{--                        <ul class="sub-menu mm-collapse" aria-expanded="false">--}}
+{{--                            <li><a href="{{ Route('ressources.index') }}" data-key="t-formule-note">Ajouter une--}}
+{{--                                    Ressource</a></li>--}}
+{{--                            <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">Ressources--}}
+{{--                                    Journalières</a></li>--}}
+{{--                        </ul>--}}
+{{--                    </li>--}}
+{{--                @endcan--}}
 
             @can('emarger')
                 <!-- Emargements Des Cours Par Un Proffesseur -->
@@ -291,9 +299,9 @@
                         <i data-feather="user"></i>
                         <span data-key="t-personnel">Personnels</span>
                     </a>
-                    <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a></li>
-                    </ul>
+{{--                    <ul class="sub-menu mm-collapse" aria-expanded="false">--}}
+{{--                        <li><a href="{{ Route('certification.index') }}" data-key="t-formule-note">Créer</a></li>--}}
+{{--                    </ul>--}}
                 </li>
             @endcan
 

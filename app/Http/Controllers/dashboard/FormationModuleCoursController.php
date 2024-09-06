@@ -9,6 +9,7 @@ use App\Models\Formation;
 use App\Models\FormationModule;
 use App\Models\FormationModuleCours;
 use App\Models\Module;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class FormationModuleCoursController extends Controller
@@ -179,5 +180,64 @@ class FormationModuleCoursController extends Controller
         $coefficient->save();
 
         return response()->json(['success' => true]);
+    }
+
+    public function genererPdfCoursByModule(Request $request)
+    {
+        $validation = $this->validate($request, [
+            'moduleIdInput' => 'required|exists:modules,id',
+            'formationIdInput' => 'required|exists:formations,id',
+        ]);
+
+        $formation = $request->input('formationIdInput');
+        $module = $request->input('moduleIdInput');
+
+        $formation_module = FormationModule::query()
+            ->where('module_id', $module)
+            ->where('formation_id', $formation)
+            ->pluck('id');
+
+        // Récupérer les cours associés au module et à la formation
+        $data = FormationModuleCours::query()
+            ->where('formation_module_id', $formation_module)
+            ->get();
+        $coefficients = [];
+        $coursAjoutes = [];
+        $allCoefficients = [];
+        foreach ($data as $donne) {
+            $cours = Cours::find($donne->cours_id);
+            $coefficients = Coefficient::where('formation_module_cours_id', $donne->id)->first();
+            // Ajouter le coefficient à la liste des coefficients si ce n'est pas null
+            if ($coefficients) {
+                $allCoefficients[] = $coefficients;
+            }
+            $coursAjoutes[] = [
+                'cours' => $cours,
+                'coefficient' => $coefficients,
+            ];
+
+
+        }
+
+        $coef = [];
+        foreach ($allCoefficients as $coefficient) {
+            $coef[] = [
+                'id' => $coefficient->id,
+                'coefficient' => $coefficient->coefficient,
+                'moyenne' => $coefficient->moyenne,
+            ];
+        }
+
+        $formation = Formation::find($formation);
+
+
+        $pdf = PDF::loadView('pdf.coursFomationModule', [
+            'coursAjoutes' => $coursAjoutes,
+            'coef' => $coef,
+            'formation' => $formation,
+        ])->setPaper('A4', 'landscape');
+
+        return $pdf->download('notes_etudiants.pdf');
+
     }
 }

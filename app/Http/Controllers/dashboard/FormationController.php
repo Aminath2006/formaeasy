@@ -40,7 +40,7 @@ class FormationController extends Controller
             $q = $_GET['search'];
             $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->where('isdelete', false)->paginate(10);
             $pdf = PDF::loadView('pdf.formationList', compact('formations', 'q'))
-                ->setPaper('A4');
+                ->setPaper('A4', 'landscape');
             return $pdf->download('ListeFormations.pdf');
         }
 
@@ -54,11 +54,31 @@ class FormationController extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'nom' => 'required|string|max:255|unique:formations,nom',
-            'description' => 'nullable|string|max:255',
+            'nom' => 'required|string|max:255',
+            'description' => 'nullable|string',
             'date_debut' => 'required|date',
             'date_fin' => 'required|date|after_or_equal:date_debut',
+        ], [
+            'nom.required' => 'Le nom est obligatoire.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'description.string' => 'La description doit être une chaîne de caractères.',
+
+            'date_debut.required' => 'La date de début est obligatoire.',
+            'date_debut.date' => 'La date de début doit être une date valide.',
+
+            'date_fin.required' => 'La date de fin est obligatoire.',
+            'date_fin.date' => 'La date de fin doit être une date valide.',
+            'date_fin.after_or_equal' => 'La date de fin doit être égale ou postérieure à la date de début.',
         ]);
+
+        $existe = Formation::where('nom',$validatedData['nom'])->where('isdelete', false)->first();
+
+        if ($existe) {
+            notify()->error('une formation possede déja se nom');
+            return redirect()->back();
+        }
 
         $formation = Formation::create([
             'nom' => $validatedData['nom'],
@@ -95,7 +115,7 @@ class FormationController extends Controller
     public function edit(Formation $formation)
     {
         if ($formation->cloture == true) {
-            notify()->warning('Cette Formation Est Déjà cloturé');
+            notify()->error('Cette Formation Est Déjà cloturé');
             return redirect()->back();
         }
         $modules = Module::all();
@@ -108,20 +128,42 @@ class FormationController extends Controller
      */
     public function update(Request $request, Formation $formation)
     {
-        if ($formation->cloture == true) {
-            notify()->warning('Cette Formation Est Déjà cloturé');
-            return redirect()->back();
-        }
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
-            'Description' => 'nullable|string|max:255',
+            'description' => 'nullable|string',
             'date_debut' => 'required|date',
             'date_fin' => 'required|date|after_or_equal:date_debut',
+        ], [
+            'nom.required' => 'Le nom est obligatoire.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'description.string' => 'La description doit être une chaîne de caractères.',
+
+            'date_debut.required' => 'La date de début est obligatoire.',
+            'date_debut.date' => 'La date de début doit être une date valide.',
+
+            'date_fin.required' => 'La date de fin est obligatoire.',
+            'date_fin.date' => 'La date de fin doit être une date valide.',
+            'date_fin.after_or_equal' => 'La date de fin doit être égale ou postérieure à la date de début.',
         ]);
+
+        if ($formation->cloture == true) {
+            notify()->error('Cette Formation Est Déjà cloturé');
+            return redirect()->back();
+        }
+
+        $existe = Formation::where('nom',$validatedData['nom'])->where('isdelete', false)->first();
+
+        if ($existe && $existe->id !== $formation->id  ) {
+            notify()->error('une formation possede déja se nom');
+            return redirect()->back();
+        }
+
 
         $formation->update([
             'nom' => $validatedData['nom'],
-            'Description' => $validatedData['Description'],
+            'Description' => $validatedData['description'],
             'date_debut' => $validatedData['date_debut'],
             'date_fin' => $validatedData['date_fin'],
         ]);
@@ -138,7 +180,7 @@ class FormationController extends Controller
     {
         $formation = Formation::findOrFail($id);
         if ($formation->cloture == true) {
-            notify()->warning('Cette Formation Est Déjà cloturé');
+            notify()->error('Cette Formation Est Déjà cloturé');
             return redirect()->back();
         }
         $formation_module = FormationModule::where('formation_id', $formation->id)->first();
@@ -149,7 +191,7 @@ class FormationController extends Controller
             return redirect()->route('formations.index');
         }
 
-        notify()->warning('Cette formation ne peut être supprimer', 'Erreur');
+        notify()->error('Cette formation contient déja des modules', 'Erreur');
 
         return redirect()->route('formations.index');
     }

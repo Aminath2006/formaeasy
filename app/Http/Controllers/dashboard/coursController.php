@@ -57,10 +57,16 @@ class coursController extends Controller
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string'
+        ],[
+        'nom.required' => 'Le nom est obligatoire.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'description.string' => 'La description doit être une chaîne de caractères.',
         ]);
         $cours = Cours::where([['isdelete', false], ['nom', $request->nom]])->first();
         if ($cours) {
-            notify()->warning('Un cours avec le même nom et  existe déjà');
+            notify()->error('Un cours avec le même nom existe déjà');
             return back();
         }
         Cours::create($validatedData);
@@ -118,15 +124,19 @@ class coursController extends Controller
         $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'description' => 'nullable|string'
+        ],[
+            'nom.required' => 'Le nom est obligatoire.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'description.string' => 'La description doit être une chaîne de caractères.',
         ]);
         $cours = Cours::where([['isdelete', false], ['nom', $request->nom]])->first();
         if ($cours && $cours->id != $cour->id) {
-            notify()->warning('Un cours avec le même nom et  existe déjà');
+            notify()->error('Un cours avec le même nom et  existe déjà');
             return back();
         }
         $cour->update($validatedData);
-
-
         notify()->success('Cours mis à jour avec succès.', 'Succès');
 
         return redirect()->route('cours.index');
@@ -145,7 +155,7 @@ class coursController extends Controller
             return redirect()->route('cours.index');
         }
 
-        notify()->warning('Ce cours ne peut être supprimer', 'Erreur');
+        notify()->error('Ce cours est déja relié â un module', 'Erreur');
 
         return redirect()->route('cours.index');
     }

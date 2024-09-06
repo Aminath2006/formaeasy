@@ -72,7 +72,7 @@
                     <tr>
                         <th>N°</th>
                         <th>Nom</th>
-                        <th>Cours</th>
+
                         <th>Prix</th>
                     </tr>
                     </thead>
@@ -86,25 +86,25 @@
                             <tr>
                                 <td>{{ ++$key }}</td>
                                 <td>{{ $module->nom }}</td>
-                                <td>
-                                    @if ($module->formation_module->isEmpty())
-                                        <span
-                                            class="badge bg-secondary">Aucun Cours associé au module</span>
-                                    @else
-                                        @foreach ($module->formation_module as $fmc)
-                                            @if($fmc->formationModuleCours->isEmpty())
-                                                <span class="badge bg-secondary">Aucun Cours associé au module</span>
-                                            @else
-                                                @foreach ($fmc->formationModuleCours as $fmcc)
-                                                    <span
-                                                        class="badge bg-info">{{ $fmcc->cours->nom }}
-                                                                    </span>
-                                                @endforeach
-                                            @endif
-                                        @endforeach
-                                    @endif
-                                </td>
-                                <td>{{ $module->prix }}</td>
+{{--                                <td>--}}
+{{--                                    @if ($module->formation_module->isEmpty())--}}
+{{--                                        <span--}}
+{{--                                            class="badge bg-secondary">Aucun Cours associé au module</span>--}}
+{{--                                    @else--}}
+{{--                                        @foreach ($module->formation_module as $fmc)--}}
+{{--                                            @if($fmc->formationModuleCours->isEmpty())--}}
+{{--                                                <span class="badge bg-secondary">Aucun Cours associé au module</span>--}}
+{{--                                            @else--}}
+{{--                                                @foreach ($fmc->formationModuleCours as $fmcc)--}}
+{{--                                                    <span--}}
+{{--                                                        class="badge bg-info">{{ $fmcc->cours->nom }}--}}
+{{--                                                                    </span>--}}
+{{--                                                @endforeach--}}
+{{--                                            @endif--}}
+{{--                                        @endforeach--}}
+{{--                                    @endif--}}
+{{--                                </td>--}}
+                                <td>{{ $module->prix }} FCFA </td>
 
                             </tr>
                         @endforeach

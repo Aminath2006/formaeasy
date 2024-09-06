@@ -91,7 +91,10 @@
                                 <td>{{ $formation->date_fin }}</td>
                                 <td class="w-25">
                                     @foreach ($formation->modules as $module)
-                                        <span class="badge bg-info">{{ $module->nom }}</span>
+                                        <p class="badge bg-info">
+                                            - {{ $module->nom }} ({{ number_format($module->prix, 0, ',', ' ') }} FCFA)
+                                        </p>
+
                                     @endforeach
                                 </td>
 

@@ -137,7 +137,7 @@ class EpreuveController extends Controller
             ->first();
 
         if ($existingEpreuve) {
-            notify()->warning('Une Epreuve du même nom existe déjà pour ce cours', 'Avertissement');
+            notify()->error('Une Epreuve du même nom existe déjà pour ce cours', 'Avertissement');
             return redirect()->back();
         }
 
@@ -271,7 +271,7 @@ class EpreuveController extends Controller
             ->first();
 
         if ($existingEpreuve) {
-            notify()->warning('Une Epreuve du même nom existe déjà pour ce cours', 'Avertissement');
+            notify()->error('Une Epreuve du même nom existe déjà pour ce cours', 'Avertissement');
             return redirect()->back();
         }
 
@@ -289,7 +289,7 @@ class EpreuveController extends Controller
     public function destroy(Epreuve $epreuve)
     {
         if ($epreuve->file != null) {
-            notify()->warning('Cette Epreuve Ne Peut-être supprimé');
+            notify()->error('Cette Epreuve Ne Peut-être supprimé');
             return redirect()->back();
         }
         $epreuve->isdelete = true;

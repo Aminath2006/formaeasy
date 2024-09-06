@@ -5978,7 +5978,7 @@
    * Various utility functions for polyline points processing, used by Leaflet internally to make polylines lightning-fast.
    */
 
-  // Simplify polyline with vertex reduction and Douglas-Peucker simplification.
+  // Simplify polyline with vertex reductions and Douglas-Peucker simplification.
   // Improves rendering performance dramatically by lessening the number of points to draw.
 
   // @function simplify(points: Point[], tolerance: Number): Point[]
@@ -5996,7 +5996,7 @@
 
   	var sqTolerance = tolerance * tolerance;
 
-  	    // stage 1: vertex reduction
+  	    // stage 1: vertex reductions
   	    points = _reducePoints(points, sqTolerance);
 
   	    // stage 2: Douglas-Peucker simplification

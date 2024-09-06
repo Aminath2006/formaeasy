@@ -31,7 +31,7 @@ class SalleController extends Controller
         $salles = Salle::where('isdelete', false)->get();
         foreach ($salles as $salle) {
             if ($salle->nom == $request['nom']) {
-                notify()->warning('une salle du même nom existe déja');
+                notify()->error('une salle du même nom existe déja');
                 return redirect()->route('salle.index');
             }
         }
@@ -63,7 +63,7 @@ class SalleController extends Controller
         $salles = Salle::where('isdelete', false)->get();
         foreach ($salles as $sall) {
             if ($salle->nom == $request['nom'] && $sall->id = $salle->id ) {
-                notify()->warning('une salle du même nom existe déja');
+                notify()->error('une salle du même nom existe déja');
                 return redirect()->route('salle.index');
             }
         }
@@ -80,14 +80,14 @@ class SalleController extends Controller
         foreach ($emploie_du_temps as $emploie_du_temp) {
             foreach ($emploie_du_temp->details as $detail) {
                 if ($detail->salle_id == $salle->id) {
-                    notify()->warning('Cette Salle Ne Peut être supprimer', 'Attention');
+                    notify()->error('Cette Salle Ne Peut être supprimer', 'Attention');
                     return redirect()->route('salle.index');
                 }
             }
         }
         $salle->isdelete = true;
         $salle->save();
-        notify()->warning('salle supprimée avec succès.', 'Succès');
+        notify()->error('salle supprimée avec succès.', 'Succès');
         return redirect()->route('salle.index');
 
     }

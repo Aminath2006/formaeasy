@@ -48,7 +48,7 @@
                             <div class="row">
                                 <div class="row col mb-1">
                                     <div class="col-md-12">
-                                        <label for="nom" class="form-label">Nom</label>
+                                        <label for="nom" class="form-label">Nom <span class="text-danger" >*</span></label>
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                             value="{{ old('nom') }}" name="nom" id="nom"
                                             placeholder="Nom de l'étudiant">
@@ -61,7 +61,7 @@
                                 </div>
                                 <div class="row col mb-1">
                                     <div class="col-md-12">
-                                        <label for="prenom" class="form-label">Prénom</label>
+                                        <label for="prenom" class="form-label">Prénom <span class="text-danger" >*</span></label>
                                         <input type="text" class="form-control @error('prenom') is-invalid @enderror"
                                             value="{{ old('prenom') }}" name="prenom" id="prenom"
                                             placeholder="Prénom de l'étudiant">
@@ -77,7 +77,7 @@
                             <div class="row">
                                 <div class="row col mb-1">
                                     <div class="col-md-12">
-                                        <label for="sexe" class="form-label">Sexe</label>
+                                        <label for="sexe" class="form-label">Sexe <span class="text-danger" >*</span> </label>
                                         <select class="form-control @error('sexe') is-invalid @enderror" name="sexe"
                                             id="sexe">
                                             <option value="M" {{ old('sexe') == 'M' ? 'selected' : '' }}>Masculin
@@ -94,7 +94,7 @@
                                 </div>
                                 <div class="row col mb-1">
                                     <div class="col-md-12">
-                                        <label for="pays" class="form-label">Pays</label>
+                                        <label for="pays" class="form-label">Pays <span class="text-danger" >*</span> </label>
                                         <select class="form-select @error('pays') is-invalid @enderror" name="pays"
                                             id="pays">
                                             <option value="" disabled>Sélectionnez le pays</option>
@@ -213,7 +213,7 @@
 
                                 <div class="row col mb-1">
                                     <div class="col-md-12">
-                                        <label for="telephone" class="form-label">Téléphone</label>
+                                        <label for="telephone" class="form-label">Téléphone <span class="text-danger" >*</span> </label>
                                         <input type="tel"
                                             class="form-control @error('telephone') is-invalid @enderror"
                                             value="{{ old('telephone') }}" name="telephone" id="telephone"
@@ -228,7 +228,7 @@
 
                                 <div class="row col mb-1">
                                     <div class="col-md-12">
-                                        <label for="niveau_etude" class="form-label">Niveau d'étude</label>
+                                        <label for="niveau_etude" class="form-label">Niveau d'étude <span class="text-danger" >*</span> </label>
                                         <select name="niveau_etude" id="niveau_etude"
                                             class="form-select @error('niveau_etude') is-invalid @enderror">
                                             <option value="" disabled selected>Choisir un niveau d'étude</option>
@@ -269,7 +269,7 @@
 
                             <div class="row col-6 mb-1">
                                 <div class="col-md-12">
-                                    <label for="image" class="form-label">Photo d'identité</label>
+                                    <label for="image" class="form-label">Photo d'identité <span class="text-danger" >*</span> </label>
                                     <input type="file" name="photo" @error('photo')is-invalid @enderror required
                                         class="form-control">
                                     @error('photo')

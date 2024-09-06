@@ -40,13 +40,13 @@
                     <div class="card-header">
                         <h4 class="card-title">Ajouter un module</h4>
                     </div>
-                    <form id="moduleForm" class="needs-validation" action="" method="post">
+                    <form id="moduleForm" class="needs-validation" action="" method="post" novalidate>
                         @csrf
                         <div class="card-body">
                             <div class="container">
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="nom" class="form-label">Nom</label>
+                                        <label for="nom" class="form-label">Nom <span class="text-danger" >*</span></label>
                                         <input type="text" class="form-control @error('nom')  is-invalid @enderror"
                                             value="{{ old('nom') }}" name="nom" id="nom"
                                             placeholder="Nom du module" required>
@@ -60,10 +60,10 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="description" class="form-label">Description</label>
-                                        <textarea class="form-control @error('Description') is-invalid @enderror" name="description" id="description"
-                                            placeholder="Description du module" required>{{ old('Description') }}</textarea>
-                                        @error('Description')
+                                        <label for="description" class="form-label">Description </label>
+                                        <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description"
+                                            placeholder="Description du module" required>{{ old('description') }}</textarea>
+                                        @error('description')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
                                             </div>
@@ -72,7 +72,7 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="prix" class="form-label">Prix</label>
+                                        <label for="prix" class="form-label">Prix <span class="text-danger" >*</span></label>
                                         <input type="number" class="form-control @error('prix') is-invalid @enderror"
                                             value="{{ old('prix') }}" name="prix" id="prix"
                                             placeholder="Prix du module" required>
@@ -162,14 +162,13 @@
                                         </div>
 
                                         <div class="col-2">
-                                            <div class="row d-flex align-items-center justify-content-between">
-                                                <div class="col-6">
+                                                <div class="">
                                                     <button class="btn btn-primary"
                                                             title="Réinitialiser le Filtre" type="submit"
-                                                            name="reset"><i class="fa fa-sync-alt"> </i></button>
+                                                            name="reset"><i class="fa fa-sync-alt"> </i>
+                                                        <span>Réinitialiser</span>
+                                                    </button>
                                                 </div>
-
-                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-3">
@@ -190,7 +189,7 @@
                                         <th>N°</th>
                                         <th>Nom</th>
                                         <th>Prix</th>
-                                        <th>Cours</th>
+{{--                                        <th>Cours</th>--}}
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -205,26 +204,26 @@
                                                 <td>{{ ++$key }}</td>
                                                 <td>{{ $module->nom }}</td>
                                                 <td>{{ $module->prix }}</td>
-                                                <td>
+{{--                                                <td>--}}
 
-                                                    @if ($module->formation_module->isEmpty())
-                                                        <span
-                                                            class="badge bg-secondary">Aucun Cours associé au module</span>
-                                                    @else
-                                                        @foreach ($module->formation_module as $fmc)
-                                                            @if($fmc->formationModuleCours->isEmpty())
-                                                                <span class="badge bg-secondary">Aucun Cours associé au module</span>
-                                                            @else
-                                                                @foreach ($fmc->formationModuleCours as $fmcc)
-                                                                    <span
-                                                                        class="badge bg-info">{{ $fmcc->cours->nom }}
-                                                                    </span>
-                                                                @endforeach
-                                                            @endif
-                                                    @endforeach
-                                                    @endif
+{{--                                                    @if ($module->formation_module->isEmpty())--}}
+{{--                                                        <span--}}
+{{--                                                            class="badge bg-secondary">Aucun Cours associé au module</span>--}}
+{{--                                                    @else--}}
+{{--                                                        @foreach ($module->formation_module as $fmc)--}}
+{{--                                                            @if($fmc->formationModuleCours->isEmpty())--}}
+{{--                                                                <span class="badge bg-secondary">Aucun Cours associé au module</span>--}}
+{{--                                                            @else--}}
+{{--                                                                @foreach ($fmc->formationModuleCours as $fmcc)--}}
+{{--                                                                    <span--}}
+{{--                                                                        class="badge bg-info">{{ $fmcc->cours->nom }}--}}
+{{--                                                                    </span>--}}
+{{--                                                                @endforeach--}}
+{{--                                                            @endif--}}
+{{--                                                    @endforeach--}}
+{{--                                                    @endif--}}
 
-                                                </td>
+{{--                                                </td>--}}
                                                 <td>
                                                     <span class="d-flex ">
                                                         <a href="{{ route('modules.show', $module->id) }}"

@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('ressources', function (Blueprint $table) {
             $table->id();
             $table->string('nom');
-            $table->text('Description');
+            $table->text('Description')->nullable();
             $table->decimal('prix', 10, 2);
-            $table->enum('type', ['financier', 'materiel']);
+            $table->enum('type', ['financier', 'materiel'])->nullable();
             $table->foreignId('formation_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });

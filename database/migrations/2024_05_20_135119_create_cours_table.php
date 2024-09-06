@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('cours', function (Blueprint $table) {
             $table->id();
-            $table->string('nom')->unique();
-            $table->text('description')->nullable();
+            $table->string('nom');
+            $table->longText('description')->nullable();
             $table->timestamps();
         });
     }
