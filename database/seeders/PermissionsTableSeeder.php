@@ -1,4 +1,5 @@
 <?php
+
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
@@ -16,17 +17,27 @@ class PermissionsTableSeeder extends Seeder
             'voir-emploie-du-temps',
         ];
 
+        $superAdmin_permissions = [
+            'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
+            'ajouter-critere', 'modifier-critere', 'supprimer-critere',
+            'ajouter-salle', 'modifier-salle', 'supprimer-salle',
+            'ajouter-personnel', 'modifier-personnel', 'supprimer-personnel',
+            'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin',
+            'customizer', 'certification', 'bulletin', 'critere', 'depense', 'create-fichier',
+            'ajouter-roles', 'affecter-roles',
+        ];
+
         $etudiant_permissions = [
             'etudiant',
-            // Additional student-specific permissions can go here.
         ];
 
         $personnel_permissions = [
-            'emarger', 'epreuve', 'fichier', 'ajouter-note', 'voir-presence',
-            'emargement', 'ajouter-presence', 'paiement', 'upload-fichier',
+            'epreuve', 'fichier', 'ajouter-note', 'ajouter-presence', 'voir-presence',
+            'voir-emargement', 'voir-paiement', 'upload-fichier',
         ];
 
         $admin_permissions = [
+            'admin',
             'ajouter-formation', 'modifier-formation', 'supprimer-formation',
             'ajouter-module', 'modifier-module', 'supprimer-module',
             'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
@@ -40,42 +51,64 @@ class PermissionsTableSeeder extends Seeder
             'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin',
             'ajouter-ue', 'modifier-ue', 'supprimer-ue',
             'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification',
-            'customizer', 'certification', 'bulletin', 'critere', 'comptabiliter','create-fichier',
+            'customizer', 'certification', 'bulletin', 'critere', 'depense', 'create-fichier',
+            'filtre-par-personne-depense', 'filtre-par-personne-scolarite', 'reduction','ajouter-emargement','voir-emargement',
+            'point-de-la-journee', 'point-de-la-journee-scolarite', 'point-de-la-journeee-depense','voir-presence'
         ];
 
-        // $secretaire_permissions = [
+        $secretaire_permissions = [
+            'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification',
+            'ajouter-emploie-du-temps', 'modifier-emploie-du-temps', 'supprimer-emploie-du-temps',
+            'ajouter-etudiant', 'modifier-etudiant', 'supprimer-etudiant',
+            'ajouter-ressource', 'modifier-ressource', 'supprimer-ressource',
+            'ajouter-emargement','voir-emargement', 'voir-presence',
+        ];
 
-        // ];
+        $comptable_permissions = [
+            'ajouter-ressource', 'modifier-ressource', 'supprimer-ressource',
+            'point-journalier-scolarite', 'point-journalier-depense', 'depense',
+            'ajouter-paiement','voir-emargement',
+        ];
 
-        // Create permissions
-        $all_permissions = array_merge($admin_permissions, $personnel_permissions, $etudiant_permissions, $permissions_together);
+        // Créer les permissions
+        $all_permissions = array_merge(
+            $admin_permissions,
+            $personnel_permissions,
+            $etudiant_permissions,
+            $permissions_together
+        );
+
         foreach ($all_permissions as $permission) {
             Permission::firstOrCreate(['name' => $permission]);
         }
 
-        // Assign permissions to roles using role model
+        // Attribution des permissions aux rôles
         $superAdmin = Role::findById(1); // SuperAdmin
         $admin = Role::findById(2); // Admin
         $etudiant = Role::findById(3); // Etudiant
         $personnel = Role::findById(4); // Personnel
-        // $secretaire = Role::findByName(5); // Sécretaire
+        $secretaire = Role::findById(5); // Sécretaire
+        $comptable = Role::findById(6); // Comptable
 
-        // SuperAdmin gets all permissions
-        $superAdmin->syncPermissions($all_permissions);
+        // SuperAdmin reçoit toutes les permissions
+        $superAdmin->syncPermissions($superAdmin_permissions, $permissions_together);
 
-        // Admin gets admin-specific permissions and common permissions
+        // Admin reçoit les permissions spécifiques à l'admin et les permissions communes
         $admin->syncPermissions(array_merge($admin_permissions, $permissions_together));
 
-        // Personnel gets personnel-specific permissions and common permissions
+        // Personnel reçoit les permissions spécifiques au personnel et les permissions communes
         $personnel->syncPermissions(array_merge($personnel_permissions, $permissions_together));
 
-        // Etudiant gets student-specific permissions
+        // Etudiant reçoit les permissions spécifiques aux étudiants
         $etudiant->syncPermissions($etudiant_permissions);
 
-         // Sécretaire gets secrétaire-specific permissions and common permissions
-        //  $secretaire->syncPermissi   ons(array_merge($secretaire_permissions, $permissions_together));
+        // Secrétaire reçoit les permissions spécifiques au secrétaire et les permissions communes
+        $secretaire->syncPermissions(array_merge($secretaire_permissions, $permissions_together));
 
-        // Both personnel and etudiant get shared permissions
+        // Comptable reçoit les permissions spécifiques au comptable
+        $comptable->syncPermissions($comptable_permissions);
+
+        // Les rôles "Personnel" et "Etudiant" obtiennent les permissions communes
         $etudiant->givePermissionTo($permissions_together);
         $personnel->givePermissionTo($permissions_together);
     }

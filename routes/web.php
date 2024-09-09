@@ -88,7 +88,6 @@ Route::middleware('auth')->group(function () {
     Route::post('formations/{formation}/rapport', [FormationController::class, 'rapport'])->name('formations.rapport')->middleware(['permission:modifier-formation']);
     Route::get('formations/{formation}/rapportpdf', [FormationController::class, 'rapportpdf'])->name('formations.rapport.pdf')->middleware(['permission:modifier-formation']);
 
-
     // CRUD Cours
     Route::resource('cours', coursController::class)->middleware(['permission:ajouter-cours'])->middleware(['permission:modifier-cours'])->middleware(['permission:supprimer-cours']);
     Route::get('/cours/search/filtre', [coursController::class, 'cours_search'])->name('cours.search')->middleware(['permission:modifier-cours']);
@@ -122,7 +121,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/filter-presences/personnel', [PresenceController::class, 'filterPresences_personnel'])->name('filter-presences-personnel');
     Route::get('/get/presence/pdf', [PresenceController::class, 'getPresencePdf'])->name('download.presence.pdf');
     Route::get('/get/presence_personnel/pdf', [PresenceController::class, 'getPresencePdf_personnel'])->name('download.presence_personnel.pdf');
-
 
     // CRUD ressource
     Route::resource('ressources', ressourceController::class)->middleware(['permission:ajouter-ressource'])->middleware(['permission:modifier-ressource'])->middleware(['permission:supprimer-ressource']);
@@ -205,17 +203,17 @@ Route::middleware('auth')->group(function () {
     Route::POST('/personnelmigrationss/get/cours', [FormationModuleCoursPersonnelController::class, 'getCoursAddByModulesforPersonnel'])->name('get-cours-add-by-modules-for-personnel')->middleware(['permission:modifier-personnel']);
     Route::POST('/personnels/pdf', [PersonnelController::class, 'pdf'])->name('personnels.pdf');
     //comptabiliter
-    Route::get('/etudiants/{id}/comptabiliter', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant')->middleware(['permission:comptabiliter']);
-    Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant')->middleware(['permission:comptabiliter']);
-    Route::get('/etudiants/get-comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter')->middleware(['permission:comptabiliter']);
-    Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter')->middleware(['permission:comptabiliter']);
-    Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf')->middleware(['permission:comptabiliter']);
-    Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants')->middleware(['permission:comptabiliter']);
-    Route::post('/comptabiliter/get-comptabiliter-formation', [ComptabiliterController::class, 'getcomptabiliterformation'])->name('get-comptabiliter-formation')->middleware(['permission:comptabiliter']);
-    Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliterController::class, 'filterdetail'])->name('get-comptabiliter-details-formation')->middleware(['permission:comptabiliter']);
-    Route::post('/annuler/paiement', [ComptabiliterController::class, 'annulerPaiement'])->name('detailpaiement.destroy')->middleware(['permission:comptabiliter']);
-    Route::get('/scolarite/etudiant/liste', [ComptabiliterController::class, 'show'])->name('liste-etudiant-scolarite')->middleware(['permission:comptabiliter']);
-    Route::get('/scolarite/etudiant/journalier', [ComptabiliterController::class, 'currentDayComptabilite'])->name('liste-etudiant-journalier')->middleware(['permission:comptabiliter']);
+    Route::get('/etudiants/{id}/comptabiliter', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant')->middleware(['permission:depense']);
+    Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant')->middleware(['permission:depense']);
+    Route::get('/etudiants/get-comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter')->middleware(['permission:depense']);
+    Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter')->middleware(['permission:depense']);
+    Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf')->middleware(['permission:depense']);
+    Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants')->middleware(['permission:depense']);
+    Route::post('/comptabiliter/get-comptabiliter-formation', [ComptabiliterController::class, 'getcomptabiliterformation'])->name('get-comptabiliter-formation')->middleware(['permission:depense']);
+    Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliterController::class, 'filterdetail'])->name('get-comptabiliter-details-formation')->middleware(['permission:depense']);
+    Route::post('/annuler/paiement', [ComptabiliterController::class, 'annulerPaiement'])->name('detailpaiement.destroy')->middleware(['permission:depense']);
+    Route::get('/scolarite/etudiant/liste', [ComptabiliterController::class, 'show'])->name('liste-etudiant-scolarite')->middleware(['permission:depense']);
+    Route::get('/scolarite/etudiant/journalier', [ComptabiliterController::class, 'currentDayComptabilite'])->name('liste-etudiant-journalier')->middleware(['permission:depense']);
 
 //    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
 //       // Route::get('/', 'show')->name('show');
@@ -337,8 +335,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/filter', 'filter')->name('filter');
         Route::post('/filter/personnel', 'filterPersonnel')->name('filter.personnel');
     });
-    Route::resource('/paiements', PaiementController::class);
-    Route::resource('/roles', RoleController::class);
+    Route::resource('/paiements', PaiementController::class)->middleware(['permission:paiement']);
 
     Route::prefix('/paiements')->name('paiements.')->controller(PaiementController::class)->group(function () {
         Route::get('/personnel/{personnel}', 'paiementPersonnel')->name('personnel');
@@ -357,18 +354,11 @@ Route::middleware('auth')->group(function () {
 
 
     // Permissions and  Roles
-    Route::resource('/roles', RoleController::class);
+    Route::resource('/roles', RoleController::class)->middleware(['permission:ajouter-roles']);
     Route::post('/roles/status/', [RoleController::class, 'toggleRoleStatus'])->name('role.status');
     Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
     Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
-    Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
-
-    // Permissions and  Roles
-    Route::resource('/roles', RoleController::class);
-    Route::post('/roles/status/', [RoleController::class, 'toggleRoleStatus'])->name('role.status');
-    Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
-    Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
-    Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
+    Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role')->middleware(['permission:affecter-roles']);
 });
 
 require __DIR__ . '/auth.php';
