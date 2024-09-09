@@ -72,6 +72,8 @@
                                         <th>Formation</th>
                                         <th>Module</th>
                                         <th>Scolarité</th>
+                                        <th>Réduction(%)</th>
+                                        <th>Montant a payé</th>
                                         <th>Status</th>
                                     </tr>
                                 </thead>
@@ -80,9 +82,12 @@
                                     @forelse ($solders as $solder)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
+
                                             <td>{{ $solder->souscription->formation_module->formation->nom }}</td>
                                             <td>{{ $solder->souscription->formation_module->module->nom }}</td>
-                                            <td>{{ $solder->montant }}</td>
+                                            <td>{{ number_format($solder->souscription->formation_module->module->prix, 0, ',', ' ') }}</td>
+                                            <td>{{ $solder->reduction?->pourcentage}}</td>
+                                            <td>{{ number_format($solder->montant, 0, ',', ' ')}}</td>
                                             <td>
                                                 <span class="text-success h5"> <i class="fa fa-check-circle"></i>
                                                     Payé</span>

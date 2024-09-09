@@ -1,14 +1,16 @@
 <table class=" compte-table table table-bordered align-middle mb-0">
     <thead>
-        <tr>
-            <th>N°</th>
-            <th>Formation</th>
-            <th>Module</th>
-            <th>Scolarité</th>
-            <th>Montant payé</th>
-            <th>Montant restant</th>
-            <th>Actions</th>
-        </tr>
+    <tr>
+        <th>N°</th>
+        <th>Formation</th>
+        <th>Module</th>
+        <th>Scolarité</th>
+        <th>Réduction(%)</th>
+        <th>Montant a payé</th>
+        <th>Montant payé</th>
+        <th>Montant restant</th>
+        <th>Actions</th>
+    </tr>
     </thead>
     <tbody id="compte-body">
 
@@ -18,9 +20,12 @@
                 <td>{{ $comptabiliter->souscription->formation_module->formation->nom }}
                 </td>
                 <td>{{ $comptabiliter->souscription->formation_module->module->nom }}</td>
-                <td>{{ $comptabiliter->montant }}</td>
-                <td>{{ $comptabiliter->payer }}</td>
-                <td>{{ $comptabiliter->montant - $comptabiliter->payer }}</td>
+
+                <td>{{ number_format($comptabiliter->souscription->formation_module->module->prix, 0, ',', ' ') }}</td>
+                <td>{{ $comptabiliter->reduction?->pourcentage}}</td>
+                <td>{{ number_format($comptabiliter->montant, 0, ',', ' ')}}</td>
+                <td>{{number_format( $comptabiliter->payer, 0, ',', ' ') }}</td>
+                <td>{{ number_format($comptabiliter->montant - $comptabiliter->payer, 0, ',', ' ') }}</td>
                 <td>
                     <span class="">
                         <button class="btn btn-success btn-sm ms-2 payer "

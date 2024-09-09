@@ -203,8 +203,9 @@
                                             <tr>
                                                 <td>{{ ++$key }}</td>
                                                 <td>{{ $module->nom }}</td>
-                                                <td>{{ $module->prix }}</td>
-{{--                                                <td>--}}
+                                                <td>{{ number_format($module->prix, 0, ',', ' ') }}</td>
+
+                                                {{--                                                <td>--}}
 
 {{--                                                    @if ($module->formation_module->isEmpty())--}}
 {{--                                                        <span--}}

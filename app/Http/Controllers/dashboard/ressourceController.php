@@ -262,7 +262,7 @@ class ressourceController extends Controller
 
             $pdf = PDF::loadView('pdf.ressourcePdf', compact('ressources','sommeTotal'));
 
-           return $pdf->download('Liste_des_ressources.pdf');
+           return $pdf->download('Liste_des_dépenses.pdf');
      }
 
     public function pdfressourceJournalier( Request $request )
@@ -292,6 +292,6 @@ class ressourceController extends Controller
 
         $pdf = PDF::loadView('pdf.ressourcePdf', compact('ressources','sommeTotal'));
 
-        return $pdf->download('Liste_des_ressources.pdf');
+        return $pdf->download('Liste_des_dépenses.pdf');
     }
  }

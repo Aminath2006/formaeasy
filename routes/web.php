@@ -212,8 +212,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf')->middleware(['permission:comptabiliter']);
     Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants')->middleware(['permission:comptabiliter']);
     Route::post('/comptabiliter/get-comptabiliter-formation', [ComptabiliterController::class, 'getcomptabiliterformation'])->name('get-comptabiliter-formation')->middleware(['permission:comptabiliter']);
-    Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliteController::class, 'filterdetail'])->name('get-comptabiliter-details-formation')->middleware(['permission:comptabiliter']);
+    Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliterController::class, 'filterdetail'])->name('get-comptabiliter-details-formation')->middleware(['permission:comptabiliter']);
     Route::post('/annuler/paiement', [ComptabiliterController::class, 'annulerPaiement'])->name('detailpaiement.destroy')->middleware(['permission:comptabiliter']);
+    Route::get('/scolarite/etudiant/liste', [ComptabiliterController::class, 'show'])->name('liste-etudiant-scolarite')->middleware(['permission:comptabiliter']);
+    Route::get('/scolarite/etudiant/journalier', [ComptabiliterController::class, 'currentDayComptabilite'])->name('liste-etudiant-journalier')->middleware(['permission:comptabiliter']);
+
+//    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
+//       // Route::get('/', 'show')->name('show');
+//        Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
+//    });
 
     //gestion Emploie du temps
     Route::get('/gestion/emploie-du-temps', [GestionEmploieDuTemps::class, 'addEmploieDuTemps'])->name('gestion-emploie-du-temps')->middleware(['permission:modifier-emploie-du-temps']);
@@ -286,10 +293,7 @@ Route::middleware('auth')->group(function () {
         Route::post('get-notes-cours', 'getNotes')->name('get-notes-cour');
     });
 
-    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
-        Route::get('/', 'show')->name('show');
-        Route::get('/aujourdhui', 'currentDayComptabilite')->name('current');
-    });
+
 
     Route::prefix('/certifications')->name('certification.')->middleware(['permission:certification'])->controller(CertificationController::class)->group(function () {
         Route::get('/', 'index')->name('index');

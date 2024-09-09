@@ -2,7 +2,7 @@
 
 @section('content')
 
-@section('title', 'comptabilier')
+@section('title', 'Gestion  scolarité')
 
 <div class="page-content">
     <div class="container-fluid">
@@ -11,12 +11,12 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0 font-size-18">Comptabilités</h4>
+                    <h4 class="mb-sm-0 font-size-18">Gestion  scolarité</h4>
 
                     <div class="page-title-right">
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                            <li class="breadcrumb-item">Comptabilités</li>
+                            <li class="breadcrumb-item">Gestion  scolarité</li>
                             <li class="breadcrumb-item active">Point Journalier</li>
                         </ol>
                     </div>
@@ -54,16 +54,17 @@
                                             <td>{{ $detail['etudiant'] }}</td>
                                             <td>{{ $detail['formation'] }}</td>
                                             <td>{{ $detail['module'] }}</td>
-                                            <td>{{ $detail['scolarite'] }}</td>
-                                            <td>{{ $detail['somme_paye'] }}</td>
-                                            <td>{{ $detail['somme_restante'] }}</td>
+
+                                            <td>{{ number_format($detail['scolarite'], 0, ',', ' ') }}</td>
+                                            <td>{{number_format( $detail['somme_paye'], 0, ',', ' ') }}</td>
+                                            <td>{{number_format( $detail['somme_restante'], 0, ',', ' ') }}</td>
                                             <td class="d-flex flex-row">
-                                                <span class=" ">
-                                                    <a href="{{ route('get-comptabilite-etudiant', $detail['id_comptabilite']) }}"
-                                                        class="btn btn-info btn-sm me-1" title="Voir plus">
-                                                        <i class="fa fa-eye"></i>
-                                                    </a>
-                                                </span>
+{{--                                                <span class=" ">--}}
+{{--                                                    <a href="{{ route('get-comptabilite-etudiant', $detail['id_comptabilite']) }}"--}}
+{{--                                                        class="btn btn-info btn-sm me-1" title="Voir plus">--}}
+{{--                                                        <i class="fa fa-eye"></i>--}}
+{{--                                                    </a>--}}
+{{--                                                </span>--}}
                                                 <form action="{{ route('detailpaiement.destroy') }}"
                                                     onsubmit="return confirm('Voulez-vous vraiment annuler ce paiement ?');"
                                                     method="post">

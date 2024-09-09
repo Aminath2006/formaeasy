@@ -17,14 +17,24 @@
                 <!-- Chronologie -->
                 <li class="menu-title mt-2" data-key="t-element">Chronologie</li>
 
-                <li>
-                    <a href="{{route('reductions.index')}}">
-                        <i data-feather="monitor"></i>
-                        <span data-key="t-formations">Reductions</span>
-                    </a>
-                </li>
 
-                <!-- Formation (écoles, universités, centres de formation) -->
+
+
+                    <!-- Comptabilité liée aux étudiants et autres -->
+                    <li>
+                        <a href="javascript: void(0);" class="has-arrow">
+                            <i data-feather="bar-chart-2"></i>
+                            <span data-key="t-tables">Point de la journée</span>
+                        </a>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            <li><a href="{{ Route('liste-etudiant-journalier') }}" data-key="t-save-note-etudiant">Scolarité </a></li>
+                            <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">
+                                    Dépenses
+                                    </a></li>
+                        </ul>
+                    </li>
+
+
                 @can('ajouter-formation')
                     <li>
                         <a href="/formations">
@@ -55,30 +65,25 @@
                 @can('comptabiliter')
                     <!-- Comptabilité liée aux étudiants et autres -->
                     <li>
-                        <a href="javascript: void(0);" class="has-arrow">
+                        <a href="{{ Route('liste-etudiant-scolarite') }}" >
                             <i data-feather="bar-chart-2"></i>
-                            <span data-key="t-tables">Comptabilité</span>
+                            <span data-key="t-tables">Gestion scolarité</span>
                         </a>
-                        <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Étudiants</a></li>
-                            <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Point
-                                    Journalier</a></li>
-                        </ul>
                     </li>
                 @endcan
                 @can('ajouter-ressource')
                     <!-- Ressources pour les cours et autres -->
                     <li>
-                        <a href="javascript: void(0);" class="has-arrow">
+                        <a href="#" class="has-arrow" >
                             <i data-feather="package"></i>
                             <span data-key="t-tables">Dépenses</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('ressources.index') }}" data-key="t-formule-note">Liste des
-                                    dépenses</a></li>
-                            <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">
-                                    Dépenses
-                                    Journalières</a></li>
+
+                                <li><a href="{{ Route('ressources.index') }}" data-key="t-formule-note">Liste des
+                                        dépenses</a>
+                                </li>
+                                <li><a href="{{ Route('ressource.create') }}" data-key="t-epreuves">Ajouter dépense</a>
                         </ul>
                     </li>
                 @endcan
@@ -206,43 +211,43 @@
                         @endcan
                     </ul>
                 </li>
-                @can('comptabiliter')
-                    <!-- Comptabilité liée aux étudiants et autres -->
-                    {{-- <li>
-                        <a href="javascript: void(0);" class="has-arrow">
-                            <i data-feather="bar-chart-2"></i>
-                            <span data-key="t-tables">Comptabilité</span>
-                        </a>
-                        <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <a href="javascript: void(0);" class="has-arrow">
-                                <span data-key="t-tables">Etudiants</span>
-                            </a>
-                            <ul class="sub-menu mm-collapse" aria-expanded="false">
-                                <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Générale
-                                        étudiants</a></li>
-                                <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Journalier </a>
-                                </li>
-                            </ul>
-                        </ul>
-                    </li> --}}
-                    <li class="mm-active">
-                        <a href="javascript: void(0);" class="has-arrow" aria-expanded="true">
-                            <i data-feather="bar-chart-2"></i>
-                            <span data-key="t-tables">Comptabilité</span>
-                        </a>
-                        <ul class="sub-menu mm-collapse mm-show" aria-expanded="true" style="">
-                            <li class="">
-                                <a href="javascript: void(0);" class="has-arrow" data-key="t-etudiants"
-                                    aria-expanded="false">Etudiants</a>
-                                <ul class="sub-menu mm-collapse" aria-expanded="true" style="height: 0px;">
-                                    <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Générale</a></li>
-                                    <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Journalier</a>
-                                    </li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
-                @endcan
+{{--                @can('comptabiliter')--}}
+{{--                    <!-- Comptabilité liée aux étudiants et autres -->--}}
+{{--                    --}}{{-- <li>--}}
+{{--                        <a href="javascript: void(0);" class="has-arrow">--}}
+{{--                            <i data-feather="bar-chart-2"></i>--}}
+{{--                            <span data-key="t-tables">Comptabilité</span>--}}
+{{--                        </a>--}}
+{{--                        <ul class="sub-menu mm-collapse" aria-expanded="false">--}}
+{{--                            <a href="javascript: void(0);" class="has-arrow">--}}
+{{--                                <span data-key="t-tables">Etudiants</span>--}}
+{{--                            </a>--}}
+{{--                            <ul class="sub-menu mm-collapse" aria-expanded="false">--}}
+{{--                                <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Générale--}}
+{{--                                        étudiants</a></li>--}}
+{{--                                <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Journalier </a>--}}
+{{--                                </li>--}}
+{{--                            </ul>--}}
+{{--                        </ul>--}}
+{{--                    </li> --}}
+{{--                    <li class="mm-active">--}}
+{{--                        <a href="javascript: void(0);" class="has-arrow" aria-expanded="true">--}}
+{{--                            <i data-feather="bar-chart-2"></i>--}}
+{{--                            <span data-key="t-tables">Comptabilité</span>--}}
+{{--                        </a>--}}
+{{--                        <ul class="sub-menu mm-collapse mm-show" aria-expanded="true" style="">--}}
+{{--                            <li class="">--}}
+{{--                                <a href="javascript: void(0);" class="has-arrow" data-key="t-etudiants"--}}
+{{--                                    aria-expanded="false">Etudiants</a>--}}
+{{--                                <ul class="sub-menu mm-collapse" aria-expanded="true" style="height: 0px;">--}}
+{{--                                    <li><a href="{{ Route('compte.show') }}" data-key="t-save-note-etudiant">Générale</a></li>--}}
+{{--                                    <li><a href="{{ Route('compte.current') }}" data-key="t-save-note-etudiant">Journalier</a>--}}
+{{--                                    </li>--}}
+{{--                                </ul>--}}
+{{--                            </li>--}}
+{{--                        </ul>--}}
+{{--                    </li>--}}
+{{--                @endcan--}}
 {{--                @can('ajouter-ressource')--}}
 {{--                    <!-- Ressources pour les cours et autres -->--}}
 {{--                    <li>--}}
@@ -329,6 +334,13 @@
                     </ul>
                 </li>
             @endcan
+
+                <li>
+                    <a href="{{route('reductions.index')}}">
+                        <i data-feather="monitor"></i>
+                        <span data-key="t-formations">Reductions</span>
+                    </a>
+                </li>
 
             @can('ajouter-utilisateur')
                 <!-- Gestion des utilisateurs -->

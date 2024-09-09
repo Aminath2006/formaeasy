@@ -10,9 +10,10 @@
         <tbody id="module-add">
             @forelse($detailsComptabiliter as $detail)
                 <tr>
+
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $detail->created_at }}</td>
-                    <td>{{ $detail->payer }}</td>
+                    <td>{{ number_format($detail->payer, 0, ',', ' ') }}</td>
                 </tr>
             @empty
                 <tr>
