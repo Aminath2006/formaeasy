@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
 use App\Models\Formation;
 use App\Models\FormationModule;
 use App\Models\Module;
@@ -10,7 +9,7 @@ use App\Models\PayerParTranche;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
-class moduleController extends Controller
+class ModuleController extends Controller
 {
     public function __construct()
     {
@@ -159,6 +158,12 @@ class moduleController extends Controller
         $modules = Module::where('nom', trim($request->nom))->where('isdelete', false)->where('prix', $request->prix)->first();
         if ($modules->id != $module->id){
             notify()->error('Un module avec le même nom et prix existe déjà');
+            return back();
+        }
+
+        $formation_module = FormationModule::where('module_id', $module->id)->where('isdelete', false)->first();
+        if ($formation_module) {
+            notify()->error('Ce module ne peut pas être modifié car il est déjà relié à une formation.');
             return back();
         }
 

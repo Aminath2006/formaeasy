@@ -150,6 +150,13 @@
     .select2-container--dark .select2-results__option--highlighted {
         background-color: #444;
     }
+         /* Appliquer ce style uniquement sur les écrans de petite taille */
+    @media (max-width: 768px) {
+        .btn-perso {
+            margin-top: 10px !important;
+        }
+    }
+
 </style>
 
 

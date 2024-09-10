@@ -43,7 +43,7 @@
                                 <div class="container">
                                     <div class="row mb-1">
                                         <div class="col-md-12">
-                                            <label for="nom" class="form-label">Nom</label>
+                                            <label for="nom" class="form-label">Nom <span class="text-danger" >*</span></label>
                                             <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                                 value="{{ old('nom') }}" name="nom" id="nom"
                                                 placeholder="Nom de l'fichier">
@@ -57,7 +57,7 @@
 
                                     <div class="row mb-1">
                                         <div class="col-md-12">
-                                            <label for="file" class="form-label">Fichier</label>
+                                            <label for="file" class="form-label">Fichier <span class="text-danger" >*</span></label>
                                             <input type="file" accept=".pdf" name="file" @error('file')is-invalid @enderror required
                                                 class="form-control">
                                             @error('file')
@@ -69,7 +69,7 @@
                                     </div>
                                     <div class="row mb-1">
                                         <div class="col-md-12">
-                                            <label for="cours" class="form-label">Cours</label>
+                                            <label for="cours" class="form-label">Cours <span class="text-danger" >*</span> </label>
                                             <select required class="form-select @error('cours') is-invalid @enderror" name="cours"
                                                 id="cours">
                                                 <option value="">Selectionner un cours</option>

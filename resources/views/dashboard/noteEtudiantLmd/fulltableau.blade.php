@@ -25,7 +25,7 @@
                 </button>
 
                 <button class="btn btn-outline-secondary btn-sm btn-save d-none " data-id="{{ $etudiant['id'] }}" title="Edit">
-                    <i class="fas fa-save" title="Edit"></i>
+                    <i class="fas fa-save" title="Valider"></i>
                 </button>
             </td>
         </tr>

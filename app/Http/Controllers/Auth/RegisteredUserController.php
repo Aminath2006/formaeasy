@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\dashboard\Controller;
 use App\Mail\Contact;
 use App\Models\Etudiant;
 use App\Models\Personnel;

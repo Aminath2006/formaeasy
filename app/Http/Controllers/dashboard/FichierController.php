@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
 use App\Models\Fichier;
 use App\Models\FormationModuleCoursPersonnel;
 use Illuminate\Http\Request;

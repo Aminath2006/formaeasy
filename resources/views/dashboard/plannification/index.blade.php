@@ -31,15 +31,16 @@
                         @foreach ($formations as $formation)
                             <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                         @endforeach
+
                     </select>
-                    <form action="{{ route('download.plannification.pdf', $formation->id) }}" class="mx-2 col-3"
-                        method="get">
-                        <button class="btn btn-light waves-effect waves-light me-2" title="Exporter" type="submit"
-                            name="print">
-                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                            <span>Exporter</span>
-                        </button>
-                    </form>
+{{--                    <form action="{{ route('download.plannification.pdf', $formation->id) }}" class="mx-2 col-3"--}}
+{{--                        method="get">--}}
+{{--                        <button class="btn btn-light waves-effect waves-light me-2" title="Exporter" type="submit"--}}
+{{--                            name="print">--}}
+{{--                            <i class="bi bi-file-earmark-pdf-fill"></i>--}}
+{{--                            <span>Exporter</span>--}}
+{{--                        </button>--}}
+{{--                    </form>--}}
                 </div>
             </div>
             <div class="row">

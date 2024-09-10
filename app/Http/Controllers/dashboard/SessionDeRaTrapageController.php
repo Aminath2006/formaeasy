@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\dashboard;
 
 use App\Models\ValidationUeEtudiant;
-use Illuminate\Http\Request;
 
 class SessionDeRaTrapageController extends Controller
 {

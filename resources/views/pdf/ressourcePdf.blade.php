@@ -60,7 +60,7 @@
 </head>
 <body>
 <div class="container">
-    <h2>Liste des ressources</h2>
+    <h2>Liste des dépense</h2>
 
     <div class="card">
 
@@ -89,7 +89,7 @@
 
                             <td>{{ $ressource->created_at}}</td>
                             <td>{{ $ressource->formation->nom }}</td>
-                            <td>{{ $ressource->prix }}</td>
+                            <td>{{  number_format( $ressource->prix, 0, ',', ' ') }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -98,7 +98,7 @@
                     @endforelse
                     <tr>
                         <td colspan="5" class="text-left">Total</td>
-                        <td  class="text-right">{{$sommeTotal}}</td>
+                        <td  class="text-left">{{ number_format($sommeTotal, 0, ',', ' ')}}</td>
                     </tr>
                     </tbody>
                 </table>

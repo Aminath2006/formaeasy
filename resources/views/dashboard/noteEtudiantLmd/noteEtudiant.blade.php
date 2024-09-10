@@ -72,7 +72,11 @@
                         </div>
 
                         <div class="table-responsive mt-4">
-
+                            <tbody>
+                            <tr>
+                                <td>Aucune donnée disponible</td>
+                            </tr>
+                            </tbody>
                         </div>
                     </div>
                 </div>

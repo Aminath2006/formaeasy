@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\dashboard;
 
 use App\Models\Comptabilite;
-use App\Models\Cours;
 use App\Models\DetailsComptabiliter;
 use App\Models\EmploiDuTemps;
 use App\Models\Formation;
@@ -168,7 +167,7 @@ class AjaxController extends Controller
 
     public function getDetailsComptabiliter($id)
     {
-        $detailsComptabiliter = DetailsComptabiliter::query()->where('comptabilite_id', $id)->get();
+        $detailsComptabiliter = DetailsComptabiliter::query()->where('comptabilite_id', $id)->where('isdelete', false)->get();
         $comptabilite = Comptabilite::where('id', $id)->with('souscription.formation_module.module')->first();
         $html = view('dashboard.comptabiliter.detailsFacture', compact('detailsComptabiliter'))->render();
 

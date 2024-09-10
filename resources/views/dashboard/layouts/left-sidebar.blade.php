@@ -8,7 +8,7 @@
                 <li class="menu-title" data-key="t-menu">Menu</li>
 
                 <li>
-                    <a href="/">
+                    <a href="{{route('dashboard')}}">
                         <i data-feather="home"></i>
                         <span data-key="t-dashboard">Dashboard</span>
                     </a>
@@ -16,10 +16,6 @@
 
                 <!-- Chronologie -->
                 <li class="menu-title mt-2" data-key="t-element">Chronologie</li>
-
-
-
-
                     <!-- Comptabilité liée aux étudiants et autres -->
                     <li>
                         <a href="javascript: void(0);" class="has-arrow">
@@ -28,7 +24,7 @@
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
                             <li><a href="{{ Route('liste-etudiant-journalier') }}" data-key="t-save-note-etudiant">Scolarité </a></li>
-                            <li><a href="{{ Route('ressource.create') }}" data-key="t-plannification">
+                            <li><a href="{{ Route('get-point-depense-journalier') }}" data-key="t-plannification">
                                     Dépenses
                                     </a></li>
                         </ul>
@@ -37,7 +33,7 @@
 
                 @can('ajouter-formation')
                     <li>
-                        <a href="/formations">
+                        <a href="{{route('formations.index')}}">
                             <i data-feather="monitor"></i>
                             <span data-key="t-formations">Formations</span>
                         </a>
@@ -46,7 +42,7 @@
                 @can('ajouter-module')
                     <!-- Modules au sein des formations -->
                     <li>
-                        <a href="/modules">
+                        <a href="{{route('modules.index')}}">
                             <i data-feather="server"></i>
                             <span data-key="t-modules">Modules</span>
                         </a>
@@ -65,10 +61,15 @@
                 @can('comptabiliter')
                     <!-- Comptabilité liée aux étudiants et autres -->
                     <li>
-                        <a href="{{ Route('liste-etudiant-scolarite') }}" >
+                        <a href="#" class="has-arrow" >
                             <i data-feather="bar-chart-2"></i>
                             <span data-key="t-tables">Gestion scolarité</span>
                         </a>
+                        <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            <li><a href="{{ Route('liste-etudiant-scolarite') }}" data-key="t-formule-note">Gestion scolarité</a>
+                            </li>
+                            <li><a href="{{ Route('detailpaiement.destroy') }}" data-key="t-epreuves">Annuler paiement</a>
+                        </ul>
                     </li>
                 @endcan
                 @can('ajouter-ressource')
@@ -196,7 +197,7 @@
                             <li><a href="{{ route('save-noteetudiant-lmd') }}" data-key="t-save-note-etudiant">Enregistrer
                                     Note
                                     Étudiants</a></li>
-                            <li><a href="{{ route('liste-notes-enseignant') }}" data-key="t-list-note-etudiants">Liste
+                            <li><a href="{{ route('liste-notes-enseignant-lmd') }}" data-key="t-list-note-etudiants">Liste
                                     Notes
                                     Enseignants</a></li>
                             <li><a href="{{ route('liste-notes-etudiant-lmd') }}" data-key="t-list-note-etudiants">Liste

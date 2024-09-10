@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\dashboard;
 
 use App\Models\Bulletins;
 use App\Models\Coefficient;
@@ -60,6 +60,7 @@ class NoteEtudiantLMD extends Controller
             ->get()  ;
         $note_types = Note_Formule::all();
         $bulletins = Bulletins::where('isdelete', false)->get();
+
         return view('dashboard.noteEtudiantLmd.listeNoteEnseignant', compact('modules', 'note_types','bulletins'));
     }
 

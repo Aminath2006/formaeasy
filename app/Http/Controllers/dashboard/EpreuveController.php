@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
 use App\Models\Epreuve;
 use App\Models\FormationModuleCoursPersonnel;
 use Barryvdh\DomPDF\Facade\Pdf;

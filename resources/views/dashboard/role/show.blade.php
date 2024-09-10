@@ -114,9 +114,9 @@
                 // Options de DataTables
             });
 
-            var permissionAssignedTable = $('#permission_assigned').DataTable({
-                // Options de DataTables
-            });
+             var permissionAssignedTable = $('#permission_assigned').DataTable({
+                 // Options de DataTables
+             });
 
             function getPermissions(roleId) {
                 $.ajax({
@@ -154,7 +154,7 @@
                 var roleId = {{ $role->id }}; // Assume que le rôle est passé à la vue
 
                 $.ajax({
-                    url: '/roles/' + roleId + '/toggle-permission',
+                    url: '{{ route("role-toggle-permission", ":roleId") }}'.replace(':roleId', roleId),
                     type: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}',

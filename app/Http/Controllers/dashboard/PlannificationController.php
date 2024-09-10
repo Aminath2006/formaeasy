@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Formation;
-use Illuminate\Http\Request;
 use App\Models\Plannification;
-use App\Http\Controllers\Controller;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
 
 class PlannificationController extends Controller
 {

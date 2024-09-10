@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\dashboard;
 
 use App\Models\Bulletins;
 use App\Models\Formation;
@@ -29,14 +29,14 @@ class BulletinController extends Controller
         $request->validate([
             'nom' => 'required|string',
             'formations_id' => 'required|exists:formations,id',
-            'plannifications_id' => 'required|exists:plannifications,id',
+            //'plannifications_id' => 'required|exists:plannifications,id',
 
         ]);
 
         $data = [
             'nom' => $request->input('nom'),
             'formations_id' => $request->input('formations_id'),
-            'plannifications_id' => $request->input('plannifications_id'),
+            //'plannifications_id' => $request->input('plannifications_id'),
             'critere_de_validation_formations_id' => $request->input('critere_de_validation_formations_id') ? true : false,
         ];
 
@@ -70,13 +70,13 @@ class BulletinController extends Controller
         $request->validate([
             'nom' => 'required|string',
             'formations_id' => 'required|exists:formations,id',
-            'plannifications_id' => 'required|exists:plannifications,id',
+           // 'plannifications_id' => 'required|exists:plannifications,id',
         ]);
 
         $data = [
             'nom' => $request->input('nom'),
             'formations_id' => $request->input('formations_id'),
-            'plannifications_id' => $request->input('plannifications_id'),
+            //'plannifications_id' => $request->input('plannifications_id'),
             'critere_de_validation_formations_id' => $request->input('critere_de_validation_formations_id') ? true : false,
         ];
 

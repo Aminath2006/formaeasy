@@ -2,17 +2,16 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Etudiant;
 use App\Models\Customize;
+use App\Models\Etudiant;
 use App\Models\Formation;
+use App\Models\FormationModule;
+use App\Models\FormationModuleCours;
 use App\Models\NoteEtudiant;
 use App\Models\Souscription;
-use Illuminate\Http\Request;
-use App\Models\FormationModule;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\Controller;
-use App\Models\FormationModuleCours;
 use Illuminate\Support\Facades\Response;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 

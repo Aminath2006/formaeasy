@@ -55,6 +55,19 @@
                                             @endforeach
                                         </select>
                                     </div>
+                                    @can('ajouter-note')
+                                    <div class="col-md-4">
+                                        <label for="tab-personnel_id" class="form-label">Personnel</label>
+                                        <select class="form-select" name="tab-personnel_id" id="tab-personnel_id">
+                                            <option value="">Tout</option>
+                                            @foreach($users as $user)
+                                                <option value="{{ $user->personnel_id }}" {{ request()->get('tab-personnel_id') == $user->personnel_id ? 'selected' : '' }}>
+                                                    {{ $user->name }} <!-- Afficher le nom de l'utilisateur -->
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    @endcan
                                     <div class="col-md-4">
                                         <label for="nom">Nom dépense</label>
                                         <input type="text" class="form-control" name="nom" id="nom" value="{{ request()->get('nom') }}">
@@ -83,6 +96,7 @@
                                     <input type="hidden" name="tab-formation_id_input" id="tab_formation_id_input">
                                     <input type="hidden" name="date_debut_input" id="date_debut_input">
                                     <input type="hidden" name="date_fin_input" id="date_fin_input">
+                                    <input type="hidden" name="tab-personnel_id_input" id="tab-personnel_id_input">
                                     <button class="btn btn-light waves-effect waves-light me-2"
                                             title="Exporter" type="submit" name="print" id="print">
                                         <i class="bi bi-file-earmark-pdf-fill"></i>Exporter
@@ -114,7 +128,7 @@
 
                                             <td>{{ $ressource->created_at}}</td>
                                             <td>{{ $ressource->formation->nom }}</td>
-                                            <td>{{ $ressource->prix }}</td>
+                                            <td>{{ number_format( $ressource->prix, 0, ',', ' ') }}</td>
 
                                         </tr>
                                     @empty
@@ -124,7 +138,7 @@
                                     @endforelse
                                     <tr>
                                         <td colspan="5" class="text-left">Total</td>
-                                        <td  class="text-left">{{$sommeTotal}}</td>
+                                        <td  class="text-left">{{number_format($sommeTotal, 0, ',', ' ')}}</td>
                                     </tr>
 
                                     </tbody>
@@ -160,6 +174,7 @@
             $('#tab_formation_id_input').val($('#tab-formation_id').val());
             $('#date_debut_input').val($('#date_debut').val());
             $('#date_fin_input').val($('#date_fin').val());
+            $('#tab-personnel_id_input').val($('#tab-personnel_id').val());
         });
 
     </script>

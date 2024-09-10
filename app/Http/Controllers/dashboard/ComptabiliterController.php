@@ -1,20 +1,21 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\dashboard;
 
+use App\Models\Comptabilite;
+use App\Models\DetailsComptabiliter;
 use App\Models\Etudiant;
 use App\Models\Formation;
-use App\Models\Comptabilite;
+use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use App\Models\DetailsComptabiliter;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class ComptabiliterController extends Controller
 {
     public function getcomptabiliter($id)
     {
-        $comptabiliters = Comptabilite::with(['reduction','souscription'])
+        $comptabiliters = Comptabilite::with(['reduction', 'souscription'])
             ->where('etudiants_id', $id)
             ->where('solder', 0)
             ->get();
@@ -107,7 +108,7 @@ class ComptabiliterController extends Controller
 
     public function solderComptabilite($id)
     {
-        $solders = Comptabilite::with(['reduction','souscription'])
+        $solders = Comptabilite::with(['reduction', 'souscription'])
             ->where('etudiants_id', $id)
             ->where('solder', true)
             ->get();
@@ -121,36 +122,72 @@ class ComptabiliterController extends Controller
 
     public function annulerPaiement(Request $request)
     {
-        // Validation des données de la requête
-        $request->validate([
-            'id_detailcomptabilite' => 'required|integer|exists:details_comptabiliters,id',
-            'id_comptabilite' => 'required|integer|exists:comptabilites,id',
-        ]);
 
-        // Récupération des enregistrements avec findOrFail pour gérer les erreurs
-        $detailcomptabilite = DetailsComptabiliter::findOrFail($request->id_detailcomptabilite);
-        $comptabilite = Comptabilite::findOrFail($request->id_comptabilite);
+        $query = DetailsComptabiliter::whereDate('created_at', date('Y-m-d'))
+            ->with([
+                'comptabilite',
+                'comptabilite.etudiants',
+                'comptabilite.souscription.formation_module.formation',
+                'comptabilite.souscription.formation_module.module'
+            ])
+            ->where('isdelete', false)
+            ->where('insert_by', auth()->user()->personnel_id);
 
-        // Calcul du montant total après suppression
-        $montantTotal = $comptabilite->payer - $detailcomptabilite->payer;
+        $details = [];
+        $comptabilite = $query->get();
+        $sommeTotale = 0;
+        foreach ($comptabilite as $comp) {
+            $details[] = [
+                'id_detail' => $comp->id,
+                'etudiant' => $comp->comptabilite->etudiants->nom . ' ' . $comp->comptabilite->etudiants->prenom,
+                'scolarite' => $comp->comptabilite->montant,
+                'somme_paye' => $comp->payer ?? 0,
+                'somme_restante' => $comp->restante ?? 0,
+                'formation' => $comp->comptabilite->souscription->formation_module->formation->nom,
+                'module' => $comp->comptabilite->souscription->formation_module->module->nom,
+                'id_comptabilite' => $comp->comptabilite->id
+            ];
 
-        // Déterminer si le paiement est soldé
-        $solder = ($montantTotal >= $comptabilite->montant);
+            $sommeTotale = $comp->payer + $sommeTotale;
 
-        // Mise à jour de l'enregistrement de Comptabilite
-        $comptabilite->update([
-            'payer' => $montantTotal,
-            'solder' => $solder
-        ]);
+        }
 
-        // Suppression de l'enregistrement de DetailsComptabiliter
-        $detailcomptabilite->delete();
+        // Parcours des résultats pour construire le tableau $details
+        if (isset($_POST['annuller'])) {
 
-        // Notification de succès
-        notify('Paiement annulé avec succès', 'Succès');
+            $request->validate([
+                'id_detailcomptabilite' => 'required|integer|exists:details_comptabiliters,id',
+                'id_comptabilite' => 'required|integer|exists:comptabilites,id',
+            ]);
 
-        // Redirection vers la page précédente avec un message de succès
-        return redirect()->back();
+            // Récupération des enregistrements avec findOrFail pour gérer les erreurs
+            $detailcomptabilite = DetailsComptabiliter::findOrFail($request->id_detailcomptabilite);
+            $comptabilite = Comptabilite::findOrFail($request->id_comptabilite);
+
+            // Calcul du montant total après suppression
+            $montantTotal = $comptabilite->payer - $detailcomptabilite->payer;
+
+            // Déterminer si le paiement est soldé
+            $solder = ($montantTotal >= $comptabilite->montant);
+
+            // Mise à jour de l'enregistrement de Comptabilite
+            $comptabilite->update([
+                'payer' => $montantTotal,
+                'solder' => $solder
+            ]);
+
+            // Suppression de l'enregistrement de DetailsComptabiliter
+            $detailcomptabilite->isdelete();
+            $detailcomptabilite->isdelete = true;
+            $detailcomptabilite->save();
+
+            // Notification de succès
+            notify('Paiement annulé avec succès', 'Succès');
+
+            // Redirection vers la page précédente avec un message de succès
+            return redirect()->back();
+        }
+        return view('dashboard.comptabiliter.annulerPaiement', compact('details',));
     }
 
     public function show()
@@ -306,7 +343,7 @@ class ComptabiliterController extends Controller
             ]);
         }
 
-       return $details;
+        return $details;
 
 
     }
@@ -315,18 +352,46 @@ class ComptabiliterController extends Controller
     public function currentDayComptabilite()
     {
         // Récupération des enregistrements comptables pour la date actuelle
-        $comptabilite = DetailsComptabiliter::whereDate('created_at', date('Y-m-d'))
+        $query = DetailsComptabiliter::whereDate('created_at', date('Y-m-d'))
             ->with([
                 'comptabilite',
                 'comptabilite.etudiants',
                 'comptabilite.souscription.formation_module.formation',
                 'comptabilite.souscription.formation_module.module'
             ])
-            ->get();
+            ->where('isdelete', false);
 
         $details = [];
 
+        if (isset($_GET['filterd'])) {
+
+            $personnel = $_GET['tab-personnel_id'] ?? null;
+
+            if (!empty($personnel)) {
+                $query->where('insert_by', $personnel);
+            }
+
+        }
+
+        $user = auth()->user();
+        if (!$user->can('ajouter-note')) {
+            $query->where('insert_by', auth()->user()->personnel_id);
+        }
+
+        $comptabilite = $query->get();
+
+        $permissionName = 'comptabiliter';
+
+        $users = User::join('role_user', 'users.id', '=', 'role_user.user_id')
+            ->join('roles', 'role_user.role_id', '=', 'roles.id')
+            ->join('role_has_permissions', 'roles.id', '=', 'role_has_permissions.role_id')
+            ->join('permissions', 'role_has_permissions.permission_id', '=', 'permissions.id')
+            ->where('permissions.name', $permissionName)
+            ->select('users.*')
+            ->get();
+
         // Parcours des résultats pour construire le tableau $details
+        $sommeTotale = 0;
         foreach ($comptabilite as $comp) {
             $details[] = [
                 'id_detail' => $comp->id,
@@ -339,9 +404,61 @@ class ComptabiliterController extends Controller
                 'id_comptabilite' => $comp->comptabilite->id
             ];
 
+            $sommeTotale = $comp->payer + $sommeTotale;
+
         }
 
         // Affichage de la vue avec les détails comptables pour la date actuelle
-        return view('dashboard.comptabiliter.currentdate', compact('details'));
+        return view('dashboard.comptabiliter.currentdate', compact('details', 'users', 'sommeTotale'));
     }
+
+    public function pdfCurentComptabilite()
+    {
+
+        $query = DetailsComptabiliter::whereDate('created_at', date('Y-m-d'))
+            ->with([
+                'comptabilite',
+                'comptabilite.etudiants',
+                'comptabilite.souscription.formation_module.formation',
+                'comptabilite.souscription.formation_module.module'
+            ]);
+
+        $details = [];
+        $personnel = $_GET['tab-personnel_id_input'] ?? null;
+
+        if (!empty($personnel)) {
+            $query->where('insert_by', $personnel);
+        }
+        $user = auth()->user();
+        if (!$user->can('ajouter-note')) {
+            $query->where('insert_by', auth()->user()->personnel_id);
+        }
+
+        $comptabilite = $query->get();
+
+        // Parcours des résultats pour construire le tableau $details
+        $sommeTotale = 0;
+        foreach ($comptabilite as $comp) {
+            $details[] = [
+                'id_detail' => $comp->id,
+                'etudiant' => $comp->comptabilite->etudiants->nom . ' ' . $comp->comptabilite->etudiants->prenom,
+                'scolarite' => $comp->comptabilite->montant,
+                'somme_paye' => $comp->payer ?? 0,
+                'somme_restante' => $comp->restante ?? 0,
+                'formation' => $comp->comptabilite->souscription->formation_module->formation->nom,
+                'module' => $comp->comptabilite->souscription->formation_module->module->nom,
+                'id_comptabilite' => $comp->comptabilite->id
+            ];
+
+            $sommeTotale = $comp->payer + $sommeTotale;
+
+        }
+
+        $pdf = PDF::loadView('pdf.pointscolariteJournalier', compact('details', 'sommeTotale'));
+
+        return $pdf->download('point_scolrite_journalier.pdf');
+
+    }
+
+
 }

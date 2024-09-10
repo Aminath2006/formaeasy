@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\dashboard;
 
 use App\Models\User;
-use App\Models\Personnel;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 
@@ -23,7 +22,7 @@ class UserController extends Controller
             'user_id' => 'required|exists:users,id',
             'role' => 'required|exists:roles,id',
         ]);
-        
+
         $user = User::findOrFail($request->user_id);
         $roleId = $request->role;
         $role = Role::findOrFail($roleId);

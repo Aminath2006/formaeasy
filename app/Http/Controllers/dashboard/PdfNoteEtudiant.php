@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\dashboard;
 
 use App\Models\Bulletins;
 use App\Models\Coefficient;
@@ -18,9 +18,8 @@ use App\Models\Rang;
 use App\Models\Souscription;
 use App\Models\UE;
 use App\Models\ValidationUeEtudiant;
-use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
 
 class PdfNoteEtudiant extends Controller

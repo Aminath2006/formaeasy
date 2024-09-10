@@ -62,7 +62,7 @@
                             <input type="hidden" class="" id="bulletins_idInput" name="bulletins_idInput">
                             <input type="hidden" class="" id="moyenneInput" name="moyenneInput">
                             <input type="hidden" name="filtreInput" id="filtreInput">
-                            <button class="btn btn-light "  id="exporter" type="submit"><i class="fa fa-file-pdf me-2"></i>Exporter</button>
+                            <button class="btn  btn-light waves-effect waves-light me-2 "  id="exporter" type="submit"><i class="fa fa-file-pdf me-2"></i>Exporter</button>
                         </form>
                     </div>
                 </div>
@@ -82,7 +82,11 @@
                             </select>
                         </div>
                         <div class="table-responsive">
-
+                            <tbody>
+                            <tr>
+                                <td>Aucune donnée disponible</td>
+                            </tr>
+                            </tbody>
                         </div>
                     </div>
                 </div>

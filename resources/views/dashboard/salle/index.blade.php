@@ -46,7 +46,7 @@
                         <div class="card-body">
                             <div class="container">
                                 <div class="mb-2">
-                                    <label for="nom" class="form-label">Nom</label>
+                                    <label for="nom" class="form-label">Nom <span class="text-danger">*</span></label>
                                     <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                         value="{{ old('nom') }}" name="nom" id="nom"
                                         placeholder="Nom de la salle">

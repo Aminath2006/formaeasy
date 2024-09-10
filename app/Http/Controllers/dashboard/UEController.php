@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
 use App\Models\Bulletins;
 use App\Models\FormationModule;
 use App\Models\FormationModuleCours;

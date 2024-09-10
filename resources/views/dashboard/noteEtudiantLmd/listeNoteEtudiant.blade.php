@@ -66,7 +66,8 @@
                                         <input type="text" class="form-control" name="nom" >
                                     </div>
                                     <div class="d-flex justify-content-center ms-2  "  style="margin-top: 27px" >
-                                        <Button class="btn btn-info " name="filtre" style="height: 40px" > filtrer </Button>
+                                        <Button class="btn btn-info " name="filtre" style="height: 40px" > <strong><i
+                                                    class="bx bx-filter-alt me-2"></i>Filtrer</strong> filtrer </Button>
                                     </div>
                             </form>
 

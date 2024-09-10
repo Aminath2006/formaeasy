@@ -1,42 +1,42 @@
 <?php
 
-use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\BulletinController;
-use App\Http\Controllers\CertificationController;
-use App\Http\Controllers\ComptabiliterController;
-use App\Http\Controllers\CritereValidationController;
-use App\Http\Controllers\dashboard\ComptabiliteController;
-use App\Http\Controllers\dashboard\coursController;
-use App\Http\Controllers\dashboard\dashboardController;
+use App\Http\Controllers\dashboard\AjaxController;
+use App\Http\Controllers\dashboard\BulletinController;
+use App\Http\Controllers\dashboard\CertificationController;
+use App\Http\Controllers\dashboard\ComptabiliterController;
+use App\Http\Controllers\dashboard\CoursController;
+use App\Http\Controllers\dashboard\CritereValidationController;
+use App\Http\Controllers\dashboard\DashboardController;
+use App\Http\Controllers\dashboard\EmargementController;
 use App\Http\Controllers\dashboard\EpreuveController;
 use App\Http\Controllers\dashboard\EtudiantController;
 use App\Http\Controllers\dashboard\FichierController;
 use App\Http\Controllers\dashboard\FormationController;
+use App\Http\Controllers\dashboard\FormationModuleController;
 use App\Http\Controllers\dashboard\FormationModuleCoursController;
 use App\Http\Controllers\dashboard\FormationModuleCoursPersonnelController;
+use App\Http\Controllers\dashboard\GestionEmploieDuTemps;
 use App\Http\Controllers\dashboard\JourController;
-use App\Http\Controllers\dashboard\moduleController;
+use App\Http\Controllers\dashboard\ModuleController;
 use App\Http\Controllers\dashboard\Note_Formule_Controller;
 use App\Http\Controllers\dashboard\NoteEtudiantController;
+use App\Http\Controllers\dashboard\NoteEtudiantLMD;
+use App\Http\Controllers\dashboard\PaiementController;
+use App\Http\Controllers\dashboard\PdfNoteEtudiant;
 use App\Http\Controllers\dashboard\PersonnelController;
 use App\Http\Controllers\dashboard\PlannificationController;
 use App\Http\Controllers\dashboard\PresenceController;
-use App\Http\Controllers\dashboard\ressourceController;
+use App\Http\Controllers\dashboard\ProfileController;
+use App\Http\Controllers\dashboard\ReductionController;
+use App\Http\Controllers\dashboard\RessourceController;
+use App\Http\Controllers\dashboard\RoleController;
+use App\Http\Controllers\dashboard\SalleController;
 use App\Http\Controllers\dashboard\UEController;
-use App\Http\Controllers\EmargementController;
-use App\Http\Controllers\FormationModuleController;
-use App\Http\Controllers\GestionEmploieDuTemps;
-use App\Http\Controllers\NoteEtudiantLMD;
-use App\Http\Controllers\PaiementController;
-use App\Http\Controllers\PdfNoteEtudiant;
-use App\Http\Controllers\ProfileController;
-
-use App\Http\Controllers\ReductionController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\SalleController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\dashboard\UserController;
 use Illuminate\Support\Facades\Route;
+
+//use App\Http\Controllers\dashboard\ComptabiliteController;
 
 /*
 |--------------------------------------------------------------------------
@@ -56,7 +56,7 @@ Route::get('/login', function () {
 //     Route::get('/home', [dashboardController::class, 'index'])->name('home');
 //     // Ajoutez toutes les autres routes protégées ici
 // });
-Route::get('/', [dashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'verified', 'active']);
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'verified', 'active']);
 
 Route::middleware('auth')->group(function () {
 
@@ -90,9 +90,9 @@ Route::middleware('auth')->group(function () {
 
 
     // CRUD Cours
-    Route::resource('cours', coursController::class)->middleware(['permission:ajouter-cours'])->middleware(['permission:modifier-cours'])->middleware(['permission:supprimer-cours']);
-    Route::get('/cours/search/filtre', [coursController::class, 'cours_search'])->name('cours.search')->middleware(['permission:modifier-cours']);
-    Route::get('/cours/export-pdf', [coursController::class, 'Cours_exportPdf'])->name('cours.export.pdf')->middleware(['permission:modifier-cours']);
+    Route::resource('cours', CoursController::class)->middleware(['permission:ajouter-cours'])->middleware(['permission:modifier-cours'])->middleware(['permission:supprimer-cours']);
+    Route::get('/cours/search/filtre', [CoursController::class, 'cours_search'])->name('cours.search')->middleware(['permission:modifier-cours']);
+    Route::get('/cours/export-pdf', [CoursController::class, 'Cours_exportPdf'])->name('cours.export.pdf')->middleware(['permission:modifier-cours']);
 
     // CRUD Classe
     Route::resource('salle', SalleController::class)->middleware(['permission:ajouter-salle'])->middleware(['permission:modifier-salle'])->middleware(['permission:supprimer-salle']);
@@ -125,13 +125,14 @@ Route::middleware('auth')->group(function () {
 
 
     // CRUD ressource
-    Route::resource('ressources', ressourceController::class)->middleware(['permission:ajouter-ressource'])->middleware(['permission:modifier-ressource'])->middleware(['permission:supprimer-ressource']);
-    Route::get('/get-ressources-by-type-for-formation', [ressourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation')->middleware(['permission:ajouter-ressource']);
-    Route::get('/ressource/journalier', [ressourceController::class, 'ressourceJournalier'])->name('ressource.create')->middleware(['permission:ajouter-ressource']);
+    Route::resource('ressources', RessourceController::class)->middleware(['permission:ajouter-ressource'])->middleware(['permission:modifier-ressource'])->middleware(['permission:supprimer-ressource']);
+    Route::get('/get-ressources-by-type-for-formation', [RessourceController::class, 'get_ressources'])->name('get-ressources-by-type-for-formation')->middleware(['permission:ajouter-ressource']);
+    Route::get('/ressource/journalier', [RessourceController::class, 'ressourceJournalier'])->name('ressource.create')->middleware(['permission:ajouter-ressource']);
     Route::get('/ressource/journalier/get', [ressourceController::class, 'getRessourceJournalier'])->name('get.ressource.journalier')->middleware(['permission:ajouter-ressource']);
-    Route::get('/ressource/pdf', [ressourceController::class, 'pdfressource'])->name('pdf-ressources')->middleware(['permission:ajouter-ressource']);
-    Route::get('/ressource/journalier/pdf', [ressourceController::class, 'pdfressourceJournalier'])->name('get-ressource-journalier-dpf')->middleware(['permission:ajouter-ressource']);
-
+    Route::get('/ressource/pdf', [RessourceController::class, 'pdfressource'])->name('pdf-ressources')->middleware(['permission:ajouter-ressource']);
+    Route::get('/ressource/journalier/pdf', [RessourceController::class, 'pdfressourceJournalier'])->name('get-ressource-journalier-dpf')->middleware(['permission:ajouter-ressource']);
+    Route::get('/get-point-depense-journalier', [RessourceController::class, 'poinJournalierDepense'])->name('get-point-depense-journalier')->middleware(['permission:ajouter-ressource']);
+    Route::get('/pdf/point/journalier/depense', [RessourceController::class, 'pdfPointDepenseJournalier'])->name('pdf-point-journalier-depense')->middleware(['permission:ajouter-ressource']);
     // CRUD plannification
     Route::resource('plannification', PlannificationController::class)->middleware(['permission:ajouter-plannification'])->middleware(['permission:modifier-plannification'])->middleware(['permission:supprimer-plannification']);
     Route::get('plannification/info/{plannification}', [PlannificationController::class, 'info'])->name('plannification.info')->middleware(['permission:ajouter-plannification']);
@@ -213,9 +214,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants')->middleware(['permission:comptabiliter']);
     Route::post('/comptabiliter/get-comptabiliter-formation', [ComptabiliterController::class, 'getcomptabiliterformation'])->name('get-comptabiliter-formation')->middleware(['permission:comptabiliter']);
     Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliterController::class, 'filterdetail'])->name('get-comptabiliter-details-formation')->middleware(['permission:comptabiliter']);
-    Route::post('/annuler/paiement', [ComptabiliterController::class, 'annulerPaiement'])->name('detailpaiement.destroy')->middleware(['permission:comptabiliter']);
+    Route::match(['get', 'post'],'/annuler/paiement', [ComptabiliterController::class, 'annulerPaiement'])->name('detailpaiement.destroy')->middleware(['permission:comptabiliter']);
     Route::get('/scolarite/etudiant/liste', [ComptabiliterController::class, 'show'])->name('liste-etudiant-scolarite')->middleware(['permission:comptabiliter']);
     Route::get('/scolarite/etudiant/journalier', [ComptabiliterController::class, 'currentDayComptabilite'])->name('liste-etudiant-journalier')->middleware(['permission:comptabiliter']);
+    Route::get('/pdf/point/scolarite/etudiant/journalier', [ComptabiliterController::class, 'pdfCurentComptabilite'])->name('pdf-point-etudiant-journalier')->middleware(['permission:comptabiliter']);
 
 //    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
 //       // Route::get('/', 'show')->name('show');
@@ -270,7 +272,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/view_user/{id}/etudiant', 'show_user_etudiant')->name('detail-etudiant');
     });
 
-    Route::prefix('/settings/customize')->name('customize.')->controller(dashboardController::class)->middleware(['permission:customizer'])->group(function () {
+    Route::prefix('/settings/customize')->name('customize.')->controller(DashboardController::class)->middleware(['permission:customizer'])->group(function () {
         Route::get('/', 'create_customization')->name('create');
         Route::post('/', 'customize')->name('store');
         Route::get('/descriptions', 'create_descriptions_customization')->name('descriptions.create');
@@ -359,16 +361,16 @@ Route::middleware('auth')->group(function () {
     // Permissions and  Roles
     Route::resource('/roles', RoleController::class);
     Route::post('/roles/status/', [RoleController::class, 'toggleRoleStatus'])->name('role.status');
-    Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
+    Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission'])->name('role-toggle-permission');
     Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
     Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
 
-    // Permissions and  Roles
-    Route::resource('/roles', RoleController::class);
-    Route::post('/roles/status/', [RoleController::class, 'toggleRoleStatus'])->name('role.status');
-    Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
-    Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
-    Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
+//    // Permissions and  Roles
+//    Route::resource('/roles', RoleController::class);
+//    Route::post('/roles/status/', [RoleController::class, 'toggleRoleStatus'])->name('role.status');
+//    Route::post('/roles/{role}/toggle-permission', [RoleController::class, 'togglePermission']);
+//    Route::get('/roles/{role}/permissions', [RoleController::class, 'getPermissions'])->name('get-permissions');
+//    Route::post('users/toggle-role', [UserController::class, 'toggleRole'])->name('users.toggle-role');
 });
 
 require __DIR__ . '/auth.php';

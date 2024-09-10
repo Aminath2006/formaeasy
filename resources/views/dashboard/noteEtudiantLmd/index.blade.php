@@ -30,7 +30,7 @@
 
             <div class="mb-3">
                 <div class="row">
-                    <div class="col-3">
+                    <div class="col-md-3 col-6">
                         <select name="module" class="form-select" id="module">
                             <option value="">Choisir le cours</option>
                             @foreach ($modules as $module)
@@ -43,7 +43,7 @@
 {{--                            <option value="">Choisir le cours</option>--}}
 {{--                        </select>--}}
 {{--                    </div>--}}
-                    <div class="col-3">
+                    <div class="col-md-3 col-6">
                         <select name="note_type" class="form-select" id="note_type">
                             <option value="">Choisir le type de note</option>
                             @foreach ($note_types as $note_type)
@@ -51,7 +51,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-3">
+                    <div class="col-md-3 col-6 mt-2 mt-md-0">
                         <select name="note_type" class="form-select" id="bulletins_id">
                             <option value="">Choisir le bulletin</option>
                             @foreach ($bulletins as $bulletin)
@@ -59,8 +59,8 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-2">
-                        <button class="btn btn-light" id="generer" type="button">Générer</button>
+                    <div class="col-md-3 col-6 mt-2 mt-md-0">
+                        <button class="btn btn-primary" id="generer" type="button">Générer</button>
                     </div>
                 </div>
             </div>
@@ -75,11 +75,14 @@
                             <table class="table table-bordered align-middle mb-0">
 
                                 <tbody>
+                                <tr>
+                                    <td>Aucune donnée disponible</td>
+                                </tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
-                    <div class="d-flex justify-content-end my-3 formDiv d-none ">
+                    <div class="d-flex justify-content-end my-3 formDiv d-none  mt-0 mt-md-0">
                         <form action="{{route('notes-add-lmd')}}" method="post" id="formNoteEtudiants" >
                             @csrf
                             <input type="hidden" id="souscription" name="souscription" >

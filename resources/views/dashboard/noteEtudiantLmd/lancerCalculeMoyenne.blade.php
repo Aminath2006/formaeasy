@@ -35,17 +35,16 @@
                 </div>
             </div>
             <!-- end page title -->
-            <div class="row">
-                <div class="">
+
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Liste des etudiants</h4>
                         </div>
                         <div class="card-body">
                             <div class="d-flex justify-content-between mb-4 ">
-                                <form class=" d-flex flex-row" method="POST">
+                                <form class=" row " method="POST">
                                     @csrf
-                                    <div>
+                                    <div class=" col-md-3 " >
                                         <label for="">Formation</label>
                                         <Select class="form-select" id="formationSelect" name="formationid" required >
                                             <option value="" >Selectionner période</option>
@@ -54,13 +53,13 @@
                                             @endforeach
                                         </Select>
                                     </div>
-                                    <div class="ms-2">
+                                    <div class=" col-md-3 ">
                                         <label for="">Module</label>
                                         <Select class="form-select" id="moduleSelect" name="moduleid" required  >
                                             <option value="">Selectionner module</option>
                                         </Select>
                                     </div>
-                                    <div class="col-3 ms-2 ">
+                                    <div class="col-md-3 ">
                                         <label for="">Bulletin</label>
                                         <select name="bulletins" class="form-select" id="bulletins" required >
                                             <option value="">Choisir le bulletin</option>
@@ -69,9 +68,8 @@
                                             @endforeach
                                         </select>
                                     </div>
-
-                                    <div class="  ms-2  "  style="margin-top: 27px" >
-                                        <Button class="btn btn-info " name="calcule" style="height: 40px" > Lancer le calcule  </Button>
+                                    <div class=" col-md-3  "  style="margin-top: 27px" >
+                                        <Button class="btn btn-info" name="calcule" style="height: 40px; " > Lancer le calcule  </Button>
                                     </div>
                                 </form>
                             </div>
@@ -80,8 +78,8 @@
                     <!-- end card -->
 
                 </div>
-            </div> <!-- end col -->
-        </div> <!-- end row -->
+
+
     </div> <!-- container-fluid -->
 
 @endsection

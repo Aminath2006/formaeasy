@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
 use App\Models\Jours;
 use Carbon\Carbon;
 use Illuminate\Http\Request;

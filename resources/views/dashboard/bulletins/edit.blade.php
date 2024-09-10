@@ -51,15 +51,15 @@
                                         @endforeach
                                     </Select>
                                 </div>
-                                <div class="form-group">
-                                    <label for="plannifications_id">Plannifications</label>
-                                    <Select class="form-select" id="periodeSelect"  name="plannifications_id" >
-                                        <option value="">Selectionner période</option>
-                                        @foreach($periodes as $periode)
-                                            <option value="{{$periode->id}}" {{ $periode->id == $bulletin->plannifications_id ? 'selected' : '' }} > {{$periode->nom}} </option>
-                                        @endforeach
-                                    </Select>
-                                </div>
+{{--                                <div class="form-group">--}}
+{{--                                    <label for="plannifications_id">Plannifications</label>--}}
+{{--                                    <Select class="form-select" id="periodeSelect"  name="plannifications_id" >--}}
+{{--                                        <option value="">Selectionner période</option>--}}
+{{--                                        @foreach($periodes as $periode)--}}
+{{--                                            <option value="{{$periode->id}}" {{ $periode->id == $bulletin->plannifications_id ? 'selected' : '' }} > {{$periode->nom}} </option>--}}
+{{--                                        @endforeach--}}
+{{--                                    </Select>--}}
+{{--                                </div>--}}
 {{--                                <div class="form-group">--}}
 {{--                                    <label for="critere_de_validation_formations_id">Critère de validation formations</label>--}}
 {{--                                    <input type="checkbox" class="form-check" id="critere_de_validation_formations_id" name="critere_de_validation_formations_id" {{ $bulletin->critere_de_validation_formations_id ? 'checked' : '' }}>--}}
@@ -85,7 +85,7 @@
                                         <th>ID</th>
                                         <th>Nom</th>
                                         <th>Formations</th>
-                                        <th>Plannifications</th>
+{{--                                        <th>Plannifications</th>--}}
 {{--                                        <th>Critère de validation formations</th>--}}
                                         <th>Actions</th>
                                     </tr>
@@ -96,7 +96,7 @@
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $bulletin->nom }}</td>
                                             <td>{{ $bulletin->formations->nom }}</td>
-                                            <td>{{ $bulletin->plannifications->nom }}</td>
+{{--                                            <td>{{ $bulletin->plannifications->nom }}</td>--}}
 {{--                                            <td>{{ $bulletin->critere_de_validation_formations_id == 1 ? 'oui' : 'non' }}</td>--}}
                                             <td>
                                                 <a href="{{ route('bulletins.edit', $bulletin->id) }}" class="btn btn-warning btn-sm "><i class="fa fa-edit"></i></a>

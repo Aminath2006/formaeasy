@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->foreignId('formations_id')->constrained('formations')->onDelete('cascade');
-            $table->foreignId('plannifications_id')->constrained('plannifications')->onDelete('cascade');
+            $table->foreignId('plannifications_id')->nullable()->constrained('plannifications')->onDelete('cascade');
             $table->boolean('critere_de_validation_formations_id');
             $table->timestamps();
         });

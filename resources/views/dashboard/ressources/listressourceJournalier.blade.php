@@ -5,7 +5,7 @@
         <td>{{ $ressource->Description }}</td>
         <td>{{ $ressource->formation->nom }}</td>
         <td>À {{ $ressource->created_at->format('H:i') }} min</td>
-        <td>{{ $ressource->prix }}</td>
+        <td>{{ number_format( $ressource->prix, 0, ',', ' ') }}</td>
     </tr>
 @empty
     <tr>

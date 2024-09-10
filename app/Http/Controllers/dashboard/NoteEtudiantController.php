@@ -4,24 +4,18 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Models\Bulletins;
 use App\Models\Coefficient;
+use App\Models\Etudiant;
 use App\Models\Formation;
 use App\Models\FormationModule;
 use App\Models\FormationModuleCours;
-use App\Models\Rang;
-use App\Models\User;
-use App\Models\Cours;
+use App\Models\FormationModuleCoursPersonnel;
 use App\Models\Module;
-use App\Models\Etudiant;
-use App\Models\Personnel;
 use App\Models\Note_Formule;
 use App\Models\NoteEtudiant;
+use App\Models\Rang;
 use App\Models\Souscription;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use PhpParser\Node\Stmt\Return_;
-use App\Http\Controllers\Controller;
-use App\Models\FormationModuleCoursPersonnel;
-use Ramsey\Uuid\Type\Integer;
 
 class NoteEtudiantController extends Controller
 {

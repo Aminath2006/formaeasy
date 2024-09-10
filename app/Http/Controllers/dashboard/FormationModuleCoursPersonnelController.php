@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
 use App\Models\Cours;
 use App\Models\EmploiDuTemps;
 use App\Models\Formation;

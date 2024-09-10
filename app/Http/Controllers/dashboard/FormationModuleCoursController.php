@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
 use App\Models\coefficient;
 use App\Models\Cours;
 use App\Models\Formation;

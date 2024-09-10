@@ -3,25 +3,22 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Cours;
-use App\Models\Module;
-use App\Models\Etudiant;
 use App\Models\Customize;
-use App\Models\Formation;
 use App\Models\Description;
+use App\Models\Etudiant;
+use App\Models\Formation;
+use App\Models\Module;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-use Spatie\Permission\Models\Permission;
-use Spatie\Permission\Models\Role;
 
-class dashboardController extends Controller
+class DashboardController extends Controller
 {
     public function index()
     {
 
-        $formationCount = Formation::count();
-        $moduleCount = Module::count();
-        $inscritCount = Etudiant::count();
-        $coursCount = Cours::count();
+        $formationCount = Formation::where('isdelete', false)->count();
+        $moduleCount = Module::where('isdelete', false)->count();
+        $inscritCount = Etudiant::where('isdelete', false)->count();
+        $coursCount = Cours::where('isdelete', false)->count();
 
         return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount'));
     }

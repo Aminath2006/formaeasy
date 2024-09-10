@@ -172,9 +172,9 @@
                                     <th>N°</th>
                                     <th>Nom</th>
                                     <th>Description</th>
-                                    <th>Prix</th>
                                     <th>Date</th>
                                     <th>Formation</th>
+                                    <th>Prix</th>
                                     <th>Actions</th>
                                 </tr>
                                 </thead>
@@ -184,9 +184,9 @@
                                         <td>{{ ++$key }}</td>
                                         <td>{{ $ressource->nom }}</td>
                                         <td>{{ mb_substr($ressource->Description, 0, 30) . '...' }}</td>
-                                        <td>{{ $ressource->prix }}</td>
                                         <td>{{ $ressource->created_at}}</td>
                                         <td>{{ $ressource->formation->nom }}</td>
+                                        <td>{{ number_format( $ressource->prix, 0, ',', ' ') }}</td>
                                         <td>
                                                 <span class="d-flex justify-content-between">
                                                     <a href="{{ route('ressources.edit', $ressource->id) }}"
@@ -210,10 +210,10 @@
                                     </tr>
                                 @endforelse
 
-                                <tr>
-                                    <td colspan="6" class="text-left">Total</td>
-                                    <td  class="text-right">{{$sommeTotal}}</td>
-                                </tr>
+{{--                                <tr>--}}
+{{--                                    <td colspan="5" class="text-left">Total</td>--}}
+{{--                                    <td  class="text-left">{{number_format($sommeTotal, 0, ',', ' ')}}</td>--}}
+{{--                                </tr>--}}
 
                                 </tbody>
                             </table>

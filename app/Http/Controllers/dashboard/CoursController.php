@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Http\Controllers\Controller;
 use App\Models\Cours;
 use App\Models\FormationModuleCours;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
-class coursController extends Controller
+class CoursController extends Controller
 {
 
     public function __construct()

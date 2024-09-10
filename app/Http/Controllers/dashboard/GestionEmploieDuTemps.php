@@ -1,22 +1,21 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\dashboard;
 
-use App\Models\Jours;
-use App\Models\Salle;
-use App\Models\Formation;
-use App\Models\Souscription;
-use Illuminate\Http\Request;
-use App\Models\EmploiDuTemps;
-use App\Models\Plannification;
-use App\Models\FormationModule;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Facades\DB;
 use App\Models\DetailsEmploiDuTemps;
+use App\Models\EmploiDuTemps;
+use App\Models\FormationModule;
+use App\Models\FormationModuleCoursPersonnel;
+use App\Models\Jours;
+use App\Models\Plannification;
+use App\Models\Salle;
+use App\Models\Souscription;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Validator;
-use App\Models\FormationModuleCoursPersonnel;
 
 class GestionEmploieDuTemps extends Controller
 {

@@ -141,6 +141,17 @@
                                     </select>
                                 </div>
                                 <div class="col-md-4">
+                                    <label for="tab-personnel_id" class="form-label">Personnel</label>
+                                    <select class="form-select" name="tab-personnel_id" id="tab-personnel_id">
+                                        <option value="">Tout</option>
+                                        @foreach($users as $user)
+                                            <option value="{{ $user->personnel_id }}" {{ request()->get('tab-personnel_id') == $user->personnel_id ? 'selected' : '' }}>
+                                                {{ $user->name }} <!-- Afficher le nom de l'utilisateur -->
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
                                     <label for="nom">Nom dépense</label>
                                     <input type="text" class="form-control" name="nom" id="nom" value="{{ request()->get('nom') }}">
                                 </div>
@@ -172,10 +183,10 @@
                                     <th>N°</th>
                                     <th>Nom</th>
                                     <th>Description</th>
-                                    <th>Prix</th>
                                     <th>Date</th>
                                     <th>Formation</th>
                                     <th>Actions</th>
+                                    <th>Prix</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -184,9 +195,10 @@
                                         <td>{{ ++$key }}</td>
                                         <td>{{ $ressource->nom }}</td>
                                         <td>{{ mb_substr($ressource->Description, 0, 30) . '...' }}</td>
-                                        <td>{{ $ressource->prix }}</td>
+
                                         <td>{{ $ressource->created_at}}</td>
                                         <td>{{ $ressource->formation->nom }}</td>
+                                        <td>{{  number_format( $ressource->prix, 0, ',', ' ') }}</td>
                                         <td>
                                                 <span class="d-flex justify-content-between">
                                                     <a href="{{ route('ressources.edit', $ressource->id) }}"
@@ -210,10 +222,10 @@
                                     </tr>
                                 @endforelse
 
-                                <tr>
-                                    <td colspan="6" class="text-left">Total</td>
-                                    <td  class="text-right">{{$sommeTotal}}</td>
-                                </tr>
+{{--                                <tr>--}}
+{{--                                    <td colspan="6" class="text-left">Total</td>--}}
+{{--                                    <td  class="text-left">{{$sommeTotal}}</td>--}}
+{{--                                </tr>--}}
 
                                 </tbody>
                             </table>

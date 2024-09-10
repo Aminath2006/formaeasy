@@ -2,21 +2,18 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use Exception;
-use App\Models\Module;
 use App\Models\Etudiant;
-use App\Models\Presence;
 use App\Models\Formation;
-use App\Models\Personnel;
-use App\Models\Souscription;
-use Illuminate\Http\Request;
 use App\Models\FormationModule;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\Controller;
 use App\Models\FormationModuleCours;
-use Illuminate\Support\Facades\Auth;
 use App\Models\FormationModuleCoursPersonnel;
+use App\Models\Personnel;
+use App\Models\Presence;
+use App\Models\Souscription;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PresenceController extends Controller
 {

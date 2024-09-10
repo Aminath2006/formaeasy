@@ -4,7 +4,6 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Models\Note_Formule;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 
 class Note_Formule_Controller extends Controller
 {

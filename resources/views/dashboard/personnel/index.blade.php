@@ -47,7 +47,7 @@
                             <div class="container">
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="nom" class="form-label">Nom</label>
+                                        <label for="nom" class="form-label">Nom <span class="text-danger">*</span></label>
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                             value="{{ old('nom') }}" name="nom" id="nom"
                                             placeholder="Nom de l'personnel">
@@ -60,7 +60,7 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="prenom" class="form-label">Prénom</label>
+                                        <label for="prenom" class="form-label">Prénom <span class="text-danger">*</span> </label>
                                         <input type="text" class="form-control @error('prenom') is-invalid @enderror"
                                             value="{{ old('prenom') }}" name="prenom" id="prenom"
                                             placeholder="Prénom de l'personnel">
@@ -73,7 +73,7 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="sexe" class="form-label">Sexe</label>
+                                        <label for="sexe" class="form-label">Sexe <span class="text-danger">*</span> </label>
                                         <select class="form-control @error('sexe') is-invalid @enderror" name="sexe"
                                             id="sexe">
                                             <option value="" disabled selected>Choisir le sexe</option>
@@ -91,7 +91,7 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="phone" class="form-label">Téléphone</label>
+                                        <label for="phone" class="form-label">Téléphone <span class="text-danger">*</span> </label>
                                         <input type="text" class="form-control @error('phone') is-invalid @enderror"
                                             value="{{ old('phone') }}" name="phone" id="phone"
                                             placeholder="Numéro de téléphone de l'personnel">
@@ -104,7 +104,7 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="adresse" class="form-label">Adresse</label>
+                                        <label for="adresse" class="form-label">Adresse <span class="text-danger">*</span> </label>
                                         <input class="form-control @error('adresse') is-invalid @enderror"
                                             name="adresse" id="adresse" placeholder="Adresse de l'personnel"
                                             value="{{ old('adresse') }}">
@@ -117,7 +117,7 @@
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="image" class="form-label">Photo d'identité</label>
+                                        <label for="image" class="form-label">Photo d'identité <span class="text-danger">*</span> </label>
                                         <input type="file" class="form-control @error('image') is-invalid @enderror"
                                             name="photo">
                                         @error('image')
