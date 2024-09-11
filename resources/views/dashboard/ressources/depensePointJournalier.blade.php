@@ -43,7 +43,7 @@
                                             @endforeach
                                         </select>
                                     </div>
-                                    @can('ajouter-note')
+                                    @can('filtre-par-personne-depense')
                                         <div class="col-md-3">
                                             <label for="tab-personnel_id" class="form-label">Personnel</label>
                                             <select class="form-select" name="tab-personnel_id" id="tab-personnel_id">

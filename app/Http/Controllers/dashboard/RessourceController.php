@@ -54,7 +54,7 @@ class RessourceController extends Controller
         }
 
         $user = auth()->user();
-        if (!$user->can('ajouter-note')) {
+        if (!$user->can('filtre-par-personne-depense')) {
             $query->where('insert_by', auth()->user()->personnel_id );
         }
 
@@ -288,7 +288,7 @@ class RessourceController extends Controller
             }
 
             $user = auth()->user();
-            if (!$user->can('ajouter-note')) {
+            if (!$user->can('filtre-par-personne-depense')) {
                 $query->where('insert_by', auth()->user()->personnel_id );
             }
 
@@ -409,7 +409,7 @@ class RessourceController extends Controller
         }
 
         $user = auth()->user();
-        if (!$user->can('ajouter-note')) {
+        if (!$user->can('filtre-par-personne-depense')) {
             $query->where('insert_by', auth()->user()->personnel_id );
         }
 

@@ -1,4 +1,5 @@
 <?php
+
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
@@ -16,67 +17,113 @@ class PermissionsTableSeeder extends Seeder
             'voir-emploie-du-temps',
         ];
 
+        $superAdmin_permissions = [
+            'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
+            'ajouter-critere', 'modifier-critere', 'supprimer-critere',
+            'ajouter-salle', 'modifier-salle', 'supprimer-salle',
+            'ajouter-personnel', 'modifier-personnel', 'supprimer-personnel',
+            'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin',
+            'customizer', 'certification', 'bulletin', 'critere', 'create-fichier',
+            'affecter-roles', 'ajouter-roles'
+        ];
+
         $etudiant_permissions = [
-            'etudiant',
-            // Additional student-specific permissions can go here.
+            'etudiant'
         ];
 
         $personnel_permissions = [
-            'emarger', 'epreuve', 'fichier', 'ajouter-note', 'voir-presence',
-            'emargement', 'ajouter-presence', 'paiement', 'upload-fichier',
+            'epreuve', 'fichier', 'gestion-note-enseignant', 'ajouter-presence', 'voir-presence',
+            'voir-emargement', 'voir-paiement', 'upload-fichier'
         ];
 
         $admin_permissions = [
+            'admin',
             'ajouter-formation', 'modifier-formation', 'supprimer-formation',
             'ajouter-module', 'modifier-module', 'supprimer-module',
             'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
             'ajouter-critere', 'modifier-critere', 'supprimer-critere',
-            'ajouter-ressource', 'modifier-ressource', 'supprimer-ressource',
+            'ajouter-depense', 'modifier-depense', 'supprimer-depense',
             'ajouter-salle', 'modifier-salle', 'supprimer-salle',
             'ajouter-emploie-du-temps', 'modifier-emploie-du-temps', 'supprimer-emploie-du-temps',
             'ajouter-cours', 'modifier-cours', 'supprimer-cours',
             'ajouter-personnel', 'modifier-personnel', 'supprimer-personnel',
             'ajouter-etudiant', 'modifier-etudiant', 'supprimer-etudiant',
             'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin',
-            'ajouter-ue', 'modifier-ue', 'supprimer-ue',
+            'ajouter-ue', 'modifier-ue', 'supprimer-ue', 'gestion-note',
             'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification',
-            'customizer', 'certification', 'bulletin', 'critere', 'comptabiliter','create-fichier',
+            'customizer', 'certification', 'bulletin', 'critere', 'create-fichier',
+            'filtre-par-personne-depense', 'filtre-par-personne-scolarite', 'reduction', 'ajouter-emargement', 'voir-emargement',
+            'point-de-la-journee', 'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence'
         ];
 
-        // $secretaire_permissions = [
+        $secretaire_permissions = [
+            'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification',
+            'ajouter-emploie-du-temps', 'modifier-emploie-du-temps', 'supprimer-emploie-du-temps',
+            'ajouter-etudiant', 'modifier-etudiant', 'supprimer-etudiant',
+            'ajouter-depense', 'modifier-depense', 'supprimer-depense',
+            'ajouter-emargement', 'voir-emargement', 'voir-presence'
+        ];
 
-        // ];
+        $comptable_permissions = [
+            'ajouter-depense', 'modifier-depense', 'supprimer-depense',
+            'point-journalier-scolarite', 'point-journalier-depense',
+            'ajouter-paiement', 'voir-emargement', 'gestion-scolarite'
+        ];
 
-        // Create permissions
-        $all_permissions = array_merge($admin_permissions, $personnel_permissions, $etudiant_permissions, $permissions_together);
-        foreach ($all_permissions as $permission) {
+        $tabpermissions = [
+            'voir-emploie-du-temps', 'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
+            'ajouter-critere', 'modifier-critere', 'supprimer-critere', 'ajouter-salle', 'modifier-salle',
+            'supprimer-salle', 'ajouter-personnel', 'modifier-personnel', 'supprimer-personnel',
+            'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin', 'customizer', 'certification',
+            'bulletin', 'critere', 'create-fichier', 'affecter-roles', 'ajouter-roles', 'etudiant', 'epreuve',
+            'fichier', 'gestion-note-enseignant', 'ajouter-presence', 'voir-presence', 'voir-emargement',
+            'voir-paiement', 'upload-fichier', 'admin', 'ajouter-formation', 'modifier-formation',
+            'supprimer-formation', 'ajouter-module', 'modifier-module', 'supprimer-module', 'ajouter-depense',
+            'modifier-depense', 'supprimer-depense', 'ajouter-emploie-du-temps', 'modifier-emploie-du-temps',
+            'supprimer-emploie-du-temps', 'ajouter-cours', 'modifier-cours', 'supprimer-cours', 'ajouter-etudiant',
+            'modifier-etudiant', 'supprimer-etudiant', 'ajouter-ue', 'modifier-ue', 'supprimer-ue', 'gestion-note',
+            'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification', 'filtre-par-personne-depense',
+            'filtre-par-personne-scolarite', 'reduction', 'ajouter-emargement', 'point-de-la-journee',
+            'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence', 'point-journalier-scolarite',
+            'point-journalier-depense', 'ajouter-paiement', 'gestion-scolarite'
+        ];
+
+        // Créer les permissions
+        foreach ($tabpermissions as $permission) {
             Permission::firstOrCreate(['name' => $permission]);
         }
 
-        // Assign permissions to roles using role model
-        $superAdmin = Role::findById(1); // SuperAdmin
-        $admin = Role::findById(2); // Admin
-        $etudiant = Role::findById(3); // Etudiant
-        $personnel = Role::findById(4); // Personnel
-        // $secretaire = Role::findByName(5); // Sécretaire
+//        // Créer les permissions
+//        $all_permissions = array_unique(array_merge(
+//            $admin_permissions,
+//            $personnel_permissions,
+//            $etudiant_permissions,
+//            $permissions_together
+//        ));
+//
+//        foreach ($all_permissions as $permission) {
+//            Permission::firstOrCreate(['name' => $permission]);
+//        }
 
-        // SuperAdmin gets all permissions
-        $superAdmin->syncPermissions($all_permissions);
+        // Attribution des permissions aux rôles
+        $roles = [
+            'SuperAdmin' => $superAdmin_permissions,
+            'Admin' => array_merge($admin_permissions, $permissions_together),
+            'Personnel' => array_merge($personnel_permissions, $permissions_together),
+            'Etudiant' => $etudiant_permissions,
+            'Secretaire' => array_merge($secretaire_permissions, $permissions_together),
+            'Comptable' => $comptable_permissions,
+        ];
 
-        // Admin gets admin-specific permissions and common permissions
-        $admin->syncPermissions(array_merge($admin_permissions, $permissions_together));
+        foreach ($roles as $roleName => $permissions) {
+            $role = Role::findByName($roleName);
+            if ($role) {
+                $role->syncPermissions($permissions);
+            }
+        }
 
-        // Personnel gets personnel-specific permissions and common permissions
-        $personnel->syncPermissions(array_merge($personnel_permissions, $permissions_together));
-
-        // Etudiant gets student-specific permissions
-        $etudiant->syncPermissions($etudiant_permissions);
-
-         // Sécretaire gets secrétaire-specific permissions and common permissions
-        //  $secretaire->syncPermissi   ons(array_merge($secretaire_permissions, $permissions_together));
-
-        // Both personnel and etudiant get shared permissions
-        $etudiant->givePermissionTo($permissions_together);
-        $personnel->givePermissionTo($permissions_together);
+//        // Les rôles "Personnel" et "Etudiant" obtiennent les permissions communes
+//        $etudiant->givePermissionTo($permissions_together);
+//        $personnel->givePermissionTo($permissions_together);
     }
 }

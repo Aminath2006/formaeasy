@@ -34,7 +34,7 @@
                         </div>
                         <div class="card-body">
                             <div class="row">
-                                @can('ajouter-note')
+                                @can('filtre-par-personne-scolarite')
                                 <form method="get" class="formfilter col-md-8">
                                     <div class="row">
 

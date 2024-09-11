@@ -374,7 +374,7 @@ class ComptabiliterController extends Controller
         }
 
         $user = auth()->user();
-        if (!$user->can('ajouter-note')) {
+        if (!$user->can('filtre-par-personne-scolarite')) {
             $query->where('insert_by', auth()->user()->personnel_id);
         }
 
@@ -430,7 +430,7 @@ class ComptabiliterController extends Controller
             $query->where('insert_by', $personnel);
         }
         $user = auth()->user();
-        if (!$user->can('ajouter-note')) {
+        if (!$user->can('filtre-par-personne-scolarite')) {
             $query->where('insert_by', auth()->user()->personnel_id);
         }
 
