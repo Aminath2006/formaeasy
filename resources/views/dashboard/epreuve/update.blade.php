@@ -105,7 +105,7 @@
                                     </select>
                                     <div class="alert alert-danger d-none" id="error-formation_id"></div>
                                 </div>
-                                <div class="col-md-2">
+                                <div class="col-md-2  mx-2">
                                     <form action="{{ route('epreuves.pdf') }}" method="post">
                                         <input type="hidden" name="fmcp" value="all" id="fmcp">
                                         @csrf
