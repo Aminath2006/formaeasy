@@ -96,10 +96,22 @@ class RegisteredUserController extends Controller
     public function storeUser(Request $request)
     {
         $request->validate([
-            'email' => 'required|unique:users|email|max:255',
-            'type' => 'required|string',
+            'email' => 'required|email|max:255|unique:users,email',
+            'type' => 'required|string|max:100',
             'user' => 'required|integer'
+        ], [
+            'email.required' => 'L\'email est obligatoire.',
+            'email.email' => 'Veuillez fournir une adresse email valide.',
+            'email.max' => 'L\'adresse email ne peut pas dépasser 255 caractères.',
+            'email.unique' => 'Cette adresse email est déjà utilisée.',
+            'type.required' => 'Le type est obligatoire.',
+            'type.string' => 'Le type doit être une chaîne de caractères.',
+            'type.max' => 'Le type ne peut pas dépasser 100 caractères.',
+            'user.required' => 'L\'identifiant utilisateur est obligatoire.',
+            'user.integer' => 'L\'identifiant utilisateur doit être un entier.',
+            'user.exists' => 'L\'utilisateur sélectionné n\'existe pas.'
         ]);
+
 
         $etudiantId = null;
         $personnelId = null;
@@ -149,10 +161,22 @@ class RegisteredUserController extends Controller
     public function updateUser(Request $request)
     {
         $request->validate([
-            'email' => 'required|unique:users|email|max:255',
-            'type' => 'required|string',
-            'user' => 'required|integer'
+            'email' => 'required|email|max:255|unique:users,email',
+            'type' => 'required|string|max:100',
+            'user' => 'required|integer|'
+        ], [
+            'email.required' => 'L\'email est obligatoire.',
+            'email.email' => 'Veuillez fournir une adresse email valide.',
+            'email.max' => 'L\'adresse email ne peut pas dépasser 255 caractères.',
+            'email.unique' => 'Cette adresse email est déjà utilisée.',
+            'type.required' => 'Le type est obligatoire.',
+            'type.string' => 'Le type doit être une chaîne de caractères.',
+            'type.max' => 'Le type ne peut pas dépasser 100 caractères.',
+            'user.required' => 'L\'identifiant utilisateur est obligatoire.',
+            'user.integer' => 'L\'identifiant utilisateur doit être un entier.',
+            'user.exists' => 'L\'utilisateur sélectionné n\'existe pas.'
         ]);
+
 
         if ($request->type == 'personnel') {
             $data = Personnel::find($request->user);;

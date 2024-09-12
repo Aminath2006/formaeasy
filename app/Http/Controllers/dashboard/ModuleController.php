@@ -112,11 +112,21 @@ class ModuleController extends Controller
      */
     public function edit(Module $module)
     {
-        $modules = Module::where('isdelete', false)->paginate(10);
+        $modules = Module::with('formation_module.formationModuleCours.cours');
         $payerParTranche = PayerParTranche::query()->where('modules_id', $module->id)->get();
         $payerParTrancheExiste = false;
         if (sizeof($payerParTranche) > 0) {
             $payerParTrancheExiste = true;
+        }
+        $q = null ;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            $modules = Module::with('formation_module.formationModuleCours.cours')->where('nom', 'LIKE', '%' . $q . '%');
+
+        }
+        if (isset($_GEt['reset'])) {
+            $_GEt['search']=null;
+            return redirect()->route('module.index');
         }
         if (isset($_GET['print'])) {
             $q = $_GET['search'];
@@ -125,7 +135,10 @@ class ModuleController extends Controller
                 ->setPaper('A4');
             return $pdf->download('ListeModules.pdf');
         }
-        return view('dashboard.module.edit', compact('module', 'modules', 'payerParTranche', 'payerParTrancheExiste'));
+
+        $modules = $modules->where('isdelete', false)->paginate(10);
+
+        return view('dashboard.module.edit', compact('module', 'modules', 'payerParTranche', 'payerParTrancheExiste','q'));
     }
 
     /*je*

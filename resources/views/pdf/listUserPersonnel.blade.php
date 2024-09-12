@@ -78,6 +78,7 @@
                         <th>Nom complet</th>
                         <th>Email</th>
                         <th>Téléphone</th>
+                        <th>Rôle</th>
                         <th>Status</th>
                     </tr>
                     </thead>
@@ -93,6 +94,14 @@
                                 <td>{{ $personnel->nom }} {{ $personnel->prenom }}</td>
                                 <td>{{ $personnel->user->email }}</td>
                                 <td>{{ $personnel->phone }}</td>
+                                <td>
+                                    @forelse ($personnel->user->roles as $role)
+                                    <span class="badge h4 bg-info">{{ $role->name }}</span>
+                                    @empty
+                                    <span class="badge h4 bg-secondary">Aucun rôle attribué à cette
+                                        utilisateur</span>
+                                    @endforelse
+                                </td>
                                 <td class="status{{ $personnel->id }}">
                                     @if ($personnel->user->is_active == 1)
                                         <span class="badge h4 bg-success">Actif</span>

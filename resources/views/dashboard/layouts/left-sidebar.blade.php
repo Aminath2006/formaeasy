@@ -361,7 +361,7 @@
                 @endcan
 
                 @can('ajouter-plannification')
-                    <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">  <i data-feather="triangle"></i> Plannification</a>
+                    <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">  <i data-feather="calendar"></i> Plannification</a>
                     </li>
                 @endcan
                 <!-- Paramètres de l'application -->
