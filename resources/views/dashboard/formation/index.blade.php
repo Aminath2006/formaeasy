@@ -259,6 +259,10 @@
         $('#date_debut').on('change', function(e) {
             $('#date_fin').attr('min', $(this).val());
         });
+
+        $('#date_fin').on('change', function(e) {
+            $('#date_debut').attr('max', $(this).val());
+        });
     });
 </script>
 @endsection
