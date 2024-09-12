@@ -202,7 +202,6 @@
                                 module.nom + '</td></tr>');
                         });
                     }
-
                 },
                 error: function(xhr, status, error) {
                     console.error(error); // Afficher l'erreur dans la console
