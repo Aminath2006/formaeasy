@@ -18,11 +18,11 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">epreuves</h4>
+                        <h4 class="mb-sm-0 font-size-18">Epreuves</h4>
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">epreuves</li>
+                                <li class="breadcrumb-item active">Epreuves</li>
                             </ol>
                         </div>
                     </div>
@@ -34,7 +34,7 @@
                 <div class="col-4">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Ajouter un epreuve</h4>
+                            <h4 class="card-title">Modifier l'épreuve</h4>
                         </div>
                         <form id="etudiantForm" class="needs-validation" novalidate
                               action="{{ route('epreuves.edit', $epreuve->id) }}"
@@ -48,7 +48,7 @@
                                             <label for="nom" class="form-label">Nom <span class="text-danger" >*</span></label>
                                             <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                                    value="{{ $epreuve->nom }}" name="nom" id="nom"
-                                                   placeholder="Nom de l'epreuve">
+                                                   placeholder="Nom de l'épreuve">
                                             @error('nom')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
@@ -77,7 +77,7 @@
 
                                     <div class="d-flex ">
                                         <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
-                                            <i class="fa fa-plus-circle"></i> Modifier
+                                            <i class="fa fa-save"></i> Metre à jour
                                         </button>
                                     </div>
                                 </div> <!-- end container -->
@@ -92,7 +92,7 @@
 
                             <div class="row d-flex align-items-center justify-content-between">
                                 <div class="col">
-                                    <h4 class="card-title">Liste des épreuve</h4>
+                                    <h4 class="card-title">Liste des épreuves</h4>
                                 </div>
 
                                 <div class="col-6 my-3">
@@ -110,23 +110,12 @@
                                     <form action="{{route('epreuves.pdf')}}" method="post">
                                         <input type="hidden" name="fmcp" value="all" id="fmcp">
                                         @csrf
-                                        <button id="pdf" class="btn btn-sm btn-light waves-effect waves-light me-2"
+                                        <button id="pdf" class="btn btn-light waves-effect waves-light me-2"
                                                 title="Exporter" type="submit" name="print">
                                             <i class="bi bi-file-earmark-pdf-fill"></i>
                                             <span>Exporter</span>
                                         </button>
                                     </form>
-                                </div>
-                                <div class="col-5 my-3">
-                                    <select required class="form-select @error('cours') is-invalid @enderror"
-                                            name="cours"
-                                            id="coursfilter">
-                                        <option value="all">Tous Les cours</option>
-                                        @foreach ($cours as $cour)
-                                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                                        @endforeach
-                                    </select>
-                                    <div class="alert alert-danger d-none" id="error-formation_id"></div>
                                 </div>
                             </div>
 

@@ -107,8 +107,8 @@ class PersonnelController extends Controller
     public function show(Personnel $personnel)
     {
         // Récupérer toutes les formations
-        $formations = Formation::where('cloture', 0)->get();
-
+        $formations = Formation::where('cloture', 0)->where('isdelete', false)->get();
+    
         // Récupérer les informations du personnel depuis la vue
         $personnelInfos = PersonnelInfo::where('personnel_id', $personnel->id)->get();
 
@@ -226,7 +226,7 @@ class PersonnelController extends Controller
                 $user->save();
             }
 
-            notify()->success('Personnel supprimé.', 'Suppression');
+            notify()->success('Personnel supprimé avec succe.', 'Suppression');
         }
 
         return redirect()->route('personnels.index');
