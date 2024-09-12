@@ -230,7 +230,15 @@
                         $('#ligne' + module).addClass('hiddenElement');
                         $('#lignes' + module).removeClass('hiddenElement');
                     }
+                    if (response.attacher) {
+                        $('#lignes' + module).addClass('hiddenElement');
+                        $('#ligne' + module).removeClass('hiddenElement');
+                    } else {
+                        $('#ligne' + module).addClass('hiddenElement');
+                        $('#lignes' + module).removeClass('hiddenElement');
+                    }
 
+                    getModules(formation);
                     getModules(formation);
 
                     showNotification('success', 'Succès', response.message);
@@ -240,6 +248,9 @@
                     showNotification('error', 'Erreur',
                         'Une erreur s\'est produite. Veuillez réessayer.');
 
+                }
+            })
+        })
                 }
             })
         })
