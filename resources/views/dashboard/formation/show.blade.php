@@ -251,8 +251,7 @@
                 }
             })
         })
-
-        
+             
         {{-- var ressources = $('#ressource-table').DataTable({}); --}}
 
         {{-- $('#type').change(function () { --}}
