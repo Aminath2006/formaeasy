@@ -98,7 +98,7 @@
                                             @forelse ($personnel->user->roles as $role)
                                             <span class="badge h4 bg-info">{{ $role->name }}</span>
                                             @empty
-                                            <span class="badge h4 bg-secondary">Aucun rôle attribué à cette
+                                            <span class="badge h4 bg-se">Aucun rôle attribué à cette
                                                 utilisateur</span>
                                             @endforelse
                                         </td>
