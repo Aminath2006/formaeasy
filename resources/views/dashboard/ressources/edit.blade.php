@@ -2,7 +2,7 @@
 
 @section('content')
 
-@section('title', 'Modifier la ressource')
+@section('title', 'Modifier la dépense')
 
 <div class="page-content">
     <div class="container-fluid">
@@ -11,12 +11,12 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0 font-size-18">Modifier la ressource</h4>
+                    <h4 class="mb-sm-0 font-size-18">Modifier la dépense</h4>
 
                     <div class="page-title-right">
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                            <li class="breadcrumb-item"><a href="{{ route('ressources.index') }}">Ressources</a></li>
+                            <li class="breadcrumb-item"><a href="{{ route('ressources.index') }}">Dépense</a></li>
                             <li class="breadcrumb-item active">Modifier</li>
                         </ol>
                     </div>
@@ -27,10 +27,10 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-4">
+            <div class="col-md-4">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Modifier les informations de la ressource</h4>
+                        <h4 class="card-title">Modifier les informations de la dépense</h4>
                     </div>
                     <form id="ressourceForm" class="needs-validation" novalidate action="{{ route('ressources.update', $ressource->id) }}" method="post">
                         @csrf
@@ -39,10 +39,27 @@
                             <div class="container">
                                 <div class="row mb-1">
                                     <div class="col-md-12">
+                                        <label for="formation_id" class="form-label">Formation</label>
+                                        <select class="form-select @error('formation_id') is-invalid @enderror" name="formation_id" id="formation_id">
+                                            <option value="">Choisir une formation</option>
+                                            @foreach($formations as $formation)
+                                                <option value="{{ $formation->id }}" {{ old('formation_id', $ressource->formation_id) == $formation->id ? 'selected' : '' }}>{{ $formation->nom }}</option>
+                                            @endforeach
+                                        </select>
+
+                                        @error('formation_id')
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <div class="col-md-12">
                                         <label for="nom" class="form-label">Nom</label>
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                             value="{{ old('nom', $ressource->nom) }}" name="nom" id="nom"
-                                            placeholder="Nom de la ressource">
+                                            placeholder="Nom de la dépense">
 
                                         @error('nom')
                                             <div class="my-4">
@@ -55,7 +72,7 @@
                                     <div class="col-md-12">
                                         <label for="description" class="form-label">Description</label>
                                         <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description"
-                                            placeholder="Description de la ressource">{{ old('description', $ressource->Description) }}</textarea>
+                                            placeholder="Description de la dépense">{{ old('description', $ressource->Description) }}</textarea>
 
                                         @error('description')
                                             <div class="my-4">
@@ -69,7 +86,7 @@
                                         <label for="prix" class="form-label">Prix</label>
                                         <input type="text" class="form-control @error('prix') is-invalid @enderror"
                                             value="{{ old('prix', $ressource->prix) }}" name="prix" id="prix"
-                                            placeholder="Prix de la ressource">
+                                            placeholder="Prix de la dépense">
 
                                         @error('prix')
                                             <div class="my-4">
@@ -78,39 +95,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="row mb-1">
-                                    <div class="col-md-12">
-                                        <label for="type" class="form-label">Type</label>
-                                        <select class="form-control @error('type') is-invalid @enderror" name="type" id="type">
-                                            <option value="">Choisir un type</option>
-                                            <option value="financier" {{ old('type', $ressource->type) == 'financier' ? 'selected' : '' }}>Financier</option>
-                                            <option value="materiel" {{ old('type', $ressource->type) == 'materiel' ? 'selected' : '' }}>Matériel</option>
-                                        </select>
 
-                                        @error('type')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="row mb-1">
-                                    <div class="col-md-12">
-                                        <label for="formation_id" class="form-label">Formation</label>
-                                        <select class="form-control @error('formation_id') is-invalid @enderror" name="formation_id" id="formation_id">
-                                            <option value="">Choisir une formation</option>
-                                            @foreach($formations as $formation)
-                                                <option value="{{ $formation->id }}" {{ old('formation_id', $ressource->formation_id) == $formation->id ? 'selected' : '' }}>{{ $formation->nom }}</option>
-                                            @endforeach
-                                        </select>
-
-                                        @error('formation_id')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
-                                        @enderror
-                                    </div>
-                                </div>
                                 <div class="d-flex ">
                                     <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
                                         <i class="fa fa-save"></i> Sauvegarder
@@ -122,10 +107,10 @@
 
                 </div>
             </div>
-            <div class="col-8">
+            <div class="col-md-8">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste des ressources</h4>
+                        <h4 class="card-title">Liste des dépenses</h4>
                     </div>
                     <div class="card-body">
                         <form method="get" class="formfilter">
@@ -133,6 +118,7 @@
                                 <div class="col-md-4">
                                     <label for="tab-formation_id" class="form-label">Formation <span class="text-danger">*</span></label>
                                     <select class="form-select" name="tab-formation_id" id="tab-formation_id">
+                                        <option value="">Tout</option>
                                         @foreach($formations as $formation)
                                             <option value="{{ $formation->id }}" {{ request()->get('tab-formation_id') == $formation->id ? 'selected' : '' }}>
                                                 {{ $formation->nom }}
@@ -140,23 +126,14 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-md-4">
-                                    <label for="tab-personnel_id" class="form-label">Personnel</label>
-                                    <select class="form-select" name="tab-personnel_id" id="tab-personnel_id">
-                                        <option value="">Tout</option>
-                                        @foreach($users as $user)
-                                            <option value="{{ $user->personnel_id }}" {{ request()->get('tab-personnel_id') == $user->personnel_id ? 'selected' : '' }}>
-                                                {{ $user->name }} <!-- Afficher le nom de l'utilisateur -->
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </div>
+
                                 <div class="col-md-4">
                                     <label for="nom">Nom dépense</label>
-                                    <input type="text" class="form-control" name="nom" id="nom" value="{{ request()->get('nom') }}">
+                                    <input type="text" class="form-control" name="search" id="search"
+                                           value="{{ request()->get('search') }}">
                                 </div>
 
-                                <div class="col-4" style="margin-top: 27px">
+                                <div class="col-md-4" style="margin-top: 27px">
                                     <button class="btn btn-primary" type="submit" name="filterd">
                                         <i class="fa fa-filter"></i>
                                         <span>Filtrer</span>
@@ -165,7 +142,7 @@
                             </div>
                         </form>
                         <div class="mb-2">
-                            <form id="exportForm" action="{{ route('pdf-ressources') }}" method="get">
+                            <form id="exportForm" action="{{ route('get-ressource-journalier-dpf') }}" method="get">
                                 @csrf
                                 <input type="hidden" name="nom_input" id="nom_input">
                                 <input type="hidden" name="tab-formation_id_input" id="tab_formation_id_input">
@@ -242,4 +219,17 @@
 </div>
 <!-- End Page-content -->
 
+@endsection
+
+@section('scripts')
+    <script>
+
+        $('#exportForm').on('submit', function (event) {
+            // Charger les valeurs des filtres dans les champs cachés
+            let nom = $('#search').val();
+            $('#nom_input').val(nom);
+            $('#tab_formation_id_input').val($('#tab-formation_id').val());
+
+        });
+    </script>
 @endsection

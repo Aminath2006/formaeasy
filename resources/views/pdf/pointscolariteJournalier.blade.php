@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Emploi du temps</title>
+    <title></title>
     <style>
         /* Styles CSS pour le PDF */
         body {
@@ -12,7 +12,7 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 100%;
             margin: 0 auto;
         }
 

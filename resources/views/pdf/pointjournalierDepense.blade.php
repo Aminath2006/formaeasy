@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Emploi du temps</title>
+    <title></title>
     <style>
         /* Styles CSS pour le PDF */
         body {
@@ -12,7 +12,7 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 100%;
             margin: 0 auto;
         }
 
@@ -88,8 +88,8 @@
                             <td>{{ mb_substr($ressource->Description, 0, 30) . '...' }}</td>
 
                             <td>{{ $ressource->created_at}}</td>
-                            <td>{{ $ressource->formation->nom }}</td>
-                            <td>{{  number_format( $ressource->prix, 0, ',', ' ') }}</td>
+                            <td  >{{ $ressource->formation->nom }}</td>
+                            <td style="width:100px" >{{  number_format( $ressource->prix, 0, ',', ' ') }}</td>
                         </tr>
                     @empty
                         <tr>

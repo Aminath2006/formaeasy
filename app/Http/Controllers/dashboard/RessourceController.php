@@ -16,11 +16,6 @@ class RessourceController extends Controller
         $formations = Formation::where('isdelete', false)->get();
          $query = Ressource::with('formation')->where('isdelete', false);
 
-        if(sizeof($formations) > 0)
-        {
-            $query->where('formation_id', $formations[0]?->id);
-        }
-
         if (isset($_GET['filterd'])) {
             $query = Ressource::with('formation')->where('isdelete', false);
 
@@ -58,7 +53,7 @@ class RessourceController extends Controller
             $query->where('insert_by', auth()->user()->personnel_id );
         }
 
-        $permissionName = 'comptabiliter';
+        $permissionName = 'ajouter-depense';
 
         $users = User::join('role_user', 'users.id', '=', 'role_user.user_id')
             ->join('roles', 'role_user.role_id', '=', 'roles.id')
@@ -79,7 +74,8 @@ class RessourceController extends Controller
         $request->validate([
             'nom' => 'required|string|max:255',
             'prix' => 'required|numeric',
-            'formation_id' => 'required|exists:formations,id'
+            'formation_id' => 'required|exists:formations,id',
+            'description' => 'nullable|string'
         ],[
             'nom.required' => 'Le nom est obligatoire.',
             'nom.string' => 'Le nom doit être une chaîne de caractères.',
@@ -92,9 +88,9 @@ class RessourceController extends Controller
         ]);
 
         Ressource::create($request->all());
-        notify()->success('Ressource ajoutée avec succès.', 'Succès');
+        notify()->success('dépense ajoutée avec succès.', 'Succès');
 
-        return redirect()->route('get.ressource.journalier');
+        return redirect()->back();
     }
 
     public function show(Ressource $ressource)
@@ -105,30 +101,26 @@ class RessourceController extends Controller
     public function edit(Ressource $ressource)
     {
 
+        $date = date('Y-m-d');
+
         $formations = Formation::where('isdelete', false)->get();
-        $query = Ressource::with('formation')->where('isdelete', false);
-        if(sizeof($formations) > 0)
-        {
-            $query->where('formation_id', $formations[0]?->id);
-        }
+        $query = Ressource::with('formation')->where('isdelete', false)
+            ->where('insert_by', auth()->user()->personnel_id )
+            ->whereDate('created_at', $date);
 
         if (isset($_GET['filterd'])) {
-            $query = Ressource::with('formation')->where('isdelete', false);
+            $query = Ressource::with('formation')->where('isdelete', false)
+                ->where('insert_by', auth()->user()->personnel_id );
 
             $formation_id = $_GET['tab-formation_id'] ?? null;
-            $nom = $_GET['nom'] ?? null;
+            $nom = $_GET['search'] ?? null;
             $date_debut = $_GET['date_debut'] ?? null;
             $date_fin = $_GET['date_fin'] ?? null;
-            $personnel = $_GET['tab-personnel_id'] ?? null;
+
+
 
             if (!empty($formation_id)) {
                 $query->where('formation_id', $formation_id);
-            }
-
-            if (!empty($personnel)) {
-                $query->where('insert_by', $personnel);
-            }else{
-                $query->where('insert_by', auth()->user()->personnel_id );
             }
 
             if (!empty($nom)) {
@@ -146,45 +138,46 @@ class RessourceController extends Controller
 
         }
 
-        $permissionName = 'comptabiliter';
-
-        $users = User::join('role_user', 'users.id', '=', 'role_user.user_id')
-            ->join('roles', 'role_user.role_id', '=', 'roles.id')
-            ->join('role_has_permissions', 'roles.id', '=', 'role_has_permissions.role_id')
-            ->join('permissions', 'role_has_permissions.permission_id', '=', 'permissions.id')
-            ->where('permissions.name', $permissionName)
-            ->select('users.*')
-            ->get();
-
         $allRessources = $query;
         $sommeTotal = $allRessources->sum('prix');
 
         $ressources = $query->paginate(20);
 
-        return view('dashboard.ressources.edit', compact('ressource', 'formations','sommeTotal','ressources','users'));
+        return view('dashboard.ressources.edit', compact('ressource', 'formations','sommeTotal','ressources'));
     }
 
     public function update(Request $request, Ressource $ressource)
     {
         $request->validate([
             'nom' => 'required|string|max:255',
-            'description' => 'required|string',
             'prix' => 'required|numeric',
-            'formation_id' => 'required|exists:formations,id'
+            'formation_id' => 'required|exists:formations,id',
+            'description' => 'nullable|string'
+        ],[
+            'nom.required' => 'Le nom est obligatoire.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'prix.required' => 'le prix est obligatoire.',
+            'prix.numeric' => 'le prix doit être un nombre.',
+
+            'formation_id.required'=>' vous devez choisir une formation '
         ]);
 
-        $ressource->update($request->all());
-        notify()->success('Ressource mise à jour avec succès.', 'Succès');
 
-        return redirect()->route('get.ressource.journalier');
+        $ressource->update($request->all());
+
+        notify()->success('dépense mise à jour avec succès.', 'Succès');
+
+        return redirect()->route('ressource.create');
     }
 
     public function destroy(Ressource $ressource)
     {
         $ressource->delete();
-        notify()->success('Ressource supprimée avec succès.', 'Succès');
+        notify()->success('dépense supprimée avec succès.', 'Succès');
 
-        return redirect()->route('get.ressource.journalier');
+        return redirect()->route('ressource.create');
     }
 
     public function get_ressources (Request $request) {
@@ -210,20 +203,16 @@ class RessourceController extends Controller
 
         $formations = Formation::where('isdelete', false)->get();
         $query = Ressource::with('formation')->where('isdelete', false)
-         ->where('insert_by', auth()->user()->personnel_id );
-        if(sizeof($formations) > 0)
-        {
-            $query->where('formation_id', $formations[0]?->id)
+         ->where('insert_by', auth()->user()->personnel_id )
             ->whereDate('created_at', $date);
-        }
 
         if (isset($_GET['filterd'])) {
             $query = Ressource::with('formation')->where('isdelete', false)
-                ->whereDate('created_at', $date);
+                ->whereDate('created_at', $date)
+                ->where('insert_by', auth()->user()->personnel_id );
 
             $formation_id = $_GET['tab-formation_id'] ?? null;
-            $nom = $_GET['nom'] ?? null;
-
+            $nom = $_GET['search'] ?? null;
 
             if (!empty($formation_id)) {
                 $query->where('formation_id', $formation_id);
@@ -298,14 +287,14 @@ class RessourceController extends Controller
             $ressources = $query->get();
 
 
-            $pdf = PDF::loadView('pdf.ressourcePdf', compact('ressources','sommeTotal'));
+            $pdf = PDF::loadView('pdf.ressourcePdf', compact('ressources','sommeTotal'))
+                ->setPaper('A4','landscape');
 
            return $pdf->download('Liste_des_dépenses.pdf');
      }
 
     public function pdfressourceJournalier( Request $request )
     {
-
         $formation_id = $_GET['tab-formation_id_input'] ?? null;
         $nom = $_GET['nom_input'] ?? null;
         $date = date('Y-m-d');
@@ -322,16 +311,16 @@ class RessourceController extends Controller
             $query->where('nom', 'like', '%' . $nom . '%');
         }
 
-
         $allRessources = $query;
-        $sommeTotal = $allRessources->sum('prix');
 
+        $sommeTotal = $allRessources->sum('prix');
 
         $ressources = $query->get();
 
-        $pdf = PDF::loadView('pdf.ressourcePdf', compact('ressources','sommeTotal'));
+        $pdf = PDF::loadView('pdf.ressourcePdf', compact('ressources','sommeTotal'))
+            ->setPaper('A4','landscape');
 
-        return $pdf->download('Liste_des_dépenses.pdf');
+        return $pdf->download('Liste_des_dépenses_journalier.pdf');
     }
 
     public function pdfPointDepenseJournalier( Request $request )
@@ -371,7 +360,7 @@ class RessourceController extends Controller
         $pdf = PDF::loadView('pdf.pointjournalierDepense', compact('ressources','sommeTotal'))
             ->setPaper('A4','landscape');
 
-        return $pdf->download('Liste_des_dépenses.pdf');
+        return $pdf->download('point_des_dépenses_journalier.pdf');
     }
 
     public function poinJournalierDepense () {
@@ -413,7 +402,7 @@ class RessourceController extends Controller
             $query->where('insert_by', auth()->user()->personnel_id );
         }
 
-        $permissionName = 'comptabiliter';
+        $permissionName = 'ajouter-depense';
 
         $users = User::join('role_user', 'users.id', '=', 'role_user.user_id')
             ->join('roles', 'role_user.role_id', '=', 'roles.id')
