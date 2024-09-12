@@ -114,7 +114,7 @@
                                     <select required class="form-select @error('cours') is-invalid @enderror"
                                             name="cours"
                                             id="coursfilter">
-                                        <option value="all">Tous Les cours</option>
+                                        <option value="all">Tous les cours</option>
                                         @foreach ($cours as $cour)
                                             <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
                                         @endforeach
