@@ -143,11 +143,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/get/plannification/{formation_id}-pdf', [PlannificationController::class, 'getPlannificationPdf'])->name('download.plannification.pdf');
 
     // CRUD Note formule
-    Route::resource('notes', Note_Formule_Controller::class)->middleware(['permission:ajouter-note']);
-    Route::post('/notes/update', [Note_Formule_Controller::class, 'update'])->name('notes_formule.update')->middleware(['permission:ajouter-note']);
-    Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note')->middleware(['permission:ajouter-note']);
-    Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note')->middleware(['permission:ajouter-note']);
-    Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule')->middleware(['permission:ajouter-note']);
+    Route::resource('notes', Note_Formule_Controller::class)->middleware(['permission:formule']);
+    Route::post('/notes/update', [Note_Formule_Controller::class, 'update'])->name('notes_formule.update')->middleware(['permission:formule']);
+    Route::get('/getnote', [Note_Formule_Controller::class, 'getNote'])->name('get-note')->middleware(['permission:formule']);
+    Route::get('/teste/formule', [Note_Formule_Controller::class, 'testeFormule'])->name('teste-formule-note')->middleware(['permission:formule']);
+    Route::post('/teste/formule/calule', [Note_Formule_Controller::class, 'calculerFormule'])->name('teste-formule-calcule')->middleware(['permission:formule']);
 
     //CRUD Note
     Route::get('/etudiants-notes-save', [NoteEtudiantController::class, 'index'])->name('noteetudiant.index')->middleware(['permission:ajouter-note']);
@@ -261,9 +261,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/filter-emplois-du-temps/personnel', [GestionEmploieDuTemps::class, 'filterEmploisDuTemps_personnel'])->name('filter-emplois-du-temps-personnel');
 
     Route::prefix('/add_account')->name('user.')->controller(RegisteredUserController::class)->group(function () {
-        Route::get('/personnel/create', 'create')->name('create')->middleware(['permission:ajouter-utilisateur']);
-        Route::post('/store', 'store')->name('store')->middleware(['permission:ajouter-utilisateur']);
-        Route::get('/etudiant/create', 'etudiant_create')->name('etudiant.create')->middleware(['permission:ajouter-utilisateur']);
+        Route::get('/personnel/create', 'create')->name('create')->middleware(['permission:ajouter-utilisateur-personnel']);
+        Route::post('/store', 'store')->name('store')->middleware(['permission:ajouter-utilisateur-personnel']);
+        Route::get('/etudiant/create', 'etudiant_create')->name('etudiant.create')->middleware(['permission:ajouter-utilisateur-etudiant']);
         Route::put('/', 'update')->name('update')->middleware(['permission:modifier-utilisateur']);
         Route::get('/search', 'search')->name('search')->middleware(['permission:ajouter-utilisateur']);
         Route::get('personnelData', 'sendPersonnelData')->name('persoData')->middleware(['permission:ajouter-utilisateur']);
