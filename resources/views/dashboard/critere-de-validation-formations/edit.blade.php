@@ -51,10 +51,6 @@
                                     <label for="moyenne">Moyenne :</label>
                                     <input type="number" class="form-control" id="moyenne" name="moyenne" value="{{ $critereDeValidationFormation->moyenne }}" required>
                                 </div>
-                                <div class="form-group">
-                                    <label for="formulae">Formule :</label>
-                                    <input type="text" class="form-control" id="formulae" name="formaule" value="{{ $critereDeValidationFormation->formulae }}" required>
-                                </div>
                                 <div class="mt-2" >
                                     <button type="submit" class="btn btn-primary">Enregistrer</button>
                                 </div>
@@ -70,36 +66,38 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table">
+                                <table class="table table-bordered ">
                                     <thead>
                                     <tr>
                                         <th>ID</th>
                                         <th>Formation</th>
                                         <th>Moyenne</th>
-                                        <th>Formule</th>
+                                        <th>Pourcentage De Validation</th>
                                         <th>Actions</th>
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @foreach ($critereDeValidationFormations as $critere)
+                                    @forelse ($critereDeValidationFormations as $critere)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $critere->formations->nom }}</td>
                                             <td>{{ $critere->moyenne }}</td>
                                             <td>{{ $critere->formaule }}</td>
                                             <td>
-
-                                                <a href="{{ route('critere-de-validation-formations.edit', $critere->id) }}" class="btn btn-warning"><i class="fa fa-edit"></i></a>
+                                                <a href="{{ route('critere-de-validation-formations.edit', $critere->id) }}" class="btn btn-info"><i class="fa fa-edit"></i></a>
                                                 <form action="{{ route('critere-de-validation-formations.destroy', $critere->id) }}" method="POST" style="display: inline;">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger"
-                                                            onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce critère de validation ?')"><i
+                                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce critère de validation ?')"><i
                                                             class="fa fa-trash"></i></button>
                                                 </form>
                                             </td>
                                         </tr>
-                                    @endforeach
+                                    @empty
+                                        <tr>
+                                            <td colspan="5" class="text-center">Aucune donnée dans le tableau</td>
+                                        </tr>
+                                    @endforelse
                                     </tbody>
                                 </table>
                             </div>

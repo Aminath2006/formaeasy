@@ -37,7 +37,7 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-4">
+            <div class="col-md-4">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Ajouter une Note</h4>
@@ -72,7 +72,7 @@
                 <!-- end card -->
             </div>
 
-            <div class="col-8">
+            <div class="col-md-8">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste des Notes</h4>

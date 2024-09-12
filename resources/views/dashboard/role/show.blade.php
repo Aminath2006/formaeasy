@@ -114,9 +114,15 @@
                 // Options de DataTables
             });
 
-             var permissionAssignedTable = $('#permission_assigned').DataTable({
-                 // Options de DataTables
-             });
+            var permissionAssignedTable = $('#permission_assigned').DataTable({
+                // Options de configuration comme la pagination, le tri, etc.
+                "paging": true,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "autoWidth": false
+            });
+
 
             function getPermissions(roleId) {
                 $.ajax({
@@ -124,7 +130,9 @@
                     url: '{{ route('get-permissions', ':id') }}'.replace(':id', roleId),
                     success: function(response) {
                         // Effacer le contenu actuel du tableau
-                        permissionAssignedTable.clear().draw();
+                        if (permissionAssignedTable) {
+                            permissionAssignedTable.clear().draw(); // S'assurer que le tableau est bien effacé
+                        }
 
                         // Vérifier si des permissions ont été renvoyées
                         if (response.length > 0) {
@@ -144,10 +152,11 @@
                         }
                     },
                     error: function(xhr, status, error) {
-                        console.error(error); // Afficher l'erreur dans la console
+                        console.error("Erreur lors de la récupération des permissions : " + error);
                     }
                 });
             }
+
 
             $('body').on('click', '.toggle-permission', function() {
                 var permissionId = $(this).data('permission');

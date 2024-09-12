@@ -29,7 +29,7 @@
             </div>
 
             <div class="row">
-                <div class="col-4" >
+                <div class="col-md-4" >
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Ajouter critere</h4>
@@ -64,14 +64,14 @@
                     </div>
                 </div>
 
-                <div class="col-8" >
+                <div class="col-md-8" >
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Tableau des critere</h4>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table">
+                                <table class="table table-bordered  ">
                                     <thead>
                                     <tr>
                                         <th>ID</th>
@@ -82,14 +82,14 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @foreach ($critereDeValidationFormations as $critere)
+                                    @forelse ($critereDeValidationFormations as $critere)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $critere->formations->nom }}</td>
                                             <td>{{ $critere->moyenne }}</td>
                                             <td>{{ $critere->formaule }}</td>
                                             <td>
-                                                <a href="{{ route('critere-de-validation-formations.edit', $critere->id) }}" class="btn btn-warning"><i class="fa fa-edit"></i></a>
+                                                <a href="{{ route('critere-de-validation-formations.edit', $critere->id) }}" class="btn btn-info"><i class="fa fa-edit"></i></a>
                                                 <form action="{{ route('critere-de-validation-formations.destroy', $critere->id) }}" method="POST" style="display: inline;">
                                                     @csrf
                                                     @method('DELETE')
@@ -98,7 +98,11 @@
                                                 </form>
                                             </td>
                                         </tr>
-                                    @endforeach
+                                    @empty
+                                        <tr>
+                                            <td colspan="5" class="text-center">Aucune donnée dans le tableau</td>
+                                        </tr>
+                                    @endforelse
                                     </tbody>
                                 </table>
                             </div>

@@ -141,13 +141,13 @@
                 <div class="col-md-8">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Liste des personnels</h4>
+                            <h4 class="card-title">Liste du personnel</h4>
                         </div>
                         <div class="card-body">
-                            <form class="ms-md-3" >
+                            <form class="" >
                                 <div class="row">
-                                    <div class="col-md-9 row">
-                                        <div class="col-md-8 app-search ms-3 ms-md-0  ">
+                                    <div class="col-md-4">
+                                        <div class="app-search ">
                                             <div class="position-relative">
                                                 <input type="text" name="search"
                                                        @if (isset($q)) value = "{{ $q }}" @endif
@@ -156,24 +156,18 @@
                                                         class="bx bx-search-alt align-middle"></i></button>
                                             </div>
                                         </div>
-                                        <div class="col-md-4 d-none d-md-block mt-md-3   ">
-                                            <button class="btn btn-primary   waves-effect waves-lightme-2"
-                                                    title="Réinitialiser le Filtre" type="submit"
-                                                    name="reset"><i class="fa fa-sync-alt"> </i>
-                                                <span>Réinitialiser</span>
-                                            </button>
-                                        </div>
                                     </div>
-                                    <div class="col-md-4 col-4  d-md-none d-block  ">
-                                        <button class="btn btn-primary  ms-1    waves-effect waves-lightme-2"
+                                    <div class="col-md-4 col-6 mt-md-3   ">
+                                        <button class="btn btn-info   waves-effect waves-lightme-2"
                                                 title="Réinitialiser le Filtre" type="submit"
                                                 name="reset"><i class="fa fa-sync-alt"> </i>
                                             <span>Réinitialiser</span>
                                         </button>
                                     </div>
-                                    <div class="col-md-3 col-4 mt-md-3">
-                                        <div class="d-flex justify-content-md-end ">
-                                            <button class="btn  btn-light waves-effect waves-light me-2"
+
+                                    <div class="col-md-4 col-6 mt-md-3">
+                                        <div class="d-flex justify-content-end ">
+                                            <button class="btn  btn-light waves-effect waves-light  "
                                                     title="Exporter" type="submit" name="print">
                                                 <i class="bi bi-file-earmark-pdf-fill"></i>
                                                 <span>Exporter</span>

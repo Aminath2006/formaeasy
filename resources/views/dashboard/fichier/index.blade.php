@@ -46,7 +46,7 @@
                                             <label for="nom" class="form-label">Nom <span class="text-danger" >*</span></label>
                                             <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                                 value="{{ old('nom') }}" name="nom" id="nom"
-                                                placeholder="Nom de l'fichier">
+                                                placeholder="Nom du fichier">
                                             @error('nom')
                                                 <div class="my-4">
                                                     <span class="alert alert-danger">{{ $message }}</span>
