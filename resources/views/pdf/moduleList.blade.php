@@ -104,7 +104,7 @@
 {{--                                        @endforeach--}}
 {{--                                    @endif--}}
 {{--                                </td>--}}
-                                <td>{{ $module->prix }} FCFA </td>
+                                <td>{{ number_format( $module->prix, 0, ',', ' ') }} FCFA </td>
 
                             </tr>
                         @endforeach

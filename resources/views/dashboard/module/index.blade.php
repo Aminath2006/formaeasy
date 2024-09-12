@@ -35,7 +35,7 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-4">
+            <div class="col-md-4">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Ajouter un module</h4>
@@ -140,18 +140,17 @@
                 </div>
 
             </div>
-            <div class="col-8">
+            <div class="col-md-8">
                 <div class="card">
                     <div class="card-header">
 
                         <h4 class="card-title">Liste des modules</h4>
                     </div>
                     <div class="card-body">
-
-                            <form class="app-search d-none d-lg-block">
+                            <form class="">
                                 <div class="row">
-                                    <div class="col-9 row">
-                                        <div class="col-8">
+                                    <div class="col-md-4">
+                                        <div class="app-search">
                                             <div class="position-relative">
                                                 <input type="text" name="search"
                                                        @if (isset($q)) value = "{{ $q }}" @endif
@@ -161,27 +160,28 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-2">
-                                                <div class="">
-                                                    <button class="btn btn-primary"
-                                                            title="Réinitialiser le Filtre" type="submit"
-                                                            name="reset"><i class="fa fa-sync-alt"> </i>
-                                                        <span>Réinitialiser</span>
-                                                    </button>
-                                                </div>
-                                        </div>
                                     </div>
-                                    <div class="col-3">
-                                        <button class="btn btn-sm btn-light waves-effect waves-light me-2"
-                                                title="Exporter" type="submit" name="print">
-                                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                                            <span>Exporter</span>
-                                        </button>
+                                    <div class="col-md-4 col-6 mt-0 mt-md-3 ">
+                                            <button class="btn btn-primary"
+                                                    title="Réinitialiser le Filtre" type="submit"
+                                                    name="reset"><i class="fa fa-sync-alt"> </i>
+                                                <span>Réinitialiser</span>
+                                            </button>
+                                    </div>
+                                    <div class="col-md-4 col-6 mt-0 mt-md-3  ">
+                                        <div class="d-flex justify-content-end" >
+                                            <button class="btn btn-light waves-effect waves-light"
+                                                    title="Exporter" type="submit" name="print">
+                                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                                <span>Exporter</span>
+                                            </button>
+
+                                        </div>
 
                                     </div>
                                 </div>
                             </form>
-                        <div class="table-responsive">
+                        <div class="table-responsive mt-md-0 mt-2">
                             <table class="table table-bordered align-middle mb-0">
 
                                 <thead>
