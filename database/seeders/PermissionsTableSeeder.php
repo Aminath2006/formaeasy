@@ -89,7 +89,7 @@ class PermissionsTableSeeder extends Seeder
             'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence', 'point-journalier-scolarite',
             'point-journalier-depense', 'ajouter-paiement', 'gestion-scolarite','gestion-role','note','formule','upload-epreuve',
             'voir-list-presence-all','emarger','liste-emargement','mes-emargements','emargement-du-mois','ajouter-emargement'
-        ];
+            ];
 
         // Créer les permissions
         foreach ($tabpermissions as $permission) {

@@ -77,6 +77,7 @@
                                             <th>Nom complet</th>
                                             <th>Email</th>
                                             <th>Téléphone</th>
+                                            <th>Rôle</th>
                                             <th>Status</th>
                                             <th>Actions</th>
                                         </tr>
@@ -92,6 +93,7 @@
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $personnel->nom }} {{ $personnel->prenom }}</td>
                                                     <td>{{ $personnel->user->email }}</td>
+                                                    <td>{{ $personnel->user->roles }}</td>
                                                     <td>{{ $personnel->phone }}</td>
                                                     <td class="status{{ $personnel->id }}">
                                                         @if ($personnel->user->is_active == 1)
