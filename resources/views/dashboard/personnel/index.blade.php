@@ -52,7 +52,7 @@
                                                     class="text-danger">*</span></label>
                                             <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                                    value="{{ old('nom') }}" name="nom" id="nom"
-                                                   placeholder="Nom de l'personnel">
+                                                   placeholder="Nom du personnel">
                                             @error('nom')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
@@ -67,7 +67,7 @@
                                             <input type="text"
                                                    class="form-control @error('prenom') is-invalid @enderror"
                                                    value="{{ old('prenom') }}" name="prenom" id="prenom"
-                                                   placeholder="Prénom de l'personnel">
+                                                   placeholder="Prénom du personnel">
                                             @error('prenom')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
@@ -100,7 +100,7 @@
                                                     class="text-danger">*</span> </label>
                                             <input type="text" class="form-control @error('phone') is-invalid @enderror"
                                                    value="{{ old('phone') }}" name="phone" id="phone"
-                                                   placeholder="Numéro de téléphone de l'personnel">
+                                                   placeholder="Numéro de téléphone du personne">
                                             @error('phone')
                                             <div class="my-4">
                                                 <span class="alert alert-danger">{{ $message }}</span>
@@ -113,7 +113,7 @@
                                             <label for="adresse" class="form-label">Adresse <span
                                                     class="text-danger">*</span> </label>
                                             <input class="form-control @error('adresse') is-invalid @enderror"
-                                                   name="adresse" id="adresse" placeholder="Adresse de l'personnel"
+                                                   name="adresse" id="adresse" placeholder="Adresse du personnel"
                                                    value="{{ old('adresse') }}">
                                             @error('adresse')
                                             <div class="my-4">
@@ -153,18 +153,13 @@
                 <div class="col-md-8">
                     <div class="card">
                         <div class="card-header">
-                            <div class="row">
-                                <div class="col">
-                                    <h4 class="card-title">Liste des personnels</h4>
-                                </div>
-
-                            </div>
+                            <h4 class="card-title">Liste du personnel</h4>
                         </div>
                         <div class="card-body">
-                            <form class="">
+                            <form class="" >
                                 <div class="row">
-                                    <div class="col-md-9 row">
-                                        <div class="col-md-8 app-search  ">
+                                    <div class="col-md-4">
+                                        <div class="app-search ">
                                             <div class="position-relative">
                                                 <input type="text" name="search"
                                                        @if (isset($q)) value = "{{ $q }}" @endif
@@ -173,28 +168,23 @@
                                                         class="bx bx-search-alt align-middle"></i></button>
                                             </div>
                                         </div>
-                                        <div class="col-md-4 d-none d-md-block mt-md-3 d-flex justify-content-end "  >
-                                            <button class="btn btn-primary   waves-effect waves-lightme-2"
-                                                    title="Réinitialiser le Filtre" type="submit"
-                                                    name="reset"><i class="fa fa-sync-alt"> </i>
-                                                <span>Réinitialiser</span>
+                                    </div>
+                                    <div class="col-md-4 col-6 mt-md-3   ">
+                                        <button class="btn btn-info   waves-effect waves-lightme-2"
+                                                title="Réinitialiser le Filtre" type="submit"
+                                                name="reset"><i class="fa fa-sync-alt"> </i>
+                                            <span>Réinitialiser</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="col-md-4 col-6 mt-md-3">
+                                        <div class="d-flex justify-content-end ">
+                                            <button class="btn  btn-light waves-effect waves-light  "
+                                                    title="Exporter" type="submit" name="print">
+                                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                                <span>Exporter</span>
                                             </button>
                                         </div>
-                                    </div>
-                                    <div class="col-md-4 col-6  d-md-none d-block  " >
-                                            <button class="btn btn-primary    waves-effect waves-lightme-2"
-                                                    title="Réinitialiser le Filtre" type="submit"
-                                                    name="reset"><i class="fa fa-sync-alt"> </i>
-                                                <span>Réinitialiser sm</span>
-                                            </button>
-
-                                    </div>
-                                    <div class="col-md-3 col-6 mt-md-3 " >
-                                        <button class="btn  btn-light waves-effect waves-light me-2"
-                                                title="Exporter" type="submit" name="print">
-                                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                                            <span>Exporter</span>
-                                        </button>
                                     </div>
                                 </div>
                             </form>

@@ -31,7 +31,7 @@
 
 
             <div class="row">
-                <div class="col-4">
+                <div class="col-md-4">
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Ajouter un fichier</h4>
@@ -46,7 +46,7 @@
                                             <label for="nom" class="form-label">Nom <span class="text-danger" >*</span></label>
                                             <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                                 value="{{ old('nom') }}" name="nom" id="nom"
-                                                placeholder="Nom de l'fichier">
+                                                placeholder="Nom du fichier">
                                             @error('nom')
                                                 <div class="my-4">
                                                     <span class="alert alert-danger">{{ $message }}</span>
@@ -100,10 +100,10 @@
                     </div>
 
                 </div>
-                <div class="col-8">
+                <div class="col-md-8">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Liste des épreuve</h4>
+                            <h4 class="card-title">Liste des fichers</h4>
                         </div>
                         <div class="card-body">
 

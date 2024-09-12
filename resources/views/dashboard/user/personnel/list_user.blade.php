@@ -34,41 +34,42 @@
             <div class="col">
                 <div class="card">
                     <div class="card-header">
-                        <div class="row d-flex align-items-center justify-content-between">
-                            <div class="col-7">
                                 <h4 class="card-title">Liste des personnels utilisateurs</h4>
-                            </div>
+                    </div>
 
-                            <div class="col-3">
-                                <form action="{{ route('user.searchlist') }}" class="app-search d-none d-lg-block">
-                                    <div class="col">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <form action="{{ route('user.searchlist') }}" class="app-search ">
                                         <div class="position-relative">
                                             <input type="hidden" name="type" value="personnel">
                                             <input type="text" id="search" name="search" class="form-control"
-                                                value="{{ old('search', $search) }}"
-                                                placeholder="Rechercher un utilisateur">
+                                                   value="{{ old('search', $search) }}"
+                                                   placeholder="Rechercher un utilisateur">
                                             <button class="btn btn-primary" type="submit"><i
                                                     class="bx bx-search-alt align-middle"></i></button>
                                         </div>
-                                    </div>
                                 </form>
                             </div>
-                            <div class="col-2 text-right">
-                                <form action="{{ route('user.list-personnel-pdf') }}" id="pdfForm" method="post">
+                            <div class="col-md-4 col-6  mt-md-3 ">
+                                <a class="btn btn-info"
+                                   title="Réinitialiser le Filtre" type="submit"
+                                   href="{{ Route('user.list-personnel') }}" ><i class="fa fa-sync-alt"> </i>
+                                    <span>Réinitialiser</span>
+                                </a>
+                            </div>
+                            <div class="col-md-3 col-6 mt-md-3">
+                                <form class="d-flex justify-content-end " action="{{ route('user.list-personnel-pdf') }}" id="pdfForm" method="post">
                                     @csrf
                                     <input type="hidden" name="q" id="q">
-                                    <button class="btn btn-light waves-effect waves-light" title="Exporter"
-                                        type="submit" name="print">
+                                    <button class="btn btn-light    waves-effect waves-light" title="Exporter"
+                                            type="submit" name="print">
                                         <i class="bi bi-file-earmark-pdf-fill"></i>
                                         <span>Exporter</span>
                                     </button>
                                 </form>
-
                             </div>
                         </div>
-                    </div>
-
-                    <div class="card-body">
                         <div class="table-responsive">
                             <table id="personnel-table" class="table table-bordered align-middle mb-0">
                                 <thead>
