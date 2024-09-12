@@ -31,7 +31,7 @@
 
 
             <div class="row">
-                <div class="col-4">
+                <div class="col-md-4">
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Ajouter un fichier</h4>
@@ -100,10 +100,10 @@
                     </div>
 
                 </div>
-                <div class="col-8">
+                <div class="col-md-8">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Liste des épreuve</h4>
+                            <h4 class="card-title">Liste des fichers</h4>
                         </div>
                         <div class="card-body">
 
