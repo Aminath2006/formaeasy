@@ -99,6 +99,8 @@ class PermissionsTableSeeder extends Seeder
             'voir-list-presence-all','emarger','liste-emargement','mes-emargements','emargement-du-mois','ajouter-emargement','parametres'
         ];
 
+
+
         // Créer les permissions
         foreach ($tabpermissions as $permission) {
             Permission::firstOrCreate(['name' => $permission]);
