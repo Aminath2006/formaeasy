@@ -33,7 +33,6 @@
 
                         </div>
                         <div class="card-body">
-                            <div class="row">
                                 @can('filtre-par-personne-scolarite')
                                 <form method="get" class="formfilter col-md-8">
                                     <div class="row">
@@ -61,9 +60,9 @@
                                 </form>
                                 @endcan
 
-                                <div class=" col-md-3  ">
+                                <div class="mt-2">
                                     <form id="exportForm" action="{{ route('pdf-point-etudiant-journalier') }}"
-                                          method="get" style="margin-top: 29px" class="btn-perso" >
+                                          method="get"  class="btn-perso" >
                                         @csrf
                                         <input type="hidden" name="tab-personnel_id_input" id="tab-personnel_id_input">
                                         <button class="btn btn-light waves-effect waves-light me-2"
@@ -72,7 +71,7 @@
                                         </button>
                                     </form>
                                 </div>
-                            </div>
+
 
                             <div class="table-responsive">
                                 <table id="compte-table" class="table table-bordered align-middle mb-0">

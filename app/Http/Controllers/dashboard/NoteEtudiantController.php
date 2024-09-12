@@ -19,11 +19,6 @@ use Illuminate\Support\Facades\Auth;
 
 class NoteEtudiantController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('permission:ajouter-note')->only(['create', 'store']);
-    }
 
     public function index()
     {

@@ -67,23 +67,23 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="row mb-1">
-                                        <div class="col-md-12">
-                                            <label for="cours" class="form-label">Cours <span class="text-danger" >*</span> </label>
-                                            <select required class="form-select @error('cours') is-invalid @enderror" name="cours"
-                                                id="cours">
-                                                <option value="">Selectionner un cours</option>
-                                                @foreach ($cours as $cour)
-                                                    <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                                                @endforeach
-                                            </select>
-                                            @error('cours')
-                                                <div class="my-4">
-                                                    <span class="alert alert-danger">{{ $message }}</span>
-                                                </div>
-                                            @enderror
-                                        </div>
-                                    </div>
+{{--                                    <div class="row mb-1">--}}
+{{--                                        <div class="col-md-12">--}}
+{{--                                            <label for="cours" class="form-label">Cours <span class="text-danger" >*</span> </label>--}}
+{{--                                            <select required class="form-select @error('cours') is-invalid @enderror" name="cours"--}}
+{{--                                                id="cours">--}}
+{{--                                                <option value="">Selectionner un cours</option>--}}
+{{--                                                @foreach ($cours as $cour)--}}
+{{--                                                    <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>--}}
+{{--                                                @endforeach--}}
+{{--                                            </select>--}}
+{{--                                            @error('cours')--}}
+{{--                                                <div class="my-4">--}}
+{{--                                                    <span class="alert alert-danger">{{ $message }}</span>--}}
+{{--                                                </div>--}}
+{{--                                            @enderror--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
                                     <div id="apercu">
 
@@ -114,7 +114,7 @@
                                         <tr>
                                             <th>N°</th>
                                             <th>Nom de l'fichier</th>
-                                            <th>Cours</th>
+
                                             <th>Date d'ajout</th>
                                             <th>Actions</th>
                                         </tr>
@@ -129,7 +129,7 @@
                                                 <tr>
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $fichier->nom }}</td>
-                                                    <td>{{ $fichier->cours }}</td>
+
                                                     <td>{{ $fichier->created_at->format('D, M Y') }}</td>
                                                     <td class="d-flex ">
                                                         <span class="d-flex ms-2">

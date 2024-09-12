@@ -7,11 +7,7 @@ use Illuminate\Http\Request;
 
 class Note_Formule_Controller extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('permission:ajouter-note');
-    }
+
 
     public function index()
     {

@@ -13,13 +13,7 @@ use Illuminate\Http\Request;
 
 class FormationModuleCoursController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('permission:modifier-formation');
-        $this->middleware('permission:modifier-module');
-        $this->middleware('permission:modifier-cours');
-    }
+
 
     public function getFormationByModule($moduleId)
     {

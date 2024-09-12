@@ -10,13 +10,7 @@ use Illuminate\Http\Request;
 
 class FormationController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('permission:ajouter-formation')->only(['create', 'store', 'index', 'show']);
-        $this->middleware('permission:modifier-formation')->only(['edit', 'update']);
-        $this->middleware('permission:supprimer-formation')->only('destroy');
-    }
+
 
     /**
      * Display a listing of the resource.

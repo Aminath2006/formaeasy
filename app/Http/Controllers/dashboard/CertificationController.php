@@ -16,7 +16,33 @@ class CertificationController extends Controller
     public function index()
     {
         $formations = Formation::where('cloture', 1)->get();
-        return view('dashboard.certification.index', compact('formations'));
+        $etudiants = [];
+        if (isset($_GET['btn-filter']))
+        {
+            $search = $_GET['search'];
+            $formationId = $_GET['formation-select'];
+            $moduleId = $_GET['module-select'];
+            $curr_formation = Formation::findOrFail($formationId);
+            $curr_module = Module::findorFail($moduleId);
+            $etudiants = [];
+
+            $formationModule = FormationModule::where('formation_id', $formationId)
+                ->where('module_id', $moduleId)
+                ->with(['souscriptions.etudiant']) // Charger les souscriptions et les étudiants associés
+                ->get();
+
+            foreach ($formationModule as $fm) {
+                foreach ($fm->souscriptions as $souscription) {
+                    $etudiants[] = $souscription->etudiant;
+                }
+            }
+            if (isset($search)) {
+                $etudiants = array_filter($etudiants, function ($etudiant) use ($search) {
+                    return stripos($etudiant->nom, $search) === 0 || stripos($etudiant->prenom, $search) === 0;
+                });
+            }
+        }
+        return view('dashboard.certification.index', compact('formations','etudiants'));
     }
 
     public function filter(Request $request)
@@ -59,7 +85,6 @@ class CertificationController extends Controller
          $pdf = PDF::loadView('pdf.certificat', compact('formation', 'module', 'etudiant','appName'))
             ->setPaper('A4', 'landscape');
         return $pdf->download('certificat.pdf');
-
     }
 
     public function search_etudiant(Request $request)

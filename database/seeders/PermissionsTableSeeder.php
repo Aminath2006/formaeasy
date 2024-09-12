@@ -20,11 +20,9 @@ class PermissionsTableSeeder extends Seeder
         $superAdmin_permissions = [
             'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
             'ajouter-critere', 'modifier-critere', 'supprimer-critere',
-            'ajouter-salle', 'modifier-salle', 'supprimer-salle',
             'ajouter-personnel', 'modifier-personnel', 'supprimer-personnel',
-            'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin',
-            'customizer', 'certification', 'bulletin', 'critere', 'create-fichier',
-            'affecter-roles', 'ajouter-roles'
+            'customizer','upload-fichier','fichier',
+            'affecter-roles', 'ajouter-roles','admin','gestion-role','critere','formule'
         ];
 
         $etudiant_permissions = [
@@ -33,11 +31,11 @@ class PermissionsTableSeeder extends Seeder
 
         $personnel_permissions = [
             'epreuve', 'fichier', 'gestion-note-enseignant', 'ajouter-presence', 'voir-presence',
-            'voir-emargement', 'voir-paiement', 'upload-fichier'
+            'voir-emargement', 'voir-paiement', 'upload-fichier','note','upload-epreuve','mes-emargements','emarger'
         ];
 
         $admin_permissions = [
-            'admin',
+            'admin','upload-fichier',
             'ajouter-formation', 'modifier-formation', 'supprimer-formation',
             'ajouter-module', 'modifier-module', 'supprimer-module',
             'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
@@ -51,23 +49,27 @@ class PermissionsTableSeeder extends Seeder
             'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin',
             'ajouter-ue', 'modifier-ue', 'supprimer-ue', 'gestion-note',
             'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification',
-            'customizer', 'certification', 'bulletin', 'critere', 'create-fichier',
+             'certification', 'bulletin', 'critere', 'create-epreuve','fichier',
             'filtre-par-personne-depense', 'filtre-par-personne-scolarite', 'reduction', 'ajouter-emargement', 'voir-emargement',
-            'point-de-la-journee', 'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence'
+            'point-de-la-journee', 'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence','note','voir-list-presence-all'
+            ,'emarger','liste-emargement',
         ];
 
         $secretaire_permissions = [
             'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification',
             'ajouter-emploie-du-temps', 'modifier-emploie-du-temps', 'supprimer-emploie-du-temps',
             'ajouter-etudiant', 'modifier-etudiant', 'supprimer-etudiant',
-            'ajouter-depense', 'modifier-depense', 'supprimer-depense',
-            'ajouter-emargement', 'voir-emargement', 'voir-presence'
+            //'ajouter-depense', 'modifier-depense', 'supprimer-depense',
+            'ajouter-emargement', 'voir-emargement', 'voir-presence','voir-list-presence-all',
+            'emarger','liste-emargement','emargement-du-mois','ajouter-emargement'
+
         ];
 
         $comptable_permissions = [
             'ajouter-depense', 'modifier-depense', 'supprimer-depense',
             'point-journalier-scolarite', 'point-journalier-depense',
-            'ajouter-paiement', 'voir-emargement', 'gestion-scolarite'
+            'ajouter-paiement', 'voir-emargement', 'gestion-scolarite',
+            'point-de-la-journee','emarger','liste-emargement'
         ];
 
         $tabpermissions = [
@@ -75,7 +77,7 @@ class PermissionsTableSeeder extends Seeder
             'ajouter-critere', 'modifier-critere', 'supprimer-critere', 'ajouter-salle', 'modifier-salle',
             'supprimer-salle', 'ajouter-personnel', 'modifier-personnel', 'supprimer-personnel',
             'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin', 'customizer', 'certification',
-            'bulletin', 'critere', 'create-fichier', 'affecter-roles', 'ajouter-roles', 'etudiant', 'epreuve',
+            'bulletin', 'critere', 'create-epreuve', 'affecter-roles', 'ajouter-roles', 'etudiant', 'epreuve',
             'fichier', 'gestion-note-enseignant', 'ajouter-presence', 'voir-presence', 'voir-emargement',
             'voir-paiement', 'upload-fichier', 'admin', 'ajouter-formation', 'modifier-formation',
             'supprimer-formation', 'ajouter-module', 'modifier-module', 'supprimer-module', 'ajouter-depense',
@@ -85,7 +87,8 @@ class PermissionsTableSeeder extends Seeder
             'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification', 'filtre-par-personne-depense',
             'filtre-par-personne-scolarite', 'reduction', 'ajouter-emargement', 'point-de-la-journee',
             'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence', 'point-journalier-scolarite',
-            'point-journalier-depense', 'ajouter-paiement', 'gestion-scolarite'
+            'point-journalier-depense', 'ajouter-paiement', 'gestion-scolarite','gestion-role','note','formule','upload-epreuve',
+            'voir-list-presence-all','emarger','liste-emargement','mes-emargements','emargement-du-mois','ajouter-emargement'
         ];
 
         // Créer les permissions

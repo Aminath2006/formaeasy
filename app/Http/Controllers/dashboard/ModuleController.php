@@ -11,13 +11,7 @@ use Illuminate\Http\Request;
 
 class ModuleController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('permission:ajouter-module')->only(['create', 'store', 'index', 'show']);
-        $this->middleware('permission:modifier-module')->only(['edit', 'update']);
-        $this->middleware('permission:supprimer-module')->only(['destroy']);
-    }
+
 
     /**
      * Display a listing of the resource.

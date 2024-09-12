@@ -156,15 +156,16 @@
                                                     <i class="fa fa-filter mx-1"></i> Filtrer
                                                 </button>
                                             </div>
-
-                                            <!-- Bouton d'ajout -->
-                                            <div class="col-md-2 d-flex align-items-center">
-                                                <button type="button" class="btn btn-sm btn-primary"
-                                                    data-bs-toggle="modal" data-bs-target="#staticBackdrop">
-                                                    <i class="fa fa-plus-square mx-1"></i>
-                                                    Ajouter
-                                                </button>
-                                            </div>
+                                            @can('ajouter-emargement')
+                                                <!-- Bouton d'ajout -->
+                                                <div class="col-md-2 d-flex align-items-center">
+                                                    <button type="button" class="btn btn-sm btn-primary"
+                                                        data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                                                        <i class="fa fa-plus-square mx-1"></i>
+                                                        Ajouter
+                                                    </button>
+                                                </div>
+                                            @endcan
                                         </div>
                                     </div>
                                 </form>

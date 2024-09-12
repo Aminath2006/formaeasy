@@ -14,14 +14,6 @@ use Illuminate\Support\Facades\DB;
 
 class FormationModuleCoursPersonnelController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-        $this->middleware('permission:modifier-formation');
-        $this->middleware('permission:modifier-module');
-        $this->middleware('permission:modifier-cours');
-        $this->middleware('permission:modifier-personnel');
-    }
 
     // c'est bon
     public function getModulesForPersonnel($formationId)

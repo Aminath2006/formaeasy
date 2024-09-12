@@ -10,11 +10,6 @@ use Illuminate\Support\Facades\Auth;
 
 class EpreuveController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('permission:epreuve')->only(['index', 'getCours', 'store', 'edit', 'update', 'destroy']);
-    }
-
     /**
      * Display a listing of the resource.
      */

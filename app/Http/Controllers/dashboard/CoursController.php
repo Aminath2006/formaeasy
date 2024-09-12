@@ -10,12 +10,7 @@ use Illuminate\Http\Request;
 class CoursController extends Controller
 {
 
-    public function __construct()
-    {
-        $this->middleware('permission:ajouter-cours')->only(['index', 'store', 'show']);
-        $this->middleware('permission:modifier-cours')->only(['edit', 'update']);
-        $this->middleware('permission:supprimer-cours')->only(['destroy']);
-    }
+
 
     /**
      * Display a listing of the resource.

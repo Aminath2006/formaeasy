@@ -42,77 +42,40 @@
                             <h4 class="card-title">Liste Des Étudiants</h4>
                         </div>
                         <div class="card-body">
-                            <form action="" method="POST">
+                            <form  method="GET" >
                                 @csrf
-                                <div class="card-body">
-                                    <div class="row">
                                         <div class="row">
-                                            <div class="col-4">
+                                            <div class="col-md-4">
                                                 <label for="formation-select">Formation</label>
+                                                <select required class="form-control" id="formation-select"
+                                                        name="formation-select">
+                                                        <option value="">Sélectionner une formation</option>
+                                                    @foreach($formations as $formation)
+                                                        <option value="{{$formation->id}}">{{$formation->nom}}</option>
+                                                    @endforeach
+                                                </select>
                                             </div>
-                                            <div class="col-4">
+                                            <div class="col-md-4">
                                                 <label for="module-select">Module</label>
+                                                <select required class="form-control" id="module-select"
+                                                        name="module-select">
+                                                        <option value="">Sélectionner un module</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label for="">Nom</label>
+                                                <input type="text" name="search" class="form-control"
+                                                       placeholder="Search ..."
+                                                       aria-label="Search Result">
+                                            </div>
+                                            <div class="col-md-2 mb-2 mt-2">
+                                                <button class="btn btn-primary" name="btn-filter" title="Filtrer">Filtrer</button>
                                             </div>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-4">
-                                                <div class="form-group">
-                                                    <select required class="form-control" id="formation-select"
-                                                            name="formation-select">
-                                                        @if(isset($curr_formation))
-                                                            <option
-                                                                value="{{$curr_formation->id}}">{{$curr_formation->nom}}</option>
-                                                        @else
-                                                            <option value="{{null}}">Sélectionner une formation</option>
-                                                        @endif
 
-                                                        @foreach($formations as $formation)
-                                                            <option
-                                                                value="{{$formation->id}}">{{$formation->nom}}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-4">
-                                                <div class="form-group">
-                                                    <select required class="form-control" id="module-select"
-                                                            name="module-select">
-                                                        @if(isset($curr_module))
-                                                            <option
-                                                                value="{{$curr_module->id}}">{{$curr_module->nom}}</option>
-                                                        @else
-                                                            <option value="{{null}}">Sélectionner un module</option>
-                                                        @endif
-                                                        @if(isset($modules))
-                                                            @foreach($modules as $module)
-                                                                <option
-                                                                    value="{{$module->id}}">{{$module->nom}}</option>
-                                                            @endforeach
-                                                        @endif
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-2">
-                                                <button class="btn btn-primary" title="Filtrer">Filtrer</button>
-
-                                            </div>
-
-                                        </div>
-
-
-                                    </div>
-                                </div>
                             </form>
-                            <div class="form-group m-0">
-                                <div class="input-group">
-                                    <input type="text" id="search" name="search" class="form-control"
-                                           placeholder="Search ..."
-                                           aria-label="Search Result">
 
-                                    <button class="btn btn-primary" id="search-button" type="button"><i
-                                            class="mdi mdi-magnify"></i></button>
-                                </div>
-                            </div>
                             <div class="table-responsive">
                                 <table class="table table-bordered align-middle mb-0">
                                     <thead>
@@ -131,7 +94,8 @@
                                                 <td>
                                                     <form action="{{route('certification.generate')}}" method="post">
                                                         @csrf
-                                                        <input type="hidden" name="formation" value="{{$curr_formation->id}}">
+                                                        <input type="hidden" name="formation"
+                                                               value="{{$curr_formation->id}}">
                                                         <input type="hidden" name="module" value="{{$curr_module->id}}">
                                                         <input type="hidden" name="etudiant" value="{{$etudiant->id}}">
                                                         <button title="Générer le certificat" class="btn-primary btn">
@@ -143,7 +107,7 @@
                                         @endforeach
                                     @else
                                         <tr>
-                                            <td>Aucun Élément à Aficher ici</td>
+                                            <td colspan="3" >Aucune donnée disponible</td>
                                         </tr>
 
                                     @endif

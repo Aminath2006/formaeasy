@@ -129,8 +129,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/ressource/journalier/get', [ressourceController::class, 'getRessourceJournalier'])->name('get.ressource.journalier')->middleware(['permission:ajouter-depense']);
     Route::get('/ressource/pdf', [RessourceController::class, 'pdfressource'])->name('pdf-ressources')->middleware(['permission:ajouter-depense']);
     Route::get('/ressource/journalier/pdf', [RessourceController::class, 'pdfressourceJournalier'])->name('get-ressource-journalier-dpf')->middleware(['permission:ajouter-depense']);
-    Route::get('/get-point-depense-journalier', [RessourceController::class, 'poinJournalierDepense'])->name('get-point-depense-journalier')->middleware(['permission:ajouter-depense']);
-    Route::get('/pdf/point/journalier/depense', [RessourceController::class, 'pdfPointDepenseJournalier'])->name('pdf-point-journalier-depense')->middleware(['permission:ajouter-depense']);
+    Route::get('/get-point-depense-journalier', [RessourceController::class, 'poinJournalierDepense'])->name('get-point-depense-journalier')->middleware(['permission:point-de-la-journeee-depense']);
+    Route::get('/pdf/point/journalier/depense', [RessourceController::class, 'pdfPointDepenseJournalier'])->name('pdf-point-journalier-depense')->middleware(['permission:point-de-la-journeee-depense']);
 
     // CRUD plannification
     Route::resource('plannification', PlannificationController::class)->middleware(['permission:ajouter-plannification'])->middleware(['permission:modifier-plannification'])->middleware(['permission:supprimer-plannification']);
@@ -216,7 +216,7 @@ Route::middleware('auth')->group(function () {
     Route::match(['get', 'post'],'/annuler/paiement', [ComptabiliterController::class, 'annulerPaiement'])->name('detailpaiement.destroy')->middleware(['permission:gestion-scolarite']);
     //Route::get('/scolarite/etudiant/liste', [ComptabiliterController::class, 'show'])->name('liste-etudiant-scolarite')->middleware(['permission:comptabiliter']);
     //Route::get('/scolarite/etudiant/journalier', [ComptabiliterController::class, 'currentDayComptabilite'])->name('liste-etudiant-journalier')->middleware(['permission:comptabiliter']);
-    Route::get('/pdf/point/scolarite/etudiant/journalier', [ComptabiliterController::class, 'pdfCurentComptabilite'])->name('pdf-point-etudiant-journalier')->middleware(['permission:gestion-scolarite']);
+    Route::get('/pdf/point/scolarite/etudiant/journalier', [ComptabiliterController::class, 'pdfCurentComptabilite'])->name('pdf-point-etudiant-journalier')->middleware(['permission:point-de-la-journee-scolarite']);
 
     Route::get('/etudiants/{id}/comptabiliter', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant')->middleware(['permission:gestion-scolarite']);
     Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant')->middleware(['permission:gestion-scolarite']);
@@ -228,7 +228,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/comptabiliter/get-comptabiliter-details-formation', [ComptabiliterController::class, 'filterdetail'])->name('get-comptabiliter-details-formation')->middleware(['permission:gestion-scolarite']);
     //Route::post('/annuler/paiement', [ComptabiliterController::class, 'annulerPaiement'])->name('detailpaiement.destroy')->middleware(['permission:depense']);
     Route::get('/scolarite/etudiant/liste', [ComptabiliterController::class, 'show'])->name('liste-etudiant-scolarite')->middleware(['permission:gestion-scolarite']);
-    Route::get('/scolarite/etudiant/journalier', [ComptabiliterController::class, 'currentDayComptabilite'])->name('liste-etudiant-journalier')->middleware(['permission:gestion-scolarite']);
+    Route::get('/scolarite/etudiant/journalier', [ComptabiliterController::class, 'currentDayComptabilite'])->name('liste-etudiant-journalier')->middleware(['permission:point-de-la-journee-scolarite']);
 
     //    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
     //       // Route::get('/', 'show')->name('show');
@@ -318,15 +318,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/epreuves/exporter', [EpreuveController::class, 'export'])->name('epreuves.pdf');
 
     Route::resource('/fichiers', FichierController::class)->middleware(['permission:fichier']);
-    Route::get('/epreuves', [EpreuveController::class, 'index'])->name('epreuves.index')->middleware(['permission:epreuve']);
-    Route::post('/epreuves', [EpreuveController::class, 'store'])->name('epreuves.store')->middleware(['permission:epreuve']);
-    Route::get('/epreuves/personnel', [EpreuveController::class, 'personnel_view'])->name('epreuves.personnel')->middleware(['permission:epreuve']);
-    Route::post('/epreuves/personnel', [EpreuveController::class, 'personnel_store'])->name('epreuves.personnel.store')->middleware(['permission:epreuve']);
-    Route::get('/epreuves/edit/{epreuve}', [EpreuveController::class, 'edit'])->name('epreuves.edit')->middleware(['permission:epreuve']);
-    Route::patch('/epreuves/edit/{epreuve}', [EpreuveController::class, 'update'])->middleware(['permission:epreuve']);
-    Route::get('/epreuves/listcours', [EpreuveController::class, 'getCours'])->name('epreuve.getcours')->middleware(['permission:epreuve']);
-    Route::get('/epreuves/listcourspersonnel', [EpreuveController::class, 'getCoursPersonnel'])->name('epreuve.getcourspersonnel')->middleware(['permission:epreuve']);
-    Route::post('/epreuves/{epreuve}', [EpreuveController::class, 'destroy'])->name('epreuves.destroy')->middleware(['permission:epreuve']);
+    Route::get('/epreuves', [EpreuveController::class, 'index'])->name('epreuves.index')->middleware(['permission:create-epreuve']);
+    Route::post('/epreuves', [EpreuveController::class, 'store'])->name('epreuves.store')->middleware(['permission:create-epreuve']);
+    Route::get('/epreuves/personnel', [EpreuveController::class, 'personnel_view'])->name('epreuves.personnel')->middleware(['permission:upload-epreuve']);
+    Route::post('/epreuves/personnel', [EpreuveController::class, 'personnel_store'])->name('epreuves.personnel.store')->middleware(['permission:upload-epreuve']);
+    Route::get('/epreuves/edit/{epreuve}', [EpreuveController::class, 'edit'])->name('epreuves.edit')->middleware(['permission:create-epreuve']);
+    Route::patch('/epreuves/edit/{epreuve}', [EpreuveController::class, 'update'])->middleware(['permission:create-epreuve']);
+    Route::get('/epreuves/listcours', [EpreuveController::class, 'getCours'])->name('epreuve.getcours')->middleware(['permission:create-epreuve']);
+    Route::get('/epreuves/listcourspersonnel', [EpreuveController::class, 'getCoursPersonnel'])->name('epreuve.getcourspersonnel')->middleware(['permission:upload-epreuve']);
+    Route::post('/epreuves/{epreuve}', [EpreuveController::class, 'destroy'])->name('epreuves.destroy')->middleware(['permission:create-epreuve']);
     Route::resource('bulletins', BulletinController::class)->middleware(['permission:bulletin']);
     Route::resource('critere-de-validation-formations', CritereValidationController::class)->middleware(['permission:critere']);
 

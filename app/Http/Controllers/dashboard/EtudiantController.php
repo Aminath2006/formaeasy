@@ -17,11 +17,6 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class EtudiantController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('permission:ajouter-etudiant')->only(['create', 'store', 'index', 'show']);
-        $this->middleware('permission:modifier-etudiant')->only(['edit', 'update', 'show']);
-    }
 
     public function index(Request $request)
     {
