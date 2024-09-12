@@ -1,5 +1,5 @@
 <div class="row mt-4">
-    <div class="col-6">
+    <div class="col-md-6">
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">Liste des rôles</h4>
@@ -42,7 +42,7 @@
         </div>
     </div>
 
-    <div class="col-6">
+    <div class="col-md-6">
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">Rôles associés</h4>

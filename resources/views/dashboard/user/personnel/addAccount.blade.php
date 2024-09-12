@@ -32,21 +32,20 @@
             <!-- end page title -->
 
             <div class="row">
-                <div class="col">
+                <div class="">
                     <div class="card">
                         <div class="card-header">
-                            <div class="row d-flex align-items-center justify-content-between">
-                                <div class="col-3">
                                     <h4 class="card-title">Liste du personnel</h4>
-                                </div>
-                                <div class="col-3">
-                                    <input type="text" id="search" class="form-control" placeholder="Search Users..."
-                                        onfocus="this.value='' ">
-                                </div>
-                            </div>
                         </div>
 
                         <div class="card-body">
+                            <div class="d-flex flex-row-reverse ">
+                                <div class="col-md-3" >
+                                    <input type="text" id="search" class="form-control" placeholder="Search Users..."
+                                           onfocus="this.value='' ">
+                                </div>
+
+                            </div>
                             <div class="table-responsive">
                                 <table id="personnel-table" class="table table-bordered align-middle mb-0">
                                     <thead>

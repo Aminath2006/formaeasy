@@ -30,7 +30,7 @@ class FormationController extends Controller
         }
         if (isset($_GET['print'])) {
             $q = $_GET['search'];
-            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->where('isdelete', false)->paginate(10);
+            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->where('isdelete', false)->get();
             $pdf = PDF::loadView('pdf.formationList', compact('formations', 'q'))
                 ->setPaper('A4', 'landscape');
             return $pdf->download('ListeFormations.pdf');
@@ -110,9 +110,27 @@ class FormationController extends Controller
             notify()->error('Cette Formation Est Déjà cloturé');
             return redirect()->back();
         }
+        $formations = Formation::with('modules');
         $modules = Module::all();
-        $formations = Formation::paginate(10);
-        return view('dashboard.formation.edit', compact('formation', 'formations', 'modules'));
+        $q = null;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            $formations = $formations->where('nom', 'LIKE', '%' . $q . '%');
+        }
+        if (isset($_GEt['reset'])) {
+            $_GET['search'] = null;
+            return redirect()->route('module.index');
+        }
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
+            $formations = Formation::where('nom', 'LIKE', '%' . $q . '%')->where('isdelete', false)->get();
+            $pdf = PDF::loadView('pdf.formationList', compact('formations', 'q'))
+                ->setPaper('A4', 'landscape');
+            return $pdf->download('ListeFormations.pdf');
+        }
+
+        $formations = $formations->where('isdelete', false)->paginate(10);
+        return view('dashboard.formation.edit', compact('formation', 'formations', 'modules', 'q'));
     }
 
     /**
