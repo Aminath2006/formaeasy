@@ -287,7 +287,7 @@ class RegisteredUserController extends Controller
 
     public function listUserPersonnel()
     {
-        $personnels = Personnel::whereHas('user')->get();
+        $personnels = Personnel::whereHas('user')->with('user.roles')->get();
         $search = '';
         return view('dashboard.user.personnel.list_user', compact('personnels', 'search'));
     }
