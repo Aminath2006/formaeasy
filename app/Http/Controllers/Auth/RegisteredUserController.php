@@ -141,9 +141,7 @@ class RegisteredUserController extends Controller
 
     private function toggleRole(User $user, string $type)
     {
-        if ($type == 'personnel') {
-            $user->assignRole('Personnel');
-        } elseif ($type == 'etudiant') {
+         if ($type == 'etudiant') {
             $user->assignRole('Etudiant');
         }
     }

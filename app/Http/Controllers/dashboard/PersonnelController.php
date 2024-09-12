@@ -60,8 +60,32 @@ class PersonnelController extends Controller
             'sexe' => 'required|string|max:255',
             'phone' => 'required|string|max:15',
             'adresse' => 'nullable|string|max:1000',
-            'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validation du fichier photo
+            'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ], [
+            'nom.required' => 'Le nom est obligatoire.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'prenom.required' => 'Le prénom est obligatoire.',
+            'prenom.string' => 'Le prénom doit être une chaîne de caractères.',
+            'prenom.max' => 'Le prénom ne peut pas dépasser 255 caractères.',
+
+            'sexe.required' => 'Le sexe est obligatoire.',
+            'sexe.string' => 'Le sexe doit être une chaîne de caractères.',
+
+            'phone.required' => 'Le numéro de téléphone est obligatoire.',
+            'phone.string' => 'Le numéro de téléphone doit être une chaîne de caractères.',
+            'phone.max' => 'Le numéro de téléphone ne peut pas dépasser 15 caractères.',
+
+            'adresse.string' => "L'adresse doit être une chaîne de caractères.",
+            'adresse.max' => "L'adresse ne peut pas dépasser 1000 caractères.",
+
+            'photo.required' => 'La photo est obligatoire.',
+            'photo.image' => 'Le fichier doit être une image.',
+            'photo.mimes' => 'La photo doit être au format : jpeg, png, jpg ou gif.',
+            'photo.max' => 'La photo ne peut pas dépasser 2 Mo.',
         ]);
+
 
 
         if ($request->hasFile('photo')) {
@@ -139,15 +163,47 @@ class PersonnelController extends Controller
     public function update(Request $request, Personnel $personnel)
     {
 
-        $request->validate([
+        $validatedData = $request->validate([
             'nom' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
-            'sexe' => 'required|string|max:1',
+            'sexe' => 'required|string|max:255',
             'phone' => 'required|string|max:15',
-            'adresse' => 'required|string|max:255',
+            'adresse' => 'nullable|string|max:1000',
+            'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ], [
+            'nom.required' => 'Le nom est obligatoire.',
+            'nom.string' => 'Le nom doit être une chaîne de caractères.',
+            'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
+
+            'prenom.required' => 'Le prénom est obligatoire.',
+            'prenom.string' => 'Le prénom doit être une chaîne de caractères.',
+            'prenom.max' => 'Le prénom ne peut pas dépasser 255 caractères.',
+
+            'sexe.required' => 'Le sexe est obligatoire.',
+            'sexe.string' => 'Le sexe doit être une chaîne de caractères.',
+
+            'phone.required' => 'Le numéro de téléphone est obligatoire.',
+            'phone.string' => 'Le numéro de téléphone doit être une chaîne de caractères.',
+            'phone.max' => 'Le numéro de téléphone ne peut pas dépasser 15 caractères.',
+
+            'adresse.string' => "L'adresse doit être une chaîne de caractères.",
+            'adresse.max' => "L'adresse ne peut pas dépasser 1000 caractères.",
+
+            'photo.required' => 'La photo est obligatoire.',
+            'photo.image' => 'Le fichier doit être une image.',
+            'photo.mimes' => 'La photo doit être au format : jpeg, png, jpg ou gif.',
+            'photo.max' => 'La photo ne peut pas dépasser 2 Mo.',
         ]);
 
-        $personnel->update($request->all());
+
+        if ($request->hasFile('photo')) {
+            $imagePath = $request->file('photo');
+            $name = time() . '_' . $imagePath->getClientOriginalName();
+            $imagePath->storeAs('public/enseignants', $name);
+            $validatedData['photo'] = $name;
+        }
+
+        $personnel->update($validatedData);
         notify()->success('Personnel modifié avec succès.', 'Succès');
 
         return redirect()->route('personnels.index');

@@ -7,8 +7,6 @@ use Illuminate\Http\Request;
 
 class Note_Formule_Controller extends Controller
 {
-
-
     public function index()
     {
         $notes = Note_Formule::all();

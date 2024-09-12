@@ -16,7 +16,7 @@ class RolesTableSeeder extends Seeder
             'SuperAdmin',
             'Admin',
             'Etudiant',
-            'Personnel',
+            'Enseignant',
             'Sécretaire',
             'Comptable'
         ];

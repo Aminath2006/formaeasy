@@ -11,12 +11,12 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Éditer Enseignant</h4>
+                        <h4 class="mb-sm-0 font-size-18">Modifier personnel</h4>
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">Éditer personnel</li>
+                                <li class="breadcrumb-item active">Modifier personnel</li>
                             </ol>
                         </div>
 
@@ -26,22 +26,119 @@
             <!-- end page title -->
 
             <div class="row">
-                <div class="col-4">
+                <div class="col-md-4">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Formulaire d'édition d'personnel</h4>
+                            <h4 class="card-title">Modifier personnel</h4>
                         </div>
                         <div class="card-body">
                             <form id="enseignantForm" class="needs-validation" novalidate
-                                  action="{{ route('personnels.update', $personnel->id) }}" method="post">
+                                  action="{{ route('personnels.update', $personnel->id) }}" method="post"
+                                  enctype="multipart/form-data">
                                 @csrf
                                 @method('PUT')
-                                @include('dashboard.personnel.form')
+                                <div class="mb-1">
+                                    <label for="nom" class="form-label">Nom <span class="text-danger">*</span> </label>
+                                    <input type="text" class="form-control @error('nom') is-invalid @enderror"
+                                           value="{{ old('nom', $personnel->nom ?? '') }}" name="nom" id="nom"
+                                           placeholder="Nom du personnel">
+                                    @error('nom')
+                                    <div class="my-4">
+                                        <span class="alert alert-danger">{{ $message }}</span>
+                                    </div>
+                                    @enderror
+                                </div>
+                                <div class="mb-1">
+
+                                    <label for="prenom" class="form-label">Prénom <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control @error('prenom') is-invalid @enderror"
+                                           value="{{ old('prenom', $personnel->prenom ?? '') }}" name="prenom"
+                                           id="prenom"
+                                           placeholder="Prénom du personnel">
+                                    @error('prenom')
+                                    <div class="my-4">
+                                        <span class="alert alert-danger">{{ $message }}</span>
+                                    </div>
+                                    @enderror
+                                </div>
+                                <div class="mb-1">
+                                    <label for="sexe" class="form-label">Sexe <span class="text-danger">*</span>
+                                    </label>
+                                    <select class="form-control @error('sexe') is-invalid @enderror" name="sexe"
+                                            id="sexe">
+                                        <option value=""
+                                                disabled {{ old('sexe', $personnel->sexe ?? '') == '' ? 'selected' : '' }}>
+                                            Choisir le sexe
+                                        </option>
+                                        <option
+                                            value="M" {{ old('sexe', $personnel->sexe ?? '') == 'M' ? 'selected' : '' }}>
+                                            Masculin
+                                        </option>
+                                        <option
+                                            value="F" {{ old('sexe', $personnel->sexe ?? '') == 'F' ? 'selected' : '' }}>
+                                            Féminin
+                                        </option>
+                                    </select>
+                                    @error('sexe')
+                                    <div class="my-4">
+                                        <span class="alert alert-danger">{{ $message }}</span>
+                                    </div>
+                                    @enderror
+                                </div>
+
+                                <div class="mb-1">
+
+                                    <label for="phone" class="form-label">Téléphone <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control @error('phone') is-invalid @enderror"
+                                           value="{{ old('phone', $personnel->phone ?? '') }}" name="phone" id="phone"
+                                           placeholder="Numéro de téléphone du personnel">
+                                    @error('phone')
+                                    <div class="my-4">
+                                        <span class="alert alert-danger">{{ $message }}</span>
+                                    </div>
+                                    @enderror
+                                </div>
+                                <div class=" mb-1">
+
+                                    <label for="adresse" class="form-label">Adresse <span class="text-danger">*</span>
+                                    </label>
+                                    <input class="form-control @error('adresse') is-invalid @enderror"
+                                           name="adresse" id="adresse"
+                                           placeholder="Adresse du personnel"
+                                           value="{{ old('adresse', $personnel->adresse ?? '') }}">
+                                    @error('adresse')
+                                    <div class="my-4">
+                                        <span class="alert alert-danger">{{ $message }}</span>
+                                    </div>
+                                    @enderror
+                                </div>
+
+                                <div class="mb-1">
+
+                                    <label for="image" class="form-label">Photo d'identité <span
+                                            class="text-danger">*</span> </label>
+                                    <input type="file" class="form-control @error('photo') is-invalid @enderror"
+                                           name="photo">
+                                    @error('photo')
+                                    <div class="my-4">
+                                        <span class="alert alert-danger">{{ $message }}</span>
+                                    </div>
+                                    @enderror
+
+                                </div>
+
+                                <div class="d-flex ">
+                                    <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
+                                        <i class="fa fa-plus-circle"></i> {{ isset($personnel) ? 'Mettre à jour' : 'Ajouter' }}
+                                    </button>
+                                </div>
                             </form>
                         </div>
                     </div>
                 </div> <!-- end col -->
-                <div class="col-8">
+                <div class="col-md-8">
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Liste des personnels</h4>
@@ -89,43 +186,43 @@
                                 <table id="personnel-table" class="table table-bordered align-middle mb-0">
 
                                     <thead>
-                                        <tr>
-                                            <th>N°</th>
-                                            <th>Nom complet</th>
-                                            <th>Sexe</th>
-                                             <th>Téléphone</th>
-                                            <th>Adresse</th>
-                                            <th>Actions</th>
-                                        </tr>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Nom complet</th>
+                                        <th>Sexe</th>
+                                        <th>Téléphone</th>
+                                        <th>Adresse</th>
+                                        <th>Actions</th>
+                                    </tr>
                                     </thead>
                                     <tbody>
-                                        @if ($personnels->isEmpty())
+                                    @if ($personnels->isEmpty())
+                                        <tr>
+                                            <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
+                                        </tr>
+                                    @else
+                                        @foreach ($personnels as $personnel)
                                             <tr>
-                                                <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
-                                            </tr>
-                                        @else
-                                            @foreach ($personnels as $personnel)
-                                                <tr>
-                                                    <td>{{ $loop->iteration }}</td>
-                                                    <td>{{ $personnel->nom }} {{ $personnel->prenom }}</td>
-                                                    <td>
-                                                        @if ($personnel->sexe == 'M')
-                                                            Masculin
-                                                        @else
-                                                            Féminin
-                                                        @endif
-                                                    </td>
-                                                     <td>{{ $personnel->phone }}</td>
-                                                    <td>{{ $personnel->adresse }}</td>
-                                                    <td>
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td>{{ $personnel->nom }} {{ $personnel->prenom }}</td>
+                                                <td>
+                                                    @if ($personnel->sexe == 'M')
+                                                        Masculin
+                                                    @else
+                                                        Féminin
+                                                    @endif
+                                                </td>
+                                                <td>{{ $personnel->phone }}</td>
+                                                <td>{{ $personnel->adresse }}</td>
+                                                <td>
                                                         <span class="d-flex ">
                                                             <a href="{{ route('personnels.show', $personnel->id) }}"
-                                                                class="btn btn-info btn-sm ms-2" title="Voir plus">
+                                                               class="btn btn-info btn-sm ms-2" title="Voir plus">
                                                                 <i class="fa fa-eye"></i>
                                                             </a>
                                                             <a href="{{ route('personnels.edit', $personnel->id) }}"
-                                                                class="btn btn-primary btn-sm ms-2"
-                                                                title="Modifier info. personnel">
+                                                               class="btn btn-primary btn-sm ms-2"
+                                                               title="Modifier info. personnel">
                                                                 <i class="fa fa-edit"></i>
                                                             </a>
                                                             <form
@@ -137,10 +234,10 @@
                                                                         class="fa fa-trash"></i> </button>
                                                             </form>
                                                         </span>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    @endif
                                     </tbody>
                                 </table>
                             </div> <!-- end table-responsive-->

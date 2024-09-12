@@ -306,7 +306,7 @@
                     </li>
                 @endcan
 
-                @can('ajouter-utilisateur')
+                @can('utilisateur')
                     <!-- Gestion des utilisateurs -->
                     <li>
                         <a href="javascript: void(0);" class="has-arrow">
@@ -314,27 +314,38 @@
                             <span data-key="t-utilisateur">Utilisateurs</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            @can('ajouter-utilisateur')
                             <li>
                                 <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Ajouter
                                     un
                                     utilisateur</a>
                                 <ul class="sub-menu mm-collapse" aria-expanded="true">
+                                    @can('ajouter-utilisateur-personnel')
                                     <li><a href="{{ Route('user.create') }}" data-key="t-personnel">Personnel</a></li>
+                                    @endcan
+                                        @can('ajouter-utilisateur-etudiant')
                                     <li><a href="{{ Route('user.etudiant.create') }}" data-key="t-etudiant">Etudiant</a>
-                                    </li>
+                                    </li>@endcan
                                 </ul>
                             </li>
+                            @endcan
+                                @can('liste-utilisateur')
                             <li>
                                 <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Liste des
                                     utilisateurs</a>
                                 <ul class="sub-menu mm-collapse" aria-expanded="true">
+                                    @can('liste-utilisateur-personnel')
                                     <li><a href="{{ Route('user.list-personnel') }}"
                                            data-key="t-personnel">Personnel</a>
                                     </li>
+                                    @endcan
+                                        @can('liste-utilisateur-etudiant')
                                     <li><a href="{{ Route('user.list-etudiant') }}" data-key="t-etudiant">Etudiant</a>
                                     </li>
+                                        @endcan
                                 </ul>
                             </li>
+                                @endcan
                         </ul>
                     </li>
                 @endcan
@@ -354,7 +365,7 @@
                     </li>
                 @endcan
                 <!-- Paramètres de l'application -->
-                @can('admin')
+                @can('parametres')
                     <li>
                         <a href="javascript: void(0);" class="has-arrow">
                             <i data-feather="settings"></i>
