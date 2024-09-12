@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Emploi du temps</title>
+    <title>Cours ajoutés au module</title>
     <style>
         /* Styles CSS pour le PDF */
         body {

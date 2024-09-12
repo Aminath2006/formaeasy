@@ -58,7 +58,7 @@
                                         <label for="nom" class="form-label">Nom <span class="text-danger" >*</span> </label>
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                                value="{{ old('nom') }}" name="nom" id="nom"
-                                               placeholder="Nom de la ressource">
+                                               placeholder="Nom de la depnses">
 
                                         @error('nom')
                                         <div class="my-4">
@@ -71,7 +71,7 @@
                                     <div class="col-md-12">
                                         <label for="description" class="form-label">Description</label>
                                         <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description"
-                                                  placeholder="Description de la ressource">{{ old('description') }}</textarea>
+                                                  placeholder="Entrez une description">{{ old('description') }}</textarea>
 
                                         @error('description')
                                         <div class="my-4">
@@ -85,7 +85,7 @@
                                         <label for="prix" class="form-label">Prix <span class="text-danger" >*</span></label>
                                         <input type="number" class="form-control @error('prix') is-invalid @enderror"
                                                value="{{ old('prix') }}" name="prix" id="prix"
-                                               placeholder="Prix de la ressource">
+                                               placeholder="Entrez le prix">
 
                                         @error('prix')
                                         <div class="my-4">
@@ -122,7 +122,7 @@
                 </div>
 
             </div>
-            <div class="col-8">
+            <div class="col-md-8">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste des dépenses de la journée</h4>
@@ -130,7 +130,7 @@
                     <div class="card-body">
                         <form method="get" class="formfilter">
                             <div class="row mb-4">
-                                <div class="col-md-4">
+                                <div class="col-md-6">
                                     <label for="tab-formation_id" class="form-label">Formation <span class="text-danger">*</span></label>
                                     <select class="form-select" name="tab-formation_id" id="tab-formation_id">
                                         @foreach($formations as $formation)
@@ -140,12 +140,12 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-6 "">
                                     <label for="nom">Nom dépense</label>
                                     <input type="text" class="form-control" name="nom" id="nom" value="{{ request()->get('nom') }}">
                                 </div>
 
-                                <div class="col-4" style="margin-top: 27px">
+                                <div class="col-md-4  col-6 mt-md-3" style="margin-top: 27px">
                                     <button class="btn btn-primary" type="submit" name="filterd">
                                         <i class="fa fa-filter"></i>
                                         <span>Filtrer</span>
@@ -153,7 +153,7 @@
                                 </div>
                             </div>
                         </form>
-                        <div class="mb-2">
+                        <div class="mb-2 col-md-4  mt-md-0 mt-2">
                             <form id="exportForm" action="{{ route('get-ressource-journalier-dpf') }}" method="get">
                                 @csrf
                                 <input type="hidden" name="nom_input" id="nom_input">
@@ -164,7 +164,7 @@
                                 </button>
                             </form>
                         </div>
-                        <div class="table-responsive">
+                        <div class="table-responsive mt-md-0 mt-2">
                             <table id="ressource-table" class="table table-bordered align-middle mb-0">
 
                                 <thead>

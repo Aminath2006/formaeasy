@@ -35,7 +35,7 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-4">
+            <div class="col-md-4">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Ajouter un cours</h4>
@@ -81,7 +81,7 @@
                     </form> <!-- end form -->
                 </div>
             </div>
-            <div class="col-8">
+            <div class="col-md-8">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste des cours</h4>
