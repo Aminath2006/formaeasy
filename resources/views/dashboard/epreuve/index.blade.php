@@ -110,7 +110,7 @@
                                     <h4 class="card-title">Liste des épreuves</h4>
                                 </div>
 
-                                <div class="col-6 my-3">
+                                <div class="col-md-6 my-3">
                                     <select required class="form-select @error('cours') is-invalid @enderror"
                                             name="cours"
                                             id="coursfilter">
@@ -121,11 +121,11 @@
                                     </select>
                                     <div class="alert alert-danger d-none" id="error-formation_id"></div>
                                 </div>
-                                <div class="col-2">
+                                <div class="col-md-2">
                                     <form action="{{route('epreuves.pdf')}}" method="post">
                                         <input type="hidden" name="fmcp" value="all" id="fmcp">
                                         @csrf
-                                        <button id="pdf" class="btn btn-light waves-effect waves-light me-2"
+                                        <button id="pdf" class="btn btn-sm btn-light waves-effect waves-light me-2"
                                                 title="Exporter" type="submit" name="print">
                                             <i class="bi bi-file-earmark-pdf-fill"></i>
                                             <span>Exporter</span>
