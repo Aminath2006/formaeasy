@@ -67,20 +67,20 @@
                                             @enderror
                                         </div>
 
-                                        <div class="col-md-12">
-                                            <label for="cours" class="form-label">Cours (Cours lié à un
-                                                professeur) <span class="text-danger">*</span> </label>
-                                            <select required class="form-select @error('cours') is-invalid @enderror"
-                                                name="cours" id="cours">
-                                                <option value="all">Tous Les Cours</option>
-                                                @foreach ($cours as $cour)
-                                                    <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                                                @endforeach
-                                            </select>
+                                        <div class="mt-2" >
+                                            <label for="id_label_single">
+                                                Cours (Cours lié à un professeur) <span class="text-danger">*</span> </label>
+                                                <select id="cours" name="cours"  class="js-exemple-theme-single  form-control @error('cours') is-invalid @enderror "   >
+                                                    <option value="">Sélectionner un cours</option>
+                                                    @foreach ($cours as $cour)
+                                                        <option value="{{ $cour['id'] }}" >{{ $cour['nom'] }}</option>
+                                                    @endforeach
+                                                </select>
+
                                             @error('cours')
-                                                <div class="my-4">
-                                                    <span class="alert alert-danger">{{ $message }}</span>
-                                                </div>
+                                            <div class="my-4">
+                                                <span class="alert alert-danger">{{ $message }}</span>
+                                            </div>
                                             @enderror
                                         </div>
                                     </div>
@@ -89,7 +89,7 @@
 
                                     </div>
 
-                                    <div class="d-flex ">
+                                    <div class="d-flex mt-2 ">
                                         <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
                                             <i class="fa fa-plus-circle"></i> Ajouter
                                         </button>
@@ -105,37 +105,36 @@
                 <div class="col-md-8">
                     <div class="card">
                         <div class="card-header">
-                            <div class="row d-flex align-items-center justify-content-between">
-                                <div class="col">
                                     <h4 class="card-title">Liste des épreuves</h4>
-                                </div>
+                        </div>
+                        <div class="card-body">
 
-                                <div class="col-md-6 my-3">
-                                    <select required class="form-select @error('cours') is-invalid @enderror"
-                                            name="cours"
-                                            id="coursfilter">
-                                        <option value="all">Tous les cours</option>
-                                        @foreach ($cours as $cour)
-                                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                                        @endforeach
-                                    </select>
-                                    <div class="alert alert-danger d-none" id="error-formation_id"></div>
-                                </div>
-                                <div class="col-md-2 mx-2">
-                                    <form action="{{route('epreuves.pdf')}}" method="post">
-                                        <input type="hidden" name="fmcp" value="all" id="fmcp">
-                                        @csrf
-                                        <button id="pdf" class="btn btn-sm btn-light waves-effect waves-light me-2"
-                                                title="Exporter" type="submit" name="print">
-                                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                                            <span>Exporter</span>
-                                        </button>
-                                    </form>
+                            <div>
+                                <div class="row mb-2" >
+                                    <div class="col-md-6 ">
+                                        <select required class=" js-exemple-theme-single form-control @error('cours') is-invalid @enderror"
+                                                name="cours"
+                                                id="coursfilter">
+                                            <option value="all">Tout les cours</option>
+                                            @foreach ($cours as $cour)
+                                                <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="alert alert-danger d-none" id="error-formation_id"></div>
+                                    </div>
+                                    <div class="col-md-2 ">
+                                        <form action="{{route('epreuves.pdf')}}" method="post">
+                                            <input type="hidden" name="fmcp" value="all" id="fmcp">
+                                            @csrf
+                                            <button id="pdf" class="btn btn-light waves-effect waves-light "
+                                                    title="Exporter" type="submit" name="print">
+                                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                                <span>Exporter</span>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="card-body">
 
                             <div class="table-responsive">
                                 <table id="epreuve-table" class="table table-bordered align-middle mb-0">
@@ -160,7 +159,7 @@
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $epreuve->nom }}</td>
                                                     <td>{{ $epreuve->cours }}</td>
-                                                    <td>{{ $epreuve->created_at->format('D, M Y') }}</td>
+                                                    <td>{{ $epreuve->date_limite}}</td>
                                                     <td class="d-flex">
                                                         @if ($epreuve->file)
                                                             <span class="d-flex  ms-2 justify-content-between">
@@ -230,17 +229,9 @@
     <script>
         var table = $('#epreuve-table').DataTable({});
 
-        // In your Javascript (external .js resource or <script> tag)
-        $(document).ready(function() {
-            $('#cours').select2({
-                theme: "dark"
-            });
-        });
-        $(document).ready(function() {
-            $('#coursfilter').select2({
-                theme: "dark"
-            });
-        });
+        $ ( ".js-exemple-theme-single" ). select2 ({
+            thème : "dark" });
+
 
         $('#coursfilter').on('change', function() {
             let cours_id = $('#coursfilter').val();

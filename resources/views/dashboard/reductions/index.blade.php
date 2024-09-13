@@ -142,3 +142,17 @@
         </div>
     </div>
 @endsection
+
+@section('scripts')
+    <script>
+        $(document).ready(function() {
+            $('#start_date').on('change', function(e) {
+                $('#end_date').attr('min', $(this).val());
+            });
+
+            $('#end_date').on('change', function(e) {
+                $('#start_date').attr('max', $(this).val());
+            });
+        });
+    </script>
+@endsection

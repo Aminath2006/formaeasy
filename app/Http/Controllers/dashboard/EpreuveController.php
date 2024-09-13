@@ -211,10 +211,7 @@ class EpreuveController extends Controller
             $epreuve->save();
             notify()->success('Fichier ajoutée avec succès.', 'Succès');
 
-            return redirect()->route('epreuves.edit');
         }
-        notify()->error('Il y a eu un problème lors du téléchargement du fichier.', 'Erreur De Téléchargement');
-
         return back();
     }
 
@@ -255,6 +252,7 @@ class EpreuveController extends Controller
         $request->validate([
             'nom' => 'required|string|max:255',
             'date_limite' => 'required|date',
+            'formation_module_cours_personnels_id' => 'required|exists:formation_module_cours_personnels,id',
         ]);
 
         // Vérifier si une autre épreuve existe avec le même nom pour le même cours
@@ -270,10 +268,10 @@ class EpreuveController extends Controller
         }
 
         // Mise à jour des données de l'épreuve
-        $epreuve->update($request->only(['nom', 'date_limite']));
+        $epreuve->update($request->only(['nom', 'date_limite','formation_module_cours_personnels_id']));
 
         notify()->success('Epreuve modifiée avec succès.', 'Succès');
-        return redirect()->back();
+        return redirect()->route('epreuves.index');
     }
 
 

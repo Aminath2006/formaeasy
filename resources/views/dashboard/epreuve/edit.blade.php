@@ -61,36 +61,37 @@
                 <div class="col-12">
                     <div class="card">
                         <div class="card-header">
-                            <div class="row d-flex align-items-center justify-content-between">
-                                <div class="col">
-                                    <h4 class="card-title">Liste des épreuve</h4>
-                                </div>
-                                <div class="col-6 my-3">
-                                    <select required class="form-select @error('cours') is-invalid @enderror" name="cours"
-                                        id="coursfilter">
-                                        <option value="all">Tous Les cours</option>
-                                        @foreach ($cours as $cour)
-                                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                                        @endforeach
-                                    </select>
-                                    <div class="alert alert-danger d-none" id="error-formation_id"></div>
-                                </div>
-                                <div class="col-2">
-                                    <form action="{{route('epreuves.pdf')}}" method="post">
-                                        <input type="hidden" name="fmcp" value="all" id="fmcp">
-                                        <input type="hidden" name="is_personnel" value="1" >
-                                        @csrf
-                                        <button id="pdf" class="btn btn-sm btn-light waves-effect waves-light me-2"
-                                                title="Exporter" type="submit" name="print">
-                                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                                            <span>Exporter</span>
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
+                            <h4 class="card-title">Liste des épreuve</h4>
                         </div>
 
                         <div class="card-body">
+                            <div>
+                                <div class="row mb-2">
+                                    <div class="col-md-6 ">
+                                        <select required
+                                                class=" js-exemple-theme-single form-control @error('cours') is-invalid @enderror"
+                                                name="cours"
+                                                id="coursfilter">
+                                            <option value="all">Tout les cours</option>
+                                            @foreach ($cours as $cour)
+                                                <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
+                                            @endforeach
+                                        </select>
+                                        <div class="alert alert-danger d-none" id="error-formation_id"></div>
+                                    </div>
+                                    <div class="col-md-2 ">
+                                        <form action="{{route('epreuves.pdf')}}" method="post">
+                                            <input type="hidden" name="fmcp" value="all" id="fmcp">
+                                            @csrf
+                                            <button id="pdf" class="btn btn-light waves-effect waves-light "
+                                                    title="Exporter" type="submit" name="print">
+                                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                                <span>Exporter</span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
 
 
                             <div class="table-responsive">
@@ -183,11 +184,8 @@
 
         });
 
-        $(document).ready(function() {
-            $('#coursfilter').select2({
-                theme: "dark"
-
-            });
+        $(".js-exemple-theme-single").select2({
+            thème: "dark"
         });
 
         $('#coursfilter').on('change', function() {

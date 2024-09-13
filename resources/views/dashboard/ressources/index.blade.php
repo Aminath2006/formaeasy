@@ -199,7 +199,6 @@
             }
         });
 
-
         $('#date_debut').on('change', function(e) {
             $('#date_fin').attr('min', $(this).val());
         });
