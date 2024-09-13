@@ -110,19 +110,6 @@
                                                         class="btn btn-info btn-sm ms-2" title="Voir plus">
                                                         <i class="fa fa-eye"></i>
                                                     </a>
-                                                    <a href="{{ route('personnels.edit', $personnel->id) }}"
-                                                        class="btn btn-primary btn-sm ms-2"
-                                                        title="Modifier info. personnel">
-                                                        <i class="fa fa-edit"></i>
-                                                    </a>
-                                                    <form action="{{ route('personnels.destroy', $personnel->id) }}"
-                                                        method="POST" class="d-inline ms-2"
-                                                        onsubmit="return confirm('Voulez-vous Vraiment Supprimer Ce Personnel');">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="btn btn-danger btn-sm"><i
-                                                                class="fa fa-trash"></i> </button>
-                                                    </form>
                                                 </span>
                                             </td>
                                         </tr>
