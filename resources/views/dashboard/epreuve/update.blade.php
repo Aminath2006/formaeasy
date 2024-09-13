@@ -74,13 +74,16 @@
                                         </div>
                                     </div>
 
-                                    <div class="mt-2" >
+                                    <div class="mt-2">
                                         <label for="id_label_single">
-                                            Cours (Cours lié à un professeur) <span class="text-danger">*</span> </label>
-                                        <select id="cours" name="formation_module_cours_personnels_id"  class="js-exemple-theme-single  form-control @error('formation_module_cours_personnels_id') is-invalid @enderror "   >
+                                            Cours (Cours lié à un professeur) <span class="text-danger">*</span>
+                                        </label>
+                                        <select id="cours" name="formation_module_cours_personnels_id"
+                                                class="js-exemple-theme-single  form-control @error('formation_module_cours_personnels_id') is-invalid @enderror ">
                                             <option value="">Sélectionner un cours</option>
                                             @foreach ($cours as $cour)
-                                                <option value="{{ $cour['id'] }}" {{ $epreuve->formation_module_cours_personnels_id == $cour['id'] ? 'selected' : '' }} >{{ $cour['nom'] }}</option>
+                                                <option
+                                                    value="{{ $cour['id'] }}" {{ $epreuve->formation_module_cours_personnels_id == $cour['id'] ? 'selected' : '' }} >{{ $cour['nom'] }}</option>
                                             @endforeach
                                         </select>
 
@@ -112,33 +115,32 @@
                             <h4 class="card-title">Liste des épreuves</h4>
                         </div>
                         <div class="card-body">
-                            <div>
-                                <div class="row mb-2">
-                                    <div class="col-md-6 ">
-                                        <select required
-                                                class=" js-exemple-theme-single form-control @error('cours') is-invalid @enderror"
-                                                name="cours"
-                                                id="coursfilter">
-                                            <option value="all">Tout les cours</option>
-                                            @foreach ($cours as $cour)
-                                                <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
-                                            @endforeach
-                                        </select>
-                                        <div class="alert alert-danger d-none" id="error-formation_id"></div>
-                                    </div>
-                                    <div class="col-md-2 ">
-                                        <form action="{{route('epreuves.pdf')}}" method="post">
-                                            <input type="hidden" name="fmcp" value="all" id="fmcp">
-                                            @csrf
-                                            <button id="pdf" class="btn btn-light waves-effect waves-light "
-                                                    title="Exporter" type="submit" name="print">
-                                                <i class="bi bi-file-earmark-pdf-fill"></i>
-                                                <span>Exporter</span>
-                                            </button>
-                                        </form>
-                                    </div>
+                            <div class="row mb-2">
+                                <div class="col-md-6 ">
+                                    <select required
+                                            class=" js-exemple-theme-single form-control @error('cours') is-invalid @enderror"
+                                            name="cours"
+                                            id="coursfilter">
+                                        <option value="all">Tout les cours</option>
+                                        @foreach ($cours as $cour)
+                                            <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
+                                        @endforeach
+                                    </select>
+                                    <div class="alert alert-danger d-none" id="error-formation_id"></div>
+                                </div>
+                                <div class="col-md-2 mt-2 mt-md-0  ">
+                                    <form action="{{route('epreuves.pdf')}}" method="post">
+                                        <input type="hidden" name="fmcp" value="all" id="fmcp">
+                                        @csrf
+                                        <button id="pdf" class="btn btn-light waves-effect waves-light "
+                                                title="Exporter" type="submit" name="print">
+                                            <i class="bi bi-file-earmark-pdf-fill"></i>
+                                            <span>Exporter</span>
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
+
 
                             <div class="table-responsive">
                                 <table id="epreuve-table" class="table table-bordered align-middle mb-0">
