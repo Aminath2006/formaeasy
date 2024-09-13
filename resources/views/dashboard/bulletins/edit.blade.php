@@ -29,7 +29,7 @@
             </div>
 
             <div class="row">
-                <div class="col-4" >
+                <div class="col-md-4" >
                     <div class="card">
                         <div class="card-header">
                             <h4 class="card-title">Ajouter bulletin</h4>
@@ -72,10 +72,10 @@
                     </div>
                 </div>
 
-                <div class="col-8" >
+                <div class="col-md-8" >
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Tableau de note</h4>
+                            <h4 class="card-title">Tableau des bulletins</h4>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
