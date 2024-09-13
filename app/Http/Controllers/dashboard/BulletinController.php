@@ -13,7 +13,7 @@ class BulletinController extends Controller
     public function index()
     {
         $bulletins = Bulletins::where('isdelete', false)->get();
-        $formations = Formation::where('isdelete', false)->get();
+        $formations = Formation::where('isdelete', false)->where('cloture', false)->get();
         $periodes = Plannification::where('isdelete', false)->get();
         return view('dashboard.bulletins.index', compact('bulletins','formations','periodes'));
     }

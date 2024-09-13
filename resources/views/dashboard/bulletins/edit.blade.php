@@ -99,7 +99,7 @@
 {{--                                            <td>{{ $bulletin->plannifications->nom }}</td>--}}
 {{--                                            <td>{{ $bulletin->critere_de_validation_formations_id == 1 ? 'oui' : 'non' }}</td>--}}
                                             <td>
-                                                <a href="{{ route('bulletins.edit', $bulletin->id) }}" class="btn btn-warning btn-sm "><i class="fa fa-edit"></i></a>
+                                                <a href="{{ route('bulletins.edit', $bulletin->id) }}" class="btn btn-primary btn-sm "><i class="fa fa-edit"></i></a>
                                                 <form action="{{ route('bulletins.destroy', $bulletin->id) }}" method="POST" style="display: inline;">
                                                     @csrf
                                                     @method('DELETE')
