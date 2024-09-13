@@ -90,6 +90,7 @@ Route::middleware('auth')->group(function () {
 
     // CRUD Cours
     Route::resource('cours', CoursController::class)->middleware(['permission:ajouter-cours'])->middleware(['permission:modifier-cours'])->middleware(['permission:supprimer-cours']);
+    Route::get('/associe/cours/personnel', [PersonnelController::class, 'cours_personnel'])->name('cours.personnel')->middleware(['permission:ajouter-cours'])->middleware(['permission:modifier-cours'])->middleware(['permission:supprimer-cours']);
     Route::get('/cours/search/filtre', [CoursController::class, 'cours_search'])->name('cours.search')->middleware(['permission:modifier-cours']);
     Route::get('/cours/export-pdf', [CoursController::class, 'Cours_exportPdf'])->name('cours.export.pdf')->middleware(['permission:modifier-cours']);
 

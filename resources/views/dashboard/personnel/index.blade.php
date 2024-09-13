@@ -135,6 +135,24 @@
                                             @enderror
                                         </div>
                                     </div>
+                                    <div class="my-3 form-group">
+                                        {{-- <input id="peut_donner_cours" type="checkbox" class="form-check-input " value="1"
+                                            name="peut_donner_cours"> --}}
+                                        <label for="peut_donner_cours" class="form-label">Ce personnel peut-il donner des cours ? <span class="text-danger">*</span></label>
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <input type="radio" class="form-radio-primary @error('peut_donner_cours') is-invalid @enderror" name="peut_donner_cours" id="oui" required value="1"><label for="oui" class="mx-2">Oui</label>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <input type="radio" class="form-radio-primary @error('peut_donner_cours') is-invalid @enderror" name="peut_donner_cours" id="non" required value="0"><label for="non" class="mx-2">Non</label>
+                                            </div>
+                                            @error('peut_donner_cours')
+                                            <div class="my-4">
+                                                <span class="alert alert-danger">{{ $message }}</span>
+                                            </div>
+                                            @enderror
+                                        </div>
+                                    </div>
 
                                     <div class="d-flex justify-content-start">
                                         <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
@@ -222,10 +240,6 @@
                                                 <td>{{ $personnel->adresse }}</td>
                                                 <td>
                                                     <span class="d-flex">
-                                                        <a href="{{ route('personnels.show', $personnel->id) }}"
-                                                           class="btn btn-info btn-sm ms-2" title="Voir plus">
-                                                            <i class="fa fa-eye"></i>
-                                                        </a>
                                                         <a href="{{ route('personnels.edit', $personnel->id) }}"
                                                            class="btn btn-primary btn-sm ms-2"
                                                            title="Modifier info. personnel">

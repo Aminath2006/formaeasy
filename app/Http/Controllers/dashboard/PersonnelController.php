@@ -17,7 +17,7 @@ class PersonnelController extends Controller
      */
     public function index()
     {
-        $personnels = Personnel::where('isdelete', false);
+        $personnels = Personnel::where('isdelete', false)->where('peut_donner_cours', false);
         $q = null;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
@@ -26,7 +26,7 @@ class PersonnelController extends Controller
                     ->orWhere('prenom', 'LIKE', '%' . $q . '%');
             });
         }
-        if (isset($_GEt['reset'])) {
+        if (isset($_GET['reset'])) {
             $_GET['search'] = null;
             return redirect()->route('personnels.index');
         }
@@ -40,6 +40,38 @@ class PersonnelController extends Controller
         $personnels = $personnels->paginate(10);
         return view('dashboard.personnel.index', compact('personnels', 'q'));
     }
+
+    public function cours_personnel()
+    {
+        $personnelsQuery = Personnel::where('isdelete', false)->where('peut_donner_cours', true);
+        $personnels = $personnelsQuery;
+        $q = null;
+        if (isset($_GET['sort'])) {
+            $q = $_GET['search'];
+            $personnels = $personnelsQuery->where(function ($query) use ($q) {
+                $query->where('nom', 'LIKE', '%' . $q . '%')
+                    ->orWhere('prenom', 'LIKE', '%' . $q . '%');
+            });
+        }
+        if (isset($_GET['reset'])) {
+            $_GET['search'] = null;
+            return redirect()->route('cours.personnel');
+        }
+        if (isset($_GET['print'])) {
+            $q = $_GET['search'];
+            $personnels = Personnel::where('isdelete', false)
+                ->where('peut_donner_cours', true)
+                ->where('nom', 'LIKE', '%' . $q . '%')
+                ->orWhere('prenom', 'LIKE', '%' . $q . '%')
+                ->paginate(10);
+            $pdf = PDF::loadView('pdf.personnelList', compact('personnels', 'q'))
+                ->setPaper('A4');
+            return $pdf->download('ListePersonnel.pdf');
+        }
+        $personnels = $personnels->paginate(10);
+        return view('dashboard.personnel.coursPersonnel', compact('personnels', 'q'));
+    }
+
 
     /**
      * Show the form for creating a new resource.
@@ -61,6 +93,7 @@ class PersonnelController extends Controller
             'phone' => 'required|string|max:15',
             'adresse' => 'nullable|string|max:1000',
             'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'peut_donner_cours' => 'required|string',
         ], [
             'nom.required' => 'Le nom est obligatoire.',
             'nom.string' => 'Le nom doit être une chaîne de caractères.',
@@ -84,9 +117,9 @@ class PersonnelController extends Controller
             'photo.image' => 'Le fichier doit être une image.',
             'photo.mimes' => 'La photo doit être au format : jpeg, png, jpg ou gif.',
             'photo.max' => 'La photo ne peut pas dépasser 2 Mo.',
+
+            'peut_donner_cours.required' => 'Répondez par Oui ou par Non.',
         ]);
-
-
 
         if ($request->hasFile('photo')) {
             $imagePath = $request->file('photo');
@@ -108,7 +141,7 @@ class PersonnelController extends Controller
     {
         // Récupérer toutes les formations
         $formations = Formation::where('cloture', 0)->where('isdelete', false)->get();
-    
+
         // Récupérer les informations du personnel depuis la vue
         $personnelInfos = PersonnelInfo::where('personnel_id', $personnel->id)->get();
 
@@ -169,7 +202,9 @@ class PersonnelController extends Controller
             'sexe' => 'required|string|max:255',
             'phone' => 'required|string|max:15',
             'adresse' => 'nullable|string|max:1000',
-            'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'peut_donner_cours' => 'required|string',
+
         ], [
             'nom.required' => 'Le nom est obligatoire.',
             'nom.string' => 'Le nom doit être une chaîne de caractères.',
@@ -189,10 +224,11 @@ class PersonnelController extends Controller
             'adresse.string' => "L'adresse doit être une chaîne de caractères.",
             'adresse.max' => "L'adresse ne peut pas dépasser 1000 caractères.",
 
-            'photo.required' => 'La photo est obligatoire.',
             'photo.image' => 'Le fichier doit être une image.',
             'photo.mimes' => 'La photo doit être au format : jpeg, png, jpg ou gif.',
             'photo.max' => 'La photo ne peut pas dépasser 2 Mo.',
+
+            'peut_donner_cours.required' => 'Répondez par Oui ou par Non.',
         ]);
 
 

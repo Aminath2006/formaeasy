@@ -31,8 +31,8 @@
                         </div>
                         <div class="card-body d-flex justify-content-between">
                             <div class="img-responsive overflow-auto w-auto" style="max-width: 81%; margin:auto">
-                                <img src="{{ asset('storage/enseignants/' . $personnel->photo) }}"
-                                    alt="Image du personnel" class="img-fluid">
+                                <img src="{{ asset('storage/enseignants/' . $personnel->photo) }}" alt="Image du personnel"
+                                    class="img-fluid">
                             </div>
                         </div>
                     </div>
@@ -86,9 +86,9 @@
                                                     <div class="mx-2">
                                                         <h6>Module: {{ $moduleNom }}</h6>
                                                     </div>
-                                                    <button type="button" class="btn btn-info btn-sm" title="Voir les cours"
-                                                        data-bs-toggle="modal" data-bs-target="#coursModal"
-                                                        data-formation="{{ $formationNom }}"
+                                                    <button type="button" class="btn btn-info btn-sm"
+                                                        title="Voir les cours" data-bs-toggle="modal"
+                                                        data-bs-target="#coursModal" data-formation="{{ $formationNom }}"
                                                         data-module="{{ $moduleNom }}"
                                                         data-cours="{{ json_encode($cours) }}">
                                                         <i class="fas fa-eye"></i>
@@ -166,6 +166,11 @@
                                     </thead>
                                     <tbody id="Cour-list">
                                         <!-- Modules will be loaded here dynamically -->
+                                        <tr>
+                                            <td colspan="3" class="text-center">
+                                                Aucune donnée disponible
+                                            </td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div> <!-- end table-responsive -->
@@ -188,6 +193,11 @@
                                     </thead>
                                     <tbody id="cours-list">
                                         <!-- Cours ajoutés seront chargés ici dynamiquement -->
+                                        <tr>
+                                            <td colspan="2" class="text-center">
+                                                Aucune donnée disponible
+                                            </td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div> <!-- end table-responsive -->
@@ -243,6 +253,14 @@
                                 $('#moduleName').append('<option value="' + module.id +
                                     '">' + module.nom + '</option>');
                             });
+                            $('#cours-list').empty();
+                            $('#cours-list').append(
+                                '<tr><td colspan="3" class="text-center">Aucune module selectionnée</td></tr>'
+                            );
+                            $('#Cour-list').empty();
+                            $('#Cour-list').append(
+                                '<tr><td colspan="3" class="text-center">Aucune module selectionnée</td></tr>'
+                            );
                         },
                         error: function(xhr, status, error) {
                             console.error('Erreur lors de la récupération des modules:', error);
@@ -251,6 +269,14 @@
                 } else {
                     $('#moduleName').empty();
                     $('#moduleName').append('<option value="">Veuillez choisir une formation</option>');
+                    $('#cours-list').empty();
+                    $('#cours-list').append(
+                        '<tr><td colspan="3" class="text-center">Aucune formation selectionnée</td></tr>'
+                    );
+                    $('#Cour-list').empty();
+                    $('#Cour-list').append(
+                        '<tr><td colspan="3" class="text-center">Aucune formation selectionnée</td></tr>'
+                    );
                 }
             });
 
@@ -316,6 +342,15 @@
                             console.error('Erreur lors de la sélection des cours:', error);
                         }
                     });
+                } else {
+                    $('#cours-list').empty();
+                    $('#cours-list').append(
+                        '<tr><td colspan="3" class="text-center">Aucune module selectionné</td></tr>'
+                    );
+                    $('#Cour-list').empty();
+                    $('#Cour-list').append(
+                        '<tr><td colspan="3" class="text-center">Aucune module selectionné</td></tr>'
+                    );
                 }
             });
 
@@ -358,7 +393,8 @@
                     },
                     error: function(xhr, status, error) {
                         // Afficher un message d'erreur en cas d'erreur AJAX
-                        showNotification('error', 'Erreur', "Une erreur s'est produite. Veuillez réessayer.");
+                        showNotification('error', 'Erreur',
+                            "Une erreur s'est produite. Veuillez réessayer.");
 
                     }
                 });
