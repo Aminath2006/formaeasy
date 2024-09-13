@@ -44,7 +44,7 @@
                 <div class="row">
                     <div class="col-5">
                         <select name="" class="form-select" id="formation">
-                            <option value="">Choisir une formation</option>
+                            <option value="" >Choisir une formation</option>
                         </select>
                     </div>
                     <div class="col-5">
@@ -70,7 +70,9 @@
                                     </tr>
                                     </thead>
                                     <tbody id="moduleTableBody">
-
+                                    <tr>
+                                        <td colspan="3" > Aucune donnée disponible </td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div> <!-- end table-responsive -->
@@ -100,13 +102,15 @@
                                     <tr>
                                         <th>N°</th>
                                         <th>Cours</th>
-                                        <th colspan="0">Coefficient</th>
-                                        <th colspan="0">Moyenne</th>
-                                        <th colspan="0">Action</th>
+                                        <th >Coefficient</th>
+                                        <th >Moyenne</th>
+                                        <th >Action</th>
                                     </tr>
                                     </thead>
                                     <tbody id="cours-list">
-                                    <!-- Cours ajoutés seront chargés ici dynamiquement -->
+                                      <tr>
+                                          <td colspan="5" > Aucune donnée disponible </td>
+                                      </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -138,7 +142,7 @@
                             if (response.success) {
                                 $('#formation').empty(); // Vider les formations existantes
                                 $('#formation').append(
-                                    '<option value="">Choisir une formation</option>');
+                                    '<option value=""  >Choisir une formation</option>');
                                 $.each(response.formations, function (index, formation) {
                                     $('#formation').append(
                                         '<option value="' + formation.id + '">' + formation
@@ -204,24 +208,51 @@
                             _token: '{{ csrf_token() }}'
                         },
                         success: function (response) {
-                            $('#moduleTableBody').empty();
-                            $('#moduleTableBody').append(response.html);
-                            if (count == 0) {
-                                $('.cours-table').DataTable({
-                                    language: {}
-                                });
-                                count = 1;
+                            // Vérifier si le DataTable est initialisé avant de le détruire
+                            if ($.fn.DataTable.isDataTable('.cours-table')) {
+                                $('.cours-table').DataTable().destroy();
                             }
 
-                            getCoursAddByModule(formationId, moduleId);
+                            // Vider le corps du tableau
+                            $('#moduleTableBody').empty();
 
+                            // Insérer le nouveau contenu
+                            $('#moduleTableBody').append(response.html);
+
+                            // Réinitialiser le DataTable après avoir inséré les nouvelles données
+                            $('.cours-table').DataTable({
+                                // Tes options DataTable ici, si nécessaire
+                            });
+
+                            // Appel de la fonction pour obtenir les cours ajoutés par module
+                            getCoursAddByModule(formationId, moduleId);
                         },
                         error: function (xhr, status, error) {
-                            console.error(error);
+                            // Afficher une erreur si l'appel échoue
+                            console.error("Erreur lors du chargement des cours :", error);
                         }
                     });
+                } else {
+                    // Si moduleId ou formationId est manquant, détruire et afficher les messages par défaut
+                    if ($.fn.DataTable.isDataTable('.cours-table')) {
+                        $('.cours-table').DataTable().destroy();
+                    }
+
+                    // Vider et réinitialiser le tableau avec le message par défaut
+                    $('#moduleTableBody').empty();
+                    $('#moduleTableBody').append(
+                        '<tr><td colspan="3" class="text-center">Aucun module ajouté</td></tr>'
+                    );
+
+                    // Vider et réinitialiser la liste des cours avec un message par défaut
+                    $('#cours-list').empty();
+                    $('#cours-list').append(
+                        '<tr><td colspan="5" class="text-center">Aucun module ajouté</td></tr>'
+                    );
+
                 }
             });
+
 
             function updateButtonState(coursId, action) {
                 if (action === 'add') {

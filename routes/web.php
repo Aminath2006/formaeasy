@@ -322,7 +322,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/epreuves', [EpreuveController::class, 'index'])->name('epreuves.index')->middleware(['permission:create-epreuve']);
     Route::post('/epreuves', [EpreuveController::class, 'store'])->name('epreuves.store')->middleware(['permission:create-epreuve']);
     Route::get('/epreuves/personnel', [EpreuveController::class, 'personnel_view'])->name('epreuves.personnel')->middleware(['permission:upload-epreuve']);
-    Route::post('/epreuves/personnel', [EpreuveController::class, 'personnel_store'])->name('epreuves.personnel.store')->middleware(['permission:upload-epreuve']);
+    Route::patch('/epreuves/personnel', [EpreuveController::class, 'personnel_store'])->name('epreuves.personnel.store')->middleware(['permission:upload-epreuve']);
     Route::get('/epreuves/edit/{epreuve}', [EpreuveController::class, 'edit'])->name('epreuves.edit')->middleware(['permission:create-epreuve']);
     Route::patch('/epreuves/edit/{epreuve}', [EpreuveController::class, 'update'])->middleware(['permission:create-epreuve']);
     Route::get('/epreuves/listcours', [EpreuveController::class, 'getCours'])->name('epreuve.getcours')->middleware(['permission:create-epreuve']);

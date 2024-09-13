@@ -81,7 +81,7 @@
                                         <th>Pourcentage</th>
 
                                         <th>Description</th>
-                                        <th>Date début </th>
+                                        <th>Date début</th>
                                         <th>Date fin</th>
                                         <th>Actions</th>
                                     </tr>
@@ -98,7 +98,9 @@
                                             <td>{{ $reduction->end_date }}</td>
                                             <td>
                                                 <!-- Formulaire de mise à jour -->
-                                                <a class="btn btn-info btn-sm" href="{{ route('reductions.edit', $reduction->id)}}" ><i class="fa fa-edit"></i>
+                                                <a class="btn btn-info btn-sm"
+                                                   href="{{ route('reductions.edit', $reduction->id)}}"><i
+                                                        class="fa fa-edit"></i>
                                                 </a>
                                                 <!-- Formulaire de suppression -->
                                                 <form action="{{ route('reductions.destroy', $reduction) }}"
@@ -129,4 +131,18 @@
                 </div>
             </div>
         </div>
+        @endsection
+
+        @section('scripts')
+            <script>
+                $(document).ready(function () {
+                    $('#start_date').on('change', function (e) {
+                        $('#end_date').attr('min', $(this).val());
+                    });
+
+                    $('#end_date').on('change', function (e) {
+                        $('#start_date').attr('max', $(this).val());
+                    });
+                });
+            </script>
 @endsection
