@@ -80,17 +80,17 @@
                                     </select>
                                     <div class="alert alert-danger d-none" id="error-formation_id"></div>
                                 </div>
-                                <div class="col-md-2 mt-2 mt-md-0 ">
-                                    <form action="{{route('epreuves.pdf')}}" method="post">
-                                        <input type="hidden" name="fmcp" value="all" id="fmcp">
-                                        @csrf
-                                        <button id="pdf" class="btn btn-light waves-effect waves-light "
-                                                title="Exporter" type="submit" name="print">
-                                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                                            <span>Exporter</span>
-                                        </button>
-                                    </form>
-                                </div>
+                                {{--                                <div class="col-md-2 mt-2 mt-md-0 ">--}}
+                                {{--                                    <form action="{{route('epreuves.pdf')}}" method="post">--}}
+                                {{--                                        <input type="hidden" name="fmcp" value="all" id="fmcp">--}}
+                                {{--                                        @csrf--}}
+                                {{--                                        <button id="pdf" class="btn btn-light waves-effect waves-light "--}}
+                                {{--                                                title="Exporter" type="submit" name="print">--}}
+                                {{--                                            <i class="bi bi-file-earmark-pdf-fill"></i>--}}
+                                {{--                                            <span>Exporter</span>--}}
+                                {{--                                        </button>--}}
+                                {{--                                    </form>--}}
+                                {{--                                </div>--}}
                             </div>
 
 
@@ -122,25 +122,31 @@
                                                 <td>{{ $epreuve->cours }}</td>
                                                 <td>{{ $epreuve->date_limite }}</td>
                                                 <td>
-                                                        <span class="">
-                                                                <form action="" method="POST"
-                                                                      enctype="multipart/form-data"
-                                                                      class="d-flex justify-content-between">
-                                                                    @csrf
-                                                                    @method('PATCH')
-                                                                    <input class="form-control" type="file" required
-                                                                           name="file" accept="application/pdf">
-                                                                    <input type="hidden" name="id"
-                                                                           value="{{ $epreuve->id }}">
-                                                                    <button class="btn btn-primary btn-sm"
-                                                                            type="submit">Soumettre</button>
-                                                                </form>
-                                                                @error('file')
-                                                                <span class="alert">
+                                                    <form action="" method="POST"
+                                                          enctype="multipart/form-data"
+                                                          class="d-flex justify-content-between">
+                                                        @csrf
+                                                        @method('PATCH')
+                                                        <div class="row">
+                                                            <div class="">
+                                                                <input class=" " type="file" required
+                                                                       name="file" accept="application/pdf">
+                                                            </div>
+                                                            <input type="hidden" name="id"
+                                                                   value="{{ $epreuve->id }}">
+                                                            <div class="mt-2">
+                                                                <button class="btn btn-primary btn-sm"
+                                                                        type="submit">Soumettre
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                    @error('file')
+                                                    <span class="alert alert-danger ">
                                                                     {{$message}}
                                                                 </span>
-                                                                @enderror
-                                                            </span>
+                                                    @enderror
+
                                                 </td>
                                                 <td class="d-flex flex-row">
                                                     @if ($epreuve->file)

@@ -25,25 +25,31 @@
                 <td>{{ $epreuve->cours }}</td>
                 <td>{{ $epreuve->date_limite }}</td>
                 <td>
-                                                        <span class="">
-                                                                <form action="" method="POST"
-                                                                      enctype="multipart/form-data"
-                                                                      class="d-flex justify-content-between">
-                                                                    @csrf
-                                                                    @method('PATCH')
-                                                                    <input class="form-control" type="file" required
-                                                                           name="file" accept="application/pdf">
-                                                                    <input type="hidden" name="id"
-                                                                           value="{{ $epreuve->id }}">
-                                                                    <button class="btn btn-primary btn-sm"
-                                                                            type="submit">Soumettre</button>
-                                                                </form>
-                                                                @error('file')
-                                                                <span class="alert">
+                    <form action="" method="POST"
+                          enctype="multipart/form-data"
+                          class="d-flex justify-content-between">
+                        @csrf
+                        @method('PATCH')
+                        <div class="row">
+                            <div class="">
+                                <input class=" " type="file" required
+                                       name="file" accept="application/pdf">
+                            </div>
+                            <input type="hidden" name="id"
+                                   value="{{ $epreuve->id }}">
+                            <div class="mt-2">
+                                <button class="btn btn-primary btn-sm"
+                                        type="submit">Soumettre
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    @error('file')
+                    <span class="alert alert-danger ">
                                                                     {{$message}}
                                                                 </span>
-                                                                @enderror
-                                                            </span>
+                    @enderror
+
                 </td>
                 <td class="d-flex flex-row">
                     @if ($epreuve->file)
