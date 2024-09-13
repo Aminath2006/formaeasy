@@ -46,21 +46,21 @@
                     <div class="col-md-4">
                         <label for="module">Module</label>
                         <select name="module" id="module" class="form-select">
-                            <option value="">Tous les modules</option>
+                            <option value="">Veuillez choisir une formation</option>
                         </select>
                     </div>
                     <!-- Cours -->
                     <div class="col-md-4">
                         <label for="cours">Cours</label>
                         <select name="cours" id="cours" class="form-select">
-                            <option value="">Tous les cours</option>
+                            <option value="">Veuillez choisir un module</option>
                         </select>
                     </div>
                     <!-- Statut -->
                     <div class="col-md-4">
                         <label for="statut">Statut</label>
                         <select name="statut" id="statut" class="form-select">
-                            <option value="">Tous les statuts</option>
+                            <option value="all">Tous les statuts</option>
                             <option value="1">Présent</option>
                             <option value="0">Absent</option>
                         </select>
@@ -74,7 +74,7 @@
                     <div class="col-md-4">
                         <label for="personnel">Personnel/Professeur</label>
                         <select name="personnel" id="personnel" class="form-select">
-                            <option value="">Tous les personnels</option>
+                            <option value="all">Tous les personnels</option>
                             @forelse ($personnels as $personnel)
                                 <option value="{{ $personnel->id }}">{{ $personnel->nom }} {{ $personnel->prenom }}
                                 </option>
@@ -100,7 +100,7 @@
                         <input type="date" name="end_date" id="end_date" class="form-control">
                     </div>
                 </div>
-                <div class="col-md d-flex justify-content-end">
+                <div class="filter col-md d-none justify-content-end my-1">
                     <button id="filter" class="btn btn-primary"><strong><i
                                 class="bx bx-filter-alt me-2"></i>Filtrer</strong></button>
                 </div>
@@ -144,6 +144,11 @@
                                     </thead>
                                     <tbody id="listepresence">
                                         <!-- Les étudiants seront injectés ici via AJAX -->
+                                        <tr>
+                                            <td colspan="8" class="text-center">
+                                                Aucune donnée disponible
+                                            </td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -257,9 +262,9 @@
                 });
 
                 $('#formation').change(function() {
+                    $('.filter').removeClass('d-none').addClass('d-flex');
                     var formationId = $(this).val();
                     $('#formation_hidden').val(formationId);
-
                     if (formationId) {
                         $.ajax({
                             url: "{{ route('formation-get') }}",
@@ -270,9 +275,9 @@
                             success: function(response) {
                                 if (response.success) {
                                     $('#module').empty().append(
-                                        '<option value="">Filtrer par module</option>');
+                                        '<option value="all">Tous les modules</option>');
                                     $('#cours').empty().append(
-                                        '<option value="">Choisir un module</option>');
+                                        '<option value="all">Tous les modules</option>');
                                     $.each(response.modules, function(key, module) {
                                         $('#module').append('<option value="' + module.id +
                                             '">' + module.nom + '</option>');
@@ -308,7 +313,7 @@
                                     });
                                 } else {
                                     $('#cours').empty().append(
-                                        '<option value="">Aucun cours pour cetmodule</option>');
+                                        '<option value="">Aucun cours pour ce module</option>');
                                 }
                             }
                         });
@@ -327,13 +332,16 @@
                     var etudiant = $('#search').val();
                     search = etudiant;
 
-                    $('#listepresence').empty();
-                    if (!formation) {
+                    if (!formation ) {
                         $('#search-box').addClass('d-none');
                         showNotification('error', 'Erreur', 'Veuillez choisir une formation');
-
+                        $('#module').empty().append(
+                            '<option value="">Aucune formation selectionnée</option>');
+                        $('#cours').empty().append(
+                            '<option value="">Aucune formation selectionnée</option>');
                         return;
                     } else {
+                        $('#listepresence').empty();
                         $.ajax({
                             url: url,
                             type: "POST",

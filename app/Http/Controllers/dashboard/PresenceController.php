@@ -100,7 +100,7 @@ class PresenceController extends Controller
     public function voir_list_presence()
     {
         $formations = Formation::where('cloture', 0)->get();
-        $personnels = Personnel::all();
+        $personnels = Personnel::where('peut_donner_cours', true)->get();
         return view('dashboard.presence.listpresence', compact('formations', 'personnels'));
     }
 
@@ -167,21 +167,27 @@ class PresenceController extends Controller
 
         // Filtrage par module
         if ($request->filled('module')) {
-            $query->whereHas('formationModuleCours.formation_module.module', function ($q) use ($request) {
-                $q->where('id', $request->module);
-            });
+            if ($request->module != 'all') {
+                $query->whereHas('formationModuleCours.formation_module.module', function ($q) use ($request) {
+                    $q->where('id', $request->module);
+                });
+            }
         }
 
         // Filtrage par cours
         if ($request->filled('cours')) {
-            $query->whereHas('formationModuleCours', function ($q) use ($request) {
-                $q->where('cours_id', $request->cours);
-            });
+            if ($request->cours != 'all') {
+                $query->whereHas('formationModuleCours', function ($q) use ($request) {
+                    $q->where('cours_id', $request->cours);
+                });
+            }
         }
 
         // Filtrage par statut
         if ($request->filled('statut')) {
+            if ($request->statut != 'all') {
             $query->where('statut', $request->statut);
+            }
         }
 
         // Filtrage par date
@@ -191,7 +197,9 @@ class PresenceController extends Controller
 
         // Filtrage par personnel
         if ($request->filled('personnel')) {
-            $query->where('personnels_id', $request->personnel);
+            if ($request->personnel != 'all') {
+                $query->where('personnels_id', $request->personnel);
+            }
         }
 
         // Filtrage par plage de dates
