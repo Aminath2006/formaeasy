@@ -63,11 +63,10 @@ class PermissionsTableSeeder extends Seeder
             'ajouter-emploie-du-temps', 'modifier-emploie-du-temps', 'supprimer-emploie-du-temps',
             'ajouter-etudiant', 'modifier-etudiant', 'supprimer-etudiant',
             //'ajouter-depense', 'modifier-depense', 'supprimer-depense',
-            'ajouter-emargement', 'voir-emargement', 'voir-presence','voir-list-presence-all',
+            'voir-emargement', 'voir-presence','voir-list-presence-all',
             'emarger','liste-emargement','emargement-du-mois','ajouter-emargement',
             'utilisateur','ajouter-utilisateur-etudiant','liste-utilisateur',
             'liste-utilisateur-etudiant','ajouter-utilisateur'
-
 
         ];
 
@@ -93,7 +92,7 @@ class PermissionsTableSeeder extends Seeder
             'supprimer-emploie-du-temps', 'ajouter-cours', 'modifier-cours', 'supprimer-cours', 'ajouter-etudiant',
             'modifier-etudiant', 'supprimer-etudiant', 'ajouter-ue', 'modifier-ue', 'supprimer-ue', 'gestion-note',
             'ajouter-plannification', 'modifier-plannification', 'supprimer-plannification', 'filtre-par-personne-depense',
-            'filtre-par-personne-scolarite', 'reduction', 'ajouter-emargement', 'point-de-la-journee',
+            'filtre-par-personne-scolarite', 'reduction', 'point-de-la-journee',
             'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence', 'point-journalier-scolarite',
             'point-journalier-depense', 'ajouter-paiement', 'gestion-scolarite','gestion-role','note','formule','upload-epreuve',
             'voir-list-presence-all','emarger','liste-emargement','mes-emargements','emargement-du-mois','ajouter-emargement','parametres'

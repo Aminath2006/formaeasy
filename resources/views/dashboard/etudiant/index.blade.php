@@ -155,11 +155,14 @@
                                             </td>
                                         </tr>
                                     @endforeach
-                                    {{ $etudiants->links() }}
+
                                 @endif
                                 </tbody>
                             </table>
-                        </div> <!-- end table-responsive-->
+                        </div>
+                        <div class="mt-2">
+                            {{ $etudiants->links() }}
+                        </div><!-- end table-responsive-->
                     </div>
                 </div>
                 <!-- end cardaa -->

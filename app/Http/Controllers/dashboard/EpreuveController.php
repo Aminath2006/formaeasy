@@ -76,20 +76,25 @@ class EpreuveController extends Controller
 
     public function getCoursPersonnel(Request $request)
     {
-        $epreuves = Epreuve::where('isdelete', false)
+        $queryEpreuves = Epreuve::where('isdelete', false)
             ->whereHas('formation_module_cours_personnels', function ($query) {
                 $query->where('personnels_id', Auth::user()->personnel_id);
             });
 
-        if ($request->fmc_id === 'all') {
-        } else {
+
+        if ($request->fmc_id !== null) {
             $request->validate([
                 'fmc_id' => 'required|exists:formation_module_cours_personnels,id',
             ]);
-            $formation_module_cours_id = $request->input('fmc_id');
-            $epreuves = $epreuves->where('formation_module_cours_personnels_id', $formation_module_cours_id);
+            $queryEpreuves =  Epreuve::where('isdelete', false)->where('formation_module_cours_personnels_id', $request->input('fmc_id'));
         }
-        $epreuves = $epreuves->get();
+
+
+        $epreuves = $queryEpreuves->get();
+
+        foreach ($epreuves as $epreuve) {
+            $epreuve->cours = $epreuve->formation_module_cours_personnels->formation_module_cours->formation_module->formation->nom . ' | ' . $epreuve->formation_module_cours_personnels->formation_module_cours->formation_module->module->nom . '|' . $epreuve->formation_module_cours_personnels->formation_module_cours->cours->nom;
+        }
 
         $html = view('dashboard.epreuve.listEpreuve', compact('epreuves'))->render();
 
@@ -97,7 +102,7 @@ class EpreuveController extends Controller
             return response()->json(['success' => false]);
         }
 
-        return response()->json(['html' => $html, 'success' => true]);
+        return response()->json(['html' => $html, 'success' => true,'data'=>$epreuves]);
     }
 
     /**
@@ -182,7 +187,7 @@ class EpreuveController extends Controller
             $formationName = $fmc->formation_module->formation->nom;
             $cours[] = [
                 'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
-                'id' => $fmc->id
+                'id' => $fmc_personnel->id
             ];
         }
 
