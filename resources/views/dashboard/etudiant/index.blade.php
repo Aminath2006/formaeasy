@@ -77,12 +77,15 @@
 
                             </div>
 
-                        </form>
-                    </div>
-                    
-                    <div class="table-responsive mt-2">
-                        <table id="etudiant-table" class="table table-bordered align-middle mb-0">
-                            <thead>
+                            </form>
+
+                        </div>
+
+
+
+                        <div class="table-responsive mt-2">
+                            <table id="etudiant-table" class="table table-bordered align-middle mb-0">
+                                <thead>
                                 <tr>
                                     <th>N°</th>
                                     <th>Nom complet</th>
@@ -151,17 +154,20 @@
                                             </td>
                                         </tr>
                                     @endforeach
-                                    {{ $etudiants->links() }}
+
                                 @endif
-                            </tbody>
-                        </table>
-                    </div> <!-- end table-responsive-->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-2">
+                            {{ $etudiants->links() }}
+                        </div><!-- end table-responsive-->
+                    </div>
                 </div>
-            </div>
-            <!-- end cardaa -->
-        </div> <!-- end col -->
+                <!-- end cardaa -->
+            </div> <!-- end col -->
+        </div>
     </div>
-</div>
 @endsection
 @section('scripts')
 <script>

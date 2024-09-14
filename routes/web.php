@@ -342,7 +342,7 @@ Route::middleware('auth')->group(function () {
 
 
 
-    Route::resource('/emargements', EmargementController::class)->middleware(['permission:emargement']);
+    Route::resource('/emargements', EmargementController::class)->middleware(['permission:liste-emargement']);
 
     Route::prefix('/emargements')->name('emargements.')->controller(EmargementController::class)->group(function () {
         Route::get('/personnel/non-payer', 'nonPayer')->name('nonPayer');

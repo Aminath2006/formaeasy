@@ -69,11 +69,10 @@
                         <div class="card-body">
                             <div class="row mb-2">
                                 <div class="col-md-6 ">
-                                    <select required
-                                            class=" js-exemple-theme-single form-control @error('cours') is-invalid @enderror"
+                                    <select class="form-select @error('cours') is-invalid @enderror"
                                             name="cours"
                                             id="coursfilter">
-                                        <option value="all">Tout les cours</option>
+                                        <option value="">Tout les cours</option>
                                         @foreach ($cours as $cour)
                                             <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>
                                         @endforeach
@@ -195,7 +194,6 @@
         $('#coursfilter').on('change', function () {
             let cours_id = $('#coursfilter').val();
             $('#fmcp').val(cours_id);
-            if (cours_id) {
                 $.ajax({
                     url: "{{ route('epreuve.getcourspersonnel') }}",
                     type: "GET",
@@ -218,10 +216,8 @@
                         console.error('Erreur lors de la recupération des epreuves :', error);
                     }
                 });
-            } else {
-                $('#epreuve-tbody').html('');
             }
 
-        });
+        );
     </script>
 @endsection
