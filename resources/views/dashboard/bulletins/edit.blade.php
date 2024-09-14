@@ -32,7 +32,7 @@
                 <div class="col-md-4" >
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Ajouter bulletin</h4>
+                            <h4 class="card-title">Modifier le bulletin</h4>
                         </div>
                         <div class="card-body">
                             <form action="{{ route('bulletins.update', $bulletin->id) }}" method="POST">
@@ -65,7 +65,7 @@
 {{--                                    <input type="checkbox" class="form-check" id="critere_de_validation_formations_id" name="critere_de_validation_formations_id" {{ $bulletin->critere_de_validation_formations_id ? 'checked' : '' }}>--}}
 {{--                                </div>--}}
                                 <div class="mt-2">
-                                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                                    <button type="submit" class="btn btn-primary"><i class="fa fa-save mx-2"></i>Mettre à jour</button>
                                 </div>
                             </form>
                         </div>

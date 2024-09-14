@@ -1,6 +1,6 @@
 @if($ues->isEmpty())
     <tr>
-        <td colspan="4" class="text-center"> Aucune Donnée A Afficher</td>
+        <td colspan="5" class="text-center"> Aucune Donnée A Afficher</td>
     </tr>
 @else
     @foreach ($ues as $ue)

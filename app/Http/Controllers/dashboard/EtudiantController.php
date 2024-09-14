@@ -85,7 +85,9 @@ class EtudiantController extends Controller
         $etudiants = $query->paginate(12);
 
         // Récupération des modules de formation
-        $formation_modules = FormationModule::where('cloture', 0)->get();
+        $formation_modules = FormationModule::where('cloture', 0)
+        ->where('isdelete', 0)
+        ->get();
 
         return view('dashboard.etudiant.index', compact('etudiants', 'formation_modules'));
     }
@@ -214,7 +216,9 @@ class EtudiantController extends Controller
     public function show(Etudiant $etudiant)
     {
         // Récupérer les formations non clôturées
-        $formations = Formation::where('cloture', 0)->get();
+        $formations = Formation::where('cloture', 0)
+        ->where('isdelete', 0)
+        ->get();
 
         // Obtenir les données regroupées par formation
         $donneesRegroupes = $this->getFormations($etudiant);

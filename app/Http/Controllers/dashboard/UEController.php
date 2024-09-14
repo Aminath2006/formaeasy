@@ -16,12 +16,16 @@ class UEController extends Controller
      */
     public function index()
     {
-        $ues = UE::with('bulletin')->with(['formation_module.formation', 'formation_module.module'] )->get();
-        $bulletins = Bulletins::all();
-        $formation_modules = FormationModule::where('cloture', 0)->get();
+        $ues = UE::with('bulletin')->with(['formation_module.formation', 'formation_module.module'])
+            ->where('isdelete', false)
+            ->get();
+        $bulletins = Bulletins::where('isdelete', false)->get();
+        $formation_modules = FormationModule::where('cloture', 0)
+            ->where('isdelete', 0)
+            ->get();
         $formations_modules = [];
         foreach ($formation_modules as $formation_module) {
-            $formations_modules [] = [
+            $formations_modules[] = [
                 'id' => $formation_module->id,
                 'name' => $formation_module->formation->nom . ' || ' . $formation_module->module->nom,
             ];
@@ -177,7 +181,6 @@ class UEController extends Controller
             } else {
                 $ues = UE::with('bulletin')->where('formation_modules_id', $formation_module_id)->with('formation_module')->get();
             }
-
         } else {
             if ($formation_module_id == 'all') {
                 $ues = UE::where('bulletins_id', $bulletin_id)->with('bulletin')->with('formation_module')->get();
@@ -188,8 +191,7 @@ class UEController extends Controller
 
         $html = view('dashboard.ue.filter', compact('ues'))->render();
 
-        return response()->json(array('success' => true, 'html' => $html, 'message' => 'Filtre Appliqué Avec Success'));
-
+        return response()->json(array('success' => true, 'html' => $html));
     }
 
     /**
@@ -213,9 +215,14 @@ class UEController extends Controller
      */
     public function destroy(UE $ue)
     {
-        $ue->delete();
-                notify()->error('UE Supprimé Avec Success', 'Suppression');
-
+        $fmce = FormationModuleCoursUE::where('UE_id', $ue->id)->exists();
+        if ($fmce) {
+            notify()->warning('Cet UE ne peut-être supprimer, il contient des cours.', 'Avertissement');
+            return redirect()->route('ue.index');
+        }
+        $ue->isdelete = true;
+        $ue->save();
+        notify()->success('UE supprimé avec succès', 'Suppression');
         return redirect()->route('ue.index');
     }
 }

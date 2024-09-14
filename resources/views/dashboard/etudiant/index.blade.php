@@ -62,7 +62,7 @@
                                             </button>
                                     </div>
                                     <div class=" mt-2 mt-md-0 col-4 col-md-2">
-                                        <button class="btn btn-warning" title="Réinitialiser le Filtre"
+                                        <button class="btn btn-info" title="Réinitialiser le Filtre"
                                                 type="submit" name="reset">
                                             <i class="fa fa-sync-alt me-2"></i>Réinitialiser
                                         </button>

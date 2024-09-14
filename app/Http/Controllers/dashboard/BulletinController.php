@@ -6,6 +6,7 @@ use App\Models\Bulletins;
 use App\Models\Formation;
 use App\Models\NoteEtudiant;
 use App\Models\Plannification;
+use App\Models\UE;
 use Illuminate\Http\Request;
 
 class BulletinController extends Controller
@@ -15,7 +16,7 @@ class BulletinController extends Controller
         $bulletins = Bulletins::where('isdelete', false)->get();
         $formations = Formation::where('isdelete', false)->where('cloture', false)->get();
         $periodes = Plannification::where('isdelete', false)->get();
-        return view('dashboard.bulletins.index', compact('bulletins','formations','periodes'));
+        return view('dashboard.bulletins.index', compact('bulletins', 'formations', 'periodes'));
     }
 
     public function create()
@@ -56,11 +57,18 @@ class BulletinController extends Controller
 
     public function edit($id)
     {
+        $bulletins = UE::where('bulletins_id', $id)->where('isdelete', false)->exists();
+        if ($bulletins) {
+            notify()->warning('Ce bulletin ne peut pas être modifié, il est associé à une UE.', 'Avertissement');
+            return redirect()->back();
+        }
         $bulletins = Bulletins::where('isdelete', false)->get();
-        $formations = Formation::where('isdelete', false)->get();
+        $formations = Formation::where('isdelete', false)
+            ->where('cloture', false)
+            ->get();
         $periodes = Plannification::where('isdelete', false)->get();
         $bulletin = Bulletins::findOrFail($id);
-        return view('dashboard.bulletins.edit', compact('bulletin','formations','periodes','bulletins'));
+        return view('dashboard.bulletins.edit', compact('bulletin', 'formations', 'periodes', 'bulletins'));
     }
 
     public function update(Request $request, $id)
@@ -70,7 +78,7 @@ class BulletinController extends Controller
         $request->validate([
             'nom' => 'required|string',
             'formations_id' => 'required|exists:formations,id',
-           // 'plannifications_id' => 'required|exists:plannifications,id',
+            // 'plannifications_id' => 'required|exists:plannifications,id',
         ]);
 
         $data = [
@@ -88,16 +96,26 @@ class BulletinController extends Controller
 
     public function destroy($id)
     {
-        $notes = NoteEtudiant::where('bulletins_id', $id)->first();
-        if ($notes) {
-            notify()->error('Ce bulletin ne peut-être supprimer', 'Suppression');
+        // Vérifier s'il existe des notes associées à ce bulletin
+        $notes = NoteEtudiant::where('bulletins_id', $id)->exists();
+
+        // Vérifier s'il existe des UE non supprimées associées à ce bulletin
+        $bulletins = UE::where('bulletins_id', $id)->where('isdelete', false)->exists();
+
+        // Si des notes ou des UE non supprimées sont associées, on empêche la suppression
+        if ($notes || $bulletins) {
+            notify()->warning('Ce bulletin ne peut être supprimé, il est associé à une UE ou une Note.', 'Avertissement');
             return redirect()->route('bulletins.index');
         }
+
+        // Récupérer le bulletin à supprimer
         $bulletin = Bulletins::findOrFail($id);
+
+        // Mettre à jour le statut 'isdelete' au lieu de supprimer définitivement
         $bulletin->isdelete = true;
         $bulletin->save();
 
-        notify()->success('Bulletin supprimé avec succes', 'Suppression');
+        notify()->success('Bulletin supprimé avec succès', 'Suppression');
         return redirect()->route('bulletins.index');
     }
 }

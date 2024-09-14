@@ -71,21 +71,9 @@
                         <input type="date" name="date" id="date" class="form-control">
                     </div>
                     <!-- Personnel/Professeur -->
-                    <div class="col-md-4">
-                        <label for="personnel">Personnel/Professeur</label>
-                        <select name="personnel" id="personnel" class="form-select">
-                            <option value="all">Tous les personnels</option>
-                            @forelse ($personnels as $personnel)
-                                <option value="{{ $personnel->id }}">{{ $personnel->nom }} {{ $personnel->prenom }}
-                                </option>
-                            @empty
-                                <option value="">Aucun personnel ajouté</option>
-                            @endforelse
-                        </select>
-                    </div>
 
-                    <div class="col-md-3 my-2">
-                        <input type="checkbox" name="autorisation" class="form-check-input" id="autorisation">
+                    <div class="col-md mt-5">
+                        <input type="checkbox" name="autorisation" class="form-check-input mx-3" id="autorisation">
                         <label for="autorisation" class="form-check-label">Effectuer un filtrage par période</label>
                     </div>
                 </div>
