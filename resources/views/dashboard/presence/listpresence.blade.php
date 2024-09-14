@@ -72,7 +72,7 @@
                     </div>
                     <!-- Personnel/Professeur -->
 
-                    <div class="col-md mt-5">
+                    <div class="col-md  mt-md-5">
                         <input type="checkbox" name="autorisation" class="form-check-input mx-3" id="autorisation">
                         <label for="autorisation" class="form-check-label">Effectuer un filtrage par période</label>
                     </div>
@@ -281,6 +281,7 @@
                 });
 
                 $('#module').change(function() {
+                    $('#cours').empty().append('<option value="">Veuillez sélectionner un module</option>');
                     var moduleId = $(this).val();
                     var formationId = $('#formation_hidden').val();
                     if (moduleId) {

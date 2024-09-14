@@ -44,7 +44,7 @@
             @endif
 
             <div class="row">
-                <div class="col-12">
+                <div class="col-md-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
                         <h4 class="mb-sm-0 font-size-18">Présences</h4>
                         <div class="page-title-right">
@@ -61,7 +61,7 @@
                 <div class="col-md-5">
                     <label for="formation_module_cours">Formation | Module | Cours</label>
                     <select name="fmc" class="form-select" id="formation_module_cours">
-                        <option value="" selected>Choisir le module</option>
+                        <option value="" selected>Choisir la Formation | Module | Cours</option>
                         @forelse ($formation_module_cours as $fmc)
                             <option value="{{ $fmc['id'] }}">
                                 {{ $fmc['nom'] }}</option>
@@ -84,14 +84,14 @@
                         <option value="0">Absent(e)</option>
                     </select>
                 </div>
-                <div class="col-md">
+                <div class="col-md mt-md-2">
                     <br>
                     <button id="filter" class="btn btn-primary"><strong><i
-                                class="bx bx-filter-alt me-2"></i>Filtrer</strong></button>
+                                class="bx bx-filter-alt me-2 d-md-none"></i>Filtrer</strong></button>
                 </div>
             </div>
 
-            <div class="col-12">
+            <div class="col-md-12">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste de présences</h4>
@@ -140,6 +140,9 @@
 @section('scripts')
     <script>
         $(document).ready(function() {
+            // $("#formation_module_cours").select2({
+            //     thème: "dark"
+            // });
             var search;
             $('#search-form').on('submit', function(e) {
                 e.preventDefault();

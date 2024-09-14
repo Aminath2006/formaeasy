@@ -38,7 +38,7 @@
         <!-- end page title -->
 
         <div class="row">
-            <div class="col-3">
+            <div class="col-md-3">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Photo de profile</h4>
@@ -52,7 +52,7 @@
                 </div>
                 <!-- end card -->
             </div>
-            <div class="col-3">
+            <div class="col-md-3">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Information personnelle</h4>
@@ -83,7 +83,7 @@
                 </div>
 
             </div>
-            <div class="col-6">
+            <div class="col-md-6">
                 <div class="card">
                     <div class="card-header">
                         <h4 class="card-title">Liste des formations</h4>
@@ -136,7 +136,7 @@
             </div> --}}
     </div>
     <div class="row">
-        <div class="col-4">
+        <div class="col-md-4">
             <div class="card">
                 <div class="card-header">
                     <h4 class="card-title">Liste des modules</h4>
@@ -162,10 +162,10 @@
                 </div>
             </div>
         </div>
-        <div class="col-8">
+        <div class="col-md-8">
             <div class="card">
                 <div class="card-header">
-                    <h4 class="card-title">formation en cours </h4>
+                    <h4 class="card-title">Formation en cours </h4>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -423,11 +423,12 @@
     }
 
     $('#select-formation').change(function() {
-        $('#liste-module').empty();
         var formationId = $(this).val();
         if (formationId != '') {
             $('#add-etudiant-module-form').removeClass('d-none').addClass('d-flex');
-        } else {
+        }
+        else {
+            $('#liste-module').empty();
             $('#liste-module').append(`<tr>
                                     <td colspan="3" class="text-center">Aucun formation sélectionnée.</td>
                                 </tr>`);

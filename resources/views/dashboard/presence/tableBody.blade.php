@@ -16,10 +16,8 @@
         </td>
     </tr>
 @endforeach
-<tr>
-    <td colspan="8" class="text-center">
+<tr class="border-0" style="border-style: none">
+    <td colspan="8" class="text-center border-0" style="border-style: none">
         {{ $presences->links() }}
     </td>
 </tr>
-
-

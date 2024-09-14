@@ -135,10 +135,10 @@
                                     <label for="peut_donner_cours" class="form-label">Ce personnel peut-il donner des cours ? <span class="text-danger">*</span></label>
                                     <div class="row">
                                         <div class="col-md-8">
-                                            <input type="radio" name="peut_donner_cours" id="oui" required value="1"><label for="oui" class="mx-2">Oui</label>
+                                            <input type="radio" name="peut_donner_cours" id="oui" @if($personnel->peut_donner_cours) checked @endif required value="1"><label for="oui" class="mx-2">Oui</label>
                                         </div>
                                         <div class="col-md-3">
-                                            <input type="radio" name="peut_donner_cours" id="non" required value="0"><label for="non" class="mx-2">Non</label>
+                                            <input type="radio" name="peut_donner_cours" id="non" @if(!$personnel->peut_donner_cours) checked @endif required value="0"><label for="non" class="mx-2">Non</label>
                                         </div>
                                     </div>
                                 </div>

@@ -72,19 +72,36 @@ class PresenceController extends Controller
 
         try {
             foreach ($request->etudiants as $etudiant) {
+                // Vérifier si la présence existe déjà pour le même professeur, étudiant, cours et date
+                // $existe = Presence::where('personnels_id', Auth::user()->personnel_id)
+                //     ->where('etudiants_id', $etudiant['etudiant_id'])
+                //     ->where('formation_module_cours_id', $request['formation_module_cours_id'])
+                //     ->whereDate('created_at', now()->toDateString()) // Vérifier par rapport à la date actuelle
+                //     ->exists();
+
+                // if ($existe) {
+                //     return response()->json([
+                //         'success' => false,
+                //         'message' => 'La présence a déjà été enregistrée pour ces étudiants dans ce cours aujourd\'hui.'
+                //     ]);
+                // }
+
+                // Créer la présence si elle n'existe pas
                 Presence::create([
                     'personnels_id' => Auth::user()->personnel_id,
                     'etudiants_id' => $etudiant['etudiant_id'],
-                    'formation_module_cours_id' => $request['formation_module_cours_id'], // Assurez-vous que c'est une seule valeur
+                    'formation_module_cours_id' => $request['formation_module_cours_id'],
                     'statut' => $etudiant['statut'],
                 ]);
             }
-            $message = 'Presence marquée avec succès';
+
+            $message = 'Présence marquée avec succès';
             return response()->json(['success' => true, 'message' => $message]);
         } catch (Exception $e) {
             return response()->json(['success' => false, 'message' => $e->getMessage()]);
         }
     }
+
 
 
 
@@ -99,7 +116,9 @@ class PresenceController extends Controller
 
     public function voir_list_presence()
     {
-        $formations = Formation::where('cloture', 0)->get();
+        $formations = Formation::where('cloture', 0)
+            ->where('isdelete', false)
+            ->get();
         $personnels = Personnel::where('peut_donner_cours', true)->get();
         return view('dashboard.presence.listpresence', compact('formations', 'personnels'));
     }
@@ -186,7 +205,7 @@ class PresenceController extends Controller
         // Filtrage par statut
         if ($request->filled('statut')) {
             if ($request->statut != 'all') {
-            $query->where('statut', $request->statut);
+                $query->where('statut', $request->statut);
             }
         }
 
@@ -232,7 +251,6 @@ class PresenceController extends Controller
 
     public function getPresencePdf(Request $request)
     {
-        // Initialisation de la requête
         $query = Presence::with([
             'formationModuleCours' => function ($query) {
                 $query->with(['formation_module' => function ($query) {
@@ -253,21 +271,27 @@ class PresenceController extends Controller
 
         // Filtrage par module
         if ($request->filled('module')) {
-            $query->whereHas('formationModuleCours.formation_module.module', function ($q) use ($request) {
-                $q->where('id', $request->module);
-            });
+            if ($request->module != 'all') {
+                $query->whereHas('formationModuleCours.formation_module.module', function ($q) use ($request) {
+                    $q->where('id', $request->module);
+                });
+            }
         }
 
         // Filtrage par cours
         if ($request->filled('cours')) {
-            $query->whereHas('formationModuleCours', function ($q) use ($request) {
-                $q->where('cours_id', $request->cours);
-            });
+            if ($request->cours != 'all') {
+                $query->whereHas('formationModuleCours', function ($q) use ($request) {
+                    $q->where('cours_id', $request->cours);
+                });
+            }
         }
 
         // Filtrage par statut
         if ($request->filled('statut')) {
-            $query->where('statut', $request->statut);
+            if ($request->statut != 'all') {
+                $query->where('statut', $request->statut);
+            }
         }
 
         // Filtrage par date
@@ -277,7 +301,9 @@ class PresenceController extends Controller
 
         // Filtrage par personnel
         if ($request->filled('personnel')) {
-            $query->where('personnels_id', $request->personnel);
+            if ($request->personnel != 'all') {
+                $query->where('personnels_id', $request->personnel);
+            }
         }
 
         // Filtrage par plage de dates

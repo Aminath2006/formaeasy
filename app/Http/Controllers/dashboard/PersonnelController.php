@@ -161,7 +161,7 @@ class PersonnelController extends Controller
      */
     public function edit(Personnel $personnel)
     {
-        $personnels = Personnel::where('isdelete', false);
+        $personnels = Personnel::where('isdelete', false)->where('peut_donner_cours', false);
 
         $q = null;
         if (isset($_GET['sort'])) {

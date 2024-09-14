@@ -1,6 +1,6 @@
 @foreach ($presences as $presence)
     <tr>
-        <td>{{ $loop->iteration }}</td>  
+        <td>{{ $loop->iteration }}</td>
         <td>{{ $presence->etudiant->nom }} {{ $presence->etudiant->prenom }}</td>
         <td>{{ $presence->etudiant->sexe }}</td>
         <td>{{ ucfirst($presence->created_at->translatedFormat('l j F Y à H:i')) }}</td>
@@ -13,10 +13,8 @@
         </td>
     </tr>
 @endforeach
-<tr>
-    <td colspan="8" class="text-center">
+<tr class="border-0" style="border-style: none">
+    <td colspan="8" class="text-center border-0" style="border-style: none">
         {{ $presences->links() }}
     </td>
 </tr>
-
-

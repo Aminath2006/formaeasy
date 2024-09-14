@@ -4,41 +4,11 @@
 
 @section('style')
 
-    <style>
-        .select2-container--dark .select2-selection--single {
-            background-color: #494c4b;
-            border: 1px solid #313533;
-            color: #fff;
-        }
-
-        .select2-container--dark .select2-dropdown {
-            background-color: #313533;
-            border: 1px solid #313533;
-            color: #fff;
-        }
-
-        .select2-container--dark .select2-results__option {
-            background-color: #313533;
-            color: #fff;
-        }
-
-        .select2-container--dark .select2-results__option--highlighted {
-            background-color: #313533;
-        }
-
-        .select2-selection__arrow {
-            background-color: #f1f6f3;
-
-        }
-    </style>
-@endsection
-
 @section('content')
     <div class="page-content">
         <div class="container-fluid">
             @if (session('success') || session('error'))
-                <div
-                    class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
                     role="alert">
                     <i class="mdi mdi-check-all me-2"></i>
                     {{ session('success') ?? session('error') }}
@@ -66,9 +36,9 @@
                         <h4 class="card-title">Liste de présences</h4>
                     </div>
                     <div class="card-body">
-                        <div class="col-md my-2">
-                            <select name="fmc_id" class="form-select" id="fomation_module_cours">
-                                <option value="" selected>Choisir le module</option>
+                        <div class="col-md-6 my-2 ">
+                            <select name="fmc_id" class="form-select" id="formation_module_cours">
+                                <option value="choix" selected>Veuillez choisir une Formation | Module | Cours</option>
                                 @forelse ($formation_module_cours as $fmc)
                                     <option value="{{ $fmc['fm_id'] }}" data-fmc-id="{{ $fmc['id'] }}">
                                         {{ $fmc['nom'] }}</option>
@@ -80,117 +50,135 @@
                         <div class="table-responsive">
                             <table class="table table-bordered align-middle mb-0">
                                 <thead>
-                                <tr>
-                                    <th>N°</th>
-                                    <th>Nom complet</th>
-                                    <th>Sexe</th>
-                                    <th>Présent</th>
-                                </tr>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Nom complet</th>
+                                        <th>Sexe</th>
+                                        <th>Présent</th>
+                                    </tr>
                                 </thead>
                                 <tbody id="listepresence">
-                                <!-- Les étudiants seront injectés ici via AJAX -->
+                                    <tr>
+                                        <td colspan="4" class="text-center">Aucune donnée dans le tableau</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <div class="d-flex justify-content-end my-3">
-                            <button class="btn btn-primary" id="enregistrerPresence" type="button">Enregistrer</button>
+                        <div class="d-flex justify-content-start my-3">
+                            <button class="btn btn-primary" id="enregistrerPresence" type="button"> <i
+                                    class="fa fa-plus-circle mx-1"></i>Ajouter</button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
 @endsection
 
 @section('scripts')
     <script>
-        $(document).ready(function () {
-            var formation_module;
-            var fmc;
-            // Initialize Select2 if needed
-            // $('#fomation_module_cours').select2({
-            //     theme: "dark"
-            // });
+        $(document).ready(function() {
+            let formationModule = 'choix';
+            let formationModuleCoursId;
 
-            function getEtudiantFromModule(fm_id) {
-                if (fm_id) {
+            function showLoading(message) {
+                $('#listepresence').empty().append('<tr><td colspan="4" class="text-center">' + message +
+                    '</td></tr>');
+            }
+
+            function showLoadingcharge() {
+                $('#listepresence').empty().append(`
+                <tr>
+                    <td colspan="4" class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Chargement des étudiants...'</span>
+                        </div>
+                    </td>
+                </tr>
+            `);
+            }
+
+
+            function getEtudiantsFromModule(fmId) {
+                if (fmId) {
+                    showLoadingcharge('Chargement des étudiants...');
                     $.ajax({
                         url: "{{ route('get-List-Etudiant-From-Module') }}",
                         type: "GET",
                         data: {
-                            'formation_module_id': fm_id
+                            'formation_module_id': fmId
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 $('#listepresence').empty().append(response.html);
                             } else {
-                                $('#listepresence').empty().append(
-                                    '<tr><td colspan="4" class="text-center">Aucun étudiant n\'est affecté à ce module</td></tr>'
-                                );
+                                showLoading('Aucun étudiant n\'est affecté à ce module.');
                             }
                         },
-                        error: function (xhr, status, error) {
-                            console.error('Erreur lors de la sélection des cours:', error);
+                        error: function() {
+                            showLoading('Erreur lors de la récupération des étudiants.');
                         }
                     });
                 }
             }
 
-            $('#fomation_module_cours').change(function () {
+            $('#formation_module_cours').change(function() {
+                let fmId = $(this).val();
 
-                var fm_id = $(this).val(); // Corrected to get the selected value
-
-                formation_module = fm_id;
-
-                var formation_module_cours_id = $(this).find('option:selected').data('fmc-id');
-
-                fmc = formation_module_cours_id;
-
-                getEtudiantFromModule(fm_id);
-            });
-
-            $('#enregistrerPresence').click(function () {
-
-                if (formation_module === '') {
-                    showNotification('error', 'Erreur', 'Veuillez sélectionner un cours');
-
+                if (fmId == 'choix') {
+                    showLoading('Veuillez choisir une Formation | Module | Cours.');
                     return;
                 }
 
-                var etudiants = [];
-                $('#listepresence tr').each(function () {
-                    var etudiantId = $(this).find('.statut-check').data('etudiant-id');
-                    var statut = $(this).find('.statut-check').is(':checked') ? 1 : 0;
-                    etudiants.push({
-                        'etudiant_id': etudiantId,
-                        'statut': statut
+                formationModule = fmId;
+                formationModuleCoursId = $(this).find('option:selected').data('fmc-id');
+                if (fmId == 'choix') {
+                    showLoading('Veuillez choisir une Formation | Module | Cours.');
+                    return;
+                } else {
+                    getEtudiantsFromModule(fmId);
+                }
+            });
+
+            $('#enregistrerPresence').click(function() {
+                if (formationModule === 'choix') {
+                    showNotification('error', 'Erreur', 'Veuillez choisir une Formation | Module | Cours');
+                    return;
+                } else {
+
+                    let etudiants = [];
+                    $('#listepresence tr').each(function() {
+                        let etudiantId = $(this).find('.statut-check').data('etudiant-id');
+                        let statut = $(this).find('.statut-check').is(':checked') ? 1 : 0;
+                        etudiants.push({
+                            'etudiant_id': etudiantId,
+                            'statut': statut
+                        });
                     });
-                });
 
-                var data = {
-                    'formation_module_cours_id': fmc,
-                    'etudiants': etudiants,
-                    '_token': '{{ csrf_token() }}'
-                };
+                    let data = {
+                        'formation_module_cours_id': formationModuleCoursId,
+                        'etudiants': etudiants,
+                        '_token': '{{ csrf_token() }}'
+                    };
 
-                $.ajax({
-                    url: "{{ route('presences.store') }}",
-                    type: "POST",
-                    data: data,
-                    success: function (response) {
-                        if (response.success) {
-                            showNotification('success', 'Succès', response.message);
-
-                        } else {
-                            showNotification('error', 'Erreur', 'Erreur lors de l\'enregistrement des présences');
-
+                    $.ajax({
+                        url: "{{ route('presences.store') }}",
+                        type: "POST",
+                        data: data,
+                        success: function(response) {
+                            if (response.success) {
+                                showNotification('success', 'Succès', response.message);
+                            } else {
+                                showNotification('error', 'Erreur', response.message);
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Erreur lors de l\'enregistrement des présences:',
+                                error);
                         }
-                    },
-                    error: function (xhr, status, error) {
-                        console.error('Erreur lors de l\'enregistrement des présences:', error);
-                    }
-                });
+                    });
+                }
             });
         });
     </script>
