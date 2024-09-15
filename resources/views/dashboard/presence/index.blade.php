@@ -90,7 +90,7 @@
                 $('#listepresence').empty().append(`
                 <tr>
                     <td colspan="4" class="text-center">
-                        <div class="spinner-border text-primary" role="status">
+                        <div class="spinner-border text-secondary" role="status">
                             <span class="visually-hidden">Chargement des étudiants...'</span>
                         </div>
                     </td>
@@ -169,6 +169,7 @@
                         success: function(response) {
                             if (response.success) {
                                 showNotification('success', 'Succès', response.message);
+                                window.location.href = '{{ route('voir-list-presence-personnel') }}';
                             } else {
                                 showNotification('error', 'Erreur', response.message);
                             }

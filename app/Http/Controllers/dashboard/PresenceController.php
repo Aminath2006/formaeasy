@@ -110,7 +110,6 @@ class PresenceController extends Controller
         //
     }
 
-
     // PARTIE FILTRE DE L'ADMIN //
 
 
