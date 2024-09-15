@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Formation;
-use App\Models\FormationModuleCoursPersonnel;
-use App\Models\Personnel;
-use App\Models\PersonnelInfo;
 use App\Models\User;
-use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\Formation;
+use App\Models\Personnel;
 use Illuminate\Http\Request;
+use App\Models\PersonnelInfo;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Auth;
+use App\Models\FormationModuleCoursPersonnel;
 
 class PersonnelController extends Controller
 {
@@ -276,5 +277,30 @@ class PersonnelController extends Controller
             ->setPaper('A4');
 
         return $pdf->download('ListeEpreuve.pdf');
+    }
+
+    public function mesCours()
+    {
+        $formation_module_cours_personnels = FormationModuleCoursPersonnel::with(['formation_module_cours.formation_module.module', 'formation_module_cours.formation_module.formation', 'formation_module_cours.cours'])
+        ->where('personnels_id', Auth::user()->personnel_id)
+        ->where('isdelete', false) // Ajout de la condition ici
+            ->where('cloture', 0)
+            ->get();
+
+        $mesCours = [];
+        foreach ($formation_module_cours_personnels as $fmc_personnel) {
+            $fmc = $fmc_personnel->formation_module_cours;
+            $coursName = $fmc->cours->nom;
+            $moduleName = $fmc->formation_module->module->nom;
+            $formationName = $fmc->formation_module->formation->nom;
+            $mesCours[] = [
+                'nomCours' => $coursName,
+                'nomModule' => $moduleName,
+                'nomFormation' => $formationName,
+            ];
+        }
+
+        return view('dashboard.personnel.mesCours', compact('mesCours'));
+
     }
 }

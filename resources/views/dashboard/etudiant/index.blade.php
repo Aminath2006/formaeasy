@@ -6,8 +6,6 @@
 
 <div class="page-content">
     <div class="container-fluid">
-
-
         <!-- start page title -->
         <div class="row">
             <div class="col-md-12">
@@ -31,8 +29,8 @@
                 <div class="card-header">
                     <h4 class="card-title">Liste des étudiants</h4>
                 </div>
-                <div class="card-body">
 
+                <div class="card-body">
                     <div>
                         <form method="GET">
                             @csrf
@@ -76,16 +74,12 @@
                                 </div>
 
                             </div>
+                        </form>
+                    </div>
 
-                            </form>
-
-                        </div>
-
-
-
-                        <div class="table-responsive mt-2">
-                            <table id="etudiant-table" class="table table-bordered align-middle mb-0">
-                                <thead>
+                    <div class="table-responsive mt-2">
+                        <table id="etudiant-table" class="table table-bordered align-middle mb-0">
+                            <thead>
                                 <tr>
                                     <th>N°</th>
                                     <th>Nom complet</th>
@@ -156,50 +150,18 @@
                                     @endforeach
 
                                 @endif
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="mt-2">
-                            {{ $etudiants->links() }}
-                        </div><!-- end table-responsive-->
+                            </tbody>
+                        </table>
                     </div>
+
+                    <div class="mt-2">
+                        {{ $etudiants->links() }}
+                    </div><!-- end table-responsive-->
                 </div>
                 <!-- end cardaa -->
             </div> <!-- end col -->
         </div>
+        <!-- end row -->
     </div>
-@endsection
-@section('scripts')
-<script>
-    {{-- $('#etudiant-table').DataTable({ --}}
-    {{--    searching: false, // Désactiver la barre de recherche --}}
-    {{--    lengthChange: false, --}}
-    {{--    info: false, --}}
-    {{--    paging: false, --}}
-    {{-- }); --}}
-
-    {{-- $('#formation-module-select').on('change', function() { --}}
-    {{--    $.ajax({ --}}
-    {{--        type: "POST", --}}
-    {{--        url: '{{ route('etudiant.filter_by_formation_module') }}', --}}
-    {{--        data: { --}}
-    {{--            '_token': '{{ csrf_token() }}', --}}
-    {{--            'fm_id': $(this).val(), --}}
-    {{--        }, --}}
-    {{--        success: function(response) { --}}
-    {{--            if (response.success) { --}}
-    {{--                $('#etudiants_body').empty() --}}
-    {{--                $('#etudiants_body').html(response.html); --}}
-
-    {{--            } else { --}}
-    {{--                showNotification('error', 'Erreur', 'Erreur Lors Du Filtrage') --}}
-    {{--            } --}}
-    {{--        }, --}}
-    {{--        error: function(data) { --}}
-    {{--            console.log('Error:', data); --}}
-    {{--        } --}}
-    {{--    }); --}}
-
-    {{-- }) --}}
-</script>
+</div>
 @endsection

@@ -53,8 +53,8 @@
                                     <div class="col-8">
                                         <div class="position-relative">
                                             <input type="text" name="search"
-                                                   @if (isset($q)) value = "{{ $q }}" @endif
-                                                   class="form-control" placeholder="Search...">
+                                                @if (isset($q)) value = "{{ $q }}" @endif
+                                                class="form-control" placeholder="Search...">
                                             <button class="btn btn-primary" name="sort" type="submit"><i
                                                     class="bx bx-search-alt align-middle"></i></button>
                                         </div>
@@ -64,8 +64,8 @@
                                         <div class="row d-flex align-items-center justify-content-between">
                                             <div class="col-6">
                                                 <button class="btn btn-primary btn btn-sm  waves-effect waves-lightme-2"
-                                                        title="Réinitialiser le Filtre" type="submit"
-                                                        name="reset"><i class="fa fa-sync-alt"> </i>
+                                                    title="Réinitialiser le Filtre" type="submit" name="reset"><i
+                                                        class="fa fa-sync-alt"> </i>
                                                     <span>Réinitialiser</span>
                                                 </button>
                                             </div>
@@ -74,8 +74,8 @@
                                     </div>
                                 </div>
                                 <div class="col-3">
-                                    <button class="btn btn-sm btn-light waves-effect waves-light me-2"
-                                            title="Exporter" type="submit" name="print">
+                                    <button class="btn btn-sm btn-light waves-effect waves-light me-2" title="Exporter"
+                                        type="submit" name="print">
                                         <i class="bi bi-file-earmark-pdf-fill"></i>
                                         <span>Exporter</span>
                                     </button>
@@ -91,19 +91,19 @@
                                         <th>N°</th>
                                         <th>Nom complet</th>
                                         <th>Adresse</th>
-                                         <th>Téléphone</th>
+                                        <th>Téléphone</th>
                                         <th>Somme Dûe</th>
                                         <th>Total D'heure</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody id="personnel-body">
-                                @if ($data == [])
+                                    @if ($data == [])
                                         <tr>
                                             <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
                                         </tr>
                                     @else
-                                    @foreach ($data as $personnel)
+                                        @foreach ($data as $personnel)
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $personnel['nom'] }} </td>
@@ -111,7 +111,7 @@
                                                 <td>{{ $personnel['adresse'] }}</td>
                                                 <td>{{ $personnel['montant'] }}</td>
                                                 <td>{{ $personnel['heures'] }}</td>
-                                                <td class="d-flex justify-content-around" >
+                                                <td class="d-flex justify-content-around">
                                                     <span class="text-center">
                                                         <a href="{{ route('paiements.personnel', $personnel['id']) }}"
                                                             class="btn btn-info btn-sm" title="Voir plus">
@@ -121,7 +121,7 @@
                                                     </span>
                                                     <span class="text-center">
                                                         <a href="{{ route('paiements.personnel', $personnel['id']) }}"
-                                                           class="btn btn-success btn-sm " title="Voir plus">
+                                                            class="btn btn-success btn-sm " title="Voir plus">
                                                             <i class="bi bi-coin"></i>
                                                         </a>
 
@@ -152,8 +152,5 @@
             info: false,
             paging: false,
         });
-
-
     </script>
 @endsection
-

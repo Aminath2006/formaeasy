@@ -2,16 +2,17 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Customize;
 use App\Models\Etudiant;
+use App\Models\Customize;
 use App\Models\Formation;
-use App\Models\FormationModule;
-use App\Models\FormationModuleCours;
 use App\Models\NoteEtudiant;
 use App\Models\Souscription;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use App\Models\FormationModule;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\DB;
+use App\Models\FormationModuleCours;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Response;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
@@ -42,14 +43,13 @@ class EtudiantController extends Controller
         if (isset($_GET['filtre'])) {
 
             $formation_module_id = $request->input('formation-module-select');
-            if ($formation_module_id !== null ) {
+            if ($formation_module_id !== null) {
 
-                $query->whereHas('souscription', function($query) use ($formation_module_id) {
+                $query->whereHas('souscription', function ($query) use ($formation_module_id) {
                     $query->where('formation_module_id', $formation_module_id);
                 });
             }
-            if ($request->input('search'))
-            {
+            if ($request->input('search')) {
                 $searchTerm = $request->input('search');
                 $query->where(function ($query) use ($searchTerm) {
                     $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $searchTerm . '%')
@@ -61,14 +61,13 @@ class EtudiantController extends Controller
         // Génération du PDF
         if (isset($_GET['print'])) {
             $formation_module_id = $request->input('formation-module-select');
-            if ($formation_module_id !== null ) {
+            if ($formation_module_id !== null) {
 
-                $query->whereHas('souscription', function($query) use ($formation_module_id) {
+                $query->whereHas('souscription', function ($query) use ($formation_module_id) {
                     $query->where('formation_module_id', $formation_module_id);
                 });
             }
-            if ($request->input('search'))
-            {
+            if ($request->input('search')) {
                 $searchTerm = $request->input('search');
                 $query->where(function ($query) use ($searchTerm) {
                     $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $searchTerm . '%')
@@ -76,7 +75,7 @@ class EtudiantController extends Controller
                 });
             }
             $etudiants = $query->get();
-            $pdf = PDF::loadView('pdf.etudiantsList', compact('etudiants' ))->setPaper('A4');
+            $pdf = PDF::loadView('pdf.etudiantsList', compact('etudiants'))->setPaper('A4');
             return $pdf->download('ListeEtudiant.pdf');
         }
 
@@ -86,8 +85,8 @@ class EtudiantController extends Controller
 
         // Récupération des modules de formation
         $formation_modules = FormationModule::where('cloture', 0)
-        ->where('isdelete', 0)
-        ->get();
+            ->where('isdelete', 0)
+            ->get();
 
         return view('dashboard.etudiant.index', compact('etudiants', 'formation_modules'));
     }
@@ -217,8 +216,8 @@ class EtudiantController extends Controller
     {
         // Récupérer les formations non clôturées
         $formations = Formation::where('cloture', 0)
-        ->where('isdelete', 0)
-        ->get();
+            ->where('isdelete', 0)
+            ->get();
 
         // Obtenir les données regroupées par formation
         $donneesRegroupes = $this->getFormations($etudiant);
@@ -569,5 +568,42 @@ class EtudiantController extends Controller
         }
 
         return redirect()->back();
+    }
+
+    public function mesModules()
+    {
+        $ModuleEtudiants = Souscription::query()
+            ->where('etudiants_id', Auth::user()->etudiant_id)
+            ->with([
+                'formation_module.formation',
+                'formation_module.module',
+                'formation_module.formationModuleCours',
+            ])->get();
+            $mesModules = [];
+            foreach ($ModuleEtudiants as $ModuleEtudiant) {
+                $module = $ModuleEtudiant->formation_module->module->nom;
+                $formation = $ModuleEtudiant->formation_module->formation->nom;
+
+                // Vérifier si le module existe déjà dans le tableau
+                if (!isset($mesModules[$module])) {
+                    $mesModules[$module] = [
+                        'nomModule' => $module,
+                        'nomFormation' => $formation,
+                        'cours' => [] // Initialiser un tableau pour les cours
+                    ];
+                }
+
+                // Ajouter les cours dans le module correspondant
+                foreach ($ModuleEtudiant->formation_module->formationModuleCours as $formation_module_cours) {
+                    $cours = $formation_module_cours->cours->nom;
+
+                    // S'assurer que le cours n'est pas déjà dans la liste des cours
+                    if (!in_array($cours, $mesModules[$module]['cours'])) {
+                        $mesModules[$module]['cours'][] = $cours;
+                    }
+                }
+            }
+
+        return view('dashboard.etudiant.mesModules', compact('mesModules'));
     }
 }

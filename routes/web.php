@@ -98,7 +98,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('salle', SalleController::class)->middleware(['permission:ajouter-salle'])->middleware(['permission:modifier-salle'])->middleware(['permission:supprimer-salle']);
 
     // CRUD presence
-
     Route::resource('presence', PresenceController::class)->middleware(['permission:ajouter-presence']);
     //    ->middleware(['permission:modifier-presence'])->middleware(['permission:supprimer-presence']);
     Route::get('/cours-By-Module-by-User', [PresenceController::class, 'coursByModulebyUser'])->name('cours-By-Module-by-User');
@@ -174,7 +173,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/liste/notes/etudiant/lmd', [NoteEtudiantLMD::class, 'listeNoteEtudiant'])->name('liste-notes-etudiant-lmd')->middleware(['permission:gestion-note']);
     Route::post('/calcule/moyenne/generale/lmd', [NoteEtudiantLMD::class, 'calculeMoyenneGenerale'])->name('calcule-moyenne-generale-lmd')->middleware(['permission:gestion-note']);
     Route::get('afficher/notes/etudint/lmd', [NoteEtudiantLMD::class, 'affichezNoteEtudiant'])->name('afficher-notes-etudiant-lmd')->middleware(['permission:gestion-note']);
-    Route::get('afficher/notes/etudint/lmd/formation-module', [NoteEtudiantLMD::class, 'affichezNoteEtudiantFormationModule'])->name('afficher-notes-etudiant-lmd-formation-module')->middleware(['permission:gestion-note']);
+    Route::get('afficher/notes/etudint/lmd/formation-module', [NoteEtudiantLMD::class, 'affichezNoteEtudiantFormationModule'])->name('afficher-notes-etudiant-lmd-formation-module')->middleware(['permission:etudiant']);
     Route::post('/table/notes/etudint/lmd', [NoteEtudiantLMD::class, 'genererNotePourUnEtudiant'])->name('table-notes-etudiant-lmd')->middleware(['permission:modifier-formation']);
     Route::match(['get', 'post'], '/lancer/calcule/moyenne/lmd', [NoteEtudiantLMD::class, 'lancerCalculeMoyenneGenerale'])->name('lancer-calcule-moyenne-lmd')->middleware(['permission:gestion-note']);
     Route::post('/exporter/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class, 'genererNotePourUnEtudiantLmdPDF'])->name('exporter-note-etudiant-lmd-pdf')->middleware(['permission:gestion-note']);
@@ -196,14 +195,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter')->middleware(['permission:modifier-etudiant']);
     Route::get('/badge/etudiants-{id}', [EtudiantController::class, 'getBadgeEtudiants'])->name('get-badge-etudiants')->middleware(['permission:ajouter-etudiant']);
     Route::post('/status/abandonner/etudiant', [EtudiantController::class, 'statusAbondonner'])->name('status-abondonner');
+    Route::get('/mes/modules',[EtudiantController::class, 'mesModules'])->name('mes.modules');
 
     // CRUD Personnel
     Route::resource('personnels', PersonnelController::class)->middleware(['permission:ajouter-personnel'])->middleware(['permission:modifier-personnel'])->middleware(['permission:supprimer-personnel']);
     Route::get('/personnels/{id}/modules', [FormationModuleCoursPersonnelController::class, 'getModulesForPersonnel'])->name('get-modules-for-personnel')->middleware(['permission:modifier-personnel']);
     Route::post('/personnels/cours', [FormationModuleCoursPersonnelController::class, 'getCoursByModulesforPersonnel'])->name('get-cours-by-modules-for-personnel')->middleware(['permission:modifier-personnel']);
     Route::post('/personnels/add/cours', [FormationModuleCoursPersonnelController::class, 'addCoursByModulesforPersonnel'])->name('add-cours-by-modules-for-personnel')->middleware(['permission:modifier-personnel']);
-    Route::POST('/personnelmigrationss/get/cours', [FormationModuleCoursPersonnelController::class, 'getCoursAddByModulesforPersonnel'])->name('get-cours-add-by-modules-for-personnel')->middleware(['permission:modifier-personnel']);
-    Route::POST('/personnels/pdf', [PersonnelController::class, 'pdf'])->name('personnels.pdf');
+    Route::post('/personnelmigrationss/get/cours', [FormationModuleCoursPersonnelController::class, 'getCoursAddByModulesforPersonnel'])->name('get-cours-add-by-modules-for-personnel')->middleware(['permission:modifier-personnel']);
+    Route::post('/personnels/pdf', [PersonnelController::class, 'pdf'])->name('personnels.pdf');
+    Route::get('/mes/cours',[PersonnelController::class, 'mesCours'])->name('mes.cours');
+
     //comptabiliter
 
     //    Route::get('/etudiants/{id}/comptabiliter', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant')->middleware(['permission:comptabiliter']);
@@ -347,11 +349,8 @@ Route::middleware('auth')->group(function () {
     Route::prefix('/emargements')->name('emargements.')->controller(EmargementController::class)->group(function () {
         Route::get('/personnel/non-payer', 'nonPayer')->name('nonPayer');
         Route::get('/personnel/view', 'personnel_view')->name('personnel');
-        Route::post('/personnel/payer/filter', 'nonPayerFilter')->name('nonpayer.filter');
-        Route::post('/filter', 'filter')->name('filter');
-        Route::post('/filter/personnel', 'filterPersonnel')->name('filter.personnel');
     });
-    Route::resource('/paiements', PaiementController::class)->middleware(['permission:paiement']);
+    Route::resource('/paiements', PaiementController::class)->middleware(['permission:ajouter-paiement']);
 
     Route::prefix('/paiements')->name('paiements.')->controller(PaiementController::class)->group(function () {
         Route::get('/personnel/{personnel}', 'paiementPersonnel')->name('personnel');

@@ -192,7 +192,7 @@ class PaiementController extends Controller
 
         $paiement->status = 1;
         $paiement->save();
-        notify()->success('Paiement Comfirmer Avec Success', 'Succès');
+        notify()->success('Paiement comfirmer avec succes', 'Succès');
 
         return redirect()->back();
     }

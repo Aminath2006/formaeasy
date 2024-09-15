@@ -42,7 +42,18 @@
                         </ul>
                     </li>
                 @endcan
-
+                @can('ajouter-presence')
+                    <li>
+                        <a href="{{ route('mes.cours') }}" data-key="t-cours">
+                            <i data-feather="award"></i> <span data-key="t-mes-cours">Mes cours</span></a>
+                    </li>
+                @endcan
+                @can('etudiant')
+                    <li>
+                        <a href="{{ route('mes.modules') }}" data-key="t-modules">
+                            <i data-feather="server"></i> <span data-key="t-mes-modules">Mes modules</span></a>
+                    </li>
+                @endcan
                 @can('ajouter-formation')
                     <li>
                         <a href="{{ route('formations.index') }}">
@@ -81,7 +92,7 @@
                                 <a href="{{ route('cours.personnel') }}">
                                     <span data-key="t-associe-cours-personnel">Associer un cours à un personnel </span>
                                 </a>
-                                </li>
+                            </li>
                         </ul>
                     </li>
                 @endcan
@@ -261,7 +272,7 @@
                     </li>
                 @endcan
 
-                @can('paiement')
+                @can('ajouter-paiement')
                     <!-- Paiements -->
                     <li>
                         <a href="javascript: void(0);" class="has-arrow">
@@ -269,11 +280,11 @@
                             <span data-key="t-icons">Paiements</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('paiements.index') }}" data-key="t-formule-note">Effectuer Un
-                                    Paiement</a>
+                            <li><a href="{{ Route('paiements.index') }}" data-key="t-formule-note">Effectuer un
+                                    paiement</a>
                             </li>
                             <li><a href="{{ Route('paiements.comfirmePaiements') }}" data-key="t-formule-note">Paiement
-                                    En Attente</a></li>
+                                    en attente</a></li>
                         </ul>
                     </li>
                 @endcan
@@ -287,7 +298,7 @@
                     </li>
                 @endcan
 
-                @can('voir-emploie-du-temps')
+                @canany(['voir-emploie-du-temps', 'etudiant'])
                     <!-- Emploi du temps des cours et formations -->
                     <li>
                         <a href="javascript: void(0);" class="has-arrow">
@@ -312,7 +323,7 @@
                             @endcan
                         </ul>
                     </li>
-                @endcan
+                @endcanany
 
                 @can('reduction')
                     <li>
@@ -378,10 +389,12 @@
                 @endcan
 
                 @can('ajouter-plannification')
-                    <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification"> <i
-                                data-feather="calendar"></i> Plannification</a>
+                    <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">
+                        <i data-feather="calendar"></i>
+                        <span data-key="t-icons"> Plannification</span></a>
                     </li>
                 @endcan
+
                 <!-- Paramètres de l'application -->
                 @can('parametres')
                     <li>
@@ -420,9 +433,7 @@
                             @endcan
                         </ul>
                     </li>
-
                 @endcan
-
             </ul>
         </div>
         <!-- Sidebar -->
