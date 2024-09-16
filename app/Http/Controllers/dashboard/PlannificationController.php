@@ -113,7 +113,8 @@ class PlannificationController extends Controller
 
         try {
             $plannification = Plannification::findOrFail($request->id);
-            $plannification->delete();
+            $plannification->isdelete = true;
+            $plannification->save();
 
             return response()->json(['success' => true, 'message' => 'Plannification supprimée avec succès.']);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
@@ -127,8 +128,9 @@ class PlannificationController extends Controller
     {
         $formationinfos = Formation::findOrFail($request->formation_id);
         $plannifications = Plannification::where('formation_id', $request->formation_id)
+            ->where('isdelete', 0)
             ->where('is_sous_plannification', 0)
-            ->get(['date_debut', 'date_fin']); // Sélectionne uniquement les colonnes date_debut et date_fin
+            ->get(); // Sélectionne uniquement les colonnes date_debut et date_fin
 
         if ($plannifications->isEmpty()) {
             return response()->json(['message' => 'Aucune plannification trouvée pour cette formation.']);
@@ -150,7 +152,9 @@ class PlannificationController extends Controller
     public function getFormationInfo($formation_id)
     {
         $formationinfos = Formation::findOrFail($formation_id);
-        $plannifications = Plannification::where('formation_id', $formation_id)->where('is_sous_plannification', 0)->get();
+        $plannifications = Plannification::where('formation_id', $formation_id)
+        ->where('isdelete', 0)
+        ->where('is_sous_plannification', 0)->get();
         $html = view('dashboard.plannification.listplannification', compact('plannifications'))->render();
         $html2 = view('dashboard.plannification.listplannificationformationselect', compact('plannifications'))->render();
 
@@ -162,12 +166,15 @@ class PlannificationController extends Controller
         ]);
     }
 
-    public function getPlannificationPdf($formation_id)
-    {
+    public function getPlannificationPdf(Request $request)
+    { 
+        $formation = Formation::find($request->formation);
 
-        $formation = Formation::find($formation_id);
-
-        $plannifications = Plannification::where('formation_id', $formation_id)->where('is_sous_plannification', 0)->get();
+        $plannifications = Plannification::where('formation_id', $request->formation)
+        ->where('isdelete', 0)
+        ->where('is_sous_plannification', 0)
+        ->orderBy('date_debut', 'asc') // Tri par date de début en ordre croissant
+        ->get();
 
         $pdf = PDF::loadView('pdf.plannification', compact('plannifications', 'formation'))->setPaper('A4');
 
