@@ -166,11 +166,10 @@ class AjaxController extends Controller
     }
 
     public function getDetailsComptabiliter($id)
-    {
+    { 
         $detailsComptabiliter = DetailsComptabiliter::query()->where('comptabilite_id', $id)->where('isdelete', false)->get();
         $comptabilite = Comptabilite::where('id', $id)->with('souscription.formation_module.module')->first();
         $html = view('dashboard.comptabiliter.detailsFacture', compact('detailsComptabiliter'))->render();
-
         return Response::json(['html' => $html, 'success' => true, 'formation' => $comptabilite->souscription->formation_module->formation->nom . ' module : ' . $comptabilite->souscription->formation_module->module->nom]);
     }
 

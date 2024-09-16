@@ -3,25 +3,64 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Cours;
-use App\Models\Customize;
-use App\Models\Description;
-use App\Models\Etudiant;
-use App\Models\Formation;
 use App\Models\Module;
+use App\Models\Etudiant;
+use App\Models\Customize;
+use App\Models\Formation;
+use App\Models\Description;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\FormationModuleCoursPersonnel;
 
 class DashboardController extends Controller
 {
     public function index()
     {
 
-        $formationCount = Formation::where('isdelete', false)->count();
+        $formationCount = Formation::where('isdelete', false)
+            ->where('cloture', 0)
+            ->count();
         $moduleCount = Module::where('isdelete', false)->count();
         $inscritCount = Etudiant::where('isdelete', false)->count();
         $coursCount = Cours::where('isdelete', false)->count();
 
         return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount'));
     }
+
+    public function indexEnseignant()
+    {
+
+        // Compter les formations pour l'utilisateur connecté
+        $formationCount = Formation::whereHas('formation_module.formationModuleCours', function ($query) {
+            $query->whereHas('formation_module_cours_personnel', function ($query) {
+                $query->where('personnels_id', Auth::user()->personnel_id);
+            });
+        })
+            ->where('isdelete', false)
+            ->where('cloture', 0)
+            ->count();
+
+        // Compter les modules pour l'utilisateur connecté
+        $moduleCount = Module::whereHas('formation_module.formationModuleCours', function ($query) {
+            $query->whereHas('formation_module_cours_personnel', function ($query) {
+                $query->where('personnels_id', Auth::user()->personnel_id);
+            });
+        })
+            ->where('isdelete', false)
+            ->count();
+
+        // Compter les cours pour l'utilisateur connecté
+        $coursCount = Cours::whereHas('formationModules.formationModuleCours', function ($query) {
+            $query->whereHas('formation_module_cours_personnel', function ($query) {
+                $query->where('personnels_id', Auth::user()->personnel_id);
+            });
+        })
+            ->where('isdelete', false)
+            ->count();
+
+        return view('dashboard.indexEnseignant', compact('formationCount', 'moduleCount', 'coursCount'));
+    }
+
 
     public function create_customization()
     {
@@ -32,11 +71,9 @@ class DashboardController extends Controller
         if (!isset($customize)) {
             $siteName = 'Aucun nom choisi';
             $prixPH = 0;
-
         } else {
             $siteName = $customize->appName;
             $prixPH = $customize->prix_par_heure;
-
         }
         $logo = glob($storagePath . '/logo/logo.*')[0];
         $background = glob($storagePath . '/login_background/login-background.*')[0];
@@ -47,7 +84,7 @@ class DashboardController extends Controller
 
     public function customize(Request $request)
     {
-//        $customize = Customize::findorfail('1');
+        //        $customize = Customize::findorfail('1');
         $storagePath = storage_path('app/public/customize');
         $customize = Customize::all()->last();
         if (!isset($customize)) {
@@ -78,7 +115,7 @@ class DashboardController extends Controller
             $logoPath->storeAs('public/customize/logo', $newLogoName);
             $logoPath->storeAs('public/dashboard/images/favicon.ico', $newLogoName);
             $logo = $newLogoName;
-//            $customize->logo = $logo;
+            //            $customize->logo = $logo;
         }
 
         // Traitement du login-background
@@ -140,7 +177,6 @@ class DashboardController extends Controller
         notify()->success('Description Changed Successfully', 'Succès');
 
         return redirect()->back();
-
     }
 
     public function create_name_customization()
@@ -253,9 +289,8 @@ class DashboardController extends Controller
         }
         $customize->prix_par_heure = $request->prix_par_heure;
         $customize->save();
-                notify()->success('Prix Par Heure Modifier Avec Success', 'Succès');
+        notify()->success('Prix Par Heure Modifier Avec Success', 'Succès');
 
         return redirect()->back();
-
     }
 }

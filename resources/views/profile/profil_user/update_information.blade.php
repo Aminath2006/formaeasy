@@ -36,49 +36,46 @@
             <div class="row">
                 @include('profile.partials.partials_profil')
                 <!-- end col -->
-                <div class="col-md-6">
-                    <div class="container profile-container">
-                        <div class="card profile-card">
-                            <div class="card-header">
-                                <h5>Actions</h5>
-                            </div>
-                            <div class="card-body">
-                                <form action="{{ route('information.update') }}" method="post">
-                                    @csrf
-                                    @method('put')
-                                    <div class="mb-3">
-                                        <label class="form-label">Nom</label>
-                                        <input type="text" class="form-control @error('nom') is-invalid @enderror"
-                                            id="nom" name="nom" placeholder="Entrer nom"
-                                            value="{{ old('nom', $infoUser->nom) }}">
-                                        @error('nom')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
+                <div class="col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Modifier vos informations</h5>
+                        </div>
+                        <div class="card-body">
+                            <form action="{{ route('information.update') }}" method="post">
+                                @csrf
+                                @method('put')
+                                <div class="mb-3">
+                                    <label class="form-label">Nom</label>
+                                    <input type="text" class="form-control @error('nom') is-invalid @enderror"
+                                           id="nom" name="nom" placeholder="Entrer nom"
+                                           value="{{ old('nom', $infoUser->nom) }}">
+                                    @error('nom')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
 
-                                    <div class="mb-3">
-                                        <label class="form-label">Prénom</label>
-                                        <input type="text" class="form-control @error('prenom') is-invalid @enderror"
-                                            id="prenom" name="prenom" placeholder="Entrer Prénom"
-                                            value="{{ old('prenom', $infoUser->prenom) }}">
-                                        @error('prenom')
-                                            <div class="invalid-feedback">{{ $message }}</div>
-                                        @enderror
-                                    </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Prénom</label>
+                                    <input type="text" class="form-control @error('prenom') is-invalid @enderror"
+                                           id="prenom" name="prenom" placeholder="Entrer Prénom"
+                                           value="{{ old('prenom', $infoUser->prenom) }}">
+                                    @error('prenom')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
 
-                                    <div class="mb-3">
-                                        <a class="btn btn-primary" href="{{ route('profile.index') }}"> Retour</a>
-
-                                        <button class="btn btn-primary waves-effect waves-light" type="submit">
-                                            <i class="fa fa-save me-2"></i>Mettre à jour
-                                        </button>
-                                    </div>
-                                </form>
-
-                            </div>
+                                <div class="d-flex justify-content-between">
+                                    <a class="btn btn-light text-primary" href="{{ route('profile.index') }}">Retour</a>
+                                    <button class="btn btn-primary waves-effect waves-light" type="submit">
+                                        <i class="fa fa-save me-2"></i> Mettre à jour
+                                    </button>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>

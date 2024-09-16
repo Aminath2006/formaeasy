@@ -74,7 +74,8 @@ class PermissionsTableSeeder extends Seeder
             'ajouter-depense', 'modifier-depense', 'supprimer-depense',
             'point-journalier-scolarite', 'point-journalier-depense',
             'ajouter-paiement', 'voir-emargement', 'gestion-scolarite',
-            'point-de-la-journee','emarger','liste-emargement'
+            'point-de-la-journee','emarger','liste-emargement','point-journalier-scolarite',
+            'point-journalier-depense'
         ];
 
         $tabpermissions = [

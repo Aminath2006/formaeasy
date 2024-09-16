@@ -35,37 +35,34 @@
             <div class="row">
                 @include('profile.partials.partials_profil')
                 <!-- end col -->
-                <div class="col-md-6">
-                    <div class="container profile-container">
-                        <div class="card profile-card">
-                            <div class="card-header">
-                                <h5>Actions</h5>
-                            </div>
-                            <div class="card-body">
-                                <form action="{{ route('profile.edit') }}" enctype="multipart/form-data" method="post">
-                                    @csrf
-                                    @method('PATCH')
-                                    <div class="mb-3">
-                                        <label for="photo" class="form-label">Photo</label>
-                                        <input type="file" class="form-control @error('photo') is-invalid @enderror"
-                                            id="photo" name="photo">
-                                    </div>
+                <div class="col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Modifier la photo de profil</h5>
+                        </div>
+                        <div class="card-body">
+                            <form action="{{ route('profile.edit') }}" enctype="multipart/form-data" method="post">
+                                @csrf
+                                @method('PATCH')
+                                <div class="mb-3">
+                                    <label for="photo" class="form-label">Photo</label>
+                                    <input type="file" class="form-control @error('photo') is-invalid @enderror"
+                                           id="photo" name="photo">
                                     @error('photo')
-                                        <div class="alert alert-danger my-2">
-                                            {{ $message }}
-                                        </div>
+                                        <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
-                                    <div class="mb-3">
-                                        <a class="btn btn-primary" href="{{ route('profile.index') }}"> Retour</a>
-
-                                        <button type="submit" class="btn btn-primary"><i class="fa fa-save me-1"></i>Mettre
-                                            à jour</button>
-                                    </div>
-                                </form>
-                            </div>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <a class="btn btn-light text-primary" href="{{ route('profile.index') }}">Retour</a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fa fa-save me-1"></i> Mettre à jour
+                                    </button>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>

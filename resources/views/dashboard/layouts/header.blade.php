@@ -1,4 +1,9 @@
-@php use App\Models\Personnel;use Illuminate\Support\Facades\Auth;use Illuminate\Support\Facades\DB; @endphp
+@php
+use App\Models\Personnel;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+$user = Auth::user();
+@endphp
 <header id="page-topbar">
     <div class="navbar-header">
         <div class="d-flex">
@@ -9,18 +14,22 @@
                         <img src="" alt="" height="24">
                     </span>
                     <span class="logo-lg">
-                        <img id="logoImage" src="" alt="" height="24"> <span
-                            class="logo-txt">hougnilab</span>
+                        <img id="logoImage" src="" alt="" height="24"> <span class="logo-txt">hougnilab</span>
                     </span>
                 </a>
 
-                <a href="{{ route('dashboard') }}" class="logo logo-light">
+                <a href="
+                    @if (Auth::user()->roles()->where('role_id', 4)->exists())
+                    {{ route('dashboard.indexEnseignant') }}
+                    @else
+                    {{ route('dashboard') }}
+                    @endif
+                        " class="logo logo-light">
                     <span class="logo-sm">
                         <img src="images/logo-sm.svg" alt="" height="24">
                     </span>
                     <span class="logo-lg">
-                        <img src="images/logo-sm.svg" alt="" height="24"> <span
-                            class="logo-txt">HougniLab</span>
+                        <img src="images/logo-sm.svg" alt="" height="24"> <span class="logo-txt">HougniLab</span>
                     </span>
                 </a>
             </div>
@@ -33,8 +42,7 @@
             <form class="app-search d-none d-lg-block">
                 <div class="position-relative">
                     <input type="text" class="form-control" placeholder="Search...">
-                    <button class="btn btn-primary" type="button"><i
-                            class="bx bx-search-alt align-middle"></i></button>
+                    <button class="btn btn-primary" type="button"><i class="bx bx-search-alt align-middle"></i></button>
                 </div>
             </form>
         </div>
@@ -42,18 +50,18 @@
         <div class="d-flex">
 
             {{-- <div class="dropdown d-inline-block d-lg-none ms-2">
-                <button type="button" class="btn header-item" id="page-header-search-dropdown"
-                        data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <button type="button" class="btn header-item" id="page-header-search-dropdown" data-bs-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
                     <i data-feather="search" class="icon-lg"></i>
                 </button>
                 <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0"
-                     aria-labelledby="page-header-search-dropdown">
+                    aria-labelledby="page-header-search-dropdown">
 
                     <form class="p-3">
                         <div class="form-group m-0">
                             <div class="input-group">
                                 <input type="text" class="form-control" placeholder="Search ..."
-                                       aria-label="Search Result">
+                                    aria-label="Search Result">
                                 <button class="btn btn-primary" type="submit"><i class="mdi mdi-magnify"></i></button>
                             </div>
                         </div>
@@ -63,7 +71,7 @@
 
             <div class="dropdown d-none d-sm-inline-block">
                 <button type="button" class="btn header-item" data-bs-toggle="dropdown" aria-haspopup="true"
-                        aria-expanded="false">
+                    aria-expanded="false">
                     <img id="header-lang-img" src="images/flags/us.jpg" alt="Header Language" height="16">
                 </button>
                 <div class="dropdown-menu dropdown-menu-end">
@@ -108,13 +116,13 @@
 
             {{-- <div class="dropdown d-inline-block">
                 <button type="button" class="btn header-item noti-icon position-relative"
-                        id="page-header-notifications-dropdown" data-bs-toggle="dropdown" aria-haspopup="true"
-                        aria-expanded="false">
+                    id="page-header-notifications-dropdown" data-bs-toggle="dropdown" aria-haspopup="true"
+                    aria-expanded="false">
                     <i data-feather="bell" class="icon-lg"></i>
                     <span class="badge bg-danger rounded-pill">5</span>
                 </button>
                 <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0"
-                     aria-labelledby="page-header-notifications-dropdown">
+                    aria-labelledby="page-header-notifications-dropdown">
                     <div class="p-3">
                         <div class="row align-items-center">
                             <div class="col">
@@ -131,7 +139,7 @@
                             <div class="d-flex">
                                 <div class="flex-shrink-0 me-3">
                                     <img src="images/users/avatar-3.jpg" class="rounded-circle avatar-sm"
-                                         alt="user-pic">
+                                        alt="user-pic">
                                 </div>
                                 <div class="flex-grow-1">
                                     <h6 class="mb-1">James Lemire</h6>
@@ -182,7 +190,7 @@
                             <div class="d-flex">
                                 <div class="flex-shrink-0 me-3">
                                     <img src="images/users/avatar-6.jpg" class="rounded-circle avatar-sm"
-                                         alt="user-pic">
+                                        alt="user-pic">
                                 </div>
                                 <div class="flex-grow-1">
                                     <h6 class="mb-1">Salena Layfield</h6>
@@ -212,19 +220,20 @@
 
             <div class="dropdown d-inline-block">
                 <button type="button" class="btn header-item bg-soft-light border-start border-end"
-                        id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true"
-                        aria-expanded="false">
+                    id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     @php
-                        $user = Auth::user();
-                        if ($user->personnel_id !== null) {
-                            $userInfo = Personnel::where('id', $user->personnel_id)->first();
-                            $photoUrl = asset('storage/enseignants/' . $userInfo->photo);
-                        } elseif ($user->etudiant_id !== null) {
-                            $userInfo = DB::table('etudiants')->where('id', $user->etudiant_id)->first();
-                            $photoUrl = asset('storage/etudiants/' . $userInfo->photo);
-                        } else {
-                            $photoUrl = 'images/users/avatar-user.png'; // Image par défaut
-                        }
+                    $user = Auth::user();
+                    if ($user->personnel_id !== null) {
+                    $userInfo = Personnel::where('id', $user->personnel_id)->first();
+                    $photoUrl = asset('storage/enseignants/' . $userInfo->photo);
+                    } elseif ($user->etudiant_id !== null) {
+                    $userInfo = DB::table('etudiants')
+                    ->where('id', $user->etudiant_id)
+                    ->first();
+                    $photoUrl = asset('storage/etudiants/' . $userInfo->photo);
+                    } else {
+                    $photoUrl = 'images/users/avatar-user.png'; // Image par défaut
+                    }
                     @endphp
 
                     <img class="rounded-circle header-profile-user" src="{{ $photoUrl }}" alt="Header Avatar">

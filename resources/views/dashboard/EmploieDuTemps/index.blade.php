@@ -22,12 +22,12 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0 font-size-18">Notes</h4>
+                    <h4 class="mb-sm-0 font-size-18">Emploi du temps</h4>
 
                     <div class="page-title-right">
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                            <li class="breadcrumb-item active">Notes</li>
+                            <li class="breadcrumb-item active">Emploi du temps</li>
                         </ol>
                     </div>
 
@@ -80,7 +80,7 @@
 
                             <div class="d-flex justify-content-center ms-2  " style="margin-top: 27px">
                                 <Button class="btn btn-info " data-bs-toggle="modal" data-bs-target="#staticBackdrop"
-                                    style="height: 40px"> ajouter </Button>
+                                    style="height: 40px"> <i class="fa fa-plus-circle me-2"></i> Ajouter </Button>
                             </div>
 
                         </div>
@@ -104,7 +104,7 @@
                         <div class="mt-4">
                             <form action="{{ route('add-emploie-du-temps') }} " method="post">
                                 @csrf
-                                <button class="btn btn-primary" id="saveButton"> Enregistrer </button>
+                                <button class="btn btn-primary" id="saveButton"> <i class="fa fa-save me-2"></i> Enregistrer </button>
                                 <input type="hidden" id="tabData" name="tabData">
                             </form>
                         </div>

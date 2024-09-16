@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Spatie\Permission\Models\Role;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -42,10 +43,15 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
+
+        $user = Auth::user();
         if (Auth::user()->etudiant_id  != null || Auth::user()->etudiant_id != 0)
         {
             return redirect()->route('profile.index');
+        } else if ((Auth::user()->personnel_id != null || Auth::user()->personnel_id != 0) && Auth::user()->roles()->where('role_id', 4)->exists()) {
+            return redirect()->route('dashboard.indexEnseignant');
         }
+
         return redirect()->intended(RouteServiceProvider::HOME);
     }
 

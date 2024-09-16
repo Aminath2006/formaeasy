@@ -4,58 +4,66 @@
 <head>
     <base href="{{ asset('dashboard') . '/' }}">
 
-    <meta charset="utf-8"/>
+    <meta charset="utf-8" />
     <title>419 Page Expired | Formation-Lab</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description"/>
-    <meta content="Themesbrand" name="author"/>
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="Themesbrand" name="author" />
     <!-- App favicon -->
 
     <!-- preloader css -->
-    <link rel="stylesheet" href="css/preloader.min.css" type="text/css"/>
+    <link rel="stylesheet" href="css/preloader.min.css" type="text/css" />
 
     <!-- Bootstrap Css -->
-    <link href="css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css"/>
+    <link href="css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
     <!-- Icons Css -->
-    <link href="css/icons.min.css" rel="stylesheet" type="text/css"/>
+    <link href="css/icons.min.css" rel="stylesheet" type="text/css" />
     <!-- App Css-->
-    <link href="css/app.min.css" id="app-style" rel="stylesheet" type="text/css"/>
+    <link href="css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
 
 </head>
 
 <body data-layout-mode="dark">
 
-<!-- <body data-layout="horizontal"> -->
+    <!-- <body data-layout="horizontal"> -->
 
-<div class="my-5 pt-5">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="text-center mb-5">
-                    <h1 class="display-1 fw-semibold">4<span class="text-primary mx-2">1</span>9</h1>
-                    <h4 class="text-uppercase">Ce Formulaire A Expiré</h4>
-                    <div class="mt-5 text-center">
-                        <a class="btn btn-primary waves-effect waves-light" href="/">Back to Dashboard</a>
+    <div class="my-5 pt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="text-center mb-5">
+                        <h1 class="display-1 fw-semibold">4<span class="text-primary mx-2">1</span>9</h1>
+                        <h4 class="text-uppercase">Ce Formulaire A Expiré</h4>
+                        <div class="mt-5 text-center">
+                            <a class="btn btn-primary waves-effect waves-light" href="
+                        @if (Auth::user()->etudiant_id != null && Auth::user()->etudiant_id != 0)
+                                            {{ redirect()->route('profile.index') }}
+                                        @elseif (Auth::user()->personnel_id != null && Auth::user()->personnel_id != 0 && Auth::user()->roles()->where('role_id', 4)->exists())
+                                            {{ redirect()->route('dashboard.indexEnseignant') }}
+                                        @else
+                                            {{ redirect()->route('dashboard.index') }}
+                                        @endif
+                                            ">Back to Dashboard</a>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- end row -->
         </div>
-
-        <!-- end row -->
+        <!-- end container -->
     </div>
-    <!-- end container -->
-</div>
-<!-- end content -->
+    <!-- end content -->
 
-<!-- JAVASCRIPT -->
-<script src="libs/jquery/jquery.min.js"></script>
-<script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="libs/metismenu/metisMenu.min.js"></script>
-<script src="libs/simplebar/simplebar.min.js"></script>
-<script src="libs/node-waves/waves.min.js"></script>
-<script src="libs/feather-icons/feather.min.js"></script>
-<!-- pace js -->
-<script src="libs/pace-js/pace.min.js"></script>
+    <!-- JAVASCRIPT -->
+    <script src="libs/jquery/jquery.min.js"></script>
+    <script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="libs/metismenu/metisMenu.min.js"></script>
+    <script src="libs/simplebar/simplebar.min.js"></script>
+    <script src="libs/node-waves/waves.min.js"></script>
+    <script src="libs/feather-icons/feather.min.js"></script>
+    <!-- pace js -->
+    <script src="libs/pace-js/pace.min.js"></script>
 
 </body>
 </html>

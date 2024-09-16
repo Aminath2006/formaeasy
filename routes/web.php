@@ -57,7 +57,7 @@ Route::get('/login', function () {
 //     // Ajoutez toutes les autres routes protégées ici
 // });
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'verified', 'active']);
-
+Route::get('/dashboard/indexEnseignant', [DashboardController::class, 'indexEnseignant'])->name('dashboard.indexEnseignant')->middleware(['auth','active','active']);
 Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
@@ -224,7 +224,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/etudiants/{id}/comptabiliter', [ComptabiliterController::class, 'getcomptabiliter'])->name('get-comptabilite-etudiant')->middleware(['permission:gestion-scolarite']);
     Route::post('/save/comptabilite/etudiant', [ComptabiliterController::class, 'saveComptabillite'])->name('save-comptabilite-etudiant')->middleware(['permission:gestion-scolarite']);
     Route::get('/etudiants/get-comptabiliter/{id}', [AjaxController::class, 'getConptabiliter'])->name('get-comptabiliter')->middleware(['permission:gestion-scolarite']);
-    Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter')->middleware(['permission:gestion-scolarite']);
+    Route::get('/details/comptabiliter/{id}', [AjaxController::class, 'getDetailsComptabiliter'])->name('get-details-comptabiliter')->middleware('permission:gestion-scolarite|etudiant');
     Route::get('/generer/pdf', [AjaxController::class, 'genererPdf'])->name('generer-pdf')->middleware(['permission:depense']);
     Route::get('/comptabilite/{id}/solder', [ComptabiliterController::class, 'solderComptabilite'])->name('solder-comptabilite-etudiants')->middleware(['permission:gestion-scolarite']);
     Route::post('/comptabiliter/get-comptabiliter-formation', [ComptabiliterController::class, 'getcomptabiliterformation'])->name('get-comptabiliter-formation')->middleware(['permission:gestion-scolarite']);
@@ -232,6 +232,10 @@ Route::middleware('auth')->group(function () {
     //Route::post('/annuler/paiement', [ComptabiliterController::class, 'annulerPaiement'])->name('detailpaiement.destroy')->middleware(['permission:depense']);
     Route::get('/scolarite/etudiant/liste', [ComptabiliterController::class, 'show'])->name('liste-etudiant-scolarite')->middleware(['permission:gestion-scolarite']);
     Route::get('/scolarite/etudiant/journalier', [ComptabiliterController::class, 'currentDayComptabilite'])->name('liste-etudiant-journalier')->middleware(['permission:point-de-la-journee-scolarite']);
+
+    //Pour etudiant
+    Route::get('/etudiants/{id}/mesComptabiliter', [ComptabiliterController::class, 'Mescomptabiliter'])->name('mes-comptabilite')->middleware(['permission:etudiant']);
+    Route::get('/comptabilite/mesSolder', [ComptabiliterController::class, 'MesComptabiliteSolder'])->name('mes-comptabilite-solder-etudiants')->middleware(['permission:etudiant']);
 
     //    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
     //       // Route::get('/', 'show')->name('show');

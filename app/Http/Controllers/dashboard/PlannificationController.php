@@ -12,7 +12,9 @@ class PlannificationController extends Controller
     public function index()
     {
         $plannifications = Plannification::pluck('date_debut', 'date_fin');
-        $formations = Formation::where('cloture', 0)->get();
+        $formations = Formation::where('cloture', 0)
+        ->where('isdelete', 0)
+        ->get();
         return view('dashboard.plannification.index', compact('plannifications', 'formations'));
     }
 
@@ -75,30 +77,30 @@ class PlannificationController extends Controller
         //
     }
 
-    public function editing(Request $request)
-    {
-        if ($request->input('sous_plannification_id' != null)) {
-            $plannification = Plannification::find($request->input('sous_plannification_id'));
-            $plannification->update([
-                'nom' => $request['nom'],
-                'date_debut' => $request['date_debut'],
-                'date_fin' => $request['date_fin'],
-            ]);
-        } else {
-            $grandPlannification = Plannification::find($request->input('plannification_id'));
-            $plannification = Plannification::create([
-                'nom' => $request['nom'],
-                'date_debut' => $request['date_debut'],
-                'date_fin' => $request['date_fin'],
-                'is_sous_plannification' => 1,
-                'sous_plannification_id' => $grandPlannification->id,
-                'formation_id' => $grandPlannification->formation_id,
-            ]);
-        }
-        notify()->success('Plannification Editer Avec Success', 'Succès');
+    // public function editing(Request $request)
+    // {
+    //     if ($request->input('sous_plannification_id' != null)) {
+    //         $plannification = Plannification::find($request->input('sous_plannification_id'));
+    //         $plannification->update([
+    //             'nom' => $request['nom'],
+    //             'date_debut' => $request['date_debut'],
+    //             'date_fin' => $request['date_fin'],
+    //         ]);
+    //     } else {
+    //         $grandPlannification = Plannification::find($request->input('plannification_id'));
+    //         $plannification = Plannification::create([
+    //             'nom' => $request['nom'],
+    //             'date_debut' => $request['date_debut'],
+    //             'date_fin' => $request['date_fin'],
+    //             'is_sous_plannification' => 1,
+    //             'sous_plannification_id' => $grandPlannification->id,
+    //             'formation_id' => $grandPlannification->formation_id,
+    //         ]);
+    //     }
+    //     notify()->success('Plannification Editer Avec Success', 'Succès');
 
-        return redirect()->back();
-    }
+    //     return redirect()->back();
+    // }
 
     public function update(Request $request, Plannification $plannification)
     {
@@ -135,6 +137,7 @@ class PlannificationController extends Controller
         $html2 = view('dashboard.plannification.listplannificationformationselect', compact('plannifications'))->render();
 
         return response()->json([
+            'success' => true,
             'html' => $html,
             'html2' => $html2,
             'formationinfos' => $formationinfos,
