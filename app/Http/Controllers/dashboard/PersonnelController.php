@@ -18,7 +18,7 @@ class PersonnelController extends Controller
      */
     public function index()
     {
-        $personnels = Personnel::where('isdelete', false)->where('peut_donner_cours', false);
+        $personnels = Personnel::where('isdelete', false);
         $q = null;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
@@ -162,7 +162,7 @@ class PersonnelController extends Controller
      */
     public function edit(Personnel $personnel)
     {
-        $personnels = Personnel::where('isdelete', false)->where('peut_donner_cours', false);
+        $personnels = Personnel::where('isdelete', false);
 
         $q = null;
         if (isset($_GET['sort'])) {

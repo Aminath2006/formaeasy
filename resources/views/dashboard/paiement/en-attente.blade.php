@@ -46,42 +46,56 @@
                             <table id="personnel-table" class="table table-bordered align-middle mb-0">
 
                                 <thead>
-                                    <tr class="text-center">
+                                    <tr class="">
                                         <th>N°</th>
-                                        <th>Emargement N°</th>
-                                         <th>En Attente Depuis Le </th>
+                                        <th>Nom</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @if ($paiementsEnAttente == [])
-                                        <tr>
-                                            <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
-                                        </tr>
-                                    @else
-                                        @foreach ($paiementsEnAttente as $paiement)
-                                            <tr class="text-center">
+
+                                        @forelse($paiements as $paiement)
+                                            <tr class="">
                                                 <td>{{ $loop->iteration }}</td>
-                                                <td>{{ $paiement->emargement->id }}</td>
-                                                <td>
-                                                   {{ $paiement->created_at }}
-                                                </td>
-                                                <td class="text-center" >
-                                                    <span class="text-center">
-                                                        <form action=""  method="post">
+                                                <td>{{ $paiement->nom}}</td>
+                                                <td class="d-flex flex-row" >
+                                                   <div>
+                                                       <form action=""  method="post" onsubmit="return confirm('Voulez-vous vraiment confirmer ce paiement ?');">
+                                                           @csrf
+                                                           <input type="hidden" name="paiement_id" value="{{$paiement->id}}">
+                                                           <button type="submit" name="btn-confirme" class="btn btn-primary btn-sm btn-success" title="comfirmer">
+                                                               <i class="fa fa-check-circle "></i>
+                                                           </button>
+                                                       </form>
+                                                   </div>
+                                                    <div class="ms-2" >
+                                                        <form action=""  method="post" onsubmit="return confirm('Voulez-vous vraiment rejeter ce paiement ?');">
                                                             @csrf
                                                             <input type="hidden" name="paiement_id" value="{{$paiement->id}}">
-                                                            <button type="submit" class="btn btn-primary btn-sm btn-info">Comfirmer</button>
+                                                            <button type="submit" name="btn-rejeter" class="btn  btn-sm btn-danger" title="Rejeter">
+                                                                <i class="fa fa-window-close "></i>
+                                                            </button>
                                                         </form>
-
-                                                    </span>
+                                                    </div>
+                                                    <div class="ms-2" >
+                                                        <bouton class="btn btn-info btn-sm someButton" data-paiement-id="{{$paiement->id}}" title="détails" data-bs-toggle="modal" data-bs-target="#staticBackdrop" >
+                                                            <i class="fa fa-eye"></i>
+                                                        </bouton>
+                                                    </div>
                                                 </td>
                                             </tr>
-                                        @endforeach
-                                    @endif
+                                        @empty
+                                            <tr>
+                                                <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
+                                            </tr>
+                                        @endforelse
+
                                 </tbody>
                             </table>
-                        </div> <!-- end table-responsive-->
+                        </div>
+                        <div class="mt-2">
+                            {{ $paiements->links() }}
+                        </div><!-- end table-responsive-->
                     </div>
                 </div>
                 <!-- end cardaa -->
@@ -91,16 +105,61 @@
     </div>
     <!-- End Page-content -->
 
+    <!-- Button trigger modal -->
+
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Liste des émargements associés au paiement</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="emargementsContainer">
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
 @endsection
 
 @section('scripts')
     <script>
-        $('#personnel-table').DataTable({
-            searching: false, // Désactiver la barre de recherche
-            lengthChange: false,
-            info: false,
-            paging: false,
+
+        $(document).ready(function() {
+            // Lorsque le bouton est cliqué pour charger les émargements
+            $('.someButton').on('click', function() {
+                var paiementId = $(this).data('paiement-id');
+                var url = "{{ route('liste-emargement-paiement', ['id' => ':id']) }}";
+                url = url.replace(':id', paiementId);
+                $.ajax({
+                    url: url,
+                    method: 'GET', // ou 'POST' selon ce que tu utilises dans ta route
+                    dataType: 'json',
+                    success: function(response) {
+                        if(response.success) {
+                            // Injecter le HTML renvoyé dans un élément de la page
+                            $('#emargementsContainer').html(response.html);
+
+                        } else {
+                            alert("Erreur lors du chargement des données.");
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Erreur AJAX : ", error);
+                        alert("Une erreur est survenue lors de la requête.");
+                    }
+                });
+            });
         });
+
+
     </script>
 @endsection
 

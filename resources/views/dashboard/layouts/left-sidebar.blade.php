@@ -29,12 +29,13 @@
                             @can('point-de-la-journee-scolarite')
                                 <li>
                                     <a href="{{ Route('liste-etudiant-journalier') }}"
-                                        data-key="t-save-note-etudiant">Scolarité</a>
+                                       data-key="t-save-note-etudiant">Scolarité</a>
                                 </li>
                             @endcan
                             @can('point-de-la-journeee-depense')
                                 <li>
-                                    <a href="{{ Route('get-point-depense-journalier') }}" data-key="t-plannification"> Dépenses
+                                    <a href="{{ Route('get-point-depense-journalier') }}" data-key="t-plannification">
+                                        Dépenses
                                     </a>
                                 </li>
                             @endcan
@@ -146,8 +147,8 @@
                             @can('upload-epreuve')
                                 <li><a href="{{ Route('epreuves.personnel') }}" data-key="t-epreuves">Soumettre une
                                         Épreuve</a>
-                                @endcan
-                                @can('create-epreuve')
+                            @endcan
+                            @can('create-epreuve')
                                 <li><a href="{{ Route('epreuves.index') }}" data-key="t-epreuves">Épreuve</a></li>
                             @endcan
 
@@ -197,7 +198,7 @@
                                         Présence</a></li>
 
                                 <li><a href="{{ Route('voir-list-presence-personnel') }}"
-                                        data-key="t-list-presence-personnel">Liste de présence</a></li>
+                                       data-key="t-list-presence-personnel">Liste de présence</a></li>
                             @endcan
                         </ul>
                     </li>
@@ -219,11 +220,11 @@
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
                             @can('gestion-note-enseignant')
                                 <li><a href="{{ route('save-noteetudiant-lmd') }}"
-                                        data-key="t-save-note-etudiant">Enregistrer
+                                       data-key="t-save-note-etudiant">Enregistrer
                                         Note
                                         Étudiants</a></li>
                                 <li><a href="{{ route('liste-notes-enseignant-lmd') }}"
-                                        data-key="t-list-note-etudiants">Liste
+                                       data-key="t-list-note-etudiants">Liste
                                         Notes
                                         Enseignants</a></li>
                             @endcan
@@ -231,7 +232,7 @@
                                 <li><a href="{{ route('liste-notes-etudiant-lmd') }}" data-key="t-list-note-etudiants">Liste
                                         Notes</a></li>
                                 <li><a href="{{ route('lancer-calcule-moyenne-lmd') }}"
-                                        data-key="t-list-note-etudiants">Calcule
+                                       data-key="t-list-note-etudiants">Calcule
                                         des moyennes</a></li>
                             @endcan
 
@@ -242,7 +243,7 @@
 
                 @can('etudiant')
                     <li><a href="{{ route('afficher-notes-etudiant-lmd-formation-module') }}"
-                            data-key="t-list-note-etudiants"> <i data-feather="clipboard"></i> Mes Notes</a></li>
+                           data-key="t-list-note-etudiants"> <i data-feather="clipboard"></i> Mes Notes</a></li>
                 @endcan
 
                 @can('emarger')
@@ -265,14 +266,15 @@
                                 </li>
                             @endcan
                             @can('emargement-du-mois')
-                                <li><a href="{{ Route('emargements.nonPayer') }}" data-key="t-formule-note">Emargements du
+                                <li><a href="{{ Route('emargements.nonPayer') }}" data-key="t-formule-note">Emargements
+                                        du
                                         mois</a></li>
                             @endcan
                         </ul>
                     </li>
                 @endcan
 
-                @can('ajouter-paiement')
+                @can('paiement')
                     <!-- Paiements -->
                     <li>
                         <a href="javascript: void(0);" class="has-arrow">
@@ -280,11 +282,21 @@
                             <span data-key="t-icons">Paiements</span>
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
-                            <li><a href="{{ Route('paiements.index') }}" data-key="t-formule-note">Effectuer un
-                                    paiement</a>
-                            </li>
-                            <li><a href="{{ Route('paiements.comfirmePaiements') }}" data-key="t-formule-note">Paiement
-                                    en attente</a></li>
+                            @can('ajouter-paiement')
+                                <li><a href="{{ Route('paiements.index') }}" data-key="t-formule-note">Effectuer un
+                                        paiement</a>
+                                </li>
+                            @endcan
+                            @can('paiement-en-attente')
+                                <li><a href="{{ Route('liste-paiements-en-attente') }}"
+                                       data-key="t-formule-note">Paiement
+                                        en attente</a></li>
+                            @endcan
+                            @can('liste-paiement')
+                                <li>
+                                    <a href="{{route('liste-paiements')}}">Liste des paiements</a>
+                                </li>
+                            @endcan
                         </ul>
                     </li>
                 @endcan
@@ -349,7 +361,8 @@
                                         utilisateur</a>
                                     <ul class="sub-menu mm-collapse" aria-expanded="true">
                                         @can('ajouter-utilisateur-personnel')
-                                            <li><a href="{{ Route('user.create') }}" data-key="t-personnel">Personnel</a></li>
+                                            <li><a href="{{ Route('user.create') }}"
+                                                   data-key="t-personnel">Personnel</a></li>
                                         @endcan
                                         @can('ajouter-utilisateur-etudiant')
                                             <li><a href="{{ Route('user.etudiant.create') }}" data-key="t-etudiant">Etudiant</a>
@@ -360,7 +373,8 @@
                             @endcan
                             @can('liste-utilisateur')
                                 <li>
-                                    <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Liste des
+                                    <a href="javascript: void(0);" class="has-arrow" data-key="t-compte-personnel">Liste
+                                        des
                                         utilisateurs</a>
                                     <ul class="sub-menu mm-collapse" aria-expanded="true">
                                         @can('liste-utilisateur-personnel')
@@ -390,8 +404,8 @@
 
                 @can('ajouter-plannification')
                     <li><a href="{{ Route('plannification.index') }}" data-key="t-plannification">
-                        <i data-feather="calendar"></i>
-                        <span data-key="t-icons"> Plannification</span></a>
+                            <i data-feather="calendar"></i>
+                            <span data-key="t-icons"> Plannification</span></a>
                     </li>
                 @endcan
 
@@ -416,7 +430,7 @@
 
                             @can('critere')
                                 <li><a href="{{ route('critere-de-validation-formations.index') }}"
-                                        data-key="t-list-note-etudiants">Critère de Validation</a></li>
+                                       data-key="t-list-note-etudiants">Critère de Validation</a></li>
                             @endcan
 
                             @can('gestion-role')

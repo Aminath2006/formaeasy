@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('paiements', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('emargements_id')->constrained('emargements');
+            $table->foreignId('emargements_id')->nullable()->constrained('emargements');
             $table->unsignedBigInteger('insert_by')->nullable();
             $table->foreign('insert_by')->references('id')->on('users')->onDelete('set null');
             $table->unsignedBigInteger('update_by')->nullable();

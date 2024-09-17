@@ -109,7 +109,7 @@
                                 <div class="col-md-3">
                                     <label for="">Date Début</label>
                                     <input type="date" class="form-control @error('date-debut') is-invalid @enderror"
-                                        name="date-debut" id="date-debut" value="{{ old('date-debut') }}">
+                                        name="date-debut" id="date-debut" value="{{ old('date-debut', $_GET['date-debut'] ?? '') }}">
                                     @error('date-debut')
                                         <div class="my-4">
                                             <span class="alert alert-danger">{{ $message }}</span>
@@ -121,7 +121,7 @@
                                 <div class="col-md-3">
                                     <label for="">Date Fin</label>
                                     <input type="date" class="form-control @error('date-fin') is-invalid @enderror"
-                                        name="date-fin" id="date-fin" value="{{ old('date-fin') }}">
+                                        name="date-fin" id="date-fin" value="{{ old('date-fin', $_GET['date-fin'] ?? '') }}">
                                     @error('date-fin')
                                         <div class="my-4">
                                             <span class="alert alert-danger">{{ $message }}</span>
@@ -275,11 +275,21 @@
 
         $('#emargementForm').on('submit', function(event) {
             let duration = $('#duration').val();
+            let cours = $('#cours').val();
             if (!duration) {
                 event.preventDefault();
                 showNotification('error', 'Erreur',
                     'Veuillez remplir la durée');
             }
+
+            if (!cours) {
+                event.preventDefault();
+                showNotification('error', 'Erreur',
+                    'Veuillez sélectionner le cours');
+            }
+
+
+
         });
 
     });

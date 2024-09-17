@@ -97,9 +97,8 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <div class="row align-items-center">
-                            <h4 class="card-title">Liste de présences</h4>
-                        </div>
+                            <h4 class="card-title">Liste des présences</h4>
+                    </div>
                         <div class="card-body">
 
                             <div class="table-responsive">

@@ -33,7 +33,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Liste de présences</h4>
+                        <h4 class="card-title">Liste des présences</h4>
                     </div>
                     <div class="card-body">
                         <div class="col-md-6 my-2 ">

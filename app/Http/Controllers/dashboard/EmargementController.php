@@ -19,7 +19,8 @@ class EmargementController extends Controller
     public function index()
     {
 
-        $emargements = Emargement::with('formation_module_cours')->with('paiement');
+        $emargements = Emargement::with('formation_module_cours')->with('paiement')
+            ->where('paid',false);
         $current['id'] = null;
 
         if (isset($_GET['filter']) && $_GET['coursSelect'] !== "") {
@@ -66,7 +67,7 @@ class EmargementController extends Controller
         $startOfMonth = Carbon::now()->startOfMonth();
         $endOfMonth = Carbon::now()->endOfMonth();
 
-        $emargements = Emargement::whereBetween('created_at', [$startOfMonth, $endOfMonth]);
+        $emargements = Emargement::whereBetween('created_at', [$startOfMonth, $endOfMonth])->where('paid',false);
         $otherEmargements = Emargement::where('paid', 0)
             ->where('created_at', '<', $startOfMonth);
         $current['id'] = null;
@@ -77,9 +78,9 @@ class EmargementController extends Controller
                 $emargements = $emargements->where('formation_module_cours_id', $_GET['cours']);
             }
 
-            if ($_GET['date-debut'] !== "" && $_GET['date-fin'] !== "") {
-                $emargements = $emargements->whereBetween('created_at', [$_GET['date-debut'], $_GET['date-fin']]);
-            }
+//            if ($_GET['date-debut'] !== "" && $_GET['date-fin'] !== "") {
+//                $emargements = $emargements->whereBetween('created_at', [$_GET['date-debut'], $_GET['date-fin']]);
+//            }
 
             $current = FormationModuleCours::findOrFail($_GET['cours']);
             $current->nom = $current->formation_module->formation->nom . ' | ' . $current->formation_module->module->nom . ' | ' . $current->cours->nom;
@@ -110,7 +111,9 @@ class EmargementController extends Controller
 
     public function personnel_view()
     {
-        $emargements = Emargement::where('personnels_id', Auth::user()->personnel_id)->with('formation_module_cours', 'paiement');
+        $emargements = Emargement::where('personnels_id', Auth::user()->personnel_id)
+            ->where('paid',false)
+            ->with('formation_module_cours', 'paiement');
         $current['id'] = null;
         // Gestion des paramètres GET pour filtrer les emargements
         if (isset($_GET['filter']) && $_GET['cours'] !== "") {

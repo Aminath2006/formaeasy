@@ -101,26 +101,26 @@
                                     </div>
                                 @enderror
                             </div>
-                            <div class="col-md-3">
-                                <label for="date-debut">Date début</label>
-                                <input type="date" value="{{ old('date-debut') }}" class="form-control"
-                                    name="date-debut" id="date-debut">
-                                @error('date-debut')
-                                    <div class="my-4">
-                                        <span class="alert alert-danger">{{ $message }}</span>
-                                    </div>
-                                @enderror
-                            </div>
-                            <div class="col-md-3">
-                                <label for="date-fin">Date fin</label>
-                                <input class="form-control" value="{{ old('date-fin') }}" type="date"
-                                    name="date-fin" id="date-fin">
-                                @error('date-fin')
-                                    <div class="my-4">
-                                        <span class="alert alert-danger">{{ $message }}</span>
-                                    </div>
-                                @enderror
-                            </div>
+{{--                            <div class="col-md-3">--}}
+{{--                                <label for="date-debut">Date début</label>--}}
+{{--                                <input type="date" value="{{ old('date-debut') }}" class="form-control"--}}
+{{--                                    name="date-debut" id="date-debut">--}}
+{{--                                @error('date-debut')--}}
+{{--                                    <div class="my-4">--}}
+{{--                                        <span class="alert alert-danger">{{ $message }}</span>--}}
+{{--                                    </div>--}}
+{{--                                @enderror--}}
+{{--                            </div>--}}
+{{--                            <div class="col-md-3">--}}
+{{--                                <label for="date-fin">Date fin</label>--}}
+{{--                                <input class="form-control" value="{{ old('date-fin') }}" type="date"--}}
+{{--                                    name="date-fin" id="date-fin">--}}
+{{--                                @error('date-fin')--}}
+{{--                                    <div class="my-4">--}}
+{{--                                        <span class="alert alert-danger">{{ $message }}</span>--}}
+{{--                                    </div>--}}
+{{--                                @enderror--}}
+{{--                            </div>--}}
                             <div class="col-md-3" style="margin-top: 29px">
                                 <input type="hidden" name="filter">
                                 <button type="submit" class="btn-primary btn"><i
@@ -138,7 +138,7 @@
                                     <th>Cours</th>
                                     <th>Durée</th>
                                     <th>Jour</th>
-                                    <th>Payé</th>
+
                                 </tr>
                             </thead>
                             <tbody>
@@ -155,13 +155,7 @@
                                             <td>
                                                 {{ $emargement->created_at }}
                                             </td>
-                                            <td>
-                                                @if ($emargement->paid == 1)
-                                                    <i class="fa fa-check-circle text-success mx-1"></i> <span class="text-success">Payé</span>
-                                                @else
-                                                    <i class="fa fa-times-circle text-danger mx-2"></i><span class="text-danger">Payé</span>
-                                                @endif
-                                            </td>
+
                                         </tr>
                                     @endforeach
                                 @endif
@@ -175,62 +169,62 @@
             <!-- end cardaa -->
         </div> <!-- end col -->
 
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-header">
-                    <div class="row d-flex justify-content-between">
-                        <div class="col-md-4">
-                            <h4 class="card-title">Mois Antérieurs</h4>
-                        </div>
+{{--        <div class="col-md-12">--}}
+{{--            <div class="card">--}}
+{{--                <div class="card-header">--}}
+{{--                    <div class="row d-flex justify-content-between">--}}
+{{--                        <div class="col-md-4">--}}
+{{--                            <h4 class="card-title">Mois Antérieurs</h4>--}}
+{{--                        </div>--}}
 
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table class=" emargement-table table table-bordered align-middle mb-0">
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--                <div class="card-body">--}}
+{{--                    <div class="table-responsive">--}}
+{{--                        <table class=" emargement-table table table-bordered align-middle mb-0">--}}
 
-                            <thead>
-                                <tr class="text-center">
-                                    <th>N°</th>
-                                    <th>Cours</th>
-                                    <th>Durée</th>
-                                    <th>Jour</th>
-                                    <th>Paiement Comfirmer</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if ($otherEmargements->isEmpty())
-                                    <tr>
-                                        <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>
-                                    </tr>
-                                @else
-                                    @foreach ($otherEmargements as $emargement)
-                                        <tr class="text-center">
-                                            <td>{{ $loop->iteration }}</td>
-                                            <td>{{ $emargement->formation_module_cours->cours->nom }} </td>
-                                            <td>{{ $emargement->duration }}</td>
-                                            <td>
-                                                {{ $emargement->created_at }}
-                                            </td>
-                                            <td>
-                                                @if ($emargement->paid == 1)
-                                                    <i class="bi bi-check text-success fs-3"></i>
-                                                @else
-                                                    <i class="bi bi-x text-danger fs-3"></i>
-                                                @endif
-                                            </td>
+{{--                            <thead>--}}
+{{--                                <tr class="text-center">--}}
+{{--                                    <th>N°</th>--}}
+{{--                                    <th>Cours</th>--}}
+{{--                                    <th>Durée</th>--}}
+{{--                                    <th>Jour</th>--}}
+{{--                                    <th>Paiement Comfirmer</th>--}}
+{{--                                </tr>--}}
+{{--                            </thead>--}}
+{{--                            <tbody>--}}
+{{--                                @if ($otherEmargements->isEmpty())--}}
+{{--                                    <tr>--}}
+{{--                                        <td colspan="7" class="text-center">Aucune donnée dans le tableau</td>--}}
+{{--                                    </tr>--}}
+{{--                                @else--}}
+{{--                                    @foreach ($otherEmargements as $emargement)--}}
+{{--                                        <tr class="text-center">--}}
+{{--                                            <td>{{ $loop->iteration }}</td>--}}
+{{--                                            <td>{{ $emargement->formation_module_cours->cours->nom }} </td>--}}
+{{--                                            <td>{{ $emargement->duration }}</td>--}}
+{{--                                            <td>--}}
+{{--                                                {{ $emargement->created_at }}--}}
+{{--                                            </td>--}}
+{{--                                            <td>--}}
+{{--                                                @if ($emargement->paid == 1)--}}
+{{--                                                    <i class="bi bi-check text-success fs-3"></i>--}}
+{{--                                                @else--}}
+{{--                                                    <i class="bi bi-x text-danger fs-3"></i>--}}
+{{--                                                @endif--}}
+{{--                                            </td>--}}
 
-                                        </tr>
-                                    @endforeach
-                                @endif
-                            </tbody>
-                        </table>
-                        {{ $otherEmargements->links() }}
-                    </div> <!-- end table-responsive-->
-                </div>
-            </div>
-            <!-- end cardaa -->
-        </div> <!-- end col -->
+{{--                                        </tr>--}}
+{{--                                    @endforeach--}}
+{{--                                @endif--}}
+{{--                            </tbody>--}}
+{{--                        </table>--}}
+{{--                        {{ $otherEmargements->links() }}--}}
+{{--                    </div> <!-- end table-responsive-->--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--            <!-- end cardaa -->--}}
+{{--        </div> <!-- end col -->--}}
 
     </div> <!-- container-fluid -->
 </div>

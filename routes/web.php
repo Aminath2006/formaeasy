@@ -350,16 +350,20 @@ Route::middleware('auth')->group(function () {
         Route::get('/personnel/non-payer', 'nonPayer')->name('nonPayer');
         Route::get('/personnel/view', 'personnel_view')->name('personnel');
     });
+
     Route::resource('/paiements', PaiementController::class)->middleware(['permission:ajouter-paiement']);
+    Route::post('/initier/paiement/personnel/',[PaiementController::class, 'addPaiement'])->name('initier-paiement-personnel');
+    //Route::get('/paiements/en-attente-de-validation',[PaiementController::class,'paiementEnAttente'])->name('paiements-en-attente-de validation');
+    Route::get('/liste/paiements/',[PaiementController::class,'listePaiement'])->name('liste-paiements');
+    Route::match(['get', 'post'],'/liste/paiements/en-attente',[PaiementController::class,'paiementEnAttente'])->name('liste-paiements-en-attente');
+    Route::get('/liste/emargement/paiement/{id}',[PaiementController::class,'liste_emargements_paiement'])->name('liste-emargement-paiement');
+    Route::post('/tout/payer',[PaiementController::class,'toutPayer'])->name('tout-payer');
 
     Route::prefix('/paiements')->name('paiements.')->controller(PaiementController::class)->group(function () {
         Route::get('/personnel/{personnel}', 'paiementPersonnel')->name('personnel');
-        Route::post('/personnel/{personnel}', 'store')->name('personnel.store');
-        Route::get('/paiements/en-attente', 'create_comfirme_paiement')->name('comfirmePaiements');
-        Route::post('/paiements/en-attente', 'comfirme_paiement')->name('comfirmePaiements');
-        Route::post('/paiements/filter', 'filter')->name('filter');
-        Route::post('/paiements/filter-by-periode', 'filterByPeriode')->name('filterByPeriode');
     });
+
+
 
 
     Route::prefix('/jours')->name('jours.')->controller(JourController::class)->group(function () {

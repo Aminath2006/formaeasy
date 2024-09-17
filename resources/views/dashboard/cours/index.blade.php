@@ -162,10 +162,11 @@
                                     @endforelse
                                 </tbody>
                             </table>
-                            <div class="mt-2">
-                                {{ $cours->links() }}
-                            </div>
-                        </div> <!-- end table-responsive-->
+
+                        </div>
+                        <div class="mt-2">
+                            {{ $cours->links() }}
+                        </div><!-- end table-responsive-->
                     </div>
                 </div>
                 <!-- end card -->

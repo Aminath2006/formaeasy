@@ -64,7 +64,7 @@
 
                                 <div class="col-md-3">
                                     <label for="date-debut">Date début</label>
-                                    <input type="date" value="{{ old('date-debut') }}" class="form-control"
+                                    <input type="date" value="{{ old('date-debut', $_GET['date-debut'] ?? '') }}" class="form-control"
                                         name="date-debut" id="date-debut">
                                     @error('date-debut')
                                         <div class="my-4">
@@ -74,7 +74,7 @@
                                 </div>
                                 <div class="col-md-3">
                                     <label for="date-fin">Date fin</label>
-                                    <input class="form-control" value="{{ old('date-fin') }}" type="date"
+                                    <input class="form-control" value="{{ old('date-fin', $_GET['date-fin'] ?? '') }}" type="date"
                                         name="date-fin" id="date-fin">
                                     @error('date-fin')
                                         <div class="my-4">
@@ -99,7 +99,7 @@
                                         <th>Cours</th>
                                         <th>Durée</th>
                                         <th>Jour</th>
-                                        <th>Paiement Comfirmer</th>
+{{--                                        <th>Paiement Comfirmer</th>--}}
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -114,26 +114,26 @@
                                                 <td>{{ $emargement->cours }} </td>
                                                 <td>{{ $emargement->duration }}</td>
                                                 <td>{{ $emargement->created_at }}</td>
-                                                <td class="text-center">
-                                                    @if ($emargement->paid == 1)
-                                                        @if ($emargement->paiement->status == 1)
-                                                        <i class="fa fa-check-circle text-success"></i> <span class="text-success">Payé</span>
-                                                        @else
-                                                            <form action="{{ route('paiements.comfirmePaiements') }}"
-                                                                method="post">
-                                                                @csrf
-                                                                <input type="hidden" name="paiement_id"
-                                                                    value="{{ $emargement->paiement->id }}">
-                                                                <button type="submit"
-                                                                    class="btn btn-primary btn-sm btn-info">
-                                                                    Comfirmer
-                                                                </button>
-                                                            </form>
-                                                        @endif
-                                                    @else
-                                                        <i class="fa fa-times-circle text-danger"></i><span class="text-danger">Payé</span>
-                                                    @endif
-                                                </td>
+{{--                                                <td class="text-center">--}}
+{{--                                                    @if ($emargement->paid == 1)--}}
+{{--                                                        @if ($emargement->paiement->status == 1)--}}
+{{--                                                        <i class="fa fa-check-circle text-success"></i> <span class="text-success">Payé</span>--}}
+{{--                                                        @else--}}
+{{--                                                            <form action="{{ route('paiements.comfirmePaiements') }}"--}}
+{{--                                                                method="post">--}}
+{{--                                                                @csrf--}}
+{{--                                                                <input type="hidden" name="paiement_id"--}}
+{{--                                                                    value="{{ $emargement->paiement->id }}">--}}
+{{--                                                                <button type="submit"--}}
+{{--                                                                    class="btn btn-primary btn-sm btn-info">--}}
+{{--                                                                    Comfirmer--}}
+{{--                                                                </button>--}}
+{{--                                                            </form>--}}
+{{--                                                        @endif--}}
+{{--                                                    @else--}}
+{{--                                                        <i class="fa fa-times-circle text-danger"></i><span class="text-danger">Payé</span>--}}
+{{--                                                    @endif--}}
+{{--                                                </td>--}}
                                             </tr>
                                         @endforeach
                                     @endif
