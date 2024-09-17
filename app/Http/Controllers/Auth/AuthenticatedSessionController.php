@@ -48,8 +48,6 @@ class AuthenticatedSessionController extends Controller
         if (Auth::user()->etudiant_id  != null || Auth::user()->etudiant_id != 0)
         {
             return redirect()->route('profile.index');
-        } else if ((Auth::user()->personnel_id != null || Auth::user()->personnel_id != 0) && Auth::user()->roles()->where('role_id', 4)->exists()) {
-            return redirect()->route('dashboard.indexEnseignant');
         }
 
         return redirect()->intended(RouteServiceProvider::HOME);

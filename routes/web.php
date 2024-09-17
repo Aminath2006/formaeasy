@@ -57,7 +57,6 @@ Route::get('/login', function () {
 //     // Ajoutez toutes les autres routes protégées ici
 // });
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard')->middleware(['auth', 'verified', 'active']);
-Route::get('/dashboard/indexEnseignant', [DashboardController::class, 'indexEnseignant'])->name('dashboard.indexEnseignant')->middleware(['auth','active','active']);
 Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile.index');
@@ -134,7 +133,7 @@ Route::middleware('auth')->group(function () {
 
     // CRUD plannification
     Route::resource('plannification', PlannificationController::class)->middleware(['permission:ajouter-plannification'])->middleware(['permission:modifier-plannification'])->middleware(['permission:supprimer-plannification']);
-    Route::get('plannification/info/{plannification}', [PlannificationController::class, 'info'])->name('plannification.info')->middleware(['permission:ajouter-plannification']);
+    Route::get('/plannification/sous_plannification/{id}', [PlannificationController::class, 'sous_plannification'])->name('sous_plannification')->middleware(['permission:ajouter-plannification']);
     Route::put('/plannifications/edit/', [PlannificationController::class, 'edit'])->name('plannifications.edit')->middleware(['permission:modifier-plannification']);
     Route::post('/plannifications/editing', [PlannificationController::class, 'editing'])->name('plannification.editing')->middleware(['permission:modifier-plannification']);
     Route::delete('/plannifications/destroy', [PlannificationController::class, 'destroy'])->name('plannifications.destroy')->middleware(['permission:supprimer-plannification']);

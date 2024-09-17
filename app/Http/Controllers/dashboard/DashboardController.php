@@ -24,14 +24,7 @@ class DashboardController extends Controller
         $inscritCount = Etudiant::where('isdelete', false)->count();
         $coursCount = Cours::where('isdelete', false)->count();
 
-        return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount'));
-    }
-
-    public function indexEnseignant()
-    {
-
-        // Compter les formations pour l'utilisateur connecté
-        $formationCount = Formation::whereHas('formation_module.formationModuleCours', function ($query) {
+        $formationCountEnseignant = Formation::whereHas('formation_module.formationModuleCours', function ($query) {
             $query->whereHas('formation_module_cours_personnel', function ($query) {
                 $query->where('personnels_id', Auth::user()->personnel_id);
             });
@@ -41,7 +34,7 @@ class DashboardController extends Controller
             ->count();
 
         // Compter les modules pour l'utilisateur connecté
-        $moduleCount = Module::whereHas('formation_module.formationModuleCours', function ($query) {
+        $moduleCountEnseignant = Module::whereHas('formation_module.formationModuleCours', function ($query) {
             $query->whereHas('formation_module_cours_personnel', function ($query) {
                 $query->where('personnels_id', Auth::user()->personnel_id);
             });
@@ -50,7 +43,7 @@ class DashboardController extends Controller
             ->count();
 
         // Compter les cours pour l'utilisateur connecté
-        $coursCount = Cours::whereHas('formationModules.formationModuleCours', function ($query) {
+        $coursCountEnseignant = Cours::whereHas('formationModules.formationModuleCours', function ($query) {
             $query->whereHas('formation_module_cours_personnel', function ($query) {
                 $query->where('personnels_id', Auth::user()->personnel_id);
             });
@@ -58,10 +51,9 @@ class DashboardController extends Controller
             ->where('isdelete', false)
             ->count();
 
-        return view('dashboard.indexEnseignant', compact('formationCount', 'moduleCount', 'coursCount'));
+        return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount', 'formationCountEnseignant', 'moduleCountEnseignant', 'coursCountEnseignant'));
     }
-
-
+ 
     public function create_customization()
     {
         $storagePath = storage_path('app/public/customize');

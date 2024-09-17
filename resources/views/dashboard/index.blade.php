@@ -21,8 +21,9 @@
                 </div>
             </div>
             <!-- end page title -->
-
-            <div class="row">
+            @canany([ 'admin', 'ajouter-plannification', 'ajouter-utilisateur',
+                'ajouter-depense',])
+             <div class="row">
                 <div class="col-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
@@ -97,6 +98,65 @@
                     </div><!-- end card -->
                 </div><!-- end col -->
             </div><!-- end row-->
+            @endcanany
+
+            @can('ajouter-presence')
+<div class="row">
+                <div class="col-3 ">
+                    <!-- card -->
+                    <div class="card card-h-100">
+                        <!-- card body -->
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-6">
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Formations</span>
+                                    <h4 class="mb-3">
+                                        <span class="counter-value" data-target="{{ $formationCountEnseignant > 0 ? $formationCountEnseignant : 0 }}">0</span>
+                                    </h4>
+                                </div>
+                            </div>
+                        </div><!-- end card body -->
+                    </div><!-- end card -->
+                </div><!-- end col -->
+
+                <div class="col-3 ">
+                    <!-- card -->
+                    <div class="card card-h-100">
+                        <!-- card body -->
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-6">
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Modules</span>
+                                    <h4 class="mb-3">
+                                        <span class="counter-value" data-target="{{ $moduleCountEnseignant > 0 ? $moduleCountEnseignant : 0 }}">0</span>
+                                    </h4>
+                                </div>
+
+                            </div>
+
+                        </div><!-- end card body -->
+                    </div><!-- end card -->
+                </div><!-- end col-->
+
+                <div class="col-3 ">
+                    <!-- card -->
+                    <div class="card card-h-100">
+                        <!-- card body -->
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-6">
+                                    <span class="text-muted mb-3 lh-1 d-block text-truncate">Cours</span>
+                                    <h4 class="mb-3">
+                                        <span class="counter-value" data-target="{{ $coursCountEnseignant > 0 ? $coursCountEnseignant : 0 }}">0</span>
+                                    </h4>
+                                </div>
+
+                            </div>
+                        </div><!-- end card body -->
+                    </div><!-- end card -->
+                </div><!-- end col -->
+            </div><!-- end row-->
+            @endcan
 
         </div>
         <!-- container-fluid -->

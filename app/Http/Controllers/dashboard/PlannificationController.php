@@ -13,8 +13,8 @@ class PlannificationController extends Controller
     {
         $plannifications = Plannification::pluck('date_debut', 'date_fin');
         $formations = Formation::where('cloture', 0)
-        ->where('isdelete', 0)
-        ->get();
+            ->where('isdelete', 0)
+            ->get();
         return view('dashboard.plannification.index', compact('plannifications', 'formations'));
     }
 
@@ -25,87 +25,90 @@ class PlannificationController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'nom' => 'required|string|max:255',
-            'date_debut' => 'required|date',
-            'date_fin' => 'required|date|after_or_equal:date_debut',
-            'formation_id' => 'required|exists:formations,id',
-        ]);
+        // dd($request->all());
+        try {
+            // Validation des données
+                $request->validate([
+                    'nom' => 'required|string|max:255',
+                    'date_debut' => 'required|date',
+                    'date_fin' => 'required|date|after_or_equal:date_debut',
+                    'formation_id' => 'required|exists:formations,id',
+                    'sous_plannification_id' => 'nullable|exists:plannifications,id',
+                    'is_sous_plannification' => 'nullable|in:0,1',
+                ]);
 
-        Plannification::create([
-            'nom' => $request['nom'],
-            'date_debut' => $request['date_debut'],
-            'date_fin' => $request['date_fin'],
-            'is_sous_plannification' => $request['is_sous_plannification'] == '' ? false :  $request['is_sous_plannification'],
-            'sous_plannification_id' => $request['sous_plannification_id'],
-            'formation_id' => $request['formation_id'],
-        ]);
-        $message = 'Plannification ajoutée avec succès.';
-        return response()->json(['success' => true, 'message' => $message]);
+
+            // Création de la plannification
+            Plannification::create([
+                'nom' => $request['nom'],
+                'date_debut' => $request['date_debut'],
+                'date_fin' => $request['date_fin'],
+                'is_sous_plannification' => $request['is_sous_plannification'],
+                'sous_plannification_id' => $request['sous_plannification_id'],
+                'formation_id' => $request['formation_id'],
+            ]);
+
+            // Message de succès
+            $message = $request->input('is_sous_plannification') == 1
+                ? 'Sous-plannification ajoutée avec succès.'
+                : 'Plannification ajoutée avec succès.';
+
+            // Récupération des données pour la vue
+            $plannifications = Plannification::all(); // Utiliser all() si tu veux tous les enregistrements
+            $formations = Formation::where('cloture', 0)
+                ->where('isdelete', 0)
+                ->get();
+
+            // Notification et redirection
+            notify()->success($message, 'Succès');
+            return redirect()->route('plannification.index')->with([
+                'plannifications' => $plannifications,
+                'formations' => $formations
+            ]);
+        } catch (\Exception $e) {
+            // Gestion des exceptions générales
+            notify()->error('Une erreur est survenue. Veuillez réessayer.', 'Erreur');
+            return redirect()->back()->withInput(); // Redirige vers la page précédente avec les données du formulaire
+        }
     }
 
-    public function show($id)
-    {
-    }
+    public function show($id) {}
 
-    public function info(Plannification $plannification)
-    {
-        $plannification_id = $plannification->id;
-        $plannification = Plannification::find($plannification_id);
 
+
+    public function sous_plannification($id)
+    {
+        $plannification = Plannification::find($id);
+        // dd($plannification);
         $sous_plannifications = [];
         foreach ($plannification->sous_plannification as $sous_plannification) {
             if ($sous_plannification->sous_plannification_id == $plannification->id) {
-                $sous_plannifications[] =
-                    [
-                        'id' => $sous_plannification->id,
-                        'nom' => $sous_plannification->nom,
-                        'date_debut' => $sous_plannification->date_debut,
-                        'date_fin' => $sous_plannification->date_fin,
-                        'formation_id' => $sous_plannification->formation_id,
-
-                    ];
+                $sous_plannifications[] = [
+                    'id' => $sous_plannification->id,
+                    'nom' => $sous_plannification->nom,
+                    'date_debut' => $sous_plannification->date_debut,
+                    'date_fin' => $sous_plannification->date_fin,
+                    'formation_id' => $sous_plannification->formation_id,
+                ];
             }
         }
+
+        if (empty($sous_plannifications)) {
+            // Retourne un message d'erreur s'il n'y a pas de sous-plannifications
+            return response()->json([
+                'success' => false,
+                'message' => 'Aucune sous-plannification disponible pour cette plannification.'
+            ]);
+        }
+
+        // Si des sous-plannifications sont trouvées, retourne la vue avec les données
         $html = view('dashboard.plannification.sousPlannification', compact('plannification', 'sous_plannifications'))->render();
-        return response()->json(['html' => $html]);
+        return response()->json([
+            'success' => true,
+            'html' => $html
+        ]);
     }
 
-    public function edit(Plannification $plannification)
-    {
-
-        //
-    }
-
-    // public function editing(Request $request)
-    // {
-    //     if ($request->input('sous_plannification_id' != null)) {
-    //         $plannification = Plannification::find($request->input('sous_plannification_id'));
-    //         $plannification->update([
-    //             'nom' => $request['nom'],
-    //             'date_debut' => $request['date_debut'],
-    //             'date_fin' => $request['date_fin'],
-    //         ]);
-    //     } else {
-    //         $grandPlannification = Plannification::find($request->input('plannification_id'));
-    //         $plannification = Plannification::create([
-    //             'nom' => $request['nom'],
-    //             'date_debut' => $request['date_debut'],
-    //             'date_fin' => $request['date_fin'],
-    //             'is_sous_plannification' => 1,
-    //             'sous_plannification_id' => $grandPlannification->id,
-    //             'formation_id' => $grandPlannification->formation_id,
-    //         ]);
-    //     }
-    //     notify()->success('Plannification Editer Avec Success', 'Succès');
-
-    //     return redirect()->back();
-    // }
-
-    public function update(Request $request, Plannification $plannification)
-    {
-        //
-    }
 
     public function destroy(Request $request)
     {
@@ -153,8 +156,8 @@ class PlannificationController extends Controller
     {
         $formationinfos = Formation::findOrFail($formation_id);
         $plannifications = Plannification::where('formation_id', $formation_id)
-        ->where('isdelete', 0)
-        ->where('is_sous_plannification', 0)->get();
+            ->where('isdelete', 0)
+            ->where('is_sous_plannification', 0)->get();
         $html = view('dashboard.plannification.listplannification', compact('plannifications'))->render();
         $html2 = view('dashboard.plannification.listplannificationformationselect', compact('plannifications'))->render();
 
@@ -167,14 +170,14 @@ class PlannificationController extends Controller
     }
 
     public function getPlannificationPdf(Request $request)
-    { 
+    {
         $formation = Formation::find($request->formation);
 
         $plannifications = Plannification::where('formation_id', $request->formation)
-        ->where('isdelete', 0)
-        ->where('is_sous_plannification', 0)
-        ->orderBy('date_debut', 'asc') // Tri par date de début en ordre croissant
-        ->get();
+            ->where('isdelete', 0)
+            ->where('is_sous_plannification', 0)
+            ->orderBy('date_debut', 'asc') // Tri par date de début en ordre croissant
+            ->get();
 
         $pdf = PDF::loadView('pdf.plannification', compact('plannifications', 'formation'))->setPaper('A4');
 

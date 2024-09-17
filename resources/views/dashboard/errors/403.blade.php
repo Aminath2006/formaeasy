@@ -38,11 +38,10 @@
                             <a class="btn btn-primary waves-effect waves-light" href="
                                         @if (Auth::user()->etudiant_id != null && Auth::user()->etudiant_id != 0)
                                             {{ redirect()->route('profile.index') }}
-                                        @elseif (Auth::user()->personnel_id != null && Auth::user()->personnel_id != 0 && Auth::user()->roles()->where('role_id', 4)->exists())
-                                            {{ redirect()->route('dashboard.indexEnseignant') }}
+
                                         @else
-                                            {{ redirect()->route('dashboard.index') }}
-                                        @endif
+                                          /
+                                         @endif
                         ">Back to Dashboard</a>
                         </div>
                     </div>

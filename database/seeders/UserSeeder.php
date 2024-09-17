@@ -18,7 +18,7 @@ class UserSeeder extends Seeder
             'email'         => "admin@gmail.com",
             'name'          => "admin",
             'personnel_id'  => 1,
-            'etudiant_id'   => 0,
+            'etudiant_id'   => null,
             'is_active'      => 1,
             'password'      => Hash::make("admin"),
             'created_at'    => Carbon::now(),

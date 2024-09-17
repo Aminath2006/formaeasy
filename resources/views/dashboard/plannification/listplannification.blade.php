@@ -13,10 +13,10 @@
                     <i class="fa fa-trash"></i>
                 </button>
             </form>
-            <button type="button" data-id="{{ $plannification->id }}" class="showModal btn btn-primary btn-sm me-1"
-                title="Voir Plus">
-                <i data-id="{{ $plannification->id }}" class="showModal fa fa-eye"></i>
+            <button type="button" data-id="{{ $plannification->id }}" class="showModal btn btn-primary btn-sm me-1" title="Voir plus">
+                <i class="fa fa-eye"></i>
             </button>
+
         </td>
     </tr>
 @empty

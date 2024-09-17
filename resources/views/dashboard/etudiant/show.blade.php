@@ -8,12 +8,11 @@
     <div class="container-fluid">
 
         @if (session('success') || session('error'))
-            <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
-                role="alert">
-                <i class="mdi mdi-check-all me-2"></i>
-                {{ session('success') ?? session('error') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
+        <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show" role="alert">
+            <i class="mdi mdi-check-all me-2"></i>
+            {{ session('success') ?? session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
         @endif
 
         <!-- start page title -->
@@ -45,8 +44,7 @@
                     </div>
                     <div class="card-body d-flex justify-content-between">
                         <div class="img-responsive overflow-auto w-auto" style="max-width: 81%; margin:auto">
-                            <img src="{{ asset('storage/etudiants/' . $etudiant->photo) }}"
-                                alt="Photo de l'etudiant {{ $etudiant->nom }}" class="img-fluid">
+                            <img src="{{ asset('storage/etudiants/' . $etudiant->photo) }}" alt="Photo de l'etudiant {{ $etudiant->nom }}" class="img-fluid">
                         </div>
                     </div>
                 </div>
@@ -90,25 +88,25 @@
                     </div>
                     <div class="card-body d-flex flex-row overflow-auto">
                         @if (empty($donneesRegroupes))
-                            <p>Aucune formation trouvée.</p>
+                        <p>Aucune formation trouvée.</p>
                         @else
-                            @foreach ($donneesRegroupes as $formationId => $donneesFormation)
-                                <div class="mb-2 mx-2">
-                                    <div class="mb-3">
-                                        <h5>Formation: {{ $donneesFormation[0]->formation_module->formation->nom }}
-                                        </h5>
-                                    </div>
-                                    <div class="mb-3">
-                                        @foreach ($donneesFormation as $donnee)
-                                            <div class="d-flex justify-content-between align-items-center">
-                                                <div class="mx-2">
-                                                    <h6>Module: {{ $donnee->formation_module->module->nom }}</h6>
-                                                </div>
-                                            </div>
-                                        @endforeach
+                        @foreach ($donneesRegroupes as $formationId => $donneesFormation)
+                        <div class="mb-2 mx-2">
+                            <div class="mb-3">
+                                <h5>Formation: {{ $donneesFormation[0]->formation_module->formation->nom }}
+                                </h5>
+                            </div>
+                            <div class="mb-3">
+                                @foreach ($donneesFormation as $donnee)
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="mx-2">
+                                        <h6>Module: {{ $donnee->formation_module->module->nom }}</h6>
                                     </div>
                                 </div>
-                            @endforeach
+                                @endforeach
+                            </div>
+                        </div>
+                        @endforeach
                         @endif
 
                     </div>
@@ -123,7 +121,7 @@
                 <select name="formation" id="select-formation" class="form-select">
                     <option value=""> Choisissez votre formation</option>
                     @foreach ($formations as $formation)
-                        <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
+                    <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                     @endforeach
                 </select>
             </div>
@@ -189,13 +187,13 @@
                 </div>
             </div>
             <div class="d-flex justify-content-end">
+                @can('gestion-scolarite')
                 <div class="mx-2 ">
-                    <a href="{{ route('get-comptabilite-etudiant', ['id' => $etudiant->id]) }}"
-                        class="btn btn-success">Faire un versement</a>
+                    <a href="{{ route('get-comptabilite-etudiant', ['id' => $etudiant->id]) }}" class="btn btn-success">Faire un versement</a>
                 </div>
-                <form action="{{ route('add-etudiant-module') }}"
-                    onsubmit="return confirm('Cette action est definitive et ne pourra pas etre annulé.');"
-                    method="POST" class="d-none" id="add-etudiant-module-form">
+                @endcan
+
+                <form action="{{ route('add-etudiant-module') }}" onsubmit="return confirm('Cette action est definitive et ne pourra pas etre annulé.');" method="POST" class="d-none" id="add-etudiant-module-form">
                     @csrf
                     @method('POST')
                     <input type="hidden" id="etudiant_id" name="etudiant_id" value="{{ $etudiant->id }}">
@@ -218,8 +216,7 @@
 </form>
 
 <!-- Modal -->
-<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
@@ -239,8 +236,7 @@
                 </div>
                 <div>
                     <label for="montant-a-payer">Montant de la formation</label>
-                    <input type="number" name="montant-formation" class="form-control" id="montant-formation"
-                        readonly>
+                    <input type="number" name="montant-formation" class="form-control" id="montant-formation" readonly>
                 </div>
                 <div>
                     <label for="montant-a-payer">Montant à payer</label>
@@ -270,18 +266,19 @@
 
     function getModules(formationId, etudiants_id) {
         $.ajax({
-            type: 'POST',
-            url: '{{ route('get-modules-formation') }}',
-            data: {
-                formation_id: formationId,
-                etudiants_id: etudiants_id,
-                _token: '{{ csrf_token() }}' // Ajouter le jeton CSRF pour la protection
-            },
-            success: function(response) {
+            type: 'POST'
+            , url: '{{ route('
+            get - modules - formation ') }}'
+            , data: {
+                formation_id: formationId
+                , etudiants_id: etudiants_id
+                , _token: '{{ csrf_token() }}' // Ajouter le jeton CSRF pour la protection
+            }
+            , success: function(response) {
                 $('#liste-module').empty();
                 $('#liste-module').append(response.html);
-            },
-            error: function(xhr, status, error) {
+            }
+            , error: function(xhr, status, error) {
                 console.error(error);
             }
         });
@@ -289,30 +286,31 @@
 
     function getModuleformation(module, formation) {
         $.ajax({
-            type: 'POST',
-            url: '{{ route('ajax-get-modules-formation') }}',
-            data: {
-                formation_id: formation,
-                modules_id: module,
-                _token: '{{ csrf_token() }}'
-            },
-            success: function(response) {
+            type: 'POST'
+            , url: '{{ route('
+            ajax - get - modules - formation ') }}'
+            , data: {
+                formation_id: formation
+                , modules_id: module
+                , _token: '{{ csrf_token() }}'
+            }
+            , success: function(response) {
 
                 modulesSelectionnes.push({
                     formation_module: {
-                        formation: response.data.formation,
-                        module: response.data.modules,
-                        newmodule: true
-                    },
-                    reduction: null,
-                    montantApayer: response.data.modules.prix,
-                    montant: response.data.modules.prix,
-                    abandonner: false
+                        formation: response.data.formation
+                        , module: response.data.modules
+                        , newmodule: true
+                    }
+                    , reduction: null
+                    , montantApayer: response.data.modules.prix
+                    , montant: response.data.modules.prix
+                    , abandonner: false
                 })
 
                 updateModulesSelectionnes();
-            },
-            error: function(xhr, status, error) {
+            }
+            , error: function(xhr, status, error) {
                 console.error(error);
             }
         });
@@ -321,25 +319,26 @@
 
     function getModulesEtudiant(etudiantId) {
         $.ajax({
-            type: 'GET',
-            url: '{{ route('get-etudiant-modules-formation', ':id') }}'.replace(':id', etudiantId),
-            success: function(response) {
+            type: 'GET'
+            , url: '{{ route('
+            get - etudiant - modules - formation ', ': id ') }}'.replace(':id', etudiantId)
+            , success: function(response) {
                 response.data.forEach(function(module, index) {
 
                     let itemData = {
-                        formation_module: module.formation_module,
-                        reduction: module.comptabilite.reduction,
-                        montantApayer: module.comptabilite.montant,
-                        montant: module.formation_module.module.prix,
-                        abandonner: module.abandonner
+                        formation_module: module.formation_module
+                        , reduction: module.comptabilite.reduction
+                        , montantApayer: module.comptabilite.montant
+                        , montant: module.formation_module.module.prix
+                        , abandonner: module.abandonner
                     }
                     modulesSelectionnes.push(itemData)
 
                 })
                 //modulesSelectionnes = response.data;
                 updateModulesSelectionnes()
-            },
-            error: function(xhr, status, error) {
+            }
+            , error: function(xhr, status, error) {
                 console.error(error);
             }
         });
@@ -417,8 +416,8 @@
             coutTotal += modulePrice;
         });
         return coutTotal.toLocaleString('fr-FR', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
+            minimumFractionDigits: 2
+            , maximumFractionDigits: 2
         });
     }
 
@@ -426,8 +425,7 @@
         var formationId = $(this).val();
         if (formationId != '') {
             $('#add-etudiant-module-form').removeClass('d-none').addClass('d-flex');
-        }
-        else {
+        } else {
             $('#liste-module').empty();
             $('#liste-module').append(`<tr>
                                     <td colspan="3" class="text-center">Aucun formation sélectionnée.</td>
@@ -495,9 +493,10 @@
 
     function chargerReducionsActives() {
         $.ajax({
-            url: '{{ route('liste-reductions') }}', // Utilisation de route() pour obtenir l'URL
-            method: 'GET',
-            success: function(data) {
+            url: '{{ route('
+            liste - reductions ') }}', // Utilisation de route() pour obtenir l'URL
+            method: 'GET'
+            , success: function(data) {
                 // Vide le select avant de le remplir
                 let $reductionsSelect = $('#reductionsSelect');
                 $reductionsSelect.empty(); // Clear the select element
@@ -509,8 +508,8 @@
                 });
 
                 listeReduction = data
-            },
-            error: function(xhr, status, error) {
+            }
+            , error: function(xhr, status, error) {
                 console.error('Erreur lors du chargement des réductions:', error);
             }
         });
@@ -575,11 +574,11 @@
             modulesSelectionnes[index] = {
                 ...modulesSelectionnes[index], // Garder les autres propriétés inchangées
                 reduction: {
-                    pourcentage: pourcentage,
-                    id: reductionId
-                },
-                montantApayer: montant_a_payer,
-                montant: montant
+                    pourcentage: pourcentage
+                    , id: reductionId
+                }
+                , montantApayer: montant_a_payer
+                , montant: montant
             };
 
             $('#staticBackdrop').modal('hide');
@@ -595,5 +594,6 @@
     $('#valider').on('click', function(e) {
         $('#tabformation').val(JSON.stringify(modulesSelectionnes))
     })
+
 </script>
 @endsection
