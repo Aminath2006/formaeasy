@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers\dashboard;
 
+use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Etudiant;
-use App\Models\FondDeCaisse;
 use App\Models\Formation;
 use App\Models\Comptabilite;
+use App\Models\FondDeCaisse;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
+use App\Models\DetailsComptabiliter;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class ComptabiliterController extends Controller
