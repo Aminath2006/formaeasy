@@ -14,5 +14,7 @@ class Paiement extends Model
     {
         return $this->belongsTo(Emargement::class, 'emargements_id');
     }
-
+    public function personnel () {
+        return $this->belongsTo(Personnel::class, 'personnel_id');
+    }
 }

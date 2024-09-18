@@ -80,8 +80,9 @@
                         <th>Nom complet</th>
                         <th>Adresse</th>
                         <th>Téléphone</th>
-                        <th>Somme Dûe</th>
                         <th>Total D'heure</th>
+                        <th>Somme Dûe</th>
+
                     </tr>
                     </thead>
                     <tbody id="personnel-body">
@@ -96,8 +97,9 @@
                                 <td>{{ $personnel['nom'] }} </td>
                                 <td>{{ $personnel['tel'] }}</td>
                                 <td>{{ $personnel['adresse'] }}</td>
-                                <td>{{ $personnel['montant'] }}</td>
                                 <td>{{ $personnel['heures'] }}</td>
+                                <td>{{number_format(  $personnel['montant'], 0, ',', ' ')  }}</td>
+
 
                             </tr>
                         @endforeach
