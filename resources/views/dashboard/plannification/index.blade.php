@@ -4,14 +4,6 @@
 
 @section('content')
 
-<style>
-    .modal-custom {
-        max-width: 90%;
-        /* Ajuste la largeur du modal à 90% de la fenêtre */
-    }
-
-</style>
-
 <div class="page-content">
     <div class="container-fluid">
         <div class="alert alert-dismissible fade show d-none" id="alert" role="alert">
@@ -100,7 +92,7 @@
                                     </div>
                                     <!-- Select pour choisir une plannification -->
                                     <select id="plan_select" name="sous_plannification_id" class="form-select" {{ old('is_sous_plannification') == 0 ? 'disabled' : '' }}>
-                                        <option value="">Sélectionner une plannification</option>
+                                        <option id="aucun" value="">Sélectionner une plannification</option>
                                         <!-- Les options seront générées dynamiquement -->
                                     </select>
                                     @error('sous_plannification_id')
@@ -131,7 +123,7 @@
                                 <select class="form-select float-end" name="formation_id" id="formation_id">
                                     <option value="aucun">Sélectionner une formation</option>
                                     @foreach ($formations as $formation)
-                                    <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
+                                        <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                                     @endforeach
                                 </select>
                                 <form action="" id="form-print" class="mx-2 col-md-2" method="get">
@@ -170,9 +162,14 @@
 </div>
 <!-- End Page-content -->
 <div class="modal fade" id="exampleModal" tabindex="-1" data-bs-backdrop="static" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
             <!-- Le contenu dynamique du modal sera inséré ici via AJAX -->
+            <div class="text-center py-5">
+                <div class="spinner-border text-secondary" role="status">
+                    <span class="visually-hidden">Chargement des sous plannifications ...</span>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -194,13 +191,13 @@
         // Désactiver le select au chargement
         $('#plan_select').prop('disabled', true);
 
-        // Gérer le changement d'état des boutons radio
         $('input[name="is_sous_plannification"]').on('change', function() {
             if ($('#oui').is(':checked')) {
                 // Activer le select lorsque "Oui" est sélectionné
                 $('#plan_select').prop('disabled', false);
             } else {
-                // Désactiver le select lorsque "Non" est sélectionné
+                // Désactiver le select lorsque "Non" est sélectionné et remettre l'option par défaut
+                $('#plan_select').val(''); // Sélectionne l'option par défaut (valeur vide)
                 $('#plan_select').prop('disabled', true);
             }
         });
@@ -318,104 +315,133 @@
         $('#plannificationForm').on('submit', function(e) {
             e.preventDefault();
 
+            // Vérifier si une formation est sélectionnée
             if ($('#formation').val() === 'aucun') {
                 showNotification('error', 'Erreur', 'Veuillez choisir une formation');
+                return;
+            }
+
+            // Activer le spinner
+            toggleSpinner(true);
+
+            let date_debut = $('#date_debut').val();
+            let date_fin = $('#date_fin').val();
+            let nom = $('#nom').val();
+            let s_p_id = $('#plan_select').val();
+
+            // Vérification des champs requis
+            if (nom === '') {
+                showNotification('error', 'Erreur', 'Veuillez entrer un nom.');
+                toggleSpinner(false);
+                return;
+            } else if (date_debut === '') {
+                showNotification('error', 'Erreur', 'Veuillez sélectionner la date de début.');
+                toggleSpinner(false);
+                return;
+            } else if (date_fin === '') {
+                showNotification('error', 'Erreur', 'Veuillez sélectionner la date de fin.');
+                toggleSpinner(false);
+                return;
+            }
+
+            // Vérification pour la sous-plannification
+            if ($('#oui').is(':checked')) {
+                let selectedPlan = $('#plan_select').val();
+
+                // Vérifier si une planification est sélectionnée
+                if (!selectedPlan) {
+                    showNotification('warning', 'Avertissement', 'Veuillez sélectionner la planification à laquelle cette sous-plannification sera liée.');
+                    toggleSpinner(false);
+                    return;
+                }
+
+                // Vérifier les conflits de dates
+                let parentDateDebut = new Date($('#plan_select option:selected').data('date-debut')).getTime();
+                let parentDateFin = new Date($('#plan_select option:selected').data('date-fin')).getTime();
+                let newDateDebut = new Date(date_debut).getTime();
+                let newDateFin = new Date(date_fin).getTime();
+
+                if (newDateDebut < parentDateDebut || newDateFin > parentDateFin) {
+                    showNotification('warning', 'Avertissement', 'Les dates de la nouvelle sous-plannification doivent être comprises entre les dates de début et de fin de la plannification parent.');
+                    toggleSpinner(false);
+                    return;
+                }
+            }
+
+            // Si la vérification réussit, soumettre le formulaire
+            if (verification(plannifications, date_debut, date_fin)) {
+                this.submit();
             } else {
-                // Changer l'icône pour le spinner lors du chargement
-                toggleSpinner(true);
-
-                let date_debut = $('#date_debut').val();
-                let date_fin = $('#date_fin').val();
-                let nom = $('#nom').val();
-                let s_p_id = $('#plan_select').val();
-
-                if (nom === '') {
-                    showNotification('error', 'Erreur', 'Veuillez entrer un nom.');
-                    toggleSpinner(false);
-                } else if (date_debut === '') {
-                    showNotification('error', 'Erreur', 'Veuillez sélectionner la date de début.');
-                    toggleSpinner(false);
-                } else if (date_fin === '') {
-                    showNotification('error', 'Erreur', 'Veuillez sélectionner la date de fin.');
-                    toggleSpinner(false);
-                } else if ($('#oui').is(':checked')) {
-                    let selectedPlan = $('#plan_select').val();
-                    // Vérifier si une planification est sélectionnée
-                    if (!selectedPlan) {
-                        showNotification('warning', 'Avertissement', 'Veuillez sélectionner la planification à laquelle cette sous-plannification sera liée.');
-                        toggleSpinner(false);
-                        return; // Stopper l'exécution ici si aucune planification n'est sélectionnée
-                    }
-                }
-
-                if (verification(plannifications, date_debut, date_fin)) {
-                    this.submit();
-                } else {
-                    toggleSpinner(false);
-                }
-
+                toggleSpinner(false);
             }
-
-            // Fonction pour activer/désactiver le spinner
-            function toggleSpinner(isLoading) {
-                if (isLoading) {
-                    $('#icon').removeClass('fa fa-plus-circle').addClass('spinner-border spinner-border-sm');
-                } else {
-                    $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
-                }
-            }
-
         });
 
-        $('body').on('submit', '#deleteForm', function(e) {
-            e.preventDefault(); // Empêche le comportement par défaut du formulaire
-            let form = $(this);
-            let plannifId = form.data('id');
+        // Fonction pour activer/désactiver le spinner
+        function toggleSpinner(isLoading) {
+            if (isLoading) {
+                $('#icon').removeClass('fa fa-plus-circle').addClass('spinner-border spinner-border-sm');
+            } else {
+                $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
+            }
+        }
 
-            $.ajax({
-                url: "{{ route('plannifications.destroy') }}"
-                , type: 'DELETE'
-                , data: {
-                    _token: '{{ csrf_token() }}', // Ajoutez le jeton CSRF ici
-                    id: plannifId
-                , }
-                , success: function(response) {
-                    if (response.success) {
-                        showNotification('success', 'Succès', response.message);
-                        refreshTable($('#formation_id').val());
-                    } else {
-                        showNotification('error', 'Erreur', response.message);
-                    }
-                }
-                , error: function(xhr) {
-                    console.log('Erreur:', xhr.responseText);
-                }
-            });
-        });
+        // // Supprimer une plannification
+        // $('body').on('submit', '#deleteForm', function(e) {
+        //     e.preventDefault(); // Empêche le comportement par défaut du formulaire
+        //     let form = $(this);
+        //     let plannifId = form.data('id');
+
+        //     $.ajax({
+        //         url: form.attr('action')
+        //         , type: 'DELETE'
+        //         , data: {
+        //             _token: '{{ csrf_token() }}'
+        //             id: plannifId
+        //         , }
+        //         , success: function(response) {
+        //             if (response.success) {
+        //                 showNotification('success', 'Succès', response.message);
+        //                 refreshTable($('#formation_id').val());
+        //             } else {
+        //                 showNotification('error', 'Erreur', response.message);
+        //             }
+        //         }
+        //         , error: function(xhr) {
+        //             console.log('Erreur:', xhr.responseText);
+        //         }
+        //     });
+        // });
 
         $('body').on('click', '.showModal', function(e) {
             let plannifId = $(this).data('id');
+
             $.ajax({
                 url: "{{ route('sous_plannification', ['id' => ':id']) }}".replace(':id', plannifId)
                 , type: 'GET'
                 , data: {
                     id: plannifId
                 }
+                , beforeSend: function() {
+                    // Afficher le loader avant que la requête ne démarre
+                    $('#loader').show();
+                }
                 , success: function(response) {
                     if (response.success) {
-                        $('#exampleModal .modal-content').html(response.html);
                         $('#exampleModal').modal('show');
+                        $('#exampleModal .modal-content').html(response.html);
                     } else {
                         showNotification('warning', 'Avertissement', response.message);
                     }
+                }
+                , complete: function() {
+                    // Masquer le loader après la fin de la requête (réussie ou non)
+                    $('#loader').hide();
                 }
                 , error: function(xhr) {
                     console.log('Erreur:', xhr.responseText);
                 }
             });
         });
-
-
 
         $('#form-print').on('submit', function(e) {
             e.preventDefault();
@@ -443,8 +469,6 @@
                 }))
                 .appendTo('body').submit();
         });
-
-
 
         $('#date_debut').on('change', function() {
             $('#date_fin').attr('min', $(this).val());

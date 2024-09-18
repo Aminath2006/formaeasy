@@ -136,7 +136,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/plannification/sous_plannification/{id}', [PlannificationController::class, 'sous_plannification'])->name('sous_plannification')->middleware(['permission:ajouter-plannification']);
     Route::put('/plannifications/edit/', [PlannificationController::class, 'edit'])->name('plannifications.edit')->middleware(['permission:modifier-plannification']);
     Route::post('/plannifications/editing', [PlannificationController::class, 'editing'])->name('plannification.editing')->middleware(['permission:modifier-plannification']);
-    Route::delete('/plannifications/destroy', [PlannificationController::class, 'destroy'])->name('plannifications.destroy')->middleware(['permission:supprimer-plannification']);
+    Route::delete('/plannifications/destroy/{id}', [PlannificationController::class, 'destroy'])->name('plannifications.destroy')->middleware(['permission:supprimer-plannification']);
     Route::get('/formations/{formation_id}/info', [PlannificationController::class, 'getFormationInfo'])->name('get-formation-info')->middleware(['permission:ajouter-plannification']);
     Route::get('/plannification-by-formation', [PlannificationController::class, 'getPlannification'])->name('get-plannifications')->middleware(['permission:ajouter-plannification']);
     Route::get('/get/plannification/pdf', [PlannificationController::class, 'getPlannificationPdf'])->name('download.plannification.pdf');

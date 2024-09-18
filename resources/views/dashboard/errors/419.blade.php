@@ -36,13 +36,14 @@
                         <h4 class="text-uppercase">Ce Formulaire A Expiré</h4>
                         <div class="mt-5 text-center">
                             <a class="btn btn-primary waves-effect waves-light" href="
-                        @if (Auth::user()->etudiant_id != null && Auth::user()->etudiant_id != 0)
-                                            {{ redirect()->route('profile.index') }}
-
-                                        @else
-                                         /
-                                        @endif
-                                            ">Back to Dashboard</a>
+                                @if (Auth::check() && Auth::user()->etudiant_id != null && Auth::user()->etudiant_id != 0)
+                                        {{ redirect()->route('profile.index') }}
+                                    @else
+                                        /
+                                    @endif
+                                    ">
+                                Back to Dashboard
+                            </a>
                         </div>
                     </div>
                 </div>

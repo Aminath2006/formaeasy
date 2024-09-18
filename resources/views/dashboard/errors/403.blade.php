@@ -36,13 +36,13 @@
                         <h4 class="text-uppercase">VOUS N'AVEZ PAS ACCÈS À CETTE PAGE</h4>
                         <div class="mt-5 text-center">
                             <a class="btn btn-primary waves-effect waves-light" href="
-                                        @if (Auth::user()->etudiant_id != null && Auth::user()->etudiant_id != 0)
+                                        @if (Auth::check() && Auth::user()->etudiant_id != null && Auth::user()->etudiant_id != 0)
                                             {{ redirect()->route('profile.index') }}
-
                                         @else
-                                          /
-                                         @endif
-                        ">Back to Dashboard</a>
+                                            /
+                                        @endif
+                                ">Back to Dashboard
+                            </a>
                         </div>
                     </div>
                 </div>
