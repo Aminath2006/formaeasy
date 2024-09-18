@@ -5,9 +5,11 @@ namespace App\Http\Controllers\dashboard;
 use App\Models\Comptabilite;
 use App\Models\DetailsComptabiliter;
 use App\Models\Etudiant;
+use App\Models\FondDeCaisse;
 use App\Models\Formation;
 use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 
@@ -78,6 +80,13 @@ class ComptabiliterController extends Controller
 
     public function saveComptabillite(Request $request)
     {
+        $verification = FondDeCaisse::whereDate('created_at', Carbon::today())->where('insert_by', auth()->user()->id )->first();
+        if ($verification?->fermer_caisses)
+        {
+            notify()->error('cette journée a déja été cloturé', 'error');
+            return redirect()->back();
+        }
+
         $formationId = $request->input('formation_id');
         $moduleId = $request->input('modules_id');
 
@@ -131,7 +140,7 @@ class ComptabiliterController extends Controller
                 'comptabilite.souscription.formation_module.module'
             ])
             ->where('isdelete', false)
-            ->where('insert_by', auth()->user()->personnel_id);
+            ->where('insert_by', auth()->user()->id);
 
         $details = [];
         $comptabilite = $query->get();
@@ -155,6 +164,12 @@ class ComptabiliterController extends Controller
         // Parcours des résultats pour construire le tableau $details
         if (isset($_POST['annuller'])) {
 
+            $verification = FondDeCaisse::whereDate('created_at', Carbon::today())->where('insert_by', auth()->user()->id )->first();
+            if ($verification?->fermer_caisses)
+            {
+                notify()->error('cette journée a déja été cloturé', 'error');
+                return redirect()->back();
+            }
             $request->validate([
                 'id_detailcomptabilite' => 'required|integer|exists:details_comptabiliters,id',
                 'id_comptabilite' => 'required|integer|exists:comptabilites,id',
@@ -182,7 +197,7 @@ class ComptabiliterController extends Controller
             $detailcomptabilite->save();
 
             // Notification de succès
-            notify('Paiement annulé avec succès', 'Succès');
+            notify()->success('Paiement annulé avec succès', 'Succès');
 
             // Redirection vers la page précédente avec un message de succès
             return redirect()->back();
@@ -375,12 +390,12 @@ class ComptabiliterController extends Controller
 
         $user = auth()->user();
         if (!$user->can('filtre-par-personne-scolarite')) {
-            $query->where('insert_by', auth()->user()->personnel_id);
+            $query->where('insert_by', auth()->user()->id);
         }
 
         $comptabilite = $query->get();
 
-        $permissionName = 'comptabiliter';
+        $permissionName = 'gestion-scolarite';
 
         $users = User::join('role_user', 'users.id', '=', 'role_user.user_id')
             ->join('roles', 'role_user.role_id', '=', 'roles.id')
@@ -431,7 +446,7 @@ class ComptabiliterController extends Controller
         }
         $user = auth()->user();
         if (!$user->can('filtre-par-personne-scolarite')) {
-            $query->where('insert_by', auth()->user()->personnel_id);
+            $query->where('insert_by', auth()->user()->id);
         }
 
         $comptabilite = $query->get();

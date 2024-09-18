@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\dashboard;
 
+use App\Models\FondDeCaisse;
 use App\Models\Formation;
 use App\Models\Ressource;
 use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class RessourceController extends Controller
@@ -50,7 +52,7 @@ class RessourceController extends Controller
 
         $user = auth()->user();
         if (!$user->can('filtre-par-personne-depense')) {
-            $query->where('insert_by', auth()->user()->personnel_id );
+            $query->where('insert_by', auth()->user()->id );
         }
 
         $permissionName = 'ajouter-depense';
@@ -71,6 +73,12 @@ class RessourceController extends Controller
 
     public function store(Request $request)
     {
+        $verification = FondDeCaisse::whereDate('created_at', Carbon::today())->where('insert_by', auth()->user()->id )->first();
+        if ($verification?->fermer_caisses)
+        {
+            notify()->error('cette journée a déja été cloturé', 'error');
+            return redirect()->back();
+        }
         $request->validate([
             'nom' => 'required|string|max:255',
             'prix' => 'required|numeric',
@@ -87,6 +95,7 @@ class RessourceController extends Controller
             'formation_id.required'=>' vous devez choisir une formation '
         ]);
 
+
         Ressource::create($request->all());
         notify()->success('dépense ajoutée avec succès.', 'Succès');
 
@@ -101,6 +110,13 @@ class RessourceController extends Controller
     public function edit(Ressource $ressource)
     {
 
+        $verification = FondDeCaisse::whereDate('created_at', Carbon::today())->where('insert_by', auth()->user()->id )->first();
+        if ($verification?->fermer_caisses)
+        {
+            notify()->error('cette journée a déja été cloturé', 'error');
+            return redirect()->back();
+        }
+
         $date = date('Y-m-d');
 
         $formations = Formation::where('isdelete', false)->get();
@@ -110,7 +126,7 @@ class RessourceController extends Controller
 
         if (isset($_GET['filterd'])) {
             $query = Ressource::with('formation')->where('isdelete', false)
-                ->where('insert_by', auth()->user()->personnel_id );
+                ->where('insert_by', auth()->user()->id );
 
             $formation_id = $_GET['tab-formation_id'] ?? null;
             $nom = $_GET['search'] ?? null;
@@ -174,6 +190,12 @@ class RessourceController extends Controller
 
     public function destroy(Ressource $ressource)
     {
+        $verification = FondDeCaisse::whereDate('created_at', Carbon::today())->where('insert_by', auth()->user()->id )->first();
+        if ($verification?->fermer_caisses)
+        {
+            notify()->error('cette journée a déja été cloturé', 'error');
+            return redirect()->back();
+        }
         $ressource->delete();
         notify()->success('dépense supprimée avec succès.', 'Succès');
 
@@ -203,13 +225,13 @@ class RessourceController extends Controller
 
         $formations = Formation::where('isdelete', false)->get();
         $query = Ressource::with('formation')->where('isdelete', false)
-         ->where('insert_by', auth()->user()->personnel_id )
+         ->where('insert_by', auth()->user()->id )
             ->whereDate('created_at', $date);
 
         if (isset($_GET['filterd'])) {
             $query = Ressource::with('formation')->where('isdelete', false)
                 ->whereDate('created_at', $date)
-                ->where('insert_by', auth()->user()->personnel_id );
+                ->where('insert_by', auth()->user()->id );
 
             $formation_id = $_GET['tab-formation_id'] ?? null;
             $nom = $_GET['search'] ?? null;
@@ -278,7 +300,7 @@ class RessourceController extends Controller
 
             $user = auth()->user();
             if (!$user->can('filtre-par-personne-depense')) {
-                $query->where('insert_by', auth()->user()->personnel_id );
+                $query->where('insert_by', auth()->user()->id );
             }
 
         $allRessources = $query;
@@ -301,7 +323,7 @@ class RessourceController extends Controller
 
         $query = Ressource::with('formation')->where('isdelete', false)
             ->whereDate('created_at', $date)
-            ->where('insert_by', auth()->user()->personnel_id );
+            ->where('insert_by', auth()->user()->id );
 
         if (!empty($formation_id)) {
             $query->where('formation_id', $formation_id);
@@ -348,7 +370,7 @@ class RessourceController extends Controller
 
         $user = auth()->user();
         if (!$user->can('ajouter-note')) {
-            $query->where('insert_by', auth()->user()->personnel_id );
+            $query->where('insert_by', auth()->user()->id );
         }
 
         $allRessources = $query;
@@ -399,7 +421,7 @@ class RessourceController extends Controller
 
         $user = auth()->user();
         if (!$user->can('filtre-par-personne-depense')) {
-            $query->where('insert_by', auth()->user()->personnel_id );
+            $query->where('insert_by', auth()->user()->id);
         }
 
         $permissionName = 'ajouter-depense';

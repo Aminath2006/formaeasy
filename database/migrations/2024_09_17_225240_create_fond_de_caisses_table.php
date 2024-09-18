@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('fond_de_caisses', function (Blueprint $table) {
             $table->id();
-            $table->integer('fond_de_caisses');
-            $table->boolean('fermer_caisses');
-            $table->boolean('total_depense');
+            $table->integer('fond_de_caisses')->nullable();
+            $table->integer('totale_caisses')->nullable();
+            $table->boolean('fermer_caisses')->nullable()->default(false);
             $table->unsignedBigInteger('insert_by')->nullable();
             $table->foreign('insert_by')->references('id')->on('users')->onDelete('set null');
             $table->unsignedBigInteger('update_by')->nullable();

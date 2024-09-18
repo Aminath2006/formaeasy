@@ -39,6 +39,17 @@
                                     </a>
                                 </li>
                             @endcan
+                            @can('etat-caisse')
+                                <li>
+                                    <a href="{{route('recap-de-la-journer')}}">Etat de la caisse</a>
+                                </li>
+                            @endcan
+
+                            @can('etat-caisse-tout-utilisateur')
+                                <li>
+                                    <a href="{{route('recap-etat-caisse-admin')}}">Etat de la caisse</a>
+                                </li>
+                            @endcan
 
                         </ul>
                     </li>
@@ -74,10 +85,7 @@
                 @endcan
                 <!-- Comptabilité liée aux étudiants et autres -->
                 @can('ajouter-cours')
-                    <!-- Cours au sein des modules -->
-                    <li>
 
-                    </li>
                     <li>
                         <a href="javascript: void(0);" class="has-arrow">
                             <i data-feather="award"></i>
@@ -297,6 +305,7 @@
                                     <a href="{{route('liste-paiements')}}">Liste des paiements</a>
                                 </li>
                             @endcan
+
                         </ul>
                     </li>
                 @endcan

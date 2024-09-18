@@ -56,7 +56,7 @@ class PermissionsTableSeeder extends Seeder
              'certification', 'bulletin', 'critere', 'create-epreuve','fichier',
             'filtre-par-personne-depense', 'filtre-par-personne-scolarite', 'reduction', 'ajouter-emargement', 'voir-emargement',
             'point-de-la-journee', 'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence','note','voir-list-presence-all'
-            ,'emarger','liste-emargement','paiement','liste-paiement','filtre-par-personne-paiement'
+            ,'emarger','liste-emargement','paiement','liste-paiement','filtre-par-personne-paiement','etat-caisse-tout-les-utilisateur'
         ];
 
         $secretaire_permissions = [
@@ -75,7 +75,7 @@ class PermissionsTableSeeder extends Seeder
             'ajouter-depense', 'modifier-depense', 'supprimer-depense',
              'point-de-la-journeee-depense',
             'ajouter-paiement', 'voir-emargement', 'gestion-scolarite',
-            'point-de-la-journee-scolarite','emarger','liste-emargement','paiement','liste-paiement'
+            'point-de-la-journee-scolarite','emarger','liste-emargement','paiement','liste-paiement','etat-caisse-utilisateur'
         ];
 
         $tabpermissions = [
@@ -97,7 +97,7 @@ class PermissionsTableSeeder extends Seeder
             'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence',
              'ajouter-paiement', 'gestion-scolarite','gestion-role','note','formule','upload-epreuve',
             'voir-list-presence-all','emarger','liste-emargement','mes-emargements','emargement-du-mois','ajouter-emargement','parametres',
-            'paiement','liste-paiement','paiement-en-attente','filtre-par-personne-paiement'
+            'paiement','liste-paiement','paiement-en-attente','filtre-par-personne-paiement','etat-caisse-utilisateur','etat-caisse-tout-les-utilisateur'
         ];
 
         // Créer les permissions

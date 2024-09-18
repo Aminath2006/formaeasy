@@ -189,7 +189,9 @@
                                                         <i class="fa fa-edit"></i>
                                                     </a>
                                                     <form action="{{ route('ressources.destroy', $ressource->id) }}"
-                                                          method="post">
+                                                          method="post"
+                                                          onsubmit="return confirm('Voulez-vous Vraiment Supprimer Cette dépense');"
+                                                    >
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn btn-danger btn-sm"><i
