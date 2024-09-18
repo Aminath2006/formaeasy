@@ -123,7 +123,7 @@
                                 <select class="form-select float-end" name="formation_id" id="formation_id">
                                     <option value="aucun">Sélectionner une formation</option>
                                     @foreach ($formations as $formation)
-                                        <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
+                                    <option value="{{ $formation->id }}">{{ $formation->nom }}</option>
                                     @endforeach
                                 </select>
                                 <form action="" id="form-print" class="mx-2 col-md-2" method="get">
@@ -135,7 +135,7 @@
                             </div>
                         </div>
                         <div class="table-responsive">
-                            <table class="table table-bordered align-middle mb-0" id="plannification-table">
+                            <table class="table table-bordered align-middle mb-0 plannification-table">
                                 <thead>
                                     <tr>
                                         <th>N°</th>
@@ -185,9 +185,7 @@
         let formationDates = {};
         let plannif = '';
         let formation;
-
-        // var table = $('#plannification-table').DataTable({});
-
+        
         // Désactiver le select au chargement
         $('#plan_select').prop('disabled', true);
 
@@ -202,31 +200,6 @@
             }
         });
 
-        function refreshTable(formation_id) {
-            $.ajax({
-                url: "{{ route('get-plannifications') }}"
-                , method: 'GET'
-                , data: {
-                    formation_id: formation_id
-                }
-                , success: function(response) {
-                    // Détruis l'instance DataTable existante si elle existe
-                    // if ($.fn.DataTable.isDataTable('#plannification-table')) {
-                    //     table.destroy();
-                    // }
-
-                    // Insère les nouvelles données dans le tableau
-                    $('#plannification-list').empty().html(response.html);
-
-                    // Initialise ou réinitialise DataTables après avoir ajouté les nouvelles données
-                    // table.DataTable();
-                    $('#plan_select').empty().append(response.html2);
-                }
-                , error: function(xhr) {
-                    console.error('Erreur lors de la récupération des plannifications:', xhr.responseText);
-                }
-            });
-        }
 
         $('#formation').on('change', function() {
             let formation_id = $(this).val();
@@ -270,7 +243,6 @@
                 });
             } else {
                 $('#plannification-list').empty();
-                $('#card-title').text('');
                 $('#plannification-table').append('<tr><td colspan="5" class="text-center">Aucune formation selectionnée</td></tr>');
             }
         });
@@ -384,33 +356,6 @@
                 $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
             }
         }
-
-        // // Supprimer une plannification
-        // $('body').on('submit', '#deleteForm', function(e) {
-        //     e.preventDefault(); // Empêche le comportement par défaut du formulaire
-        //     let form = $(this);
-        //     let plannifId = form.data('id');
-
-        //     $.ajax({
-        //         url: form.attr('action')
-        //         , type: 'DELETE'
-        //         , data: {
-        //             _token: '{{ csrf_token() }}'
-        //             id: plannifId
-        //         , }
-        //         , success: function(response) {
-        //             if (response.success) {
-        //                 showNotification('success', 'Succès', response.message);
-        //                 refreshTable($('#formation_id').val());
-        //             } else {
-        //                 showNotification('error', 'Erreur', response.message);
-        //             }
-        //         }
-        //         , error: function(xhr) {
-        //             console.log('Erreur:', xhr.responseText);
-        //         }
-        //     });
-        // });
 
         $('body').on('click', '.showModal', function(e) {
             let plannifId = $(this).data('id');
