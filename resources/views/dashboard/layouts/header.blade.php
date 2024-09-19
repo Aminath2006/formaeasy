@@ -1,8 +1,10 @@
 @php
 use App\Models\Personnel;
+use App\Models\Customize;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 $user = Auth::user();
+$appName = Customize::all()->last();
 @endphp
 <header id="page-topbar">
     <div class="navbar-header">
@@ -11,25 +13,25 @@ $user = Auth::user();
             <div class="navbar-brand-box">
                 <a href="" class="logo logo-dark">
                     <span class="logo-sm">
-                        <img src="" alt="" height="24">
+                        <img src="{{asset('storage/customize/logo/logo.png') }}" alt="" height="24">
                     </span>
                     <span class="logo-lg">
-                        <img id="logoImage" src="" alt="" height="24"> <span class="logo-txt">hougnilab</span>
+                        <img id="logoImage" src="{{asset('storage/customize/logo/logo.png') }}" alt="" height="24"> <span class="logo-txt">{{ $appName->appName  }}</span>
                     </span>
                 </a>
 
                 <a href="
-                    @if (Auth::user()->roles()->where('role_id', 4)->exists())
-                    {{ route('dashboard.indexEnseignant') }}
+                   @if (Auth::check() && Auth::user()->etudiant_id != null && Auth::user()->etudiant_id != 0)
+                        {{ redirect()->route('profile.index') }}
                     @else
-                    {{ route('dashboard') }}
+                        /
                     @endif
                         " class="logo logo-light">
                     <span class="logo-sm">
                         <img src="images/logo-sm.svg" alt="" height="24">
                     </span>
                     <span class="logo-lg">
-                        <img src="images/logo-sm.svg" alt="" height="24"> <span class="logo-txt">HougniLab</span>
+                        <img src="images/logo-sm.svg" alt="" height="24"> <span class="logo-txt">hougnilab</span>
                     </span>
                 </a>
             </div>
@@ -219,8 +221,7 @@ $user = Auth::user();
             </div>
 
             <div class="dropdown d-inline-block">
-                <button type="button" class="btn header-item bg-soft-light border-start border-end"
-                    id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <button type="button" class="btn header-item bg-soft-light border-start border-end" id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     @php
                     $user = Auth::user();
                     if ($user->personnel_id !== null) {
@@ -243,8 +244,7 @@ $user = Auth::user();
                 </button>
                 <div class="dropdown-menu dropdown-menu-end">
                     <!-- item-->
-                    <a class="dropdown-item" href="{{ route('profile.index') }}"><i
-                            class="mdi mdi-face-profile font-size-16 align-middle me-1"></i> Profile</a>
+                    <a class="dropdown-item" href="{{ route('profile.index') }}"><i class="mdi mdi-face-profile font-size-16 align-middle me-1"></i> Profile</a>
                     <div class="dropdown-divider"></div>
                     <form action="{{ route('logout') }}" method="post">
                         @csrf

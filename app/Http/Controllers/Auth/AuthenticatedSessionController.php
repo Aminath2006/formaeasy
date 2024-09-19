@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\dashboard\Controller;
-use App\Http\Requests\Auth\LoginRequest;
-use App\Models\Description;
-use App\Providers\RouteServiceProvider;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Customize;
 use Illuminate\View\View;
+use App\Models\Description;
+use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
+use App\Providers\RouteServiceProvider;
+use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Controllers\dashboard\Controller;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -27,7 +28,13 @@ class AuthenticatedSessionController extends Controller
         if ($description == []) {
             $description = null ;
         }
-        return view('auth.login', compact('description'));
+        $app_name = Customize::all()->last();
+        if ($app_name->appName) {
+            $appName = $app_name->appName;
+        } else {
+            $appName = 'App';
+        }
+        return view('auth.login', compact('description', 'appName'));
     }
 
     public function statusCompte()

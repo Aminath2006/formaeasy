@@ -90,16 +90,15 @@
             justify-content: space-around;
             align-items: center;
         }
+
     </style>
 </head>
 
 <body>
 
     <div>
-        <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png'))) }}"
-            class="image-left " alt="Logo">
-        <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('dashboard/images/users/avatar-1.jpg'))) }}"
-            class="image-right" alt="Avatar">
+        <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png'))) }}" class="image-left " alt="Logo">
+        <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('dashboard/images/users/avatar-1.jpg'))) }}" class="image-right" alt="Avatar">
     </div>
 
     <div class=" text-center">
@@ -132,9 +131,7 @@
             </div>
         </div>
         <div class="">
-            <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('dashboard/images/cachet.png'))) }}"
-                alt="cacheet" class="cachet time-box">
-
+            <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('dashboard/images/cachet.png'))) }}" alt="cacheet" class="cachet time-box">
         </div>
 
     </div>

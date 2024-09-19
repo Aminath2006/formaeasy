@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\dashboard\Controller;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Password;
+use App\Models\Customize;
 use Illuminate\View\View;
+use App\Models\Description;
+use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Password;
+use App\Http\Controllers\dashboard\Controller;
 
 class PasswordResetLinkController extends Controller
 {
@@ -15,7 +17,21 @@ class PasswordResetLinkController extends Controller
      */
     public function create(): View
     {
-        return view('auth.forgot-password');
+        $description = [];
+        $descriptions = Description::all();
+        foreach ($descriptions as $item) {
+            $description[$item->id] = $item->description;
+        }
+        if ($description == []) {
+            $description = null ;
+        }
+        $app_name = Customize::all()->last();
+        if ($app_name->appName) {
+            $appName = $app_name->appName;
+        } else {
+            $appName = 'App';
+        }
+        return view('auth.forgot-password', compact('appName', 'description'));
     }
 
     /**
@@ -37,8 +53,8 @@ class PasswordResetLinkController extends Controller
         );
 
         return $status == Password::RESET_LINK_SENT
-                    ? back()->with('status', __($status))
-                    : back()->withInput($request->only('email'))
-                            ->withErrors(['email' => __($status)]);
+            ? back()->with('status', __($status))
+            : back()->withInput($request->only('email'))
+                ->withErrors(['email' => __($status)]);
     }
 }

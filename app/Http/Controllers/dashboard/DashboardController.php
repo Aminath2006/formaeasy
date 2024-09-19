@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\dashboard;
 
+use Carbon\Carbon;
 use App\Models\Cours;
 use App\Models\Module;
 use App\Models\Etudiant;
@@ -10,6 +11,7 @@ use App\Models\Formation;
 use App\Models\Description;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use App\Models\FormationModuleCoursPersonnel;
 
 class DashboardController extends Controller
@@ -50,10 +52,9 @@ class DashboardController extends Controller
         })
             ->where('isdelete', false)
             ->count();
-
         return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount', 'formationCountEnseignant', 'moduleCountEnseignant', 'coursCountEnseignant'));
     }
- 
+
     public function create_customization()
     {
         $storagePath = storage_path('app/public/customize');
@@ -76,6 +77,20 @@ class DashboardController extends Controller
 
     public function customize(Request $request)
     {
+
+        $request->validate([
+            'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'login-background' => 'nullable|image|mimes:jpg|max:2048',
+        ], [
+            'logo.image' => 'Le fichier du logo doit être une image valide.',
+            'logo.mimes' => 'Le logo doit être un fichier de type :values.',
+            'logo.max' => 'Le fichier du logo ne doit pas dépasser :max Ko.',
+
+            'login-background.image' => 'Le fichier d\'arrière-plan de connexion doit être une image valide (jpg).',
+            'login-background.mimes' => 'L\'arrière-plan de connexion doit être un fichier de type :values.',
+            'login-background.max' => 'Le fichier d\'arrière-plan de connexion ne doit pas dépasser :max Ko.',
+        ]);
+
         //        $customize = Customize::findorfail('1');
         $storagePath = storage_path('app/public/customize');
         $customize = Customize::all()->last();
@@ -196,79 +211,47 @@ class DashboardController extends Controller
 
     public function signature_cachet(Request $request)
     {
-        $storagePath = storage_path('app/public/customize');
-        $customize = Customize::all()->last();
-        if (!isset($customize)) {
-            $customize = new Customize();
+
+        $request->validate([
+            'seal' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'signature' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ], [
+            'seal.image' => 'Le fichier pour le sceau doit être une image valide.',
+            'seal.mimes' => 'Le sceau doit être un fichier de type :values.',
+            'seal.max' => 'Le fichier pour le sceau ne doit pas dépasser :max Ko.',
+
+            'signature.image' => 'Le fichier pour la signature doit être une image valide.',
+            'signature.mimes' => 'La signature doit être un fichier de type :values.',
+            'signature.max' => 'Le fichier pour la signature ne doit pas dépasser :max Ko.',
+        ]);
+
+        $customize = Customize::latest()->first() ?? new Customize();
+        // Gestion du téléchargement du fichier photo
+        if ($request->hasFile('seal')) {
+            $cachet = $request->file('seal');
+            $nom_fichier = time() . '_' . $cachet->getClientOriginalName();
+            $chemin = $cachet->storeAs('public/customize', $nom_fichier); // Stockage du fichier dans le dossier public/etudiants
+            $customize->cachet = $nom_fichier; // Enregistrement du nom du fichier dans la base de données
         }
 
-        if ($request->hasFile('cachet')) {
-            $logoPath = $request->file('cachet');
-            $extension = $logoPath->getClientOriginalExtension();
-            $newLogoName = 'cachet.' . $extension;
 
-            $storagePath = storage_path('app/public/customize');
 
-            // Parcourir le dossier pour trouver l'ancien logo
-            $logoFiles = glob($storagePath . '/cachet/logo.*');
-            if (!empty($logoFiles)) {
-                $oldLogoPath = $logoFiles[0];
-                $date = date('Y_m_d_h_m_s');
-                $oldLogoExtension = pathinfo($oldLogoPath, PATHINFO_EXTENSION);
-                $oldLogoName = 'cachet_' . $date . '.' . $oldLogoExtension;
-
-                // Renommer l'ancien logo
-                rename($oldLogoPath, $storagePath . '/cachet/' . $oldLogoName);
-            }
-            $customize->logo = 'cachet.' . $extension;
-
-            // Stocker le nouveau logo avec le nom `logo.extension`
-            $logoPath->storeAs('public/customize/cachet', $newLogoName);
-            $logo = $newLogoName;
-            //            $customize->logo = $logo;
-        }
-
-        // Traitement du login-background
         if ($request->hasFile('signature')) {
-            $backgroundPath = $request->file('signature');
-            $extension = $backgroundPath->getClientOriginalExtension();
-            $newBackgroundName = 'signature.' . $extension;
-
-            // Parcourir le dossier pour trouver l'ancien signature
-            $backgroundFiles = glob($storagePath . '/signature/signature.*');
-            if (!empty($backgroundFiles)) {
-                $oldBackgroundPath = $backgroundFiles[0];
-                $date = date('Y_m_d_h_m_s');
-                $oldBackgroundExtension = pathinfo($oldBackgroundPath, PATHINFO_EXTENSION);
-                $oldBackgroundName = 'signature_' . $date . '.' . $oldBackgroundExtension;
-
-                // Renommer l'ancien signature
-                rename($oldBackgroundPath, $storagePath . '/signature/' . $oldBackgroundName);
-            }
-
-            $customize->signature = 'signature.' . $extension;
-
-
-            // Stocker le nouveau signature avec le nom `signature.extension`
-            $backgroundPath->storeAs('public/customize/signature', $newBackgroundName);
-
-            $signature = $newBackgroundName;
-            //            $customize->signature =  $signature;
-
-            // Chemin absolu vers le fichier source dans storage/app
-            $sourceFilePath = storage_path('app/public/customize/signature/signature.' . $extension);
-
-            // Chemin absolu vers le fichier de destination dans public
-            $destinationFilePath = public_path('/dashboard/images/auth-bg.jpg');
-
-            copy($sourceFilePath, $destinationFilePath);
+            $signature = $request->file('signature');
+            $nom_fichier = time() . '_' . $signature->getClientOriginalName();
+            $chemin = $signature->storeAs('public/customize', $nom_fichier); // Stockage du fichier dans le dossier public/etudiants
+            $customize->signature = $nom_fichier; // Enregistrement du nom du fichier dans la base de données
         }
 
         $customize->save();
-        notify()->success('Images Uploaded Successfully', 'Succès');
-
+        if ($customize) {
+            notify()->success('Signature Cachet mise à jour avec succès', 'Succès');
+            return redirect()->back();
+        }
+        notify()->error('Erreur lors de la mise à jour', 'Error');
         return redirect()->back();
     }
+
 
     public function prix_par_heure(Request $request)
     {

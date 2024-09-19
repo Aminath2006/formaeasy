@@ -298,7 +298,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/name', 'create_name_customization')->name('name.create');
         Route::post('/name', 'customize_name')->name('name.store');
         Route::post('/prixPH', 'prix_par_heure')->name('prixPH.store');
-        Route::post('/signature_cachet', 'customize_s_c')->name('signature_cachet');
+        Route::post('/signature_cachet', 'signature_cachet')->name('signature_cachet');
     });
 
 

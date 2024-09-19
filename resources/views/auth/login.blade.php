@@ -11,12 +11,12 @@
                         <div class="auth-content my-auto">
                             <div class="mb-4 mb-md-4 text-center">
                                 <a href="" class="d-block auth-logo">
-                                    <img src="/storage/customize/logo/logo.png" alt="" height="28">
+                                    <img src="{{asset('storage/customize/logo/logo.png') }}" alt="" height="28"><span class="logo-txt">{{ $appName  }}</span>
                                 </a>
                             </div>
                             <div class="text-center">
-                                <h5 class="mb-0">Bienvenue!</h5>
-                                <p class="text-muted mt-2">Connecter Vous pour accéder à Votre Compte.</p>
+                                <h5 class="mb-0">Bienvenue !</h5>
+                                <p class="text-muted mt-2">Connectez-vous pour accéder à votre compte.</p>
                             </div>
                             <form class="mt-4 pt-2" action="{{ route('login.store') }}" method="POST" novalidate>
                                 @csrf
@@ -68,12 +68,19 @@
                             </div> --}}
                         </div>
                         <div class="mt-4 mt-md-5 text-center">
-                            <p class="mb-0">©
-                                <script>
-                                    document.write(new Date().getFullYear())
-                                </script>
-                                hougnilab
-                            </p>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <script>
+                                        document.write(new Date().getFullYear())
+                                    </script> © Tous droits réservés.
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="text-sm-end d-none d-sm-block">
+                                        Développé par <a href="#!"
+                                            class="text-decoration-underline">hougnilab</a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -115,13 +122,13 @@
                                 </div>
                                 <!-- end carouselIndicators -->
                                 <div class="carousel-inner">
-                                    <div class="carousel-item active">
+                                    <div class="carousel-item my-4 active">
                                         <div class="testi-contain text-white">
                                             <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
                                             <h4 class="mt-4 fw-medium lh-base text-white">" @if(isset($description))  {{$description['1']}} @else "Ajouter une Description”@endif
                                             </h4>
-                                            <div class="mt-4 pt-3 pb-5">
+                                            {{-- <div class="mt-4 pt-3 pb-5">
                                                 <div class="d-flex align-items-start">
                                                     <div class="flex-shrink-0">
                                                         <img src="images/users/avatar-1.jpg"
@@ -133,16 +140,16 @@
                                                         <p class="mb-0 text-white-50">Web Designer</p>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div> --}}
                                         </div>
                                     </div>
 
-                                    <div class="carousel-item">
+                                    <div class="carousel-item my-4">
                                         <div class="testi-contain text-white">
                                             <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
                                             <h4 class="mt-4 fw-medium lh-base text-white">“@if(isset($description)){{$description['2']}} @else  Ajouter une Description”@endif</h4>
-                                            <div class="mt-4 pt-3 pb-5">
+                                            {{-- <div class="mt-4 pt-3 pb-5">
                                                 <div class="d-flex align-items-start">
                                                     <div class="flex-shrink-0">
                                                         <img src="images/users/avatar-2.jpg"
@@ -154,16 +161,16 @@
                                                         <p class="mb-0 text-white-50">Web Developer</p>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div> --}}
                                         </div>
                                     </div>
 
-                                    <div class="carousel-item">
+                                    <div class="carousel-item my-4">
                                         <div class="testi-contain text-white">
                                             <i class="bx bxs-quote-alt-left text-success display-6"></i>
 
                                             <h4 class="mt-4 fw-medium lh-base text-white">“@if(isset($description)){{$description['3']}} @else Ajouter une Description"@endif</h4>
-                                            <div class="mt-4 pt-3 pb-5">
+                                            {{-- <div class="mt-4 pt-3 pb-5">
                                                 <div class="d-flex align-items-start">
                                                     <img src="images/users/avatar-3.jpg"
                                                          class="avatar-md img-fluid rounded-circle" alt="...">
@@ -173,7 +180,7 @@
                                                         </p>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div> --}}
                                         </div>
                                     </div>
                                 </div>
