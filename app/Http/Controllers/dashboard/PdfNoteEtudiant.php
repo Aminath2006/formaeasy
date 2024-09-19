@@ -156,20 +156,20 @@ class PdfNoteEtudiant extends Controller
     {
 
         $formationId =$request->input('formationidInput');
-        $moduleId = $request->input('moduleidInput');
+        //$moduleId = $request->input('moduleidInput');
         $etudiantId = $request->input('etudiantId');
         $typeNotes = Note_Formule::all();
         $bulletins = $request->input('bulletins');
         $bulletin = Bulletins::find($bulletins);
-        $fm = FormationModule::query()->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
+        $fm = FormationModule::find($formationId);
         $fMC = FormationModuleCours::query()->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
         $etudiantselect = Etudiant::find($etudiantId);
-        $formation = Formation::find($formationId);
-        $module = Module::find($moduleId);
+        $formation = Formation::find($fm->formation_id);
+        $module = Module::find($fm->module_id);
         $ues = UE::query()->where('bulletins_id',$bulletins)->get();
         if (sizeof($ues) == 0)
         {
-            return Response::json(['success' => false,'message'=>"Il n'y a pas de note disponible pour ce bulletin",'' ]);
+            return Response::json(['success' => false,'message'=>"Il n'y a pas de UE pour ce bulletin. Veillez ajouter et réessayer", ]);
         }
 
         $totalsCredit = 0;
@@ -269,8 +269,8 @@ class PdfNoteEtudiant extends Controller
             'decisionJury'=> $decisionJury,
             'typeNotes' => $typeNotes,
             'bulletin'=> $bulletin,
-            'formation'=> Formation::find($formationId),
-            'module'=> Module::find($moduleId),
+            'formation'=> Formation::find($fm->formation_id),
+            'module'=> Module::find($fm->module_id),
             'etudiant'=> Etudiant::find($etudiantId),
             'appName'=>$appName = Customize::all()->last()
         ])->setPaper('A4', 'portrait'); // 'portrait' ou 'landscape' selon vos besoins

@@ -46,8 +46,8 @@
                         <h4 class="card-title">Tableau de note</h4>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex flex-row" >
-                            <div class="col-3 ms-2 ">
+                        <div class="row" >
+                            <div class="col-md-3  ">
                                 <label for="">Bulletin</label>
                                 <select name="bulletins_id" class="form-select" id="bulletins_id" >
                                     <option value="">Choisir le bulletin</option>
@@ -56,11 +56,11 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-3 ms-2 " style="margin-top: 27px" >
+                            <div class="col-md-3 " style="margin-top: 27px" >
                                 <form action="{{route('exporter-note-etudiant-lmd-pdf')}}" method="post" id="exportForm"  >
                                     @csrf
                                     <input type="hidden" name="formationidInput" id="formationidInput" value="{{$_GET['formationidInput']}}" >
-                                    <input type="hidden" name="moduleidInput" id="moduleidInput" value="{{$_GET['moduleidInput']}}" >
+{{--                                    <input type="hidden" name="moduleidInput" id="moduleidInput" value="{{$_GET['moduleidInput']}}" >--}}
                                     <input type="hidden" name="etudiantId" id="etudiantId" value="{{$_GET['etudiantId']}}" >
                                     <input type="hidden" name="bulletins" id="bulletins" value="" >
 
@@ -71,12 +71,15 @@
                             </div>
                         </div>
 
-                        <div class="table-responsive mt-4">
-                            <tbody>
-                            <tr>
-                                <td>Aucune donnée disponible</td>
-                            </tr>
-                            </tbody>
+                        <div class="table-responsive mt-2">
+                            <table class="table table-bordered align-middle mb-0">
+
+                                <tbody>
+                                <tr>
+                                    <td>Aucune donnée disponible</td>
+                                </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -91,19 +94,25 @@
             let noteEtudiants = [];
             let typeNoteId = 0;
 
+            var tableauHtml = `
+            <table class="table table-bordered align-middle mb-0">
+                <tbody>
+                    <tr>
+                        <td>Aucune donnée disponible</td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+
             function genererTableNoteEtudiant() {
                 let formationId = {{$_GET['formationidInput']}};
                 let bulletins_id = $('#bulletins_id').val();
-                let moduleId = {{$_GET['moduleidInput']}};
+                {{--let moduleId = {{$_GET['moduleidInput']}};--}}
                 let etudinant = {{$_GET['etudiantId']}};
 
-                if (!moduleId || !bulletins_id || !moduleId || !etudinant) {
-                    Toastify({
-                        text: 'Veuillez choisir le type de bulletin',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                    }).showToast();
+                if ( !bulletins_id || !formationId || !etudinant) {
+
+                    showNotification("error",'Erreur','Veuillez choisir le type de bulletin');
                     return; // Ajout d'un return pour éviter l'exécution du code suivant en cas d'erreur
                 }
 
@@ -113,7 +122,6 @@
                     data: {
                         _token: '{{ csrf_token() }}',
                         formationidInput: formationId,
-                        moduleidInput: moduleId,
                         etudiantId: etudinant,
                         bulletins : bulletins_id
                     },
@@ -122,13 +130,8 @@
                             $('.table-responsive').html(response.html);
                             $('#exporter').removeClass('d-none')
                         } else {
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
-                            $('.table-responsive').empty()
+                            showNotification("error",'Erreur',response.message);
+                            $('.table-responsive').html(tableauHtml);
                             $('#exporter').addClass('d-none')
                         }
                     },
@@ -143,21 +146,17 @@
             $('#exporter').click(function() {
                 let formationId = {{$_GET['formationidInput']}};
                 let bulletinsId = $('#bulletins_id').val();
-                let moduleId = {{$_GET['moduleidInput']}};
+                {{--let moduleId = {{$_GET['moduleidInput']}};--}}
                 let etudinant = {{$_GET['etudiantId']}};
 
-                if (moduleId || bulletins_id || moduleId || etudinant) {
+                if (formationId || bulletins_id || etudinant) {
                     //$('#module_idInput').val(moduleId);
                     $('#bulletins').val(bulletinsId);
 
                     $('#exportForm').submit();
                 } else {
-                    Toastify({
-                        text: 'Veuillez choisir le type de bulletin',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                    }).showToast();
+
+                    showNotification("error",'Erreur','Veuillez choisir le type de bulletin');
                 }
             });
 

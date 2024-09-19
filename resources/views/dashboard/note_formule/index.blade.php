@@ -61,7 +61,7 @@
                                 </div> <!-- end col -->
                             </div>
 
-                            <div class="d-flex justify-content-center">
+                            <div class="d-flex">
                                 <button class="btn btn-primary waves-effect waves-light" type="submit">
                                     <i class="fa fa-plus-circle"></i> Ajouter
                                 </button>

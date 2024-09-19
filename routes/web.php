@@ -177,7 +177,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/table/notes/etudint/lmd', [NoteEtudiantLMD::class, 'genererNotePourUnEtudiant'])->name('table-notes-etudiant-lmd')->middleware(['permission:modifier-formation']);
     Route::match(['get', 'post'], '/lancer/calcule/moyenne/lmd', [NoteEtudiantLMD::class, 'lancerCalculeMoyenneGenerale'])->name('lancer-calcule-moyenne-lmd')->middleware(['permission:gestion-note']);
     Route::post('/exporter/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class, 'genererNotePourUnEtudiantLmdPDF'])->name('exporter-note-etudiant-lmd-pdf')->middleware(['permission:gestion-note']);
-    Route::post('/exporter/liste/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class, 'listeNoteCoursPdf'])->name('exporter-liste-note-etudiant-lmd-pdf')->middleware(['permission:gestion-note']);
+    Route::post('/exporter/liste/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class, 'listeNoteCoursPdf'])->name('exporter-liste-note-etudiant-lmd-pdf');
 
     //modules -formation
     Route::post('/associer-module', [FormationModuleController::class, 'associerModule'])->name('associer-module')->middleware(['permission:modifier-formation']);
@@ -335,6 +335,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/epreuves/listcourspersonnel', [EpreuveController::class, 'getCoursPersonnel'])->name('epreuve.getcourspersonnel')->middleware(['permission:upload-epreuve']);
     Route::post('/epreuves/{epreuve}', [EpreuveController::class, 'destroy'])->name('epreuves.destroy')->middleware(['permission:create-epreuve']);
     Route::resource('bulletins', BulletinController::class)->middleware(['permission:bulletin']);
+    Route::get('/ajax/get/bulletins/{id}', [BulletinController::class, 'ajaxBulletin'])->name('get-ajax-bulletins');
     Route::resource('critere-de-validation-formations', CritereValidationController::class)->middleware(['permission:critere']);
 
     Route::resource('/ue', UEController::class)->middleware(['permission:ajouter-ue']);

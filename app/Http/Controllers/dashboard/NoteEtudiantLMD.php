@@ -34,19 +34,7 @@ class NoteEtudiantLMD extends Controller
                 'formation_module_cours.cours' ])
             ->get()  ;
         $note_types = Note_Formule::whereNull('formule')->get();
-        $tabBulletins = Bulletins::where('isdelete', 0);
-        $bulletins = [];
-        foreach ($tabBulletins as $bulletin)
-        {
-            $verification = ValidationUeEtudiant::where('bulletins_id',$bulletin->id)->get();
-            if (sizeof($verification) == 0)
-            {
-                $bulletins[]=$bulletin;
-            }
-        }
-
-
-        return view('dashboard.noteEtudiantLmd.index', compact('modules', 'note_types','bulletins'));
+        return view('dashboard.noteEtudiantLmd.index', compact('modules', 'note_types'));
     }
 
     public function listNotePourUnEnseignant()
@@ -287,8 +275,8 @@ class NoteEtudiantLMD extends Controller
             }
 
         }
-
-        return redirect()->route('liste-notes-enseignant-lmd')->with('success', 'note ajouté avec succès.');
+        notify()->success('note ajouté avec succès.', 'succès');
+        return redirect()->route('liste-notes-enseignant-lmd');
     }
 
     public function calculerMoyenneCours(Request $request)
@@ -356,7 +344,7 @@ class NoteEtudiantLMD extends Controller
                             // S'assurer que les formules sont sécurisées ou utilisez une bibliothèque d'évaluation
                             $noteResult = eval("return $formule;");
                         } catch (\Exception $e) {
-                            return response()->json(['success' => false,'message' => 'Erreur lors du calcul de la note']);
+                            return response()->json(['success' => false,'message' => 'Erreur lors du calcule de la note']);
                         }
                     } else {
                         return response()->json(['success' => false,'message' => 'Les notes ne sont pas toutes renseignées']);
@@ -488,27 +476,24 @@ class NoteEtudiantLMD extends Controller
     }
     public function listeNoteEtudiant(Request $request)
     {
-        $formations =  Formation::all();
+        $formation_modules = FormationModule::query()->where('cloture', false)->get();
         $etudiants=[];
-        $bulletins = Bulletins::all();
 
-        if (isset($_GET['filtre']))
+        if (isset($_GET['filter']))
         {
             $nom = $_GET['nom'];
             $formationId = $_GET['formationid'];
-            $moduleId = $_GET['moduleid'];
 
-            $formationModule = FormationModule::where('formation_id', $formationId)
-                ->where('cloture', 0)
-                ->where('module_id', $moduleId)
-                ->with(['souscriptions.etudiant']) // Charger les souscriptions et les étudiants associés
-                ->get();
+            $formationModule = FormationModule::with(['souscriptions.etudiant'])->find( $formationId);
 
-            foreach ($formationModule as $fm) {
-                foreach ($fm->souscriptions as $souscription) {
+            if (!$formationModule)
+            {
+                notify()->warning("se module n'est pas disponible", 'Avertissement');
+                return redirect()->back();
+            }
+                foreach ($formationModule->souscriptions as $souscription) {
                     $etudiants[] = $souscription->etudiant;
                 }
-            }
 
             if (isset($nom)) {
                 $etudiants = array_filter($etudiants, function ($etudiant) use ($nom) {
@@ -517,25 +502,24 @@ class NoteEtudiantLMD extends Controller
             }
         }
 
-        return view('dashboard.noteEtudiantLmd.listeNoteEtudiant', compact('formations','etudiants','bulletins'));
+        return view('dashboard.noteEtudiantLmd.listeNoteEtudiant', compact('formation_modules','etudiants'));
     }
 
     public function genererNotePourUnEtudiant(Request $request)
     {
         $formationId =$request->input('formationidInput');
-        $moduleId = $request->input('moduleidInput');
         $etudiantId = $request->input('etudiantId');
         $typeNotes = Note_Formule::all();
         $bulletins = $request->input('bulletins');
-        $fm = FormationModule::query()->where('cloture', 0)->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
+        $fm = FormationModule::find($formationId);
         $fMC = FormationModuleCours::query()->where('cloture', 0)->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
         $etudiantselect = Etudiant::find($etudiantId);
-        $formation = Formation::find($formationId);
-        $module = Module::find($moduleId);
+        //$formation = Formation::find($formationId);
+        //$module = Module::find($moduleId);
         $ues = UE::query()->where('bulletins_id',$bulletins)->get();
         if (sizeof($ues) == 0)
         {
-            return Response::json(['success' => false,'message'=>"Il n'y a pas de note disponible pour ce bulletin" ]);
+            return Response::json(['success' => false,'message'=>"Il n'y a pas de UE pour ce bulletin. Veillez ajouter et réessayer" ]);
         }
 
         $totalsCredit = 0;
@@ -792,14 +776,14 @@ class NoteEtudiantLMD extends Controller
 
     public function affichezNoteEtudiant(Request $request){
         $formationId =$_GET['formationidInput'];
-        $moduleId = $_GET['moduleidInput'];
+        //$moduleId = $_GET['moduleidInput'];
         $etudiantId = $_GET['etudiantId'];
         $typeNotes = Note_Formule::all();
-        $fm = FormationModule::query()->where('cloture', 0)->where('formation_id', $formationId)->where('module_id',$moduleId)->first();
+        $fm = FormationModule::find($formationId);
         $fMC = FormationModuleCours::query()->where('cloture', 0)->with(['cours','formation_module.formation','formation_module.module'])->where('formation_module_id', $fm->id)->get();
         $etudiantselect = Etudiant::find($etudiantId);
-        $formation = Formation::find($formationId);
-        $module = Module::find($moduleId);
+        $formation = Formation::find($fm->formation_id);
+        $module = Module::find($fm->module_id);
         $bulletins = Bulletins::where('isdelete', false)->get();
 
         return view('dashboard.noteEtudiantLmd.noteEtudiant',
