@@ -28,50 +28,39 @@
                 </div>
             </div>
 
-            <div class="mb-3">
-                <div class="row">
-                    <div class="col-md-3 col-6">
-                        <select name="module" class="form-select" id="module">
-                            <option value="">Choisir le cours</option>
-                            @foreach ($modules as $module)
-                                <option value="{{ $module->id }}">{{ $module->formation_module_cours->cours->nom  }}-{{ $module->formation_module_cours->formation_module->module->nom  }}-{{ $module->formation_module_cours->formation_module->formation->nom  }} </option>
-                            @endforeach
-                        </select>
-                    </div>
-{{--                    <div class="col-3">--}}
-{{--                        <select name="cours" class="form-control" id="cours">--}}
-{{--                            <option value="">Choisir le cours</option>--}}
-{{--                        </select>--}}
-{{--                    </div>--}}
-                    <div class="col-md-3 col-6">
-                        <select name="note_type" class="form-select" id="note_type">
-                            <option value="">Choisir le type de note</option>
-                            @foreach ($note_types as $note_type)
-                                <option value="{{ $note_type->id }}">{{ $note_type->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="col-md-3 col-6 mt-2 mt-md-0">
-                        <select name="note_type" class="form-select" id="bulletins_id">
-                            <option value="">Choisir le bulletin</option>
-                            @foreach ($bulletins as $bulletin)
-                                <option value="{{ $bulletin->id }}">{{ $bulletin->nom }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="col-md-3 col-6 mt-2 mt-md-0">
-                        <button class="btn btn-primary" id="generer" type="button">Générer</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12">
-                <div class="card">
+                <div class="card ">
                     <div class="card-header">
                         <h4 class="card-title">Tableau de note</h4>
                     </div>
                     <div class="card-body">
-                        <div class="table-responsive">
+
+                        <div class="row">
+                            <div class="col-md-3 mt-2 mt-md-0 ">
+                                <select name="module" class="form-select" id="module">
+                                    <option value="">Choisir le cours</option>
+                                    @foreach ($modules as $module)
+                                        <option value="{{ $module->id }}"> {{ $module->formation_module_cours->formation_module->formation->nom  }}|{{ $module->formation_module_cours->formation_module->module->nom  }}|{{ $module->formation_module_cours->cours->nom  }} </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-3 mt-2 mt-md-0 ">
+                                <select name="note_type" class="form-select" id="note_type">
+                                    <option value="">Choisir le type de note</option>
+                                    @foreach ($note_types as $note_type)
+                                        <option value="{{ $note_type->id }}">{{ $note_type->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-3  mt-2 mt-md-0">
+                                <select name="note_type" class="form-select" id="bulletins_id">
+                                    <option value="">Choisir le bulletin</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mt-2 mt-md-0">
+                                <button class="btn btn-primary" id="generer" type="button">Générer liste étudiants</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive mt-2 ">
                             <table class="table table-bordered align-middle mb-0">
 
                                 <tbody>
@@ -81,25 +70,26 @@
                                 </tbody>
                             </table>
                         </div>
+                        <div class="d-flex justify-content-end  formDiv d-none  ">
+                            <form action="{{route('notes-add-lmd')}}" method="post" id="formNoteEtudiants" >
+                                @csrf
+                                <input type="hidden" id="souscription" name="souscription" >
+                                <input type="hidden" id="noteEtudiantsinput" name="noteEtudiants"  >
+                                <input type="hidden" id="courIdInput"  name="coursIdInput" >
+                                <input type="hidden" id="typeNoteInput" name="typeNoteInput" >
+                                <input type="hidden" id="bulletinsIdInput" name="bulletinsIdInput">
+                                <button class="btn btn-primary" id="saveChanges" type="submit"> <i class="fa fa-save" ></i> Enregistrer</button>
+                                <div>
+                                    <p id="message" class="text-danger mt-2 " > </p>
+                                </div>
+                            </form>
+                        </div>
                     </div>
-                    <div class="d-flex justify-content-end my-3 formDiv d-none  mt-0 mt-md-0">
-                        <form action="{{route('notes-add-lmd')}}" method="post" id="formNoteEtudiants" >
-                            @csrf
-                            <input type="hidden" id="souscription" name="souscription" >
-                            <input type="hidden" id="noteEtudiantsinput" name="noteEtudiants"  >
-                            <input type="hidden" id="courIdInput"  name="coursIdInput" >
-                            <input type="hidden" id="typeNoteInput" name="typeNoteInput" >
-                            <input type="hidden" id="bulletinsIdInput" name="bulletinsIdInput">
-                            <button class="btn btn-primary" id="saveChanges" type="submit">Save Changes</button>
-                            <div>
-                                <p id="message" class="text-danger mt-2 " > </p>
-                            </div>
-                        </form>
-                    </div>
+
                 </div>
             </div>
         </div>
-    </div>
+
 
 @endsection
 
@@ -146,6 +136,16 @@
             //     getCours(moduleId);
             // });
 
+            var tableauHtml = `
+            <table class="table table-bordered align-middle mb-0">
+                <tbody>
+                    <tr>
+                        <td>Aucune donnée disponible</td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+
             $('#generer').on('click', function() {
                  moduleId = $('#module').val();
                  coursId = $('#cours').val();
@@ -153,12 +153,8 @@
                 bulletins_id = $('#bulletins_id').val();
 
                 if (!moduleId  && !typeNoteId && !bulletins_id ) {
-                    Toastify({
-                        text: 'Veuillez choisir le module, le bulletin et le type de note',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                    }).showToast();
+                    showNotification("error",'Erreur','Veuillez choisir le module, le bulletin et le type de note.');
+                    return;
                 } else {
                     $.ajax({
                         url: '{{ route('recuperer-note-etudiant-table-lmd') }}',
@@ -217,10 +213,25 @@
                         value = parts[0] + '.' + parts.slice(1).join('');
                     }
 
-                    // Assurer que le signe moins est au début seulement
-                    if (value.indexOf('-') > 0) {
-                        value = value.replace(/-/g, '');
+                    if (value.indexOf('-') === -1) {
+                        // Si aucun signe moins n'est trouvé, on autorise le premier caractère
+                        if (value.charAt(0) === '-') {
+                            value = '-' + value.substring(1);
+                        }
+                    } else {
+                        // Assurer que le signe moins est uniquement au début
+                        value = value.replace(/^-/, ''); // Retirer le signe moins au début s'il existe
+                        if (value.indexOf('-') === -1) {
+                            value = '-' + value;
+                        }
                     }
+
+                    let numericValue = parseFloat(value);
+                    if (numericValue < 0 || numericValue > 20) {
+                        showNotification("error",'Erreur','La note doit être comprise entre 0 et 20.');
+                        value = ''; // Vous pouvez réinitialiser la valeur si elle est en dehors de l'intervalle
+                    }
+
 
                     // Réattribuer la valeur nettoyée au champ
                     this.value = value;
@@ -260,11 +271,59 @@
                 if(etudiantEnEdition !== null)
                 {
                     e.preventDefault();
-                    $('#message').text("Une note est en cours d'édition.")
+                    showNotification("error",'Erreur',"Une note est en cours d'édition.");
+
+                    return
+                }
+
+                if( !typeNoteId || !moduleId || !bulletins_id )
+                {
+                    e.preventDefault();
+                    showNotification("error",'Erreur',"Vous devez choisir le cours , module et le type de bulletin.");
+
                     return
                 }
 
             });
+
+
+            $('#module').change(function() {
+                var moduleId = $(this).val();
+                var getBulletinsUrl = "{{ route('get-ajax-bulletins', ':id') }}";
+                $('.table-responsive').html(tableauHtml);
+                noteEtudiants = [];
+                $('.formDiv').addClass('d-none');
+                // Vérifier si un module est sélectionné
+                if (moduleId) {
+                    $.ajax({
+                        url: getBulletinsUrl.replace(':id', moduleId), // URL de la requête
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function(response) {
+                            if (response.success) {
+                                var bulletinSelect = $('#bulletins_id');
+                                bulletinSelect.empty(); // Vider les options actuelles
+
+                                // Ajouter une option par défaut
+                                bulletinSelect.append('<option value="">Choisir le bulletin</option>');
+
+                                // Ajouter les nouvelles options de bulletins
+                                $.each(response.bulletin, function(index, bulletin) {
+                                    bulletinSelect.append('<option value="' + bulletin.id + '">' + bulletin.nom + '</option>');
+                                });
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Erreur AJAX:', error);
+                        }
+                    });
+                } else {
+                    // Si aucun module n'est sélectionné, on vide la liste des bulletins
+                    $('#bulletins_id').empty().append('<option value="">Choisir le bulletin</option>');
+
+                }
+            });
+
         });
     </script>
 @endsection

@@ -43,8 +43,8 @@
                         <h4 class="card-title">Ajouter un emploie du temps</h4>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex flex-row mb-2  ">
-                            <div>
+                        <div class="row mb-2  ">
+                            <div class="col-md-4" >
                                 <label for="">Module</label>
                                 <Select class="form-select" id="moduleSelect">
                                     <option value="">Selectionner module</option>
@@ -62,25 +62,25 @@
                             {{--                                    </Select> --}}
                             {{--                                </div> --}}
 
-                            <div class="ms-2">
+                            <div class="col-md-4" >
                                 <label for="">Période</label>
                                 <Select class="form-select" id="periodeSelect">
                                     <option value="">Selectionner période</option>
                                 </Select>
                             </div>
 
-                            <div class="ms-2">
+                            <div class="col-md-4" >
                                 <label for="">Date début </label>
                                 <input type="date" class="form-control" id="date-debut">
                             </div>
-                            <div class="ms-2">
+                            <div class="col-md-4" >
                                 <label for="">Date fin</label>
                                 <input type="date" class="form-control" id="date-fin">
                             </div>
 
-                            <div class="d-flex justify-content-center ms-2  " style="margin-top: 27px">
+                            <div class="col-md-4  " style="margin-top: 27px">
                                 <Button class="btn btn-info " data-bs-toggle="modal" data-bs-target="#staticBackdrop"
-                                    style="height: 40px"> <i class="fa fa-plus-circle me-2"></i> Ajouter </Button>
+                                    style="height: 40px"> <i class="fa fa-plus-circle"></i> Ajouter un programme  </Button>
                             </div>
 
                         </div>
@@ -95,7 +95,7 @@
                                 </thead>
                                 <tbody>
                                     <tr id="listPrograme">
-                                        <td colspan="7" class="text-center">Aucun programme</td>
+                                        <td colspan="5" class="text-center">Aucun programme</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -104,7 +104,7 @@
                         <div class="mt-4">
                             <form action="{{ route('add-emploie-du-temps') }} " method="post">
                                 @csrf
-                                <button class="btn btn-primary" id="saveButton"> <i class="fa fa-save me-2"></i> Enregistrer </button>
+                                <button class="btn btn-primary" id="saveButton"> <i class="fa fa-save "></i> Enregistrer </button>
                                 <input type="hidden" id="tabData" name="tabData">
                             </form>
                         </div>
@@ -373,31 +373,27 @@
             }
         });
 
-        function checkEmploieduTemps() {
-            let result = false
-            $.ajax({
-                type: 'POST',
-                url: '{{ route('check-emploi-du-temps') }}',
-                data: {
-                    module_id: $('#moduleSelect').val(),
-                    date_debut: $('#date-debut').val(),
-                    date_fin: $('#date-fin').val(),
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(response) {
-                    if (response.emplois_du_temps.length > 0) {
-                        result = true
-
+        async function checkEmploieduTemps() {
+            try {
+                let response = await $.ajax({
+                    type: 'POST',
+                    url: '{{ route('check-emploi-du-temps') }}',
+                    data: {
+                        module_id: $('#moduleSelect').val(),
+                        date_debut: $('#date-debut').val(),
+                        date_fin: $('#date-fin').val(),
+                        _token: '{{ csrf_token() }}'
                     }
-                },
-                error: function(xhr, status, error) {
-                    console.error('Erreur lors de la vérification des emplois du temps :', error);
-                }
-            });
-            return result;
+                });
+
+                return response.result ? true : false;
+            } catch (error) {
+                console.error('Erreur lors de la vérification des emplois du temps :', error);
+                return false;
+            }
         }
 
-        $('#saveButton').on('click', function(event) {
+        $('#saveButton').on('click', async function(event) {
             event.preventDefault();
 
             let module_id = $('#moduleSelect').val()
@@ -411,29 +407,30 @@
             let dateFinPeriodeObj = new Date(dateFinPeriode);
 
             if (!module_id || !periode_id) {
-                alert('Veuillez sélectionner la formation, le module et la période.');
+                showNotification('error', 'Erreur','Veuillez sélectionner le module et la période.');
                 return;
             }
 
             if (!date_debut || !date_fin) {
-                alert('Veuillez sélectionner les dates de début et de fin.');
+                showNotification('error', 'Erreur','Veuillez sélectionner les dates de début et de fin.');
                 return;
             }
 
             if (dateDebutObj >= dateFinObj) {
-                alert('La date de début doit être inférieure à la date de fin.');
+                showNotification('error', 'Erreur','La date de début doit être inférieure à la date de fin.');
                 return;
             }
 
             if (dateDebutObj < dateDebutPeriodeObj || dateFinObj > dateFinPeriodeObj) {
-                alert(
+                showNotification('error', 'Erreur',
                     'Les dates de début et de fin doivent être comprises dans la période sélectionnée.');
-                //return;
+                return;
             }
 
-            if (checkEmploieduTemps()) {
-                alert('Il y a des conflits d\'emplois du temps pour cette période.');
-                return;
+            let conflit = await checkEmploieduTemps();
+            if (conflit) {
+                showNotification('error', 'Erreur','un emploie du temps existe déja pour cette période.');
+                return;  // Arrête l'exécution si un conflit est détecté
             }
 
             let emploiDuTempsData = {

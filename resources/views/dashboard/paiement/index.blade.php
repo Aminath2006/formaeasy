@@ -119,10 +119,9 @@
                                                     <span class="text-center">
                                                         <form action="{{route("tout-payer")}}" method="post" onsubmit="return confirm('Voulez-vous vraiment initier ce paiement ?');">
                                                             @csrf
-
-                        <input type="hidden" name="montantinput" id="montantinput" value="{{$personnel['montant']}}">
-                        <input type="hidden" name="dureetotalinput" id="duree-total-input" value="{{$personnel['heures']}}">
-                        <input type="hidden" name="personnels_id" value="{{$personnel['id']}}">
+                                                            <input type="hidden" name="montantinput" id="montantinput" value="{{$personnel['montant']}}">
+                                                            <input type="hidden" name="dureetotalinput" id="duree-total-input" value="{{$personnel['heures']}}">
+                                                            <input type="hidden" name="personnels_id" value="{{$personnel['id']}}">
                                                             <button class="btn btn-success btn-sm" title="Tous payer">
                                                                 <i class="fa fa-money-check mx-1"></i>
                                                             </button>

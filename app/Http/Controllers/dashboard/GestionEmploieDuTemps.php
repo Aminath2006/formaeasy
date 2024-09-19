@@ -20,12 +20,38 @@ use Illuminate\Support\Facades\Validator;
 class GestionEmploieDuTemps extends Controller
 {
 
-    public function listeProgrammes()
+    public function listeProgrammes(Request $request)
     {
-        $joursDeLaSemaine = Jours::all();
+        $joursDeLaSemaine = Jours::where('ouvrable',true)->get();
         $formation_modules = FormationModule::where('cloture', 0)->get();
-        $periodes = Plannification::all();
-        $emploisDuTemps = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])->get();
+        $periodes = Plannification::where('isdelete',false)->get();
+
+        $query = EmploiDuTemps::query();
+        if (isset($_GET['filter']))
+        {
+            if($request->query('module_id') !== null) {
+                $query->where('formation_module_id', $request->query('module_id'));
+            }
+
+            if ($request->query('periode_id') !== null) {
+                $query->where('plannification_id', $request->query('periode_id'));
+            }
+
+            if ($request->query('date_debut')) {
+                $query->where('date_debut', '>=', $request->query('date_debut'));
+            }
+
+            if ($request->query('date_fin') !== null) {
+                $query->where('date_fin', '<=', $request->query('date_fin'));
+            }
+
+        }
+        if (isset($_GET['reset']))
+        {
+           return redirect()->route('liste-emploie-du-temps');
+        }
+        $emploisDuTemps = $query->with(['formation_module.formation', 'formation_module.module', 'periode'])->paginate(10);
+
         return view('dashboard.EmploieDuTemps.liste', compact('emploisDuTemps', 'formation_modules', 'periodes', 'joursDeLaSemaine'));
     }
 
@@ -40,7 +66,7 @@ class GestionEmploieDuTemps extends Controller
     {
         $emploiDuTemps = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])->findOrFail($id);
         $details = DetailsEmploiDuTemps::query()->with(['cours', 'salle'])->where('emploi_du_temps_id', $id)->get();
-        $joursDeLaSemaine = Jours::all();
+        $joursDeLaSemaine = Jours::where('ouvrable',true)->get();
 
         $pdf = PDF::loadView('pdf.emploiedutemps', compact('emploiDuTemps', 'joursDeLaSemaine', 'details'))
             ->setPaper('A4', 'landscape');
@@ -49,10 +75,10 @@ class GestionEmploieDuTemps extends Controller
 
     public function addEmploieDuTemps()
     {
-        $joursDeLaSemaine = Jours::all();
+        $joursDeLaSemaine = Jours::where('ouvrable',true)->get();
         $formation_modules = FormationModule::where('cloture', 0)->get();
         // $periodes= Plannification::all();
-        $salles = Salle::all();
+        $salles = Salle::where('isdelete',false)->get();
 
         return view('dashboard.EmploieDuTemps.index', compact('joursDeLaSemaine', 'formation_modules', 'salles'));
     }
@@ -107,10 +133,10 @@ class GestionEmploieDuTemps extends Controller
     public function afficher($id)
     {
         $emploiDuTemps = EmploiDuTemps::with('details')->findOrFail($id);
-        $joursDeLaSemaine = Jours::all();
+        $joursDeLaSemaine = Jours::where('ouvrable',true)->get();
         $formation_modules = FormationModule::where('cloture', 0)->get();
-        $periodes = Plannification::where('formation_id', $emploiDuTemps->formation_module->formation->id)->get();
-        $salles = Salle::all();
+        $periodes = Plannification::where('formation_id', $emploiDuTemps->formation_module->formation->id)->where('isdelete',false)->get();
+        $salles = Salle::where('isdelete',false)->get();
 
         // Pass necessary data to the view, e.g., formations, modules, jours, salles, etc.
         return view('dashboard.EmploieDuTemps.edit', compact(
@@ -156,7 +182,7 @@ class GestionEmploieDuTemps extends Controller
                 }
             }
         });
-        notify()->success('Emploi du temps mis à jour avec succès.', 'Succès');
+        notify()->success('Emploi du temps mise à jour avec succès.', 'Succès');
 
         return redirect()->route('liste-emploie-du-temps');
     }
@@ -175,8 +201,8 @@ class GestionEmploieDuTemps extends Controller
 
     public function voirEmploieDuTemps(Request $request)
     {
-        $joursDeLaSemaine = Jours::all();
-        $periodes = Plannification::all();
+        $joursDeLaSemaine = Jours::where('ouvrable',true)->get();
+        $periodes = Plannification::where('isdelete',false)->get();
 
         $donnees = Souscription::query()
             ->where('etudiants_id', Auth::user()->etudiant_id)
@@ -191,34 +217,63 @@ class GestionEmploieDuTemps extends Controller
             if ($donne->formation_module->formation->cloture === 0) {
                 $formation_modules[] = [
                     'id' => $donne->formation_module->id,
-                    'form_mod' => $donne->formation_module->formation->nom . ' | ' . $donne->formation_module->module->nom,
+                    'nom' => $donne->formation_module->formation->nom . ' | ' . $donne->formation_module->module->nom,
                 ];
             }
         }
-        $emploisDuTemps = [];
-        foreach ($formation_modules as $item) {
+        $formation_module_ids = collect($formation_modules)->pluck('id');
+        // Charger les emplois du temps après avoir groupé les formation_modules
+        $emploisDuTemps = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])
+            ->whereIn('formation_module_id', $formation_module_ids)
+            ->paginate(10);
 
-            $emploi = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])
-                ->where('formation_module_id', $item['id'])
-                ->get();
-            if (sizeof($emploi) > 0) {
-                foreach ($emploi as $emp) {
-                    $emploisDuTemps[] = $emp;
+        // Si le filtre est activé
+        if ($request->has('filter')) {
+            $query = EmploiDuTemps::query();
+
+            // Filtrage par module
+            if ($request->input('module_id') !== null) {
+                if ($request->input('module_id') == 'all') {
+                    $query->whereIn('formation_module_id', $formation_module_ids);
+                } else {
+                    $query->where('formation_module_id', $request->input('module_id'));
                 }
             }
+
+            // Filtrage par période
+            if ($request->input('periode_id') !== null) {
+                $query->where('plannification_id', $request->input('periode_id'));
+            }
+
+            // Filtrage par date de début
+            if ($request->input('date_debut')) {
+                $query->where('date_debut', '>=', $request->input('date_debut'));
+            }
+
+            // Filtrage par date de fin
+            if ($request->input('date_fin') !== null) {
+                $query->where('date_fin', '<=', $request->input('date_fin'));
+            }
+
+            // Paginer après avoir appliqué les filtres
+            $emploisDuTemps = $query->with(['formation_module.formation', 'formation_module.module', 'periode'])->paginate(10);
         }
 
-        // dd($emploisDuTemps);
+        // Si réinitialisation du filtre
+        if ($request->has('reset')) {
+            return redirect()->route('voir-emploie-du-temps');
+        }
+
 
         return view('dashboard.EmploieDuTemps.voir_emplois_du_temps', compact('emploisDuTemps', 'formation_modules', 'periodes', 'joursDeLaSemaine'));
     }
 
 
-    public function listeProgrammesEnseigant()
+    public function listeProgrammesEnseigant(Request $request)
     {
         $id = Auth::user()->personnel_id;
-        $joursDeLaSemaine = Jours::all();
-        $periodes = Plannification::all();
+        $joursDeLaSemaine = Jours::where('ouvrable', true)->get();
+        $periodes = Plannification::where('isdelete', false)->get();
 
         // Récupération des cours associés au personnel
         $fmces = FormationModuleCoursPersonnel::with([
@@ -232,7 +287,6 @@ class GestionEmploieDuTemps extends Controller
             $formation_module_id = $donne->formation_module_cours->formation_module->id;
             $formation_module_nom = $donne->formation_module_cours->formation_module->formation->nom . ' | ' . $donne->formation_module_cours->formation_module->module->nom;
 
-            // Groupage par formation_module
             if (!isset($formation_modules[$formation_module_id])) {
                 $formation_modules[$formation_module_id] = [
                     'id' => $formation_module_id,
@@ -241,30 +295,61 @@ class GestionEmploieDuTemps extends Controller
             }
         }
 
+        $formation_module_ids = collect($formation_modules)->pluck('id');
         // Charger les emplois du temps après avoir groupé les formation_modules
-        $emploisDuTemps = [];
-        foreach ($formation_modules as $item) {
-            $emploi = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])
-                ->where('formation_module_id', $item['id'])
-                ->get();
+        $emploisDuTemps = EmploiDuTemps::with(['formation_module.formation', 'formation_module.module', 'periode'])
+            ->whereIn('formation_module_id', $formation_module_ids)
+            ->paginate(10);
 
-            if (sizeof($emploi) > 0) {
-                foreach ($emploi as $emp) {
-                    $emploisDuTemps[] = $emp;
+        // Si le filtre est activé
+        if ($request->has('filter')) {
+            $query = EmploiDuTemps::query();
+
+            // Filtrage par module
+            if ($request->input('module_id') !== null) {
+                if ($request->input('module_id') == 'all') {
+                    $query->whereIn('formation_module_id', $formation_module_ids);
+                } else {
+                    $query->where('formation_module_id', $request->input('module_id'));
                 }
             }
+
+            // Filtrage par période
+            if ($request->input('periode_id') !== null) {
+                $query->where('plannification_id', $request->input('periode_id'));
+            }
+
+            // Filtrage par date de début
+            if ($request->input('date_debut')) {
+                $query->where('date_debut', '>=', $request->input('date_debut'));
+            }
+
+            // Filtrage par date de fin
+            if ($request->input('date_fin') !== null) {
+                $query->where('date_fin', '<=', $request->input('date_fin'));
+            }
+
+            // Paginer après avoir appliqué les filtres
+            $emploisDuTemps = $query->with(['formation_module.formation', 'formation_module.module', 'periode'])->paginate(10);
         }
 
+        // Si réinitialisation du filtre
+        if ($request->has('reset')) {
+            return redirect()->route('voir-emploie-du-temps-enseignant');
+        }
+
+        // Retourner les données avec les filtres pour le rappel des valeurs dans le formulaire
         return view('dashboard.EmploieDuTemps.listeEmploieDuTempEnseignant', compact('formation_modules', 'emploisDuTemps', 'periodes', 'joursDeLaSemaine'));
     }
+
 
     public function voir($id)
     {
         $emploiDuTemps = EmploiDuTemps::with('details')->findOrFail($id);
-        $joursDeLaSemaine = Jours::all();
+        $joursDeLaSemaine = Jours::where('ouvrable',true)->get();
         $formation_modules = FormationModule::find($emploiDuTemps->formation_module->formation->id);
         $periodes = Plannification::find($emploiDuTemps->plannification_id);
-        $salles = Salle::all();
+        $salles = Salle::where('isdelete',false)->get();
 
         // Pass necessary data to the view, e.g., formations, modules, jours, salles, etc.
         return view('dashboard.EmploieDuTemps.show', compact(
@@ -396,4 +481,5 @@ class GestionEmploieDuTemps extends Controller
         $html = view('dashboard.EmploieDuTemps.tableBody', compact('emploisDuTemps'))->render();
         return Response::json(['html' => $html, 'success' => true, 'data' => $request->input('formation_id')]);
     }
+
 }

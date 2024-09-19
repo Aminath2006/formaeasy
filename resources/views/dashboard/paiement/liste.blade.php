@@ -120,9 +120,10 @@
                                         <th>Personnel</th>
                                         <th>Nom</th>
                                         <th>date de paiement</th>
+                                        <th>Status</th>
                                         <th>Total d'heure</th>
                                         <th>Montant</th>
-                                        <th>Status</th>
+
                                     </tr>
                                     </thead>
                                     <tbody id="personnel-body">
@@ -137,22 +138,31 @@
                                                 <td>{{  $item->personnel->nom }} {{  $item->personnel->prenom }} </td>
                                                 <td>{{  $item->nom }} </td>
                                                 <td>{{  $item->created_at }} </td>
-                                                <td>{{ number_format( $item->montant, 0, ',', ' ') }}</td>
-                                                <td>{{  $item->heureTotal }}</td>
                                                 <td class="d-flex justify-content-around">
-                                                   @if($item->rejeter == 1) <span class="alert alert-success" >payer</span>
+                                                    @if($item->rejeter == 1) <span class=" badge bg-success" >payer</span>
                                                     @elseif($item->rejeter == 0)
-                                                        <span class="alert alert-info" >En attente de validation</span>
+                                                        <span class="badge bg-info" >En attente de validation</span>
                                                     @elseif($item->rejeter == 2)
-                                                        <span class="alert alert-danger" >Rejeter</span>
+                                                        <span class=" badge bg-danger" >Rejeter</span>
                                                     @endif
                                                 </td>
+
+                                                <td>{{  $item->heureTotal }}</td>
+                                                <td>{{ number_format( $item->montant, 0, ',', ' ') }}</td>
+
                                             </tr>
                                         @endforeach
                                     @endif
                                     </tbody>
+                                    <tr>
+                                        <td class="text-left" colspan="6" >Total</td>
+                                        <td>{{number_format($totale, 0, ',', ' ')}}</td>
+                                    </tr>
                                 </table>
                             </div> <!-- end table-responsive-->
+                            <div class="mt-2">
+                                {{ $paiements->links() }}
+                            </div><!-- end table-responsive-->
                         </div>
                     </div>
                     <!-- end cardaa -->

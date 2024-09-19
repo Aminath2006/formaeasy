@@ -2,14 +2,15 @@
 
 @section('content')
 
-    @section('title', 'emploie du temps')
+    @section('title', 'liste note etudiant')
 
     <div class="page-content">
         <div class="container-fluid">
 
             @if (session('success') || session('error'))
-                <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
-                     role="alert">
+                <div
+                    class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
+                    role="alert">
                     <i class="mdi mdi-check-all me-2"></i>
                     {{ session('success') ?? session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
@@ -42,45 +43,46 @@
                             <h4 class="card-title">Liste des etudiants</h4>
                         </div>
                         <div class="card-body">
-                            <div class="d-flex justify-content-between mb-4 ">
-                            <form class=" d-flex flex-row" method="get">
+                            <form method="get">
                                 @csrf
-                                    <div>
+                                <div class="row ">
+                                    <div class="col-md-4">
                                         <label for="">Formation</label>
-                                        <Select class="form-select" id="formationSelect" name="formationid" required >
-                                            <option value="" >Selectionner formation</option>
-                                            @foreach($formations as $formation)
-                                                <option value="{{$formation->id}}">{{$formation->nom}}</option>
+                                        <select class="form-select" id="formationSelect" name="formationid" required>
+                                            <option value="">Sélectionner modules</option>
+                                            @foreach ($formation_modules as $formation_module)
+                                                <option value="{{ $formation_module->id }}"
+                                                    {{ request('formationid') == $formation_module->id ? 'selected' : '' }}>
+                                                    {{ $formation_module->formation->nom . '-' . $formation_module->module->nom }}
+                                                </option>
                                             @endforeach
-                                        </Select>
-                                    </div>
-                                    <div class="ms-2">
-                                        <label for="">Module</label>
-                                        <Select class="form-select" id="moduleSelect" name="moduleid" required  >
-                                            <option value="">Selectionner module</option>
-                                        </Select>
+                                        </select>
                                     </div>
 
-                                    <div class="ms-2">
-                                        <label for="">Nom etudiant</label>
-                                        <input type="text" class="form-control" name="nom" >
+                                    <div class="col-md-4" >
+                                        <label for="">Nom étudiant</label>
+                                        <input type="text" class="form-control" name="nom" value="{{ request('nom') }}">
                                     </div>
-                                    <div class="d-flex justify-content-center ms-2  "  style="margin-top: 27px" >
-                                        <Button class="btn btn-info " name="filtre" style="height: 40px" > <strong><i
-                                                    class="bx bx-filter-alt me-2"></i>Filtrer</strong> filtrer </Button>
+
+                                    <div class="col-md-4  " style="margin-top: 27px"  >
+                                        <button class="btn btn-info" type="submit" name="filter" >
+                                            <strong><i class="bx bx-filter-alt me-2" ></i>Filtrer</strong>
+                                        </button>
                                     </div>
+                                </div>
                             </form>
 
-                            </div>
-                            <div class="table-responsive">
+
+
+                            <div class="table-responsive mt-2">
                                 <table class="table table-bordered align-middle mb-0">
 
                                     <thead>
                                     <tr>
                                         <th>N°</th>
                                         <th>Nom complet</th>
-                                        <th>Décision jury</th>
-                                        <th>%UE valider</th>
+                                        <th>Sex</th>
+                                        <th>Email</th>
                                         <th>Actions</th>
                                     </tr>
                                     </thead>
@@ -98,13 +100,15 @@
                                                 <td>{{ $etudiant->email }}</td>
                                                 <td>{{ $etudiant->telephone }}</td>
                                                 <td>
-                                                    <form action="{{route('afficher-notes-etudiant-lmd')}}" method="get">
+                                                    <form action="{{route('afficher-notes-etudiant-lmd')}}"
+                                                          method="get">
                                                         @csrf
-                                                            <input type="hidden" name="formationidInput" value="{{$_GET['formationid']}}" >
-                                                             <input type="hidden" name="moduleidInput" value="{{$_GET['moduleid']}}" >
-                                                             <input type="hidden" name="etudiantId" value="{{$etudiant->id}}" >
+                                                        <input type="hidden" name="formationidInput"
+                                                               value="{{$_GET['formationid']}}">
+                                                        <input type="hidden" name="etudiantId"
+                                                               value="{{$etudiant->id}}">
                                                         <button type="submit"
-                                                           class="btn btn-info btn-sm" title="Voir plus">
+                                                                class="btn btn-info btn-sm" title="Voir plus">
                                                             <i class="fa fa-eye"></i>
                                                         </button>
                                                     </form>
@@ -128,19 +132,19 @@
 
 @section('scripts')
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             // Charger les modules lorsque la formation est sélectionnée
-            $('#formationSelect').on('change', function() {
+            $('#formationSelect').on('change', function () {
                 let formationId = $(this).val();
                 if (formationId) {
                     $.ajax({
                         type: 'GET',
                         url: '{{ route("get-ajax-modules-formation", ":id") }}'.replace(':id', formationId),
-                        success: function(response) {
+                        success: function (response) {
                             if (response.success) {
                                 let moduleSelect = $('#moduleSelect');
                                 moduleSelect.empty().append('<option value="">Sélectionner un module</option>');
-                                response.module.forEach(function(module) {
+                                response.module.forEach(function (module) {
                                     moduleSelect.append('<option value="' + module.id + '">' + module.nom + '</option>');
                                 });
                             }
@@ -153,7 +157,7 @@
             });
 
             // Charger les périodes lorsque le module est sélectionné
-            $('#moduleSelect').on('change', function() {
+            $('#moduleSelect').on('change', function () {
                 let formationId = $('#formationSelect').val();
                 let moduleId = $(this).val();
                 if (formationId && moduleId) {
@@ -165,12 +169,12 @@
                             moduleId: moduleId,
                             _token: '{{ csrf_token() }}'
                         },
-                        success: function(response) {
+                        success: function (response) {
                             if (response.success) {
-                                cours= response.cours
+                                cours = response.cours
                                 let coursSelect = $('.cours');
                                 coursSelect.empty().append('<option value="">Select...</option>');
-                                response.cours.forEach(function(cours) {
+                                response.cours.forEach(function (cours) {
                                     coursSelect.append('<option value="' + cours.id + '">' + cours.nom + '</option>');
                                 });
                             }

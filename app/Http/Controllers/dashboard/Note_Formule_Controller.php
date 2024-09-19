@@ -25,8 +25,7 @@ class Note_Formule_Controller extends Controller
             'formule' => 'nullable|string',
         ]);
 
-        $validatedData['slug'] = trim($request->name);
-
+        $validatedData['slug'] = str_replace(' ', '', $validatedData['name']);
         Note_Formule::create($validatedData);
         notify()->success('Note created successfully.', 'Succès');
 
@@ -59,7 +58,7 @@ class Note_Formule_Controller extends Controller
         return view('dashboard.note_formule.show', compact('note'));
     }
 
-    public function update(Request $request)
+     public function update(Request $request)
     {
         $request->validate([
             'id' => 'required|exists:note__formules,id',

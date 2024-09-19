@@ -4,10 +4,13 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Models\Bulletins;
 use App\Models\Formation;
+use App\Models\FormationModuleCours;
+use App\Models\FormationModuleCoursPersonnel;
 use App\Models\NoteEtudiant;
 use App\Models\Plannification;
 use App\Models\UE;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Response;
 
 class BulletinController extends Controller
 {
@@ -118,4 +121,23 @@ class BulletinController extends Controller
         notify()->success('Bulletin supprimé avec succès', 'Suppression');
         return redirect()->route('bulletins.index');
     }
+
+    public function ajaxBulletin($id)
+    {
+        $fmc = FormationModuleCoursPersonnel::with([
+            'formation_module_cours.formation_module.formation',
+            'formation_module_cours.formation_module.module',
+            'formation_module_cours.cours'
+        ])->find($id);
+
+        if (!$fmc) {
+            return Response::json(['success' => false, 'message' => 'Module not found']);
+        }
+
+        $bulletins = Bulletins::where('formations_id', $fmc->formation_module_cours->formation_module->formation->id)->where('isdelete', 0)->get();
+
+        return Response::json(['success' => true, 'bulletin' => $bulletins]);
+    }
+
+
 }
