@@ -185,7 +185,7 @@
         let formationDates = {};
         let plannif = '';
         let formation;
-        
+
         // Désactiver le select au chargement
         $('#plan_select').prop('disabled', true);
 
@@ -248,7 +248,6 @@
         });
 
         function verification(plannifications, date_debut, date_fin) {
-
             // Vérification des conflits
             let hasConflict = false;
             let formationConflict = false;
@@ -259,15 +258,22 @@
             let formationDateDebut = new Date(formationDates.date_debut).getTime();
             let formationDateFin = new Date(formationDates.date_fin).getTime();
 
+            // Vérification que la nouvelle plannification se trouve dans les dates de la formation
             if (newDateDebut < formationDateDebut || newDateFin > formationDateFin) {
                 formationConflict = true;
             } else {
+                // Boucle à travers les plannifications existantes pour vérifier les conflits
                 for (let i = 0; i < plannifications.length; i++) {
                     let plannification = plannifications[i];
                     let plannifDateDebut = new Date(plannification.date_debut).getTime();
                     let plannifDateFin = new Date(plannification.date_fin).getTime();
 
-                    if (newDateDebut === plannifDateDebut && newDateFin === plannifDateFin) {
+                    // Condition de conflit : chevauchement des dates
+                    if (
+                        (newDateDebut >= plannifDateDebut && newDateDebut <= plannifDateFin) || // Début dans la période d'une plannification existante
+                        (newDateFin >= plannifDateDebut && newDateFin <= plannifDateFin) || // Fin dans la période d'une plannification existante
+                        (newDateDebut <= plannifDateDebut && newDateFin >= plannifDateFin) // La nouvelle plannification englobe une plannification existante
+                    ) {
                         conflictPlannifName = plannification.nom;
                         hasConflict = true;
                         break;
@@ -275,14 +281,17 @@
                 }
             }
 
+            // Affichage des notifications en cas de conflit
             if (formationConflict) {
                 showNotification('warning', 'Avertissement', 'Les dates de plannification doivent être comprises entre les dates de début et de fin de la formation.');
             } else if (hasConflict) {
                 showNotification('warning', 'Avertissement', 'Les dates de la nouvelle plannification entrent en conflit avec les dates de la plannification « ' + conflictPlannifName + ' » de la formation sélectionnée.');
             }
 
+            // Retourner false si un conflit a été trouvé, true sinon
             return !formationConflict && !hasConflict;
         }
+
 
         $('#plannificationForm').on('submit', function(e) {
             e.preventDefault();
