@@ -297,6 +297,11 @@
                 </li>
                 @endcan
 
+                @can('etudiant')
+                <li><a href="{{ route('mes-comptabilite', Auth::user()->etudiant_id) }}"
+                        data-key="t-list-note-etudiants"> <i data-feather="package"></i> <span data-key="t-scolarite"> Scolarité </span></a></li>
+                @endcan
+
                 @canany(['voir-emploie-du-temps', 'etudiant'])
                 <!-- Emploi du temps des cours et formations -->
                 <li>
