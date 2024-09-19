@@ -185,7 +185,7 @@
         let formationDates = {};
         let plannif = '';
         let formation;
-        
+
         // Désactiver le select au chargement
         $('#plan_select').prop('disabled', true);
 
@@ -235,7 +235,13 @@
                     , method: 'GET'
                     , dataType: 'json'
                     , success: function(response) {
+                        if ($.fn.DataTable.isDataTable('.plannification-table')) {
+                            $('.plannification-table').DataTable().destroy();
+                        }
+
                         $('#plannification-list').html(response.html);
+
+                        $('.plannification-table').DataTable({});
                     }
                     , error: function(xhr) {
                         console.log('Erreur:', xhr.responseText);

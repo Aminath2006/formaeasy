@@ -13,9 +13,6 @@ class PermissionsTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $permissions_together = [
-            'voir-emploie-du-temps',
-        ];
 
         $superAdmin_permissions = [
             'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
@@ -28,13 +25,13 @@ class PermissionsTableSeeder extends Seeder
         ];
 
         $etudiant_permissions = [
-            'etudiant'
+            'etudiant','liste-emploie-du-temps-etudiant','emploi-du-temps'
         ];
 
         $personnel_permissions = [
             'epreuve', 'fichier', 'gestion-note-enseignant', 'ajouter-presence', 'voir-presence',
             'voir-emargement', 'voir-paiement', 'upload-fichier','note','upload-epreuve','mes-emargements','emarger',
-            'paiement-en-attente','paiement','liste-paiement'
+            'paiement-en-attente','paiement','liste-paiement','liste-emploie-du-temps-enseignant','emploi-du-temps'
         ];
 
         $admin_permissions = [
@@ -56,7 +53,8 @@ class PermissionsTableSeeder extends Seeder
              'certification', 'bulletin', 'critere', 'create-epreuve','fichier',
             'filtre-par-personne-depense', 'filtre-par-personne-scolarite', 'reduction', 'ajouter-emargement', 'voir-emargement',
             'point-de-la-journee', 'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence','note','voir-list-presence-all'
-            ,'emarger','liste-emargement','paiement','liste-paiement','filtre-par-personne-paiement','etat-caisse-tout-les-utilisateur'
+            ,'emarger','liste-emargement','paiement','liste-paiement','filtre-par-personne-paiement','etat-caisse-tout-les-utilisateur',
+            'emploi-du-temps','liste-emploie-du-temps-all'
         ];
 
         $secretaire_permissions = [
@@ -67,7 +65,8 @@ class PermissionsTableSeeder extends Seeder
             'voir-emargement', 'voir-presence','voir-list-presence-all',
             'emarger','liste-emargement','emargement-du-mois','ajouter-emargement',
             'utilisateur','ajouter-utilisateur-etudiant','liste-utilisateur',
-            'liste-utilisateur-etudiant','ajouter-utilisateur','filtre-par-personne-paiement'
+            'liste-utilisateur-etudiant','ajouter-utilisateur','filtre-par-personne-paiement',
+            'liste-emploie-du-temps-all','emploi-du-temps'
 
         ];
 
@@ -81,7 +80,7 @@ class PermissionsTableSeeder extends Seeder
         $tabpermissions = [
             'utilisateur','ajouter-utilisateur-personnel','ajouter-utilisateur-etudiant','liste-utilisateur',
             'liste-utilisateur-personnel', 'liste-utilisateur-etudiant',
-            'voir-emploie-du-temps', 'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
+             'ajouter-utilisateur', 'modifier-utilisateur', 'supprimer-utilisateur',
             'ajouter-critere', 'modifier-critere', 'supprimer-critere', 'ajouter-salle', 'modifier-salle',
             'supprimer-salle', 'ajouter-personnel', 'modifier-personnel', 'supprimer-personnel',
             'ajouter-bulletin', 'modifier-bulletin', 'supprimer-bulletin', 'customizer', 'certification',
@@ -97,7 +96,8 @@ class PermissionsTableSeeder extends Seeder
             'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence',
              'ajouter-paiement', 'gestion-scolarite','gestion-role','note','formule','upload-epreuve',
             'voir-list-presence-all','emarger','liste-emargement','mes-emargements','emargement-du-mois','ajouter-emargement','parametres',
-            'paiement','liste-paiement','paiement-en-attente','filtre-par-personne-paiement','etat-caisse-utilisateur','etat-caisse-tout-les-utilisateur'
+            'paiement','liste-paiement','paiement-en-attente','filtre-par-personne-paiement','etat-caisse-utilisateur','etat-caisse-tout-les-utilisateur',
+            'liste-emploie-du-temps-etudiant','liste-emploie-du-temps-enseignant','emploi-du-temps','liste-emploie-du-temps-all'
         ];
 
         // Créer les permissions
@@ -120,10 +120,10 @@ class PermissionsTableSeeder extends Seeder
         // Attribution des permissions aux rôles
         $roles = [
             'SuperAdmin' => $superAdmin_permissions,
-            'Admin' => array_merge($admin_permissions, $permissions_together),
-            'Enseignant' => array_merge($personnel_permissions, $permissions_together),
+            'Admin' => $admin_permissions,
+            'Enseignant' => $personnel_permissions,
             'Etudiant' => $etudiant_permissions,
-            'Secretaire' => array_merge($secretaire_permissions, $permissions_together),
+            'Secretaire' => $secretaire_permissions,
             'Comptable' => $comptable_permissions,
         ];
 

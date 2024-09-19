@@ -249,12 +249,20 @@ class PaiementController extends Controller
             $query->where('personnel_id', auth()->user()->personnel_id);
         }
 
+        $query1= $query;
+        $totalpaiements = $query1->orderBy('id', 'desc')->get();
+        $paiements = $query->orderBy('id', 'desc')->paginate(10);
 
-        $paiements = $query->orderBy('id', 'desc')->get();
         $personnels = Personnel::with('emargements')->where('isdelete', false)
             ->where('peut_donner_cours',true)->get();
 
-        return view('dashboard.paiement.liste', compact('personnels', 'paiements'));
+        $totale = 0;
+
+        foreach ($totalpaiements as $paiement) {
+           $totale = $paiement->montant + $totale;
+        }
+
+        return view('dashboard.paiement.liste', compact('personnels', 'paiements','totale'));
 
     }
 

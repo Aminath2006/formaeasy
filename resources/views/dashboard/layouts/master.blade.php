@@ -122,7 +122,7 @@
     .programme-heure,
     .programme-salle {
         margin-left: 10px;
-        color: #555;
+        color: #2b669a;
     }
 
     .programme-actions {

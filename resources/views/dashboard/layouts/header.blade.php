@@ -19,11 +19,11 @@ $user = Auth::user();
                 </a>
 
                 <a href="
-                    @if (Auth::user()->roles()->where('role_id', 4)->exists())
-                    {{ route('dashboard.indexEnseignant') }}
-                    @else
-                    {{ route('dashboard') }}
-                    @endif
+{{--                    @if (Auth::user()->roles()->where('role_id', 4)->exists())--}}
+{{--                    {{ route('dashboard.indexEnseignant') }}--}}
+{{--                    @else--}}
+{{--                    {{ route('dashboard') }}--}}
+{{--                    @endif--}}
                         " class="logo logo-light">
                     <span class="logo-sm">
                         <img src="images/logo-sm.svg" alt="" height="24">

@@ -166,7 +166,7 @@ class AjaxController extends Controller
     }
 
     public function getDetailsComptabiliter($id)
-    { 
+    {
         $detailsComptabiliter = DetailsComptabiliter::query()->where('comptabilite_id', $id)->where('isdelete', false)->get();
         $comptabilite = Comptabilite::where('id', $id)->with('souscription.formation_module.module')->first();
         $html = view('dashboard.comptabiliter.detailsFacture', compact('detailsComptabiliter'))->render();
@@ -248,28 +248,39 @@ class AjaxController extends Controller
 
     public function checkEmploiDuTemps(Request $request)
     {
-        $formationId = $request->input('formation_id');
-        $moduleId = $request->input('module_id');
+       // $formationId = $request->input('formation_id');
+        // $moduleId = $request->input('module_id');
         $dateDebut = $request->input('date_debut');
         $dateFin = $request->input('date_fin');
+        $emploisDuTemps = null;
+        $existe = false;
+        $idEmploie = $request->input('id_emploieDuTemps');
+        $mf = FormationModule::find( $moduleId = $request->input('module_id'));
+        if ($mf)
+        {
+            $emploisDuTemps = EmploiDuTemps::where('formation_module_id',$mf->id)
+                ->where(function ($query) use ($dateDebut, $dateFin) {
+                    // Vérifier les conflits de dates
+                    $query->where(function ($query) use ($dateDebut, $dateFin) {
+                        $query->where('date_debut', '<=', $dateDebut)
+                            ->where('date_fin', '>=', $dateDebut);
+                    })->orWhere(function ($query) use ($dateDebut, $dateFin) {
+                        $query->where('date_debut', '<=', $dateFin)
+                            ->where('date_fin', '>=', $dateFin);
+                    })->orWhere(function ($query) use ($dateDebut, $dateFin) {
+                        $query->where('date_debut', '>=', $dateDebut)
+                            ->where('date_fin', '<=', $dateFin);
+                    });
+                })->first();
+        }
+        if ($emploisDuTemps) {
+            $existe = true;
+            if ($idEmploie && $emploisDuTemps->id == $idEmploie  )
+            {
+                $existe = false;
+            }
+        }
 
-        // Récupérer les emplois du temps pour le module de la formation choisie
-        $emploisDuTemps = EmploiDuTemps::where('formation_id', $formationId)
-            ->where('module_id', $moduleId)
-            ->where(function ($query) use ($dateDebut, $dateFin) {
-                // Vérifier les conflits de dates
-                $query->where(function ($query) use ($dateDebut, $dateFin) {
-                    $query->where('date_debut', '<=', $dateDebut)
-                        ->where('date_fin', '>=', $dateDebut);
-                })->orWhere(function ($query) use ($dateDebut, $dateFin) {
-                    $query->where('date_debut', '<=', $dateFin)
-                        ->where('date_fin', '>=', $dateFin);
-                })->orWhere(function ($query) use ($dateDebut, $dateFin) {
-                    $query->where('date_debut', '>=', $dateDebut)
-                        ->where('date_fin', '<=', $dateFin);
-                });
-            })->get();
-
-        return response()->json(['emplois_du_temps' => $emploisDuTemps]);
+        return response()->json(['result' => $existe]);
     }
 }

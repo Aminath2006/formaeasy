@@ -25,7 +25,7 @@
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">Modifier emploi du temps</li>
+                                <li class="breadcrumb-item active">emploi du temps</li>
                             </ol>
                         </div>
 
@@ -41,30 +41,30 @@
                             <h4 class="card-title">Détails de l'emploi du temps</h4>
                         </div>
                         <div class="card-body">
-                            <div class="d-flex flex-row mb-2">
-                                <div>
+                            <div class="row mb-2">
+                                <div class="col-md-4" >
                                     <label for="">Module</label>
                                     <input type="text" value="{{$formation_modules->formation->nom .'-'. $formation_modules->module->nom}}" class="form-control"  >
                                 </div>
 
-                                <div class=" ms-2 mb-3">
+                                <div class="col-md-4">
                                     <label for="periode">Période</label>
                                     <input type="text" value="{{ $periodes->nom }}" class="form-control"  >
                                 </div>
 
-                                <div class=" ms-2 mb-3">
+                                <div class="col-md-4">
                                     <label for="date_debut">Date début</label>
                                     <input  type="date" class="form-control" id="date-debut" name="date_debut" value="{{ $emploiDuTemps->date_debut }}">
                                 </div>
 
-                                <div class="ms-2 mb-3">
+                                <div class="col-md-4">
                                     <label for="date_fin">Date fin</label>
                                     <input  type="date" id="date-fin" class="form-control" name="date_fin" value="{{ $emploiDuTemps->date_fin }}">
                                 </div>
 
 
                             </div>
-                            <div class="table-responsive">
+                            <div class="table-responsive ">
                                 <table class="table table-bordered nowrap w-100" id="notesTable">
                                     <thead>
                                     <tr>
