@@ -202,30 +202,30 @@
         });
 
 
-        $('#formation').on('change', function() {
-            let formation_id = $(this).val();
-            formation = formation_id;
-            if (formation_id) {
-                $.ajax({
-                    url: '{{ route("get-formation-info", ":formation_id") }}'.replace(':formation_id', formation_id)
-                    , method: 'GET'
-                    , dataType: 'json'
-                    , success: function(response) {
-                        if (response.formationinfos) {
-                            $('#plan_select').empty().append(response.html2);
-                            formationDates.date_debut = response.formationinfos.date_debut;
-                            formationDates.date_fin = response.formationinfos.date_fin;
-                        }
-                        if (response.plannifications) {
-                            plannifications = response.plannifications;
-                        }
-                    }
-                    , error: function(xhr) {
-                        console.log('Erreur:', xhr.responseText);
-                    }
-                });
-            }
-        });
+        // $('#formation').on('change', function() {
+        //     let formation_id = $(this).val();
+        //     formation = formation_id;
+        //     if (formation_id) {
+        //         $.ajax({
+        //             url: '{{ route("get-formation-info", ":formation_id") }}'.replace(':formation_id', formation_id)
+        //             , method: 'GET'
+        //             , dataType: 'json'
+        //             , success: function(response) {
+        //                 if (response.formationinfos) {
+        //                     $('#plan_select').empty().append(response.html2);
+        //                     formationDates.date_debut = response.formationinfos.date_debut;
+        //                     formationDates.date_fin = response.formationinfos.date_fin;
+        //                 }
+        //                 if (response.plannifications) {
+        //                     plannifications = response.plannifications;
+        //                 }
+        //             }
+        //             , error: function(xhr) {
+        //                 console.log('Erreur:', xhr.responseText);
+        //             }
+        //         });
+        //     }
+        // });
 
         $('#formation_id').on('change', function() {
             let formation_id = $(this).val();
@@ -254,51 +254,76 @@
             }
         });
 
-        function verification(plannifications, date_debut, date_fin) {
-            // Vérification des conflits
-            let hasConflict = false;
-            let formationConflict = false;
-            let conflictPlannifName = '';
+        // function verification(plannifications, date_debut, date_fin) {
+        //     // Vérification des conflits
+        //     let hasConflict = false;
+        //     let formationConflict = false;
+        //     let conflictPlannifName = '';
 
-            let newDateDebut = new Date(date_debut).getTime();
-            let newDateFin = new Date(date_fin).getTime();
-            let formationDateDebut = new Date(formationDates.date_debut).getTime();
-            let formationDateFin = new Date(formationDates.date_fin).getTime();
+        //     let newDateDebut = new Date(date_debut).getTime();
+        //     let newDateFin = new Date(date_fin).getTime();
+        //     let formationDateDebut = new Date(formationDates.date_debut).getTime();
+        //     let formationDateFin = new Date(formationDates.date_fin).getTime();
 
-            // Vérification que la nouvelle plannification se trouve dans les dates de la formation
-            if (newDateDebut < formationDateDebut || newDateFin > formationDateFin) {
-                formationConflict = true;
-            } else {
-                // Boucle à travers les plannifications existantes pour vérifier les conflits
-                for (let i = 0; i < plannifications.length; i++) {
-                    let plannification = plannifications[i];
-                    let plannifDateDebut = new Date(plannification.date_debut).getTime();
-                    let plannifDateFin = new Date(plannification.date_fin).getTime();
+        //     // Vérification que la nouvelle plannification se trouve dans les dates de la formation
+        //     if (newDateDebut < formationDateDebut || newDateFin > formationDateFin) {
+        //         formationConflict = true;
+        //     } else {
+        //         // Boucle à travers les plannifications existantes pour vérifier les conflits
+        //         for (let i = 0; i < plannifications.length; i++) {
+        //             let plannification = plannifications[i];
+        //             let plannifDateDebut = new Date(plannification.date_debut).getTime();
+        //             let plannifDateFin = new Date(plannification.date_fin).getTime();
 
-                    // Condition de conflit : chevauchement des dates
-                    if (
-                        (newDateDebut >= plannifDateDebut && newDateDebut <= plannifDateFin) || // Début dans la période d'une plannification existante
-                        (newDateFin >= plannifDateDebut && newDateFin <= plannifDateFin) || // Fin dans la période d'une plannification existante
-                        (newDateDebut <= plannifDateDebut && newDateFin >= plannifDateFin) // La nouvelle plannification englobe une plannification existante
-                    ) {
-                        conflictPlannifName = plannification.nom;
-                        hasConflict = true;
-                        break;
+        //             // Condition de conflit : chevauchement des dates
+        //             if (
+        //                 (newDateDebut >= plannifDateDebut && newDateDebut <= plannifDateFin) || // Début dans la période d'une plannification existante
+        //                 (newDateFin >= plannifDateDebut && newDateFin <= plannifDateFin) || // Fin dans la période d'une plannification existante
+        //                 (newDateDebut <= plannifDateDebut && newDateFin >= plannifDateFin) // La nouvelle plannification englobe une plannification existante
+        //             ) {
+        //                 conflictPlannifName = plannification.nom;
+        //                 hasConflict = true;
+        //                 break;
+        //             }
+        //         }
+        //     }
+
+        //     // Affichage des notifications en cas de conflit
+        //     if (formationConflict) {
+        //         showNotification('warning', 'Avertissement', 'Les dates de plannification doivent être comprises entre les dates de début et de fin de la formation.');
+        //     } else if (hasConflict) {
+        //         showNotification('warning', 'Avertissement', 'Les dates de la nouvelle plannification entrent en conflit avec les dates de la plannification « ' + conflictPlannifName + ' » de la formation sélectionnée.');
+        //     }
+
+        //     // Retourner false si un conflit a été trouvé, true sinon
+        //     return !formationConflict && !hasConflict;
+        // }
+
+
+        $('#formation').on('change', function() {
+            let formation_id = $(this).val();
+            formation = formation_id;
+            if (formation_id) {
+                $.ajax({
+                    url: '{{ route("get-formation-info", ":formation_id") }}'.replace(':formation_id', formation_id)
+                    , method: 'GET'
+                    , dataType: 'json'
+                    , success: function(response) {
+                        if (response.formationinfos) {
+                            $('#plan_select').empty().append(response.html2);
+                            formationDates.date_debut = response.formationinfos.date_debut;
+                            formationDates.date_fin = response.formationinfos.date_fin;
+                        }
+                        if (response.plannifications) {
+                            plannifications = response.plannifications;
+                        }
                     }
-                }
+                    , error: function(xhr) {
+                        console.log('Erreur:', xhr.responseText);
+                    }
+                });
             }
-
-            // Affichage des notifications en cas de conflit
-            if (formationConflict) {
-                showNotification('warning', 'Avertissement', 'Les dates de plannification doivent être comprises entre les dates de début et de fin de la formation.');
-            } else if (hasConflict) {
-                showNotification('warning', 'Avertissement', 'Les dates de la nouvelle plannification entrent en conflit avec les dates de la plannification « ' + conflictPlannifName + ' » de la formation sélectionnée.');
-            }
-
-            // Retourner false si un conflit a été trouvé, true sinon
-            return !formationConflict && !hasConflict;
-        }
-
+        });
 
         $('#plannificationForm').on('submit', function(e) {
             e.preventDefault();
@@ -309,13 +334,11 @@
                 return;
             }
 
-            // Activer le spinner
             toggleSpinner(true);
 
             let date_debut = $('#date_debut').val();
             let date_fin = $('#date_fin').val();
             let nom = $('#nom').val();
-            let s_p_id = $('#plan_select').val();
 
             // Vérification des champs requis
             if (nom === '') {
@@ -332,74 +355,90 @@
                 return;
             }
 
-            // Vérification pour la sous-plannification
+            let newDateDebut = new Date(date_debut).getTime();
+            let newDateFin = new Date(date_fin).getTime();
+            let formationDateDebut = new Date(formationDates.date_debut).getTime();
+            let formationDateFin = new Date(formationDates.date_fin).getTime();
+
+            // Vérification que la planification est dans les dates de la formation
+            if (newDateDebut < formationDateDebut || newDateFin > formationDateFin) {
+                showNotification('warning', 'Avertissement', 'Les dates de planification doivent être comprises entre les dates de début et de fin de la formation.');
+                toggleSpinner(false);
+                return;
+            }
+
+            // Vérification pour la sous-plannification si "oui" est coché
             if ($('#oui').is(':checked')) {
                 let selectedPlan = $('#plan_select').val();
-
-                // Vérifier si une planification est sélectionnée
                 if (!selectedPlan) {
-                    showNotification('warning', 'Avertissement', 'Veuillez sélectionner la planification à laquelle cette sous-plannification sera liée.');
+                    showNotification('warning', 'Avertissement', 'Veuillez sélectionner la planification parent.');
                     toggleSpinner(false);
                     return;
                 }
 
-                // Récupérer les dates de la planification parent
                 let parentDateDebut = new Date($('#plan_select option:selected').data('date-debut')).getTime();
                 let parentDateFin = new Date($('#plan_select option:selected').data('date-fin')).getTime();
-                let newDateDebut = new Date(date_debut).getTime();
-                let newDateFin = new Date(date_fin).getTime();
 
                 if (newDateDebut < parentDateDebut || newDateFin > parentDateFin) {
-                    showNotification('warning', 'Avertissement', 'Les dates de la nouvelle sous-plannification doivent être comprises entre les dates de début et de fin de la plannification parent.');
+                    showNotification('warning', 'Avertissement', 'Les dates de la sous-plannification doivent être comprises entre les dates du parent.');
                     toggleSpinner(false);
                     return;
                 }
 
-                // Vérifier les conflits avec d'autres sous-plannifications
                 let hasConflict = false;
 
-                // Parcourir toutes les plannifications pour vérifier les conflits avec les sous-plannifications
                 plannifications.forEach(function(plannification) {
-                    let sousPlannifications = plannification.sous_plannification; // Récupérer les sous-plannifications
-
+                    let sousPlannifications = plannification.sous_plannification;
+                    let sousPlannicationConflict = '';
                     sousPlannifications.forEach(function(sousPlannification) {
                         let existingDateDebut = new Date(sousPlannification.date_debut).getTime();
                         let existingDateFin = new Date(sousPlannification.date_fin).getTime();
 
-                        // Vérifiez les conflits de dates
-                        if ((newDateDebut >= existingDateDebut && newDateDebut <= existingDateFin) ||
-                            (newDateFin >= existingDateDebut && newDateFin <= existingDateFin) ||
-                            (newDateDebut <= existingDateDebut && newDateFin >= existingDateFin)) {
+                        // Vérification stricte de conflit : pas de chevauchement partiel ou complet
+                        if (
+                            (newDateDebut < existingDateFin && newDateFin > existingDateDebut)
+                        ) {
                             hasConflict = true;
+                            s
                         }
                     });
                 });
 
                 if (hasConflict) {
-                    showNotification('warning', 'Avertissement', 'Une sous-plannification existe déjà avec ces dates.');
+                    showNotification('warning', 'Avertissement', 'Les dates de la nouvelle sous-plannification entrent en conflit avec les dates de la sous-plannification');
                     toggleSpinner(false);
                     return;
                 }
-
-                // Si toutes les vérifications passent, continuez le traitement
             }
 
-            // Rappel de la fonction pour activer/désactiver le spinner
-            function toggleSpinner(isLoading) {
-                if (isLoading) {
-                    $('#icon').removeClass('fa fa-plus-circle').addClass('spinner-border spinner-border-sm');
-                } else {
-                    $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
+            // Vérification des planifications si "non" est checké (planification principale)
+            if ($('#non').is(':checked')) {
+                let hasConflict = false;
+                let conflictPlannifName = '';
+
+                plannifications.forEach(function(plannification) {
+                    let plannifDateDebut = new Date(plannification.date_debut).getTime();
+                    let plannifDateFin = new Date(plannification.date_fin).getTime();
+
+                    // Vérification stricte de conflit : pas de chevauchement partiel ou complet
+                    if (
+                        (newDateDebut < plannifDateFin && newDateFin > plannifDateDebut)
+                    ) {
+                        conflictPlannifName = plannification.nom;
+                        hasConflict = true;
+                        return false; // Arrêter la boucle en cas de conflit
+                    }
+                });
+
+                if (hasConflict) {
+                    showNotification('warning', 'Avertissement', 'Les dates de la nouvelle planification entrent en conflit avec celles de la planification « ' + conflictPlannifName + ' ».');
+                    toggleSpinner(false);
+                    return;
                 }
             }
 
-
-            // Si la vérification réussit, soumettre le formulaire
-            if (verification(plannifications, date_debut, date_fin)) {
-                this.submit();
-            } else {
-                toggleSpinner(false);
-            }
+            // Si tout est bon, soumettre le formulaire
+            this.submit();
         });
 
         // Fonction pour activer/désactiver le spinner
@@ -410,6 +449,25 @@
                 $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
             }
         }
+
+
+        // Fonction pour activer/désactiver le spinner
+        function toggleSpinner(isLoading) {
+            if (isLoading) {
+                $('#icon').removeClass('fa fa-plus-circle').addClass('spinner-border spinner-border-sm');
+            } else {
+                $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
+            }
+        }
+
+        function toggleSpinner(isLoading) {
+            if (isLoading) {
+                $('#icon').removeClass('fa fa-plus-circle').addClass('spinner-border spinner-border-sm');
+            } else {
+                $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
+            }
+        }
+
 
         $('body').on('click', '.showModal', function(e) {
             let plannifId = $(this).data('id');
