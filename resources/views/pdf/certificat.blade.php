@@ -1,144 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
-    <title>Emploi du temps</title>
-    <base href="{{ asset('dashboard') . '/' }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificat de Formation</title>
     <style>
-        /* Styles CSS pour le PDF */
         body {
-            font-family: Arial, sans-serif;
-            margin-top: 40px;
-            width: 100%;
+            font-family: 'Georgia', serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .certificate {
+            width: 945px;
+            height: 600px;
+            background-color: #fff;
+            border: 15px solid #2f2f4f;
+            padding-top: 20px;
+            padding: 30px;
             text-align: center;
             position: relative;
-            /* Nécessaire pour positionner les enfants absolus */
         }
 
-        .image-left,
-        .image-right {
+        .certificate::before,
+        .certificate::after {
+            content: "";
             position: absolute;
-            top: 0;
-            width: 20%;
+            width: 60px;
+            height: 60px;
+            border: 15px solid #d4af37;
         }
 
-        .image-left {
-            left: 10%;
+        .certificate::before {
+            top: -45px;
+            left: -45px;
+            border-width: 0 0 15px 15px;
         }
 
-        .image-right {
-            right: 10%;
+        .certificate::after {
+            bottom: -45px;
+            right: -45px;
+            border-width: 15px 15px 0 0;
         }
 
-        .card-body {
-            margin-top: 5%;
+        h1 {
+            font-size: 28px;
+            color: #5b73e8;
+            margin-bottom: 20px;
+            text-transform: uppercase;
         }
 
-        .signature-box,
-        .time-box {
-            border: 3px solid #000;
-            padding: 10px;
-            width: 30%;
-            height: 20vh;
-            background-color: #fff;
-            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
-            font-size: 14px;
+        h2 {
+            font-size: 40px;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #5b73e8;
         }
 
-        .signature-box {
-            position: absolute;
-
-            left: 5%;
-            bottom: 10%;
-
+        .sub-text {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #2f2f4f;
         }
 
-        .time-box {
-            position: absolute;
-            right: 10%;
-            bottom: 5%;
-            border: none;
-
-            height: 20vh;
+        .recipient-name {
+            font-size: 50px;
+            font-weight: bold;
+            color: #021624;
         }
 
-        .text-center {
+        .content {
+            font-size: 16px;
+            margin-top: 30px;
+            color: #000000;
+        }
+
+        .table-container {
+            margin-top: 50px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        table td {
+            padding: 20px;
             text-align: center;
         }
 
-        .card-header {
+        .signature-line {
+            border-top: 2px solid #000;
+            width: 250px;
+            margin-bottom: 10px;
+        }
+
+        .signature-name {
+            font-size: 16px;
             font-weight: bold;
         }
 
-        .col-5,
-        .col-3 {
-            flex: 0 0 auto;
-            width: 40%;
-        }
-
-        .col-3 {
-            width: 20%;
-        }
-
-        .col-2 {
-            width: 5%;
-        }
-
-        .row {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
+        .signature-title {
+            font-size: 14px;
+            color: #777;
         }
 
     </style>
 </head>
 
 <body>
+    <div class="certificate">
+        <td style="text-align: center; width: 150px; height: 150px; object-fit: cover;">
+            <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png'))) }}" class="image-left" alt="Logo">
+            <p>{{ $appName }}</p>
+        </td>
+        <h1>Certificat de Formation</h1>
+        <p class="sub-text">Le centre de formation <strong>{{ $appName }}</strong> certifie que</p>
+        <h2 class="recipient-name">{{ $etudiant->nom . ' ' . $etudiant->prenom }}</h2>
+        <p class="content">a suivi avec succès la formation intitulée <strong>{{ $formation->nom }}</strong>.<br>Ce certificat a été délivré en date du <strong>{{ date('d/m/Y') }}</strong>.</p>
 
-    <div>
-        <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png'))) }}" class="image-left " alt="Logo">
-        <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('dashboard/images/users/avatar-1.jpg'))) }}" class="image-right" alt="Avatar">
-    </div>
-
-    <div class=" text-center">
-        <h3>HOUGNILAB</h3>
-        <h5>Le Laboratoire Du Numérique</h5>
-        <h1>Certificat De Formation</h1>
-    </div>
-    <div class="text-center">
-        <div class="card-body">
-            <p> Ce certificat atteste que M.\Mme.<strong>{{ $etudiant->nom . ' ' . $etudiant->prenom }}</strong> a suivi
-                avec
-                succès la formation intitulée
-                {{ $formation->nom }} dispensée par <span>
-                    <h5>{{ $appName }}</h5>
-                </span>
-            </p>
-            <p>
-                En reconnaissance de l'achèvement de cette formation, ce certificat est délivré à
-                <strong>{{ $etudiant->nom . ' ' . $etudiant->prenom }}</strong> le
-                {{ date('Y-m-d') }}.
-            </p>
+        <div class="table-container">
+            <table>
+                <tr>
+                    <td>
+                        <div class="signature-line"></div>
+                        <p class="signature-name">Audrey Moulin</p>
+                        <p class="signature-title">Directrice de l'école</p>
+                    </td>
+                    <td>
+                        <div class="signature-line"></div>
+                        <p class="signature-name">Nicolas Fournier</p>
+                        <p class="signature-title">Conseiller principal d'éducation</p>
+                    </td>
+                </tr>
+            </table>
         </div>
     </div>
-    <div class="row">
-        <div class="signature-box">
-            <div class="card">
-                <div class="card-header">
-                    Signature
-                </div>
-            </div>
-        </div>
-        <div class="">
-            <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('dashboard/images/cachet.png'))) }}" alt="cacheet" class="cachet time-box">
-        </div>
-
-    </div>
-
-    Le {{ date('Y M D') }}
-
-
 </body>
 
 </html>

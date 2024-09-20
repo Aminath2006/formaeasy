@@ -17,6 +17,8 @@
                                 <tr>
                                     <th>N°</th>
                                     <th>Nom</th>
+                                    <th>Date de debut</th>
+                                    <th>Date de fin</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -25,6 +27,8 @@
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $sous_plannification['nom'] }}</td>
+                                    <td>{{ $sous_plannification['date_debut'] }}</td>
+                                    <td>{{ $sous_plannification['date_fin'] }}</td>
                                     <td class="d-flex flex-row">
                                         <form id="deleteFormSousPlannification"
                                             action="{{ route('plannifications.destroy', $sous_plannification['id']) }}"

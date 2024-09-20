@@ -182,6 +182,7 @@
     $(document).ready(function() {
         var is_s_p;
         let plannifications = [];
+        let sous_plannifications = [];
         let formationDates = {};
         let plannif = '';
         let formation;
@@ -342,7 +343,7 @@
                     return;
                 }
 
-                // Vérifier les conflits de dates
+                // Récupérer les dates de la planification parent
                 let parentDateDebut = new Date($('#plan_select option:selected').data('date-debut')).getTime();
                 let parentDateFin = new Date($('#plan_select option:selected').data('date-fin')).getTime();
                 let newDateDebut = new Date(date_debut).getTime();
@@ -353,7 +354,45 @@
                     toggleSpinner(false);
                     return;
                 }
+
+                // Vérifier les conflits avec d'autres sous-plannifications
+                let hasConflict = false;
+
+                // Parcourir toutes les plannifications pour vérifier les conflits avec les sous-plannifications
+                plannifications.forEach(function(plannification) {
+                    let sousPlannifications = plannification.sous_plannification; // Récupérer les sous-plannifications
+
+                    sousPlannifications.forEach(function(sousPlannification) {
+                        let existingDateDebut = new Date(sousPlannification.date_debut).getTime();
+                        let existingDateFin = new Date(sousPlannification.date_fin).getTime();
+
+                        // Vérifiez les conflits de dates
+                        if ((newDateDebut >= existingDateDebut && newDateDebut <= existingDateFin) ||
+                            (newDateFin >= existingDateDebut && newDateFin <= existingDateFin) ||
+                            (newDateDebut <= existingDateDebut && newDateFin >= existingDateFin)) {
+                            hasConflict = true;
+                        }
+                    });
+                });
+
+                if (hasConflict) {
+                    showNotification('warning', 'Avertissement', 'Une sous-plannification existe déjà avec ces dates.');
+                    toggleSpinner(false);
+                    return;
+                }
+
+                // Si toutes les vérifications passent, continuez le traitement
             }
+
+            // Rappel de la fonction pour activer/désactiver le spinner
+            function toggleSpinner(isLoading) {
+                if (isLoading) {
+                    $('#icon').removeClass('fa fa-plus-circle').addClass('spinner-border spinner-border-sm');
+                } else {
+                    $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
+                }
+            }
+
 
             // Si la vérification réussit, soumettre le formulaire
             if (verification(plannifications, date_debut, date_fin)) {

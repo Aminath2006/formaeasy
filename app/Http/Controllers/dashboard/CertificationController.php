@@ -15,6 +15,7 @@ class CertificationController extends Controller
 {
     public function index()
     {
+
         $formations = Formation::where('cloture', 1)->get();
         $etudiants = [];
         if (isset($_GET['btn-filter']))
@@ -30,7 +31,6 @@ class CertificationController extends Controller
                 ->where('module_id', $moduleId)
                 ->with(['souscriptions.etudiant']) // Charger les souscriptions et les étudiants associés
                 ->get();
-
             foreach ($formationModule as $fm) {
                 foreach ($fm->souscriptions as $souscription) {
                     $etudiants[] = $souscription->etudiant;
@@ -41,6 +41,7 @@ class CertificationController extends Controller
                     return stripos($etudiant->nom, $search) === 0 || stripos($etudiant->prenom, $search) === 0;
                 });
             }
+            return view('dashboard.certification.index', compact('formations','etudiants','curr_formation','curr_module'));
         }
         return view('dashboard.certification.index', compact('formations','etudiants'));
     }
@@ -80,9 +81,9 @@ class CertificationController extends Controller
         $formation = Formation::findOrFail($request['formation']);
         $module = Module::findOrFail($request['module']);
         $etudiant = Etudiant::findOrFail($request['etudiant']);
-        $appName = Customize::all()->last();
-        $appName = $appName->appName;
-         $pdf = PDF::loadView('pdf.certificat', compact('formation', 'module', 'etudiant','appName'))
+        $customize = Customize::all()->last();
+        $appName = $customize->appName;
+         $pdf = PDF::loadView('pdf.certificat', compact('formation', 'module', 'etudiant','appName', 'customize'))
             ->setPaper('A4', 'landscape');
         return $pdf->download('certificat.pdf');
     }

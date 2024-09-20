@@ -67,7 +67,9 @@ class PlannificationController extends Controller
         ]);
     }
 
-    public function show($id) {}
+    public function show($id)
+    {
+    }
 
 
 
@@ -163,7 +165,14 @@ class PlannificationController extends Controller
         $formationinfos = Formation::findOrFail($formation_id);
         $plannifications = Plannification::where('formation_id', $formation_id)
             ->where('isdelete', 0)
-            ->where('is_sous_plannification', 0)->get();
+            ->where('is_sous_plannification', 0)
+            ->with([
+                'sous_plannification' => function ($query) {
+                    $query->where('isdelete', 0); // Filtrer les sous-plannifications où isdelete est 0
+                }
+            ])
+            ->get();
+
         $html = view('dashboard.plannification.listplannification', compact('plannifications'))->render();
         $html2 = view('dashboard.plannification.listplannificationformationselect', compact('plannifications'))->render();
 
