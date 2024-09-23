@@ -82,7 +82,7 @@
                 <div class="col-7">
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Cours ajoutés au Module <span id="formation-name"></span></h4>
+                            <h4 class="card-title">Cours ajoutés au module <span id="formation-name"></span></h4>
                         </div>
                         <div class="card-body">
                             <form action="{{ route('generer-pdf-cours-by-moduless') }}" id="exportForm" method="post" class="mb-2">
@@ -103,7 +103,7 @@
                                         <th>N°</th>
                                         <th>Cours</th>
                                         <th >Coefficient</th>
-                                        <th >Moyenne</th>
+                                        {{-- <th >Moyenne</th> --}}
                                         <th >Action</th>
                                     </tr>
                                     </thead>

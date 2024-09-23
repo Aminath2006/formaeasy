@@ -149,7 +149,7 @@ class PointDeLaJournerController extends Controller
        }
 
        $permissionName = 'etat-caisse-utilisateur';
-
+       $currentchoose = User::where('id', $idUser)->pluck('id');
        $users = User::join('role_user', 'users.id', '=', 'role_user.user_id')
            ->join('roles', 'role_user.role_id', '=', 'roles.id')
            ->join('role_has_permissions', 'roles.id', '=', 'role_has_permissions.role_id')
@@ -157,10 +157,7 @@ class PointDeLaJournerController extends Controller
            ->where('permissions.name', $permissionName)
            ->select('users.*')
            ->get();
-
-
-
-
-       return view('dashboard.point-de-la-journer.etatcaisseAdmin', compact('users','montantRestant','ComptabilitersommeTotale', 'depense','fond'));
+           
+       return view('dashboard.point-de-la-journer.etatcaisseAdmin', compact('users','montantRestant','currentchoose', 'ComptabilitersommeTotale', 'depense','fond'));
    }
 }

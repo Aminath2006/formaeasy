@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Emploi du temps</title>
+    <title>Cours associé au module</title>
     <style>
         /* Styles CSS pour le PDF */
         body {
@@ -22,7 +22,8 @@
             margin-bottom: 20px;
         }
 
-        .table th, .table td {
+        .table th,
+        .table td {
             border: 1px solid #ccc;
             padding: 8px;
             text-align: left;
@@ -48,7 +49,8 @@
             font-weight: bold;
         }
 
-        .programme-heure, .programme-salle {
+        .programme-heure,
+        .programme-salle {
             margin-left: 10px;
             color: #555;
         }
@@ -56,62 +58,58 @@
         .programme-actions {
             margin-left: 10px;
         }
+
     </style>
 </head>
 <body>
-<div class="container">
-    <h2>Liste des cours pour la formation {{$formation->nom}} </h2>
+    <div class="container">
+        <h2>Liste des cours pour la formation {{$formation->nom}} </h2>
 
-    <div class="card">
+        <div class="card">
 
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-bordered align-middle mb-0">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle mb-0">
 
-                    <thead>
-                    <tr>
-                        <th>N°</th>
-                        <th>Cours</th>
-                        <th colspan="0">Coefficient</th>
-                        <th colspan="0">Moyenne</th>
+                        <thead>
+                            <tr>
+                                <th>N°</th>
+                                <th>Cours</th>
+                                <th colspan="0">Coefficient</th>
+                                {{-- <th colspan="0">Moyenne</th> --}}
 
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @forelse ($coursAjoutes as $item)
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td>
-                                {{ ucfirst($item['cours']->nom) }}
-                            </td>
-                            <td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($coursAjoutes as $item)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>
+                                    {{ ucfirst($item['cours']->nom) }}
+                                </td>
+                                <td>
 
-                                {{ $item['coefficient']->coefficient }}
-                            </td>
-                            <td>
+                                    {{ $item['coefficient']->coefficient }}
+                                </td>
+                                {{-- <td>
                                 {{ $item['coefficient']->moyenne }}
-                            </td>
+                                </td> --}}
 
-                        </tr>
-                    @empty
-                        <tr>
-                            <td class="text-center" colspan="5">
-                                Aucun cours ajouté a ce module
-                            </td>
-                        </tr>
-                    @endforelse
-
-
-
-
-
-                    </tbody>
-                </table>
-            </div> <!-- end table-responsive-->
+                            </tr>
+                            @empty
+                            <tr>
+                                <td class="text-center" colspan="5">
+                                    Aucun cours ajouté a ce module
+                                </td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div> <!-- end table-responsive-->
+            </div>
         </div>
-    </div>
-    <!-- end cardaa -->
-</div> <!-- end col -->
+        <!-- end cardaa -->
+    </div> <!-- end col -->
 
 </body>
 </html>

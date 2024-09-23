@@ -11,6 +11,7 @@ use App\Models\FondDeCaisse;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\DetailsComptabiliter;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class ComptabiliterController extends Controller
@@ -467,6 +468,29 @@ class ComptabiliterController extends Controller
         return $pdf->download('point_scolrite_journalier.pdf');
 
     }
+    public function mescomptabiliter($id)
+    {
+        $comptabiliters = Comptabilite::with(['reduction', 'souscription'])
+            ->where('etudiants_id', Auth::user()->etudiant_id)
+            ->where('solder', 0)
+            ->get();
 
+        $etudiant = Etudiant::find(Auth::user()->etudiant_id);
+        $formations = Formation::all();
+        $html = view('dashboard.etudiant.comptabiliterListEtudiant', compact('comptabiliters'))->render();
+        return view('dashboard.etudiant.MesComptabilites', compact('comptabiliters', 'id', 'formations', 'html', 'etudiant'));
+    }
+
+    public function mesComptabiliteSolder()
+    {
+        $solders = Comptabilite::with(['reduction', 'souscription'])
+            ->where('etudiants_id', Auth::user()->etudiant_id)
+            ->where('solder', true)
+            ->get();
+        $etudiant = Etudiant::find(Auth::user()->etudiant_id); // Récupération de l'étudiant
+
+        $formations = Formation::all();
+        return view('dashboard.etudiant.MesComptabilitesSolder', compact('solders', 'formations', 'etudiant'));
+    }
 
 }
