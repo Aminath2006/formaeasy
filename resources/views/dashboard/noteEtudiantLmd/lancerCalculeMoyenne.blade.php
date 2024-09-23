@@ -47,18 +47,16 @@
                                     <div class=" col-md-3 " >
                                         <label for="">Formation</label>
                                         <Select class="form-select" id="formationSelect" name="formationid" required >
-                                            <option value="" >Selectionner période</option>
-                                            @foreach($formations as $formation)
-                                                <option value="{{$formation->id}}">{{$formation->nom}}</option>
+                                            <option value="">Sélectionner modules</option>
+                                            @foreach ($formation_modules as $formation_module)
+                                                <option value="{{ $formation_module->id }}"
+                                                    {{ request('formationid') == $formation_module->id ? 'selected' : '' }}>
+                                                    {{ $formation_module->formation->nom . '-' . $formation_module->module->nom }}
+                                                </option>
                                             @endforeach
                                         </Select>
                                     </div>
-                                    <div class=" col-md-3 ">
-                                        <label for="">Module</label>
-                                        <Select class="form-select" id="moduleSelect" name="moduleid" required  >
-                                            <option value="">Selectionner module</option>
-                                        </Select>
-                                    </div>
+
                                     <div class="col-md-3 ">
                                         <label for="">Bulletin</label>
                                         <select name="bulletins" class="form-select" id="bulletins" required >

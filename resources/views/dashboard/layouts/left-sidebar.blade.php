@@ -277,19 +277,29 @@
                     </li>
                 @endcan
 
-                @can('ajouter-paiement')
+                @can('paiement')
                     <!-- Paiements -->
                     <li>
                         <a href="javascript: void(0);" class="has-arrow">
                             <i data-feather="dollar-sign"></i>
                             <span data-key="t-icons">Paiements</span>
                         </a>
+
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
+                            @can('ajouter-paiement')
                             <li><a href="{{ Route('paiements.index') }}" data-key="t-formule-note">Effectuer un
                                     paiement</a>
                             </li>
-                            <li><a href="{{ Route('paiements.comfirmePaiements') }}" data-key="t-formule-note">Paiement
+                            @endcan
+                                @can('paiement-en-attente')
+                            <li><a href="{{ Route('liste-paiements-en-attente') }}" data-key="t-formule-note">Paiement
                                     en attente</a></li>
+                                @endcan
+                                @can('liste-paiement')
+                                    <li><a href="{{ Route('liste-paiements') }}" data-key="t-formule-note">
+                                            Liste paiement
+                                            </a></li>
+                                @endcan
                         </ul>
                     </li>
                 @endcan
