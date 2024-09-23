@@ -75,7 +75,7 @@ class PermissionsTableSeeder extends Seeder
              'point-de-la-journeee-depense',
             'ajouter-paiement', 'voir-emargement', 'gestion-scolarite',
             'point-de-la-journee-scolarite','emarger','liste-emargement','paiement','liste-paiement','etat-caisse-utilisateur'
-            ,'filtre-par-personne-paiement'
+            ,'filtre-par-personne-paiement','point-de-la-journee'
         ];
 
         $tabpermissions = [

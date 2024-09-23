@@ -31,31 +31,29 @@
                         </h4>
                     </div>
                     <div class="card-body">
-                        <form action="{{ route('recap-etat-caisse-admin') }}" method="POST" class="row">
+                        <form action="{{ route('recap-etat-caisse-admin') }}" method="POST" class="row g-3">
                             @csrf
                             <div class="col-md-4">
                                 <select name="userID" class="form-select">
                                     <option value="">Sélectionnez comptable</option>
-                                    @foreach($users as $user) 
-                                    <option value="{{ $user->id }}" @if($currentchoose && $currentchoose == $user->id) selected @endif>
-                                        {{ $user->name }}
-                                    </option>
+                                    @foreach($users as $user)
+                                        <option value="{{ $user->id }}" {{ request('userID') == $user->id ? 'selected' : '' }}>{{ $user->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
 
                             <div class="col-md-2">
-                                <button class="btn btn-primary" name="btn-filter"><i class="fa fa-filter me-2"></i>Filtrer</button>
+                                <button type="submit" class="btn btn-primary" name="btn-filter"><i class="fa fa-filter me-2"></i>Filtrer</button>
                             </div>
 
                             @if($fond?->fermer_caisses)
                             <div class="col-md-3">
-                                <button class="btn btn-primary" type="submit" name="activer-caisse">Reouvrir caisse</button>
+                                <button type="submit" class="btn btn-primary" name="activer-caisse">Reouvrir caisse</button>
                             </div>
                             @endif
 
                             <div class="col-md-3">
-                                <button class="btn btn-light waves-effect waves-light me-2" title="Exporter" type="submit" name="print">
+                                <button type="submit" class="btn btn-light waves-effect waves-light me-2" name="print">
                                     <i class="bi bi-file-earmark-pdf-fill"></i>
                                     <span>Exporter</span>
                                 </button>

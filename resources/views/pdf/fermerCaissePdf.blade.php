@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Cours ajoutés au module</title>
+    <title>Fond de caisse</title>
     <style>
         /* Styles CSS pour le PDF */
         body {
@@ -60,7 +60,7 @@
 </head>
 <body>
 <div class="container">
-    <h4>Recapitulatif de la journée</h4>
+    <h4>Recapitulatif de la journée du comptable {{ $userName->name }}</h4>
 
     <div class="card">
 
