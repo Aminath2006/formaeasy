@@ -234,8 +234,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/scolarite/etudiant/journalier', [ComptabiliterController::class, 'currentDayComptabilite'])->name('liste-etudiant-journalier')->middleware(['permission:point-de-la-journee-scolarite']);
 
     //Pour etudiant
-    Route::get('/etudiants/{id}/mesComptabiliter', [ComptabiliterController::class, 'Mescomptabiliter'])->name('mes-comptabilite')->middleware(['permission:etudiant']);
-    Route::get('/comptabilite/mesSolder', [ComptabiliterController::class, 'MesComptabiliteSolder'])->name('mes-comptabilite-solder-etudiants')->middleware(['permission:etudiant']);
+    Route::get('/etudiants/{id}/mesComptabiliter', [ComptabiliterController::class, 'mescomptabiliter'])->name('mes-comptabilite')->middleware(['permission:etudiant']);
+    Route::get('/comptabilite/mesSolder', [ComptabiliterController::class, 'mesComptabiliteSolder'])->name('mes-comptabilite-solder-etudiants')->middleware(['permission:etudiant']);
 
     //    Route::prefix('comptabilite/etudiants')->name('compte.')->controller(ComptabiliteController::class)->group(function () {
     //       // Route::get('/', 'show')->name('show');
@@ -370,14 +370,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/personnel/{personnel}', 'paiementPersonnel')->name('personnel');
     });
 
-
-
-
     Route::prefix('/jours')->name('jours.')->controller(JourController::class)->group(function () {
         Route::get('',  'index')->name('index');
         Route::post('/store',  'store')->name('store');
     });
-
 
     // Permissions and  Roles
     Route::resource('/roles', RoleController::class)->middleware(['permission:ajouter-roles']);

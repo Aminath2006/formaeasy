@@ -61,7 +61,7 @@
                         <div class="card-body">
                             <div class="d-flex flex-row">
 
-                                @if(!$fond?->fermer_caisses)}}
+                                @if(!$fond?->fermer_caisses)
                                 <div class="me-2" >
                                     <form method="post" onsubmit="return confirm('Voulez-vous Vraiment cloturé cette journée');">
                                         @csrf
