@@ -195,7 +195,7 @@
                         </a>
                         <ul class="sub-menu mm-collapse" aria-expanded="false">
                             @can('voir-list-presence-all')
-                                <li><a href="{{ Route('voir-list-presence') }}" data-key="t-list-presence">Liste
+                                <li><a href="{{ Route('voir-list-presence') }}" data-key="t-list-presence">Liste de
                                         Présence</a></li>
                             @endcan
                             @can('ajouter-presence')
