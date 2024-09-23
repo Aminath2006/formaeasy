@@ -8,12 +8,11 @@
     <div class="container-fluid">
 
         @if (session('success') || session('error'))
-            <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
-                role="alert">
-                <i class="mdi mdi-check-all me-2"></i>
-                {{ session('success') ?? session('error') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
+        <div class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show" role="alert">
+            <i class="mdi mdi-check-all me-2"></i>
+            {{ session('success') ?? session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
         @endif
 
         <!-- start page title -->
@@ -46,55 +45,50 @@
                             <div class="container">
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="nom" class="form-label">Nom <span class="text-danger" >*</span></label>
-                                        <input type="text" class="form-control @error('nom')  is-invalid @enderror"
-                                            value="{{ old('nom') }}" name="nom" id="nom"
-                                            placeholder="Nom du module" required>
+                                        <label for="nom" class="form-label">Nom <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control @error('nom')  is-invalid @enderror" value="{{ old('nom') }}" name="nom" id="nom" placeholder="Nom du module" required>
 
                                         @error('nom')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
                                         @enderror
                                     </div>
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
                                         <label for="description" class="form-label">Description </label>
-                                        <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description"
-                                            placeholder="Description du module" required>{{ old('description') }}</textarea>
+                                        <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description" placeholder="Description du module" required>{{ old('description') }}</textarea>
                                         @error('description')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
                                         @enderror
                                     </div>
                                 </div>
                                 <div class="row mb-1">
                                     <div class="col-md-12">
-                                        <label for="prix" class="form-label">Prix <span class="text-danger" >*</span></label>
-                                        <input type="number" class="form-control @error('prix') is-invalid @enderror"
-                                            value="{{ old('prix') }}" name="prix" id="prix"
-                                            placeholder="Prix du module" required>
+                                        <label for="prix" class="form-label">Prix <span class="text-danger">*</span></label>
+                                        <input type="number" class="form-control @error('prix') is-invalid @enderror" value="{{ old('prix') }}" name="prix" id="prix" placeholder="Prix du module" required>
 
                                         @error('prix')
-                                            <div class="my-4">
-                                                <span class="alert alert-danger">{{ $message }}</span>
-                                            </div>
+                                        <div class="my-4">
+                                            <span class="alert alert-danger">{{ $message }}</span>
+                                        </div>
                                         @enderror
                                     </div>
                                 </div>
-                                {{--                                <div class="row mb-1">--}}
-                                {{--                                    <div class="col-md-12">--}}
-                                {{--                                        <div class="form-check">--}}
-                                {{--                                            <input class="form-check-input" type="checkbox" value="1"--}}
-                                {{--                                                id="paiementTranche" name="paiementTranche">--}}
-                                {{--                                            <label class="form-check-label" for="paiementTranche">--}}
-                                {{--                                                Autoriser le paiement par tranche--}}
-                                {{--                                            </label>--}}
-                                {{--                                        </div>--}}
-                                {{--                                    </div>--}}
-                                {{--                                </div>--}}
+                                {{-- <div class="row mb-1">--}}
+                                {{-- <div class="col-md-12">--}}
+                                {{-- <div class="form-check">--}}
+                                {{-- <input class="form-check-input" type="checkbox" value="1"--}}
+                                {{-- id="paiementTranche" name="paiementTranche">--}}
+                                {{-- <label class="form-check-label" for="paiementTranche">--}}
+                                {{-- Autoriser le paiement par tranche--}}
+                                {{-- </label>--}}
+                                {{-- </div>--}}
+                                {{-- </div>--}}
+                                {{-- </div>--}}
 
                                 <div id="addTrancheButton" style="display: none;">
                                     <button type="button" class="btn btn-secondary mt-2" id="addTrancheBtn">
@@ -108,17 +102,12 @@
                                         <div class="col-md-6">
                                             <label for="tranche1Montant" class="form-label">Tranche 1 -
                                                 Montant</label>
-                                            <input type="text"
-                                                class="form-control tranche-montant @error('tranches.*.montant') is-invalid @enderror"
-                                                value="{{ old('tranches.*.montant') }}" name="tranches[0][montant]"
-                                                placeholder="Montant de la tranche">
+                                            <input type="text" class="form-control tranche-montant @error('tranches.*.montant') is-invalid @enderror" value="{{ old('tranches.*.montant') }}" name="tranches[0][montant]" placeholder="Montant de la tranche">
                                         </div>
                                         <div class="col-md-5">
                                             <label for="tranche1Date" class="form-labels">Date prévue de
                                                 paiement</label>
-                                            <input type="date"
-                                                class="form-control tranche-date @error('tranches.*.date') is-invalid @enderror"
-                                                value="{{ old('tranches.*.date') }}" name="tranches[0][date]">
+                                            <input type="date" class="form-control tranche-date @error('tranches.*.date') is-invalid @enderror" value="{{ old('tranches.*.date') }}" name="tranches[0][date]">
                                         </div>
                                         <div class="col-md-1">
                                             <button type="button" class="btn btn-danger mt-4 remove-tranche-btn">
@@ -147,40 +136,34 @@
                         <h4 class="card-title">Liste des modules</h4>
                     </div>
                     <div class="card-body">
-                            <form class="">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="app-search">
-                                            <div class="position-relative">
-                                                <input type="text" name="search"
-                                                       @if (isset($q)) value = "{{ $q }}" @endif
-                                                       class="form-control" placeholder="Search...">
-                                                <button class="btn btn-primary" name="sort" type="submit"><i
-                                                        class="bx bx-search-alt align-middle"></i></button>
-                                            </div>
+                        <form class="">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="app-search">
+                                        <div class="position-relative">
+                                            <input type="text" name="search" @if (isset($q)) value="{{ $q }}" @endif class="form-control" placeholder="Search...">
+                                            <button class="btn btn-primary" name="sort" type="submit"><i class="bx bx-search-alt align-middle"></i></button>
                                         </div>
-
                                     </div>
-                                    <div class="col-md-4 col-6 mt-0 mt-md-3 ">
-                                            <button class="btn btn-primary"
-                                                    title="Réinitialiser le Filtre" type="submit"
-                                                    name="reset"><i class="fa fa-sync-alt"> </i>
-                                                <span>Réinitialiser</span>
-                                            </button>
-                                    </div>
-                                    <div class="col-md-4 col-6 mt-0 mt-md-3  ">
-                                        <div class="d-flex justify-content-end" >
-                                            <button class="btn btn-light waves-effect waves-light"
-                                                    title="Exporter" type="submit" name="print">
-                                                <i class="bi bi-file-earmark-pdf-fill"></i>
-                                                <span>Exporter</span>
-                                            </button>
 
-                                        </div>
-
-                                    </div>
                                 </div>
-                            </form>
+                                <div class="col-md-4 col-6 mt-0 mt-md-3 ">
+                                    <button class="btn btn-primary" title="Réinitialiser le Filtre" type="submit" name="reset"><i class="fa fa-sync-alt"> </i>
+                                        <span>Réinitialiser</span>
+                                    </button>
+                                </div>
+                                <div class="col-md-4 col-6 mt-0 mt-md-3  ">
+                                    <div class="d-flex justify-content-end">
+                                        <button class="btn btn-light waves-effect waves-light" title="Exporter" type="submit" name="print">
+                                            <i class="bi bi-file-earmark-pdf-fill"></i>
+                                            <span>Exporter</span>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </form>
                         <div class="table-responsive mt-md-0 mt-2">
                             <table class="table table-bordered align-middle mb-0">
 
@@ -189,64 +172,56 @@
                                         <th>N°</th>
                                         <th>Nom</th>
                                         <th>Prix</th>
-{{--                                        <th>Cours</th>--}}
+                                        <th>Cours</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @if ($modules->isEmpty())
-                                        <tr>
-                                            <td colspan="5" class="text-center">Aucune donnée dans le tableau</td>
-                                        </tr>
+                                    <tr>
+                                        <td colspan="5" class="text-center">Aucune donnée dans le tableau</td>
+                                    </tr>
                                     @else
-                                        @foreach ($modules as $key => $module)
-                                            <tr>
-                                                <td>{{ ++$key }}</td>
-                                                <td>{{ $module->nom }}</td>
-                                                <td>{{ number_format($module->prix, 0, ',', ' ') }}</td>
+                                    @foreach ($modules as $key => $module)
+                                    <tr>
+                                        <td>{{ ++$key }}</td>
+                                        <td>{{ $module->nom }}</td>
+                                        <td>{{ number_format($module->prix, 0, ',', ' ') }}</td>
 
-                                                {{--                                                <td>--}}
+                                        <td>
+                                            @if ($module->formation_module->isEmpty())
+                                            <span class="badge bg-secondary">Aucun Cours associé au module</span>
+                                            @else
+                                            @foreach ($module->formation_module as $fmc)
+                                            @if($fmc->formationModuleCours->isEmpty())
+                                            <span class="badge bg-secondary">Aucun Cours associé au module</span>
+                                            @else
+                                            @foreach ($fmc->formationModuleCours as $fmcc)
+                                            <span class="badge bg-info">{{ $fmcc->cours->nom }}
+                                            </span>
+                                            @endforeach
+                                            @endif
+                                            @endforeach
+                                            @endif
 
-{{--                                                    @if ($module->formation_module->isEmpty())--}}
-{{--                                                        <span--}}
-{{--                                                            class="badge bg-secondary">Aucun Cours associé au module</span>--}}
-{{--                                                    @else--}}
-{{--                                                        @foreach ($module->formation_module as $fmc)--}}
-{{--                                                            @if($fmc->formationModuleCours->isEmpty())--}}
-{{--                                                                <span class="badge bg-secondary">Aucun Cours associé au module</span>--}}
-{{--                                                            @else--}}
-{{--                                                                @foreach ($fmc->formationModuleCours as $fmcc)--}}
-{{--                                                                    <span--}}
-{{--                                                                        class="badge bg-info">{{ $fmcc->cours->nom }}--}}
-{{--                                                                    </span>--}}
-{{--                                                                @endforeach--}}
-{{--                                                            @endif--}}
-{{--                                                    @endforeach--}}
-{{--                                                    @endif--}}
-
-{{--                                                </td>--}}
-                                                <td>
-                                                    <span class="d-flex ">
-                                                        <a href="{{ route('modules.show', $module->id) }}"
-                                                           class="btn btn-info btn-sm ms-2" title="Voir plus">
-                                                            <i class="fa fa-eye"></i>
-                                                        </a>
-                                                        <a href="{{ route('modules.edit', $module->id) }}"
-                                                           class="btn btn-primary btn-sm ms-2"
-                                                           title="Modifier le module">
-                                                            <i class="fa fa-edit"></i>
-                                                        </a>
-                                                        <form action="{{ route('modules.destroy', $module->id) }} ms-2"
-                                                            method="post" onsubmit="return confirm('Voulez-vous Vraiment Supprimer Cette Formation');">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm ms-2 "><i
-                                                                    class="fa fa-trash"></i></button>
-                                                        </form>
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                        @endforeach
+                                        </td>
+                                        <td>
+                                            <span class="d-flex ">
+                                                <a href="{{ route('modules.show', $module->id) }}" class="btn btn-info btn-sm ms-2" title="Voir plus">
+                                                    <i class="fa fa-eye"></i>
+                                                </a>
+                                                <a href="{{ route('modules.edit', $module->id) }}" class="btn btn-primary btn-sm ms-2" title="Modifier le module">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+                                                <form action="{{ route('modules.destroy', $module->id) }} ms-2" method="post" onsubmit="return confirm('Voulez-vous vraiment supprimer ce module ?');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-sm ms-2 "><i class="fa fa-trash"></i></button>
+                                                </form>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    @endforeach
 
                                     @endif
                                 </tbody>
@@ -434,5 +409,6 @@
         });
 
     });
+
 </script>
 @endsection

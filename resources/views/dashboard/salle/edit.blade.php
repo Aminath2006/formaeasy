@@ -57,10 +57,9 @@
                                     @enderror
                                 </div>
 
-                                <div class="d-flex justify-content-between">
-                                    <a href="{{ route('salle.index') }}" class="btn btn-secondary">Retour</a>
+                                <div class="d-flex justify-content-start">
                                     <button class="btn btn-primary waves-effect waves-light" type="submit">
-                                        <i class="fa fa-save"></i> Sauvegarder
+                                        <i class="fa fa-save"></i> Mettre à jour
                                     </button>
                                 </div>
                             </div> <!-- end container -->
@@ -76,7 +75,7 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-bordered align-middle mb-0">
+                            <table id="salle-table" class="table table-bordered align-middle mb-0">
                                 <thead>
                                     <tr>
                                         <th>N°</th>
@@ -130,4 +129,15 @@
 </div> <!-- container-fluid -->
 </div>
 <!-- End Page-content -->
+@endsection
+
+@section('scripts')
+    <script>
+        $('#salle-table').DataTable({
+            searching: false, // Désactiver la barre de recherche
+            lengthChange: false,
+            info: false,
+            paging: false,
+        });
+    </script>
 @endsection

@@ -17,11 +17,11 @@
             <div class="row">
                 <div class="col-12">
                     <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Critere</h4>
+                        <h4 class="mb-sm-0 font-size-18">Critères de validation</h4>
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
                                 <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">critere</li>
+                                <li class="breadcrumb-item active">Critère</li>
                             </ol>
                         </div>
                     </div>
@@ -32,13 +32,13 @@
                 <div class="col-md-4" >
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Ajouter critere</h4>
+                            <h4 class="card-title">Ajouter un critère de validation</h4>
                         </div>
                         <div class="card-body">
                             <form action="{{ route('critere-de-validation-formations.store') }}" method="POST">
                                 @csrf
                                 <div class="form-group">
-                                    <label for="formations_id">Formation :</label>
+                                    <label for="formations_id">Formation</label>
                                     <select class="form-select" id="formations_id" name="formations_id">
                                         <option value="">Sélectionner une formation</option>
                                         @foreach($formations as $formation)
@@ -47,18 +47,17 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label for="moyenne">Moyenne :</label>
-                                    <input type="number" class="form-control" id="moyenne" name="moyenne" required>
+                                    <label for="moyenne">Moyenne </label>
+                                    <input type="number" class="form-control" placeholder="Entrez la moyenne" id="moyenne" name="moyenne" required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="formulae">Pourcentage De Validation</label>
-                                    <input type="text" class="form-control" id="formulae" name="formaule" required>
+                                    <label for="formulae">Pourcentage de validation</label>
+                                    <input type="text" class="form-control" placeholder="Entrez le pourcentage de validation" id="formulae" name="formaule" required>
                                 </div>
+
                                 <div class="mt-2" >
-                                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                                    <button type="submit" class="btn btn-primary"> <i class="fa fa-plus-circle"></i>Ajouter</button>
                                 </div>
-
-
                             </form>
                         </div>
                     </div>
@@ -67,17 +66,17 @@
                 <div class="col-md-8" >
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Tableau des critere</h4>
+                            <h4 class="card-title">Tableau des critères de validation</h4>
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
                                 <table class="table table-bordered  ">
                                     <thead>
                                     <tr>
-                                        <th>ID</th>
+                                        <th>N°</th>
                                         <th>Formation</th>
                                         <th>Moyenne</th>
-                                        <th>Pourcentage De Validation</th>
+                                        <th>Pourcentage de validation</th>
                                         <th>Actions</th>
                                     </tr>
                                     </thead>

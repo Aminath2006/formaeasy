@@ -10,9 +10,9 @@ class CritereValidationController extends Controller
 {
     public function index()
     {
-        $formations = Formation::where('cloture', 0)->get();
-        $critereDeValidationFormations = Critere_de_validation_formations::with('formations')->get();
-        return view('dashboard.critere-de-validation-formations.index', compact('critereDeValidationFormations','formations'));
+        $formations = Formation::where('cloture', 0)->where('isdelete', 0)->get();
+        $critereDeValidationFormations = Critere_de_validation_formations::with('formations')->where('isdelete', 0)->get();
+        return view('dashboard.critere-de-validation-formations.index', compact('critereDeValidationFormations', 'formations'));
     }
 
     public function create()
@@ -35,7 +35,7 @@ class CritereValidationController extends Controller
             'formaule' => $request->formaule,
         ]);
 
-        notify()->success('Critère de validation créé avec succès.' ,'success');
+        notify()->success('Critère de validation créé avec succès.', 'success');
         return redirect()->route('critere-de-validation-formations.index');
     }
 
@@ -48,37 +48,45 @@ class CritereValidationController extends Controller
     public function edit($id)
     {
         $critereDeValidationFormation = Critere_de_validation_formations::findOrFail($id);
-        $formations = Formation::where('cloture', 0)->get();
-        $critereDeValidationFormations = Critere_de_validation_formations::with('formations')->get();
-        return view('dashboard.critere-de-validation-formations.edit', compact('critereDeValidationFormation', 'formations','critereDeValidationFormations'));
+        $formations = Formation::where('cloture', 0)->where('isdelete', 0)->get();
+        $critereDeValidationFormations = Critere_de_validation_formations::with('formations')->where('isdelete', 0)->get();
+        return view('dashboard.critere-de-validation-formations.edit', compact('critereDeValidationFormation', 'formations', 'critereDeValidationFormations'));
     }
 
     public function update(Request $request, $id)
     {
+        // Validation des données
         $request->validate([
             'formations_id' => 'required|exists:formations,id',
             'moyenne' => 'required|integer',
-            'formaule' => 'required|string',
         ]);
 
+        // Récupération du critère de validation à mettre à jour
         $critereDeValidationFormation = Critere_de_validation_formations::findOrFail($id);
+
+        // Mise à jour des données
         $critereDeValidationFormation->update([
             'formations_id' => $request->formations_id,
             'moyenne' => $request->moyenne,
-            'formaule' => $request->formaule,
         ]);
-        notify()->success('Critère de validation mis à jour avec succès.' ,'success');
 
+        // Notification de succès
+        notify()->success('Critère de validation mis à jour avec succès.', 'success');
+
+        // Redirection après mise à jour
         return redirect()->route('critere-de-validation-formations.index');
     }
+
 
     public function destroy($id)
     {
         $critereDeValidationFormation = Critere_de_validation_formations::findOrFail($id);
-        $critereDeValidationFormation->delete();
+        $critereDeValidationFormation->isdelete = true;
+        $critereDeValidationFormation->save();
 
-                notify()->success('Critère de validation supprimé avec succès.' ,'success');
+        notify()->success('Critère de validation supprimé avec succès.', 'success');
 
         return redirect()->route('critere-de-validation-formations.index');
     }
+
 }

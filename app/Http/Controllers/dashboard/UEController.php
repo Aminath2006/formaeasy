@@ -19,7 +19,7 @@ class UEController extends Controller
         $ues = UE::with('bulletin')->with(['formation_module.formation', 'formation_module.module'])
             ->where('isdelete', false)
             ->get();
-        $bulletins = Bulletins::where('isdelete', false)->get();
+        $bulletins = Bulletins::where('isdelete', false)->with('formations')->get();
         $formation_modules = FormationModule::where('cloture', 0)
             ->where('isdelete', 0)
             ->get();

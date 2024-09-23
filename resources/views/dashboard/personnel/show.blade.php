@@ -14,7 +14,7 @@
 
                     <div class="page-title-right">
                         <ol class="breadcrumb m-0">
-                            <li class="breadcrumb-item"><a href="{{ route('personnels.index') }}">personnels</a></li>
+                            <li class="breadcrumb-item"><a href="{{ route('cours.personnel') }}">Personnels</a></li>
                             <li class="breadcrumb-item active">Détails du personnel</li>
                         </ol>
                     </div>
@@ -40,7 +40,7 @@
             <div class="col-4">
                 <div class="card">
                     <div class="card-header">
-                        <h4 class="card-title">Information personnelle</h4>
+                        <h4 class="card-title">Informations personnelles</h4>
                     </div>
                     <div class="card-body">
                         <div class="">

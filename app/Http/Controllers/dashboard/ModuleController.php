@@ -20,14 +20,14 @@ class ModuleController extends Controller
     {
         $modules = Module::with('formation_module.formationModuleCours.cours');
         // dd($modules);
-        $q = null ;
+        $q = null;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
             $modules = Module::with('formation_module.formationModuleCours.cours')->where('nom', 'LIKE', '%' . $q . '%');
 
         }
         if (isset($_GEt['reset'])) {
-            $_GEt['search']=null;
+            $_GEt['search'] = null;
             return redirect()->route('module.index');
         }
         if (isset($_GET['print'])) {
@@ -118,14 +118,14 @@ class ModuleController extends Controller
         if (sizeof($payerParTranche) > 0) {
             $payerParTrancheExiste = true;
         }
-        $q = null ;
+        $q = null;
         if (isset($_GET['sort'])) {
             $q = $_GET['search'];
             $modules = Module::with('formation_module.formationModuleCours.cours')->where('nom', 'LIKE', '%' . $q . '%');
 
         }
         if (isset($_GEt['reset'])) {
-            $_GEt['search']=null;
+            $_GEt['search'] = null;
             return redirect()->route('module.index');
         }
         if (isset($_GET['print'])) {
@@ -138,7 +138,7 @@ class ModuleController extends Controller
 
         $modules = $modules->where('isdelete', false)->paginate(10);
 
-        return view('dashboard.module.edit', compact('module', 'modules', 'payerParTranche', 'payerParTrancheExiste','q'));
+        return view('dashboard.module.edit', compact('module', 'modules', 'payerParTranche', 'payerParTrancheExiste', 'q'));
     }
 
     /*je*
@@ -162,10 +162,15 @@ class ModuleController extends Controller
             'prix.numeric' => 'le prix doit être un nombre.',
         ]);
 
-        $modules = Module::where('nom', trim($request->nom))->where('isdelete', false)->where('prix', $request->prix)->first();
-        if ($modules->id != $module->id){
-            notify()->error('Un module avec le même nom et prix existe déjà');
-            return back();
+        $moduleExistant = Module::where('nom', trim($request->nom))
+            ->where('isdelete', false)
+            ->where('prix', $request->prix)
+            ->first();
+
+        // Vérifier si un module similaire existe et s'assurer qu'il est différent du module actuel
+        if ($moduleExistant && $moduleExistant->id != $module->id) {
+            notify()->error('Un module avec le même nom et prix existe déjà.');
+            return back()->withInput(); // Garder les données saisies en cas d'erreur
         }
 
         $formation_module = FormationModule::where('module_id', $module->id)->where('isdelete', false)->first();
@@ -174,9 +179,11 @@ class ModuleController extends Controller
             return back();
         }
 
-        $module->update(['nom' => $request->nom,
+        $module->update([
+            'nom' => $request->nom,
             'description' => $request->description,
-            'prix' => $request->prix]);
+            'prix' => $request->prix
+        ]);
 
         PayerParTranche::query()->where('modules_id', $module->id)->delete();
         if (isset($request->tranches)) {
@@ -193,7 +200,7 @@ class ModuleController extends Controller
             }
         }
 
-        notify()->success('module mise à jour avec succès', 'Succès');
+        notify()->success('Module mise à jour avec succès', 'Succès');
 
         return redirect()->route('modules.index');
     }
@@ -217,7 +224,7 @@ class ModuleController extends Controller
         return redirect()->route('modules.index');
     }
 
-    public function courmodulePdf ()
+    public function courmodulePdf()
     {
 
     }

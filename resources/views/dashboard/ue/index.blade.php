@@ -69,7 +69,7 @@
                                                     name="bulletin_id" id="bulletin-select">
                                                 <option>Sélectionner un Bulletin</option>
                                                 @foreach($bulletins as $bulletin)
-                                                    <option value="{{$bulletin->id}}">{{$bulletin->nom}}</option>
+                                                    <option value="{{$bulletin->id}}">{{$bulletin->nom}} ({{ $bulletin->formations->nom }})</option>
                                                 @endforeach
                                             </select>
 

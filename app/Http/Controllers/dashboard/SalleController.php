@@ -59,14 +59,25 @@ class SalleController extends Controller
             'Description' => 'nullable|string',
         ]);
 
-
         $salles = Salle::where('isdelete', false)->get();
         foreach ($salles as $sall) {
-            if ($salle->nom == $request['nom'] && $sall->id = $salle->id ) {
-                notify()->error('une salle du même nom existe déja');
+            // Correction de l'opérateur d'assignation (=) en opérateur de comparaison (==)
+            if ($salle->nom == $request['nom'] && $sall->id == $salle->id) {
+                notify()->error('Une salle du même nom existe déjà');
                 return redirect()->route('salle.index');
             }
         }
+
+        $emploie_du_temps = EmploiDuTemps::all();
+        foreach ($emploie_du_temps as $emploie_du_temp) {
+            foreach ($emploie_du_temp->details as $detail) {
+                if ($detail->salle_id == $salle->id) {
+                    notify()->warning('Cette Salle ne peut être mis à jour, car elle est associée à un emploi du temps', 'Attention');
+                    return redirect()->route('salle.index');
+                }
+            }
+        }
+
         $salle->update($request->all());
 
         notify()->success('salle mise à jour avec succès.', 'Succès');
@@ -80,14 +91,14 @@ class SalleController extends Controller
         foreach ($emploie_du_temps as $emploie_du_temp) {
             foreach ($emploie_du_temp->details as $detail) {
                 if ($detail->salle_id == $salle->id) {
-                    notify()->error('Cette Salle Ne Peut être supprimer', 'Attention');
+                    notify()->warning('Cette Salle ne peut être supprimer, car elle est associée à un emploi du temps', 'Attention');
                     return redirect()->route('salle.index');
                 }
             }
         }
         $salle->isdelete = true;
         $salle->save();
-        notify()->error('salle supprimée avec succès.', 'Succès');
+        notify()->error('Salle supprimée avec succès.', 'Succès');
         return redirect()->route('salle.index');
 
     }
