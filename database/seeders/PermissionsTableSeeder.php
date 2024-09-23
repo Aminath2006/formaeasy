@@ -65,7 +65,7 @@ class PermissionsTableSeeder extends Seeder
             'voir-emargement', 'voir-presence','voir-list-presence-all',
             'emarger','liste-emargement','emargement-du-mois','ajouter-emargement',
             'utilisateur','ajouter-utilisateur-etudiant','liste-utilisateur',
-            'liste-utilisateur-etudiant','ajouter-utilisateur','filtre-par-personne-paiement',
+            'liste-utilisateur-etudiant','ajouter-utilisateur',
             'liste-emploie-du-temps-all','emploi-du-temps'
 
         ];
@@ -75,6 +75,7 @@ class PermissionsTableSeeder extends Seeder
              'point-de-la-journeee-depense',
             'ajouter-paiement', 'voir-emargement', 'gestion-scolarite',
             'point-de-la-journee-scolarite','emarger','liste-emargement','paiement','liste-paiement','etat-caisse-utilisateur'
+            ,'filtre-par-personne-paiement'
         ];
 
         $tabpermissions = [
