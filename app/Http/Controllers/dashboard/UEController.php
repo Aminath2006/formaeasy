@@ -77,33 +77,50 @@ class UEController extends Controller
     public function show(UE $ue)
     {
 
-        $formation_module_cours = FormationModuleCours::with('formation_module')->where('formation_module_id', $ue->formation_modules_id)->get();
+        $formation_module_cours = FormationModuleCours::with('formation_module')
+            ->where('formation_module_id', $ue->formation_modules_id)
+            ->whereDoesntHave('formation_module_cours_UE')
+            ->get();
+
         $cours = [];
         $tables = [];
+
+        // Récupérer les cours sans UE associée
         foreach ($formation_module_cours as $fmc) {
-            $fmce = FormationModuleCoursUE::where('formation_module_cours_id', $fmc->id)->where('UE_id', $ue->id)->get();
-            if ($fmce->isEmpty()) {
-                $coursName = $fmc->cours->nom;
-                $moduleName = $fmc->formation_module->module->nom;
-                $formationName = $fmc->formation_module->formation->nom;
-                $cours[] = [
-                    'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
-                    'cours_nom' => $coursName,
-                    'id' => $fmc->id
-                ];
-            } else {
-                $coursName = $fmc->cours->nom;
-                $moduleName = $fmc->formation_module->module->nom;
-                $formationName = $fmc->formation_module->formation->nom;
-                $tables[] = [
-                    'formation' => $formationName,
-                    'cours' => $coursName,
-                    'cours_id' => $fmc->cours->id,
-                    'module' => $moduleName,
-                    'id' => $fmc->id,
-                ];
-            };
+            // Si aucune association, ajouter le cours à la liste des cours sans UE
+            $coursName = $fmc->cours->nom;
+            $moduleName = $fmc->formation_module->module->nom;
+            $formationName = $fmc->formation_module->formation->nom;
+
+            $cours[] = [
+                'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+                'cours_nom' => $coursName,
+                'id' => $fmc->id
+            ];
         }
+
+        // Récupérer les cours avec UE associée
+        $fmceWithUE = FormationModuleCours::with('formation_module')
+            ->where('formation_module_id', $ue->formation_modules_id)
+            ->whereHas('formation_module_cours_UE', function ($query) use ($ue) {
+                $query->where('UE_id', $ue->id);
+            })
+            ->get();
+
+        foreach ($fmceWithUE as $fmc) {
+            $coursName = $fmc->cours->nom;
+            $moduleName = $fmc->formation_module->module->nom;
+            $formationName = $fmc->formation_module->formation->nom;
+
+            $tables[] = [
+                'formation' => $formationName,
+                'cours' => $coursName,
+                'cours_id' => $fmc->cours->id,
+                'module' => $moduleName,
+                'id' => $fmc->id,
+            ];
+        }
+
         return view('dashboard.ue.show', compact('ue', 'cours', 'tables'));
     }
 
@@ -133,7 +150,8 @@ class UEController extends Controller
                     'module' => $moduleName,
                     'id' => $fmc->id,
                 ];
-            };
+            }
+            ;
         }
 
         return response()->json(array('success' => true, 'cours' => $cours, 'tables' => $tables));

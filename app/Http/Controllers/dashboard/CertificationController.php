@@ -83,6 +83,7 @@ class CertificationController extends Controller
         $etudiant = Etudiant::findOrFail($request['etudiant']);
         $customize = Customize::all()->last();
         $appName = $customize->appName;
+        // return view('pdf.certificat', compact('formation', 'module', 'etudiant', 'appName', 'customize'));
          $pdf = PDF::loadView('pdf.certificat', compact('formation', 'module', 'etudiant','appName', 'customize'))
             ->setPaper('A4', 'landscape');
         return $pdf->download('certificat.pdf');
