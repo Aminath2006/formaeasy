@@ -44,22 +44,22 @@
                             <div class="row mb-2">
                                 <div class="col-md-4" >
                                     <label for="">Module</label>
-                                    <input type="text" value="{{$formation_modules->formation->nom .'-'. $formation_modules->module->nom}}" class="form-control"  >
+                                    <input type="text" value="{{$formation_modules->formation->nom .'-'. $formation_modules->module->nom}}" class="form-control" disabled  >
                                 </div>
 
                                 <div class="col-md-4">
                                     <label for="periode">Période</label>
-                                    <input type="text" value="{{ $periodes->nom }}" class="form-control"  >
+                                    <input type="text" value="{{ $periodes->nom }}" class="form-control" disabled  >
                                 </div>
 
                                 <div class="col-md-4">
                                     <label for="date_debut">Date début</label>
-                                    <input  type="date" class="form-control" id="date-debut" name="date_debut" value="{{ $emploiDuTemps->date_debut }}">
+                                    <input  type="date" class="form-control" id="date-debut" name="date_debut" value="{{ $emploiDuTemps->date_debut }}" disabled >
                                 </div>
 
                                 <div class="col-md-4">
                                     <label for="date_fin">Date fin</label>
-                                    <input  type="date" id="date-fin" class="form-control" name="date_fin" value="{{ $emploiDuTemps->date_fin }}">
+                                    <input  type="date" id="date-fin" class="form-control" name="date_fin" value="{{ $emploiDuTemps->date_fin }}" disabled >
                                 </div>
 
 

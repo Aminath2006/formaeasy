@@ -457,22 +457,22 @@
                 let dateFinPeriodeObj = new Date(dateFinPeriode);
 
                 if (!module_id || !periode_id) {
-                    showNotification('error','Veuillez sélectionner la formation, le module et la période.');
+                    showNotification('error','Erreur','Veuillez sélectionner la formation, le module et la période.');
                     return;
                 }
 
                 if (!date_debut || !date_fin) {
-                    showNotification('error','Veuillez sélectionner les dates de début et de fin.');
+                    showNotification('error','Erreur','Veuillez sélectionner les dates de début et de fin.');
                     return;
                 }
 
                 if (dateDebutObj >= dateFinObj) {
-                    showNotification('error','La date de début doit être inférieure à la date de fin.');
+                    showNotification('error','Erreur','La date de début doit être inférieure à la date de fin.');
                     return;
                 }
 
                 if (dateDebutObj < dateDebutPeriodeObj || dateFinObj > dateFinPeriodeObj) {
-                    showNotification('error',
+                    showNotification('error','Erreur',
                         'Les dates de début et de fin doivent être comprises dans la période sélectionnée.');
                     return;
                 }

@@ -32,4 +32,14 @@ class DetailsEmploiDuTemps extends Model
         return $this->belongsTo(Salle::class);
     }
 
+    public function getHeureDebutAttribute($value)
+    {
+        return \Carbon\Carbon::parse($value)->format('H:i');
+    }
+
+    public function getHeureFinAttribute($value)
+    {
+        return \Carbon\Carbon::parse($value)->format('H:i');
+    }
+
 }
