@@ -54,7 +54,7 @@ class PermissionsTableSeeder extends Seeder
             'filtre-par-personne-depense', 'filtre-par-personne-scolarite', 'reduction', 'ajouter-emargement', 'voir-emargement',
             'point-de-la-journee', 'point-de-la-journee-scolarite', 'point-de-la-journeee-depense', 'voir-presence','note','voir-list-presence-all'
             ,'emarger','liste-emargement','paiement','liste-paiement','filtre-par-personne-paiement','etat-caisse-tout-les-utilisateur',
-            'emploi-du-temps','liste-emploie-du-temps-all'
+            'emploi-du-temps','liste-emploie-du-temps-all','affecter-roles'
         ];
 
         $secretaire_permissions = [

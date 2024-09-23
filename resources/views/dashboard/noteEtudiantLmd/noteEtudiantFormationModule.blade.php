@@ -74,11 +74,13 @@
                         </div>
 
                         <div class="table-responsive mt-4">
-                            <tbody>
-                                <tr>
-                                    <td>Aucune donnée disponible</td>
-                                </tr>
-                            </tbody>
+                           <table class="table table-bordered align-middle mb-0" >
+                               <tbody>
+                               <tr>
+                                   <td>Aucune donnée disponible</td>
+                               </tr>
+                               </tbody>
+                           </table>
                         </div>
                     </div>
                 </div>

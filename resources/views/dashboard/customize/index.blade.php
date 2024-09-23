@@ -72,7 +72,7 @@
                         </div>
                         <div class="card-footer">
                             <button class="btn btn-primary waves-effect waves-light my-2" type="submit">
-                                <i class="fa fa-edit"></i> Modifier
+                                <i class="fa fa-save"></i> Enregistrer
                             </button>
                         </div>
                     </form>
@@ -121,7 +121,7 @@
                             </div>
                         </div>
                         <div class="card-footer mt-3">
-                            <button class="btn btn-primary" type="submit"><i class="fa fa-edit"></i> Modifier</button>
+                            <button class="btn btn-primary" type="submit"> <i class="fa fa-save"></i> Enregistrer</button>
 
                         </div>
                     </form>

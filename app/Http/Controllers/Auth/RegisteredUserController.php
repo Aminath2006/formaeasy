@@ -151,11 +151,15 @@ class RegisteredUserController extends Controller
         return redirect()->back();
     }
 
-    private function toggleRole(User $user, string $type, bool $peut_donner_cours)
+    private function toggleRole(User $user, string $type, ?bool $peut_donner_cours = false  )
     {
-        if ($type == 'personnel' && $peut_donner_cours) {
+        if ($type == 'personnel' ) {
+            if($peut_donner_cours == true)
+            {
+                $user->assignRole('Enseignant');
+            }
             // Assigner le rôle "Personnel" si la variable peut_donner_cours est vraie
-            $user->assignRole('Enseignant');
+
         } elseif ($type == 'etudiant') {
             // Assigner le rôle "Etudiant"
             $user->assignRole('Etudiant');

@@ -152,7 +152,7 @@
                 typeNoteId = $('#note_type').val();
                 bulletins_id = $('#bulletins_id').val();
 
-                if (!moduleId  && !typeNoteId && !bulletins_id ) {
+                if (!moduleId  || !typeNoteId || !bulletins_id ) {
                     showNotification("error",'Erreur','Veuillez choisir le module, le bulletin et le type de note.');
                     return;
                 } else {

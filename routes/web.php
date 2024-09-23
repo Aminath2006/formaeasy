@@ -174,7 +174,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/calcule/moyenne/generale/lmd', [NoteEtudiantLMD::class, 'calculeMoyenneGenerale'])->name('calcule-moyenne-generale-lmd')->middleware(['permission:gestion-note']);
     Route::get('afficher/notes/etudint/lmd', [NoteEtudiantLMD::class, 'affichezNoteEtudiant'])->name('afficher-notes-etudiant-lmd')->middleware(['permission:gestion-note']);
     Route::get('afficher/notes/etudint/lmd/formation-module', [NoteEtudiantLMD::class, 'affichezNoteEtudiantFormationModule'])->name('afficher-notes-etudiant-lmd-formation-module')->middleware(['permission:etudiant']);
-    Route::post('/table/notes/etudint/lmd', [NoteEtudiantLMD::class, 'genererNotePourUnEtudiant'])->name('table-notes-etudiant-lmd')->middleware(['permission:modifier-formation']);
+    Route::post('/table/notes/etudint/lmd', [NoteEtudiantLMD::class, 'genererNotePourUnEtudiant'])->name('table-notes-etudiant-lmd');
     Route::match(['get', 'post'], '/lancer/calcule/moyenne/lmd', [NoteEtudiantLMD::class, 'lancerCalculeMoyenneGenerale'])->name('lancer-calcule-moyenne-lmd')->middleware(['permission:gestion-note']);
     Route::post('/exporter/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class, 'genererNotePourUnEtudiantLmdPDF'])->name('exporter-note-etudiant-lmd-pdf')->middleware(['permission:gestion-note']);
     Route::post('/exporter/liste/note/etudiant/lmd/pdf', [PdfNoteEtudiant::class, 'listeNoteCoursPdf'])->name('exporter-liste-note-etudiant-lmd-pdf');
