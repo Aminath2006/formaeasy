@@ -137,7 +137,7 @@ class RegisteredUserController extends Controller
         ];
 
         $user = User::create($user_data);
-        $this->toggleRole($user, $request->type);
+        $this->toggleRole($user, $request->type, $data->peut_donner_cours);
         $account = [
             'name' => $user->name,
             'email' => $user->email,
@@ -151,12 +151,17 @@ class RegisteredUserController extends Controller
         return redirect()->back();
     }
 
-    private function toggleRole(User $user, string $type)
+    private function toggleRole(User $user, string $type, bool $peut_donner_cours)
     {
-         if ($type == 'etudiant') {
+        if ($type == 'personnel' && $peut_donner_cours) {
+            // Assigner le rôle "Personnel" si la variable peut_donner_cours est vraie
+            $user->assignRole('Enseignant');
+        } elseif ($type == 'etudiant') {
+            // Assigner le rôle "Etudiant"
             $user->assignRole('Etudiant');
         }
     }
+
 
     public function updateUser(Request $request)
     {

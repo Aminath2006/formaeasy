@@ -201,32 +201,6 @@
             }
         });
 
-
-        // $('#formation').on('change', function() {
-        //     let formation_id = $(this).val();
-        //     formation = formation_id;
-        //     if (formation_id) {
-        //         $.ajax({
-        //             url: '{{ route("get-formation-info", ":formation_id") }}'.replace(':formation_id', formation_id)
-        //             , method: 'GET'
-        //             , dataType: 'json'
-        //             , success: function(response) {
-        //                 if (response.formationinfos) {
-        //                     $('#plan_select').empty().append(response.html2);
-        //                     formationDates.date_debut = response.formationinfos.date_debut;
-        //                     formationDates.date_fin = response.formationinfos.date_fin;
-        //                 }
-        //                 if (response.plannifications) {
-        //                     plannifications = response.plannifications;
-        //                 }
-        //             }
-        //             , error: function(xhr) {
-        //                 console.log('Erreur:', xhr.responseText);
-        //             }
-        //         });
-        //     }
-        // });
-
         $('#formation_id').on('change', function() {
             let formation_id = $(this).val();
             formation = formation_id;
@@ -253,52 +227,6 @@
                 $('#plannification-table').append('<tr><td colspan="5" class="text-center">Aucune formation selectionnée</td></tr>');
             }
         });
-
-        // function verification(plannifications, date_debut, date_fin) {
-        //     // Vérification des conflits
-        //     let hasConflict = false;
-        //     let formationConflict = false;
-        //     let conflictPlannifName = '';
-
-        //     let newDateDebut = new Date(date_debut).getTime();
-        //     let newDateFin = new Date(date_fin).getTime();
-        //     let formationDateDebut = new Date(formationDates.date_debut).getTime();
-        //     let formationDateFin = new Date(formationDates.date_fin).getTime();
-
-        //     // Vérification que la nouvelle plannification se trouve dans les dates de la formation
-        //     if (newDateDebut < formationDateDebut || newDateFin > formationDateFin) {
-        //         formationConflict = true;
-        //     } else {
-        //         // Boucle à travers les plannifications existantes pour vérifier les conflits
-        //         for (let i = 0; i < plannifications.length; i++) {
-        //             let plannification = plannifications[i];
-        //             let plannifDateDebut = new Date(plannification.date_debut).getTime();
-        //             let plannifDateFin = new Date(plannification.date_fin).getTime();
-
-        //             // Condition de conflit : chevauchement des dates
-        //             if (
-        //                 (newDateDebut >= plannifDateDebut && newDateDebut <= plannifDateFin) || // Début dans la période d'une plannification existante
-        //                 (newDateFin >= plannifDateDebut && newDateFin <= plannifDateFin) || // Fin dans la période d'une plannification existante
-        //                 (newDateDebut <= plannifDateDebut && newDateFin >= plannifDateFin) // La nouvelle plannification englobe une plannification existante
-        //             ) {
-        //                 conflictPlannifName = plannification.nom;
-        //                 hasConflict = true;
-        //                 break;
-        //             }
-        //         }
-        //     }
-
-        //     // Affichage des notifications en cas de conflit
-        //     if (formationConflict) {
-        //         showNotification('warning', 'Avertissement', 'Les dates de plannification doivent être comprises entre les dates de début et de fin de la formation.');
-        //     } else if (hasConflict) {
-        //         showNotification('warning', 'Avertissement', 'Les dates de la nouvelle plannification entrent en conflit avec les dates de la plannification « ' + conflictPlannifName + ' » de la formation sélectionnée.');
-        //     }
-
-        //     // Retourner false si un conflit a été trouvé, true sinon
-        //     return !formationConflict && !hasConflict;
-        // }
-
 
         $('#formation').on('change', function() {
             let formation_id = $(this).val();
@@ -368,6 +296,7 @@
             }
 
             // Vérification pour la sous-plannification si "oui" est coché
+
             if ($('#oui').is(':checked')) {
                 let selectedPlan = $('#plan_select').val();
                 if (!selectedPlan) {
@@ -395,11 +324,9 @@
                         let existingDateFin = new Date(sousPlannification.date_fin).getTime();
 
                         // Vérification stricte de conflit : pas de chevauchement partiel ou complet
-                        if (
-                            (newDateDebut < existingDateFin && newDateFin > existingDateDebut)
-                        ) {
+                        if ((newDateDebut < existingDateFin && newDateFin > existingDateDebut)) {
                             hasConflict = true;
-                            s
+                            sousPlannicationConflict = sousPlannification.nom;
                         }
                     });
                 });
@@ -449,25 +376,6 @@
                 $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
             }
         }
-
-
-        // Fonction pour activer/désactiver le spinner
-        function toggleSpinner(isLoading) {
-            if (isLoading) {
-                $('#icon').removeClass('fa fa-plus-circle').addClass('spinner-border spinner-border-sm');
-            } else {
-                $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
-            }
-        }
-
-        function toggleSpinner(isLoading) {
-            if (isLoading) {
-                $('#icon').removeClass('fa fa-plus-circle').addClass('spinner-border spinner-border-sm');
-            } else {
-                $('#icon').removeClass('spinner-border spinner-border-sm').addClass('fa fa-plus-circle');
-            }
-        }
-
 
         $('body').on('click', '.showModal', function(e) {
             let plannifId = $(this).data('id');
