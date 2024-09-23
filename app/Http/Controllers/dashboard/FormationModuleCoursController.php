@@ -230,7 +230,7 @@ class FormationModuleCoursController extends Controller
             'formation' => $formation,
         ])->setPaper('A4', 'landscape');
 
-        return $pdf->download('notes_etudiants.pdf');
+        return $pdf->download('coursAssocié.pdf');
 
     }
 }

@@ -297,7 +297,7 @@
                                 @endcan
                                 @can('liste-paiement')
                                     <li><a href="{{ Route('liste-paiements') }}" data-key="t-formule-note">
-                                            Liste paiement
+                                            Liste des paiements
                                             </a></li>
                                 @endcan
                         </ul>

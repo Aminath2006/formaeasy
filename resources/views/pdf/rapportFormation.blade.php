@@ -27,7 +27,7 @@
             border: 1px solid #ddd;
             padding: 8px;
             text-align: left;
-            font-size: 15px;
+            font-size: 12px;
         }
 
         table th {
@@ -71,7 +71,7 @@
             @foreach ($modules as $module)
                 <tr>
                     <td>{{ $module['module'] }} | {{ $module['prix'] }} </td>
-                    <td class="inscriptions-count">{{ $module['inscriptions_count'] }}</td> 
+                    <td class="inscriptions-count">{{ $module['inscriptions_count'] }}</td>
                     <td>{{ $module['inscrit_total_abandonnes'] }}</td>
                     <td class="montant-total-a-encaissser">
                         {{ $module['montant_total_a_encaissser'] }}

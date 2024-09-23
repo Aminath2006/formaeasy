@@ -8,7 +8,7 @@
             <li id="coefficient{{$item['coefficient']->id}}"
                 class="list-group-item">{{ $item['coefficient']->coefficient }}</li>
         </td>
-        <td>
+        <td style="display: none">
             <li id="moyenne{{$item['coefficient']->id}}"
                 class="list-group-item">{{ $item['coefficient']->moyenne }}</li>
         </td>
