@@ -44,7 +44,7 @@
                             <div class="d-flex justify-content-between mb-4 ">
                                 <form class="row" method="POST">
                                     @csrf
-                                    <div class=" col-md-3 " >
+                                    <div class=" col-md-4 " >
                                         <label for="">Module</label>
                                         <Select class="form-select" id="formationSelect" name="formationid" required >
                                             <option value="">Sélectionner modules</option>
@@ -57,7 +57,7 @@
                                         </Select>
                                     </div>
 
-                                    <div class="col-md-3 ">
+                                    <div class="col-md-4 ">
                                         <label for="">Bulletin</label>
                                         <select name="bulletins" class="form-select" id="bulletins_id" required >
                                             <option value="">Choisir le bulletin</option>

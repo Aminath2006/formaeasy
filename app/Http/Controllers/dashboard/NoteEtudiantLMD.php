@@ -648,6 +648,11 @@ class NoteEtudiantLMD extends Controller
             $formationModule = FormationModule::with(['souscriptions.etudiant'])
                 ->find($formationId);
 
+            if (!$formationModule) {
+                notify()->warning("Formation module introuvable.", 'Avertissement');
+                return redirect()->route('lancer-calcule-moyenne-lmd');
+            }
+
             $typeNotes = Note_Formule::all();
             $critere = Critere_de_validation_formations::where('formations_id', $formationModule->formation_id)->first();
 
@@ -740,7 +745,7 @@ class NoteEtudiantLMD extends Controller
                         'cours'=>$tabcoursNote
                     ];
                     $ValidationUeEtudiant = ValidationUeEtudiant::where([
-                        ['formation_module_id', $formationModule[0]->id],
+                        ['formation_module_id', $formationModule->id],
                         ['etudiants_id', $etudiant->id],
                         ['note__formules_id', $typeNotes[sizeof($typeNotes)-1]->id],
                         ['bulletins_id', $bulletins],
@@ -753,7 +758,7 @@ class NoteEtudiantLMD extends Controller
                         $ValidationUeEtudiant->save();
                     } else {
                         ValidationUeEtudiant::create([
-                            'formation_module_id' => $formationModule[0]->id,
+                            'formation_module_id' => $formationModule->id,
                             'etudiants_id' => $etudiant->id,
                             'note__formules_id' => $typeNotes[sizeof($typeNotes)-1]->id,
                             'bulletins_id' => $bulletins,
@@ -766,7 +771,7 @@ class NoteEtudiantLMD extends Controller
                 $tabEtudiants[]=[
                     'id'=>$etudiant->id,
                     'ue'=>$tabData,
-                    'formationModule'=>$formationModule[0]->id,
+                    'formationModule'=>$formationModule->id,
                 ];
             }
 

@@ -100,7 +100,8 @@
         <th>Note /20</th>
         <th>Moyenne</th>
         <th>Résultat</th>
-        <th>Session</th>
+
+
     </tr>
     </thead>
     <tbody>
@@ -111,15 +112,15 @@
                 @if ($index === 0)
                     <td>{{ $cour['fmc'] }}</td>
                     <td>{{ $cour['coefficients'] }}</td>
-                    <td>{{ $cour['note'][0]['note'] ?? '-' }}</td>
+                    <td>{{ $cour['note'][2]['note'] ?? '-' }}</td>
                     <td rowspan="{{ count($ue['cours']) }}">{{ $ue['moyenne'] }}</td>
                     <td rowspan="{{ count($ue['cours']) }}">{{ $ue['etat'] }}</td>
-                    <td rowspan="{{ count($ue['cours']) }}">Normale 2023</td>
+
         @else
             <tr>
                 <td>{{ $cour['fmc'] }}</td>
                 <td>{{ $cour['coefficients'] }}</td>
-                <td>{{ $cour['note'][0]['note'] ?? '-' }}</td>
+                <td>{{ $cour['note'][2]['note'] ?? '-' }}</td>
             </tr>
             @endif
             @endforeach
@@ -128,7 +129,7 @@
 
             <tr>
                 <td colspan="2">Bilan Semestriel</td>
-                <td colspan="5">{{ $decisionJury }}</td>
+                <td colspan="4">{{ $decisionJury }}</td>
             </tr>
     </tbody>
 </table>

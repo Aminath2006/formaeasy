@@ -61,7 +61,7 @@
 
                                     <div class="col-md-4" >
                                         <label for="">Nom étudiant</label>
-                                        <input type="text" class="form-control" name="nom" value="{{ request('nom') }}">
+                                        <input type="text" class="form-control" placeholder="recherche" name="nom" value="{{ request('nom') }}">
                                     </div>
 
                                     <div class="col-md-4  " style="margin-top: 27px"  >
@@ -82,7 +82,6 @@
                                         <th>N°</th>
                                         <th>Nom complet</th>
                                         <th>Sex</th>
-                                        <th>Email</th>
                                         <th>Actions</th>
                                     </tr>
                                     </thead>
@@ -97,7 +96,6 @@
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $etudiant->nom }} {{ $etudiant->prenom }}</td>
                                                 <td>{{ $etudiant->sexe }}</td>
-                                                <td>{{ $etudiant->email }}</td>
                                                 <td>{{ $etudiant->telephone }}</td>
                                                 <td>
                                                     <form action="{{route('afficher-notes-etudiant-lmd')}}"

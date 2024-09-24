@@ -55,19 +55,19 @@
                                     <option value="">Choisir le bulletin</option>
                                 </select>
                             </div>
-                            <div class="col-md-4 ms-2 " style="margin-top: 27px">
-                                <form action="{{ route('exporter-note-etudiant-lmd-pdf') }}" method="post" id="exportForm">
-                                    @csrf
-                                    <input type="hidden" name="formationidInput" id="formationidInput" value="">
-                                    <input type="hidden" name="moduleidInput" id="moduleidInput" value="">
-                                    <input type="hidden" name="etudiantId" id="etudiantId" value="{{ $etudiantId }}">
-                                    <input type="hidden" name="bulletins" id="bulletins" value="">
+{{--                            <div class="col-md-4 ms-2 " style="margin-top: 27px">--}}
+{{--                                <form action="{{ route('exporter-note-etudiant-lmd-pdf') }}" method="post" id="exportForm">--}}
+{{--                                    @csrf--}}
+{{--                                    <input type="hidden" name="formationidInput" id="formationidInput" value="">--}}
+{{--                                    <input type="hidden" name="moduleidInput" id="moduleidInput" value="">--}}
+{{--                                    <input type="hidden" name="etudiantId" id="etudiantId" value="{{ $etudiantId }}">--}}
+{{--                                    <input type="hidden" name="bulletins" id="bulletins" value="">--}}
 
-                                </form>
-                                <button id="exporter" class="btn btn-light d-none " style="height: 40px">
-                                    <i class="bi bi-file-earmark-pdf-fill"></i> Exporter
-                                </button>
-                            </div>
+{{--                                </form>--}}
+{{--                                <button id="exporter" class="btn btn-light d-none " style="height: 40px">--}}
+{{--                                    <i class="bi bi-file-earmark-pdf-fill"></i> Exporter--}}
+{{--                                </button>--}}
+{{--                            </div>--}}
                         </div>
 
                         <div class="table-responsive mt-2">
