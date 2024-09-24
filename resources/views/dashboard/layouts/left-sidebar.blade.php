@@ -47,14 +47,14 @@
                         @can('etat-caisse-utilisateur')
                         <li>
                             <a href="{{ Route('recap-de-la-journer') }}" data-key="t-etat-caisse">
-                                État caisse
+                                États caisse
                             </a>
                         </li>
                         @endcan
                         @can('etat-caisse-tout-les-utilisateur')
                         <li>
                             <a href="{{ Route('recap-etat-caisse-admin') }}" data-key="t-tout-etat-caisse">
-                                Tous les caisses
+                                Etats caisses
                             </a>
                         </li>
                         @endcan
@@ -124,8 +124,7 @@
                         <span data-key="t-tables">Gestion scolarité</span>
                     </a>
                     <ul class="sub-menu mm-collapse" aria-expanded="false">
-                        <li><a href="{{ Route('liste-etudiant-scolarite') }}" data-key="t-formule-note">Gestion
-                                scolarité</a>
+                        <li><a href="{{ Route('liste-etudiant-scolarite') }}" data-key="t-formule-note">Liste scolarité</a>
                         </li>
                         <li><a href="{{ Route('detailpaiement.destroy') }}" data-key="t-epreuves">Annuler
                                 paiement</a>

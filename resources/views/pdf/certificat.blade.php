@@ -22,7 +22,6 @@
             height: 600px;
             background-color: #fff;
             border: 15px solid #2f2f4f;
-            padding-top: 20px;
             padding: 30px;
             text-align: center;
             position: relative;
@@ -34,7 +33,7 @@
             position: absolute;
             width: 60px;
             height: 60px;
-            border: 15px solid #d4af37;
+            border: 15px solid #5b73e8;
         }
 
         .certificate::before {
@@ -111,35 +110,48 @@
             color: #777;
         }
 
+        .image-left {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .image-signature {
+            width: 150px;
+            height: 80px;
+        }
+
+        .image-cachet {
+            width: 150px;
+            height: 80px;
+        }
+
+        .app-name {
+            font-size: 15px;
+            font-weight: bold;
+            color: #5b73e8;
+        }
     </style>
 </head>
 
 <body>
     <div class="certificate">
-        <td style="text-align: center; width: 150px; height: 150px; object-fit: cover;">
+        <div style="text-align: center;">
             <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png'))) }}" class="image-left" alt="Logo">
-            <p>{{ $appName }}</p>
-        </td>
+            <p class="app-name">{{ $appName }}</p>
+        </div>
+
         <h1>Certificat de Formation</h1>
         <p class="sub-text">Le centre de formation <strong>{{ $appName }}</strong> certifie que</p>
         <h2 class="recipient-name">{{ $etudiant->nom . ' ' . $etudiant->prenom }}</h2>
         <p class="content">a suivi avec succès la formation intitulée <strong>{{ $formation->nom }}</strong>.<br>Ce certificat a été délivré en date du <strong>{{ date('d/m/Y') }}</strong>.</p>
 
         <div class="table-container">
-            <table>
-                <tr>
-                    <td>
-                        <div class="signature-line"></div>
-                        <p class="signature-name">Audrey Moulin</p>
-                        <p class="signature-title">Directrice de l'école</p>
-                    </td>
-                    <td>
-                        <div class="signature-line"></div>
-                        <p class="signature-name">Nicolas Fournier</p>
-                        <p class="signature-title">Conseiller principal d'éducation</p>
-                    </td>
-                </tr>
-            </table>
+            <div style="text-align: center;">
+                <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('storage/customize/' . $customize->signature))) }}" class="image-signature" alt="Signature">
+                <img src="{{ 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('storage/customize/'. $customize->cachet))) }}" class="image-cachet" alt="Cachet">
+            </div>
         </div>
     </div>
 </body>
