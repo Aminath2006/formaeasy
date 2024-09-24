@@ -2,128 +2,120 @@
 
 @section('content')
 
-    @section('title', 'Formations')
+@section('title', 'Certifications')
 
-    <div class="page-content">
-        <div class="container-fluid">
+<div class="page-content">
+    <div class="container-fluid">
 
-            @if (session('success') || session('error'))
-                <div
-                    class="alert @if (session('success')) alert-success @elseif (session('error')) alert-danger @endif alert-dismissible fade show"
-                    role="alert">
-                    <i class="mdi mdi-check-all me-2"></i>
-                    {{ session('success') ?? session('error') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <i class="fa fa-info-circle me-2"></i> <!-- Utilisation de fa-info-circle pour une meilleure iconographie -->
+            Vous ne pouvez générer de certificat qu'aux formations clôturées.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
 
-            <!-- start page title -->
-            <div class="row">
-                <div class="col-12">
-                    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                        <h4 class="mb-sm-0 font-size-18">Certifications</h4>
+        <!-- start page title -->
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                    <h4 class="mb-sm-0 font-size-18">Certifications</h4>
 
-                        <div class="page-title-right">
-                            <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">Certification</li>
-                            </ol>
-                        </div>
-
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
+                            <li class="breadcrumb-item active">Certification</li>
+                        </ol>
                     </div>
+
                 </div>
             </div>
-            <!-- end page title -->
-            <div class="row">
+        </div>
+        <!-- end page title -->
+        <div class="row">
 
-                <div class="col-12">
-                    <div class="card">
-                        <div class="card-header">
-                            <h4 class="card-title">Liste des étudiants</h4>
-                        </div>
-                        <div class="card-body">
-                            <form  method="GET" >
-                                @csrf
-                                        <div class="row">
-                                            <div class="col-md-4">
-                                                <label for="formation-select">Formation</label>
-                                                <select required class="form-control" id="formation-select"
-                                                        name="formation-select">
-                                                        <option value="">Sélectionner une formation</option>
-                                                    @foreach($formations as $formation)
-                                                        <option value="{{$formation->id}}">{{$formation->nom}}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <label for="module-select">Module</label>
-                                                <select required class="form-control" id="module-select"
-                                                        name="module-select">
-                                                        <option value="">Sélectionner un module</option>
-                                                </select>
-                                            </div>
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Liste des étudiants</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="GET">
+                            @csrf
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label for="formation-select">Formation</label>
+                                    <select required class="form-control" id="formation-select" name="formation-select">
+                                        <option value="">Sélectionner une formation</option>
+                                        @foreach($formations as $formation)
+                                        <option value="{{$formation->id}}">{{$formation->nom}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="module-select">Module</label>
+                                    <select required class="form-control" id="module-select" name="module-select">
+                                        <option value="">Sélectionner un module</option>
+                                    </select>
+                                </div>
 
-                                            <div class="col-md-4">
-                                                <label for="">Nom</label>
-                                                <input type="text" name="search" class="form-control"
-                                                       placeholder="Search ..."
-                                                       aria-label="Search Result">
-                                            </div>
-                                            <div class="col-md-2 mb-2 mt-2">
-                                                <button class="btn btn-primary" name="btn-filter" title="Filtrer">Filtrer</button>
-                                            </div>
-                                        </div>
+                                <div class="col-md-4">
+                                    <label for="">Nom</label>
+                                    <input type="text" name="search" class="form-control" placeholder="Search ..." aria-label="Search Result">
+                                </div>
+                                <div class="col-md-2 mb-2 mt-2">
+                                    <button class="btn btn-primary" name="btn-filter" title="Filtrer"><i class="fa fa-filter me-2"></i>Filtrer</button>
+                                </div>
+                            </div>
 
-                            </form>
+                        </form>
 
-                            <div class="table-responsive">
-                                <table class="table table-bordered align-middle mb-0">
-                                    <thead>
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle mb-0">
+                                <thead>
                                     <tr>
                                         <th>Nom</th>
                                         <th>Prénom</th>
                                         <th>Action</th>
                                     </tr>
-                                    </thead>
-                                    <tbody id="etudiant-list">
+                                </thead>
+                                <tbody id="etudiant-list">
                                     @if(isset($etudiants))
-                                        @foreach($etudiants as  $etudiant)
-                                            <tr>
-                                                <td>{{$etudiant->nom}}</td>
-                                                <td>{{$etudiant->prenom}}</td>
-                                                <td>
-                                                    <form action="{{route('certification.generate')}}" method="post">
-                                                        @csrf
-                                                        <input type="hidden" name="formation"
-                                                               value="{{$curr_formation->id}}">
-                                                        <input type="hidden" name="module" value="{{$curr_module->id}}">
-                                                        <input type="hidden" name="etudiant" value="{{$etudiant->id}}">
-                                                        <button title="Générer le certificat" class="btn-primary btn">
-                                                            <i class="bi bi-file-earmark-pdf-fill"></i>
-                                                        </button>
-                                                    </form>
-                                                </td>
-                                            </tr>
-                                        @endforeach
+                                    @foreach($etudiants as $etudiant)
+                                    <tr>
+                                        <td>{{$etudiant->nom}}</td>
+                                        <td>{{$etudiant->prenom}}</td>
+                                        <td>
+                                            <form action="{{route('certification.generate')}}" method="post">
+                                                @csrf
+                                                <input type="hidden" name="formation" value="{{$curr_formation->id}}">
+                                                <input type="hidden" name="module" value="{{$curr_module->id}}">
+                                                <input type="hidden" name="etudiant" value="{{$etudiant->id}}">
+                                                <button title="Générer le certificat" class="btn-primary btn">
+                                                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    @endforeach
                                     @else
-                                        <tr>
-                                            <td colspan="3" >Aucune donnée disponible</td>
-                                        </tr>
+                                    <tr>
+                                        <td colspan="3">Aucune donnée disponible</td>
+                                    </tr>
 
                                     @endif
-                                    </tbody>
-                                </table>
-                            </div>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
 
-        </div> <!-- container-fluid -->
-    </div>
-    <!-- End Page-content -->
+    </div> <!-- container-fluid -->
+</div>
+<!-- End Page-content -->
 
 @endsection
+
 
 @section('scripts')
     <script>

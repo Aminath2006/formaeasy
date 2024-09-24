@@ -2,16 +2,18 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Customize;
-use App\Models\Emargement;
-use App\Models\Formation;
-use App\Models\FormationModuleCoursPersonnel;
 use App\Models\Paiement;
+use App\Models\Customize;
+use App\Models\Formation;
 use App\Models\Personnel;
-use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\Emargement;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Mail\PaiementInitiatedMail;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Response;
+use App\Models\FormationModuleCoursPersonnel;
 
 class PaiementController extends Controller
 {
@@ -284,7 +286,7 @@ class PaiementController extends Controller
         $totaleHeur = $request->dureetotalinput;
         $personnels_id = $request->personnels_id;
 
-        $personnel = Personnel::with('emargements')->where('id',$personnels_id )->first();
+        $personnel = Personnel::with('emargements','user')->where('id',$personnels_id )->first();
         //dd($personnel->emargements);
         $emarguments = $personnel->emargements->filter(function ($emargement) {
             return $emargement->paid == false;
@@ -317,8 +319,16 @@ class PaiementController extends Controller
         }
 
 
-        notify()->success('Paiement Éffectué avec success. En Attente De comfirmation du Personnel', 'Succès');
+        // Envoi de l'email au personnel
+        try {
+            Mail::to($personnel->user->email)->send(new PaiementInitiatedMail($paiement, $personnel));
+            notify()->success('Paiement initié avec succès. En attente de confirmation du personnel.', 'Succès');
+        } catch (\Exception $e) { 
+            notify()->error('Échec de l\'envoi de l\'email. Veuillez réessayer. Détails : ' . $e->getMessage(), 'Erreur');
+        }
+
         return redirect()->back();
+
 
     }
 
