@@ -36,11 +36,11 @@
                         <h4 class="card-title">Tableau de note</h4>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex flex-row">
-                            <div class="col-3 ms-2 ">
+                        <div class="row">
+                            <div class="col-md-4  ">
                                 <label for="">Formation|Module</label>
                                 <select name="formation_module_id" class="form-select" id="formation_module_select">
-                                    <option value='null'>Choisir la Formation Module</option>
+                                    <option value=''>Choisir la Formation Module</option>
                                     @foreach ($fm as $fms)
                                         <option data-formation_id="{{ $fms['f_id'] }}" data-module_id="{{ $fms['m_id'] }}"
                                             value="{{ $fms['id'] }}">
@@ -49,16 +49,13 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-3 ms-2 ">
+                            <div class="col-md-4  ">
                                 <label for="">Bulletin</label>
                                 <select name="bulletins_id" class="form-select" id="bulletins_id">
                                     <option value="">Choisir le bulletin</option>
-                                    @foreach ($bulletins as $bulletin)
-                                        <option value="{{ $bulletin->id }}">{{ $bulletin->nom }}</option>
-                                    @endforeach
                                 </select>
                             </div>
-                            <div class="col-3 ms-2 " style="margin-top: 27px">
+                            <div class="col-md-4 ms-2 " style="margin-top: 27px">
                                 <form action="{{ route('exporter-note-etudiant-lmd-pdf') }}" method="post" id="exportForm">
                                     @csrf
                                     <input type="hidden" name="formationidInput" id="formationidInput" value="">
@@ -73,7 +70,7 @@
                             </div>
                         </div>
 
-                        <div class="table-responsive mt-4">
+                        <div class="table-responsive mt-2">
                            <table class="table table-bordered align-middle mb-0" >
                                <tbody>
                                <tr>
@@ -91,6 +88,15 @@
 
 @section('scripts')
     <script>
+        var tableauHtml = `
+            <table class="table table-bordered align-middle mb-0">
+                <tbody>
+                    <tr>
+                        <td>Aucune donnée disponible</td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
         $(document).ready(function() {
             let noteEtudiants = [];
             let typeNoteId = 0;
@@ -115,14 +121,10 @@
                             $('.table-responsive').html(response.html);
                             $('#exporter').removeClass('d-none')
                         } else {
-                            Toastify({
-                                text: response.message,
-                                duration: 3000,
-                                close: true,
-                                backgroundColor: "red",
-                            }).showToast();
+                            showNotification("error",'Erreur',response.message);
                             $('.table-responsive').empty()
                             $('#exporter').addClass('d-none')
+                            $('.table-responsive').html(tableauHtml);
                         }
                     },
                     error: function(xhr) {
@@ -147,42 +149,81 @@
 
                     $('#exportForm').submit();
                 } else {
-                    Toastify({
-                        text: 'Veuillez choisir le type de bulletin',
-                        duration: 3000,
-                        close: true,
-                        backgroundColor: "red",
-                    }).showToast();
+                    showNotification("error",'Erreur','Veuillez choisir le type de bulletin');
                 }
             });
 
             $('#bulletins_id').change(function() {
                 let fm = $('#formation_module_select');
-                if ($('#formation_module_select').val() !== 'null' || !$(this.val())) {
+                if ($('#formation_module_select').val() && $('#bulletins_id').val() ) {
                     let selectedOption = fm.find('option:selected'); // Find the selected option
                     let formationId = selectedOption.data('formation_id'); // Get data-formation_id
                     let moduleId = selectedOption.data('module_id'); // Get data-formation_id
                     genererTableNoteEtudiant(formationId, moduleId);
                 } else {
                     showNotification('error', 'Erreur',
-                        'Veuillez Sélectionner Une Formation Module au Préalable');
+                        'Veuillez Sélectionner un bulletin ');
+                    $('.table-responsive').html(tableauHtml);
+                    $('#exporter').addClass('d-none')
                 }
 
             });
 
             $('#formation_module_select').change(function() {
+                getBulletins();
                 if ($('#bulletins_id').val()) {
                     let fm = $('#formation_module_select');
-                    if ($('#formation_module_select').val() !== 'null' || !$(this.val())) {
+                    if ($('#formation_module_select').val() && $(this.val())) {
                         let selectedOption = fm.find('option:selected'); // Find the selected option
                         let formationId = selectedOption.data('formation_id'); // Get data-formation_id
                         let moduleId = selectedOption.data('module_id'); // Get data-formation_id
                         genererTableNoteEtudiant(formationId, moduleId);
                     }
+                    else {
+                        showNotification('error', 'Erreur',
+                            'Veuillez Sélectionner Une Formation Module au Préalable');
+                    }
 
                 }
             })
         });
+
+        var getBulletinsUrl = "{{ route('get-ajax-bulletins2', ':id') }}";
+
+        function getBulletins() {
+
+            let formationId = $('#formation_module_select').val();
+            if (formationId) {
+                $.ajax({
+                    url: getBulletinsUrl.replace(':id', formationId), // URL de la requête
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.success) {
+                            var bulletinSelect = $('#bulletins_id');
+                            bulletinSelect.empty(); // Vider les options actuelles
+
+                            // Ajouter une option par défaut
+                            bulletinSelect.append('<option value="">Choisir le bulletin</option>');
+
+                            // Ajouter les nouvelles options de bulletins
+                            $.each(response.bulletin, function(index, bulletin) {
+                                bulletinSelect.append('<option value="' + bulletin.id + '">' + bulletin.nom + '</option>');
+                            });
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Erreur AJAX:', error);
+                    }
+                });
+            } else {
+                // Si aucun module n'est sélectionné, on vide la liste des bulletins
+                $('#bulletins_id').empty().append('<option value="">Choisir le bulletin</option>');
+                $('.table-responsive').html(tableauHtml);
+                $('#exporter').addClass('d-none')
+            }
+        }
+
     </script>
 
 @endsection

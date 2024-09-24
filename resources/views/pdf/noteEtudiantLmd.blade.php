@@ -1,177 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Fiche de note</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Résultats</title>
     <style>
-        /* Styles CSS pour le PDF */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            line-height: 1.6;
-            /*margin: 10mm; /* Ajuster les marges pour l'impression */
+            padding: 20px;
         }
 
-
-        .container {
-            width: 100%;
-
-        }
-
-        .table {
+        table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
-            table-layout: fixed; /* Fixer la disposition des colonnes */
         }
 
-        .table th, .table td {
-            border: 1px solid #ccc;
-            padding: 8px;
+        thead th {
+            /*background-color: #4CAF50;*/
+            /*color: white;*/
+            font-weight: bold;
             text-align: left;
-            font-size: 15px;
-            overflow: hidden;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-            white-space: normal;
-            max-width: 150px; /* Limiter la largeur maximale des cellules */
+            padding: 8px;
         }
 
-        .table th {
-            background-color: #f2f2f2;
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
         }
 
-        @media print {
-            .table {
-                page-break-inside: auto; /* Éviter les coupures de tableau en milieu de page */
-            }
-            .table thead {
-                display: table-header-group; /* Garder l'en-tête de table sur chaque page */
-            }
-            .table tbody {
-                display: table-row-group; /* Garder le corps de table sur chaque page */
-            }
-            .table tfoot {
-                display: table-footer-group; /* Garder le pied de table sur chaque page si nécessaire */
-            }
+        /*tr:nth-child(even) {*/
+        /*    background-color: #f9f9f9;*/
+        /*}*/
+
+        td[rowspan] {
+            text-align: left;
         }
 
+        tbody tr:last-child td {
+            text-align: right;
+            font-weight: bold;
+        }
+    </style>
+    <style>
         .image{
             height:40px;
         }
-
-    </style>
-    <style>
         .header-table {
+            border: none;
             width: 100%;
         }
         .header-table td {
             width: 50%;
+            border: none;
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <table class="header-table">
+<table class="header-table">
+    <tr>
+        <td style="text-align: left;" >
+            <img  src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png')))}}"
+                  class="image" alt="Logo">
+        </td>
+        <td style="text-align: center;">
+            <p>Centre de formation Hougni-Lab <br>Tel:60381016/46858499 </p>
+        </td>
+        <td style="text-align: right;">
+            <img src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png')))}}"
+                 class="image" alt="Avatar">
+        </td>
+    </tr>
+</table>
+<div>
+    <hr>
+</div>
+<div>
+    <h3 style=" text-align: center;margin-top: 10px " > <span style="border-bottom: solid 2px;">{{$bulletin->nom}}</span> </h3>
+</div>
+
+<div class="" style="margin-bottom: 2px; margin-top: 10px " >
+    <p> <strong>Nom: </strong> {{$etudiant->nom}}  {{$etudiant->prenom }}   </p>
+    <p><strong>Formation:  </strong> {{$formation->nom}}  </p>
+    <p> <strong>Module: </strong> {{$module->nom}} </p>
+</div>
+<table style="margin-top: 10px" >
+    <thead>
+    <tr>
+        <th>Unité d'Enseignement (UE)</th>
+        <th>Élément Constitutifs Unité d'Enseignement (ECUE)</th>
+        <th>Crédit</th>
+        <th>Note /20</th>
+        <th>Moyenne</th>
+        <th>Résultat</th>
+        <th>Session</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach ($dataUes as $ue)
         <tr>
-            <td>
-                <img  src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png')))}}"
-                      class="image" alt="Logo">
-            </td>
-            <td style="text-align: center;">
-               <p>Centre de formation Hougni-Lab <br>Tel:60381016/46858499 </p>
-            </td>
-            <td style="text-align: right;">
-                <img src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('storage/customize/logo/logo.png')))}}"
-                     class="image" alt="Avatar">
-            </td>
-        </tr>
-    </table>
-      <div>
-          <hr>
-      </div>
-    <div>
-        <h3 style=" text-align: center;margin-top: 10px " > <span style="border-bottom: solid 2px;">{{$bulletin->nom}}</span> </h3>
-    </div>
-
-    <div class="" style="margin-bottom: 2px" >
-        <p> <strong>Nom: </strong> {{$etudiant->nom}}  {{$etudiant->prenom }}   </p>
-        <p><strong>Formation:  </strong> {{$formation->nom}}  </p>
-        <p> <strong>Module: </strong> {{$module->nom}} </p>
-    </div>
-
-    <table style="margin-bottom: 40px"  class="table">
-        <thead>
-        <tr style="cursor: pointer;">
-            <th>Ues</th>
-            <th>Cours</th>
-            <th>Crédit</th>
-            @foreach($typeNotes as $typenote)
-                <th>{{ $typenote->name }}</th>
-            @endforeach
-            <th>Résultats</th>
-        </tr>
-        </thead>
-        <tbody>
-        @foreach ($dataUes as $etudiant)
+            <td rowspan="{{ count($ue['cours']) }}">{{ $ue['ueNom'] }}</td>
+            @foreach ($ue['cours'] as $index => $cour)
+                @if ($index === 0)
+                    <td>{{ $cour['fmc'] }}</td>
+                    <td>{{ $cour['coefficients'] }}</td>
+                    <td>{{ $cour['note'][0]['note'] ?? '-' }}</td>
+                    <td rowspan="{{ count($ue['cours']) }}">{{ $ue['moyenne'] }}</td>
+                    <td rowspan="{{ count($ue['cours']) }}">{{ $ue['etat'] }}</td>
+                    <td rowspan="{{ count($ue['cours']) }}">Normale 2023</td>
+        @else
             <tr>
-                <td>{{ $etudiant['ueNom'] }}</td>
-                <td>
-                    @foreach($etudiant['cours'] as $cour)
-                        <p>{{ $cour['fmc'] }}</p>
-                        @if (!$loop->last)
-                            <hr>
-                        @endif
-                    @endforeach
-                </td>
-                <td>
-                    @foreach($etudiant['cours'] as $cour)
-                        <p>{{ $cour['coefficients'] }}</p>
-                        @if (!$loop->last)
-                            <hr>
-                        @endif
-                    @endforeach
-                </td>
-
-                @foreach($typeNotes as $index => $typenote)
-                    @if (!$loop->last)
-                        <td>
-                            @foreach($etudiant['cours'] as $cour)
-                                @php
-                                    $noteValue = '-';  // Default value if note not found
-                                    foreach($cour['note'] as $note) {
-                                        if ($note['nom'] === $typenote->name) {
-                                            $noteValue = $note['note'];
-                                            break;
-                                        }
-                                    }
-                                @endphp
-                                <p>{{ $noteValue }}</p>
-                                @if (!$loop->last)
-                                    <hr>
-                                @endif
-                            @endforeach
-                        </td>
-                    @endif
-                @endforeach
-
-                <td>
-                    <p>{{ $etudiant['moyenne'] }}</p>
-                </td>
-                <td>
-                    <p>{{ $etudiant['etat'] }}</p>
-                </td>
+                <td>{{ $cour['fmc'] }}</td>
+                <td>{{ $cour['coefficients'] }}</td>
+                <td>{{ $cour['note'][0]['note'] ?? '-' }}</td>
             </tr>
-        @endforeach
-        </tbody>
+            @endif
+            @endforeach
+            </tr>
+            @endforeach
 
-        <tfoot>
-        <tr>
-            <th colspan="7">Bilan Semestriel</th>
-            <th>{{ $decisionJury }}</th>
-        </tr>
-        </tfoot>
-    </table>
+            <tr>
+                <td colspan="2">Bilan Semestriel</td>
+                <td colspan="5">{{ $decisionJury }}</td>
+            </tr>
+    </tbody>
+</table>
 
+<div>
     <div style="margin-top: 20px; text-align: center;">
         <img
             src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('dashboard/images/signature/sig.png')))}}"
@@ -188,8 +150,5 @@
         Le {{ date('Y M D') }}
     </p>
 </div>
-
-
-
 </body>
 </html>

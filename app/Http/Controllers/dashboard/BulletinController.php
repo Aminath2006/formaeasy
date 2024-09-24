@@ -4,6 +4,7 @@ namespace App\Http\Controllers\dashboard;
 
 use App\Models\Bulletins;
 use App\Models\Formation;
+use App\Models\FormationModule;
 use App\Models\FormationModuleCours;
 use App\Models\FormationModuleCoursPersonnel;
 use App\Models\NoteEtudiant;
@@ -131,10 +132,22 @@ class BulletinController extends Controller
         ])->find($id);
 
         if (!$fmc) {
-            return Response::json(['success' => false, 'message' => 'Module not found']);
+            return Response::json(['success' => false, 'message' => 'Aucun bulletin disponible']);
         }
 
         $bulletins = Bulletins::where('formations_id', $fmc->formation_module_cours->formation_module->formation->id)->where('isdelete', 0)->get();
+
+        return Response::json(['success' => true, 'bulletin' => $bulletins]);
+    }
+
+    public function ajaxBulletin2($id) {
+        $fm = FormationModule::find($id);
+
+        if (!$fm) {
+            return Response::json(['success' => false, 'message' => 'Aucun bulletin disponible']);
+        }
+
+        $bulletins = Bulletins::where('formations_id', $fm->formation_id)->where('isdelete', 0)->get();
 
         return Response::json(['success' => true, 'bulletin' => $bulletins]);
     }

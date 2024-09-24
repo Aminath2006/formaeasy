@@ -38,14 +38,14 @@
 
                     <div class="card">
                         <div class="card-header">
-                            <h4 class="card-title">Liste des etudiants</h4>
+                            <h4 class="card-title">Calculer moyenne générale</h4>
                         </div>
                         <div class="card-body">
                             <div class="d-flex justify-content-between mb-4 ">
-                                <form class=" row " method="POST">
+                                <form class="row" method="POST">
                                     @csrf
                                     <div class=" col-md-3 " >
-                                        <label for="">Formation</label>
+                                        <label for="">Module</label>
                                         <Select class="form-select" id="formationSelect" name="formationid" required >
                                             <option value="">Sélectionner modules</option>
                                             @foreach ($formation_modules as $formation_module)
@@ -59,11 +59,8 @@
 
                                     <div class="col-md-3 ">
                                         <label for="">Bulletin</label>
-                                        <select name="bulletins" class="form-select" id="bulletins" required >
+                                        <select name="bulletins" class="form-select" id="bulletins_id" required >
                                             <option value="">Choisir le bulletin</option>
-                                            @foreach ($bulletins as $bulletin)
-                                                <option value="{{ $bulletin->id }}">{{ $bulletin->nom }}</option>
-                                            @endforeach
                                         </select>
                                     </div>
                                     <div class=" col-md-3  "  style="margin-top: 27px" >
@@ -86,56 +83,40 @@
     <script>
         $(document).ready(function() {
             // Charger les modules lorsque la formation est sélectionnée
+            var getBulletinsUrl = "{{ route('get-ajax-bulletins2', ':id') }}";
+
             $('#formationSelect').on('change', function() {
                 let formationId = $(this).val();
                 if (formationId) {
                     $.ajax({
+                        url: getBulletinsUrl.replace(':id', formationId), // URL de la requête
                         type: 'GET',
-                        url: '{{ route("get-ajax-modules-formation", ":id") }}'.replace(':id', formationId),
+                        dataType: 'json',
                         success: function(response) {
                             if (response.success) {
-                                let moduleSelect = $('#moduleSelect');
-                                moduleSelect.empty().append('<option value="">Sélectionner un module</option>');
-                                response.module.forEach(function(module) {
-                                    moduleSelect.append('<option value="' + module.id + '">' + module.nom + '</option>');
+                                var bulletinSelect = $('#bulletins_id');
+                                bulletinSelect.empty(); // Vider les options actuelles
+
+                                // Ajouter une option par défaut
+                                bulletinSelect.append('<option value="">Choisir le bulletin</option>');
+
+                                // Ajouter les nouvelles options de bulletins
+                                $.each(response.bulletin, function(index, bulletin) {
+                                    bulletinSelect.append('<option value="' + bulletin.id + '">' + bulletin.nom + '</option>');
                                 });
                             }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Erreur AJAX:', error);
                         }
                     });
                 } else {
-                    $('#moduleSelect').empty().append('<option value="">Sélectionner un module</option>');
-                    $('#cours').empty().append('<option value="">Sélect...</option>');
+                    // Si aucun module n'est sélectionné, on vide la liste des bulletins
+                    $('#bulletins_id').empty().append('<option value="">Choisir le bulletin</option>');
+
                 }
             });
 
-            // Charger les périodes lorsque le module est sélectionné
-            $('#moduleSelect').on('change', function() {
-                let formationId = $('#formationSelect').val();
-                let moduleId = $(this).val();
-                if (formationId && moduleId) {
-                    $.ajax({
-                        type: 'POST',
-                        url: '{{ route("get-ajax-cours-modules-formation") }}',
-                        data: {
-                            formationId: formationId,
-                            moduleId: moduleId,
-                            _token: '{{ csrf_token() }}'
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                cours= response.cours
-                                let coursSelect = $('.cours');
-                                coursSelect.empty().append('<option value="">Select...</option>');
-                                response.cours.forEach(function(cours) {
-                                    coursSelect.append('<option value="' + cours.id + '">' + cours.nom + '</option>');
-                                });
-                            }
-                        }
-                    });
-                } else {
-                    $('#cours').empty().append('<option value="">Sélect...</option>');
-                }
-            });
 
         });
 

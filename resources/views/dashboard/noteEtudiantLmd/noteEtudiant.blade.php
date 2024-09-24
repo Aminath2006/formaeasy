@@ -111,9 +111,11 @@
                 let etudinant = {{$_GET['etudiantId']}};
 
                 if ( !bulletins_id || !formationId || !etudinant) {
-
+                    $('.table-responsive').html(tableauHtml);
+                    $('#exporter').addClass('d-none')
                     showNotification("error",'Erreur','Veuillez choisir le type de bulletin');
                     return; // Ajout d'un return pour éviter l'exécution du code suivant en cas d'erreur
+
                 }
 
                 $.ajax({

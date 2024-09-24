@@ -788,7 +788,7 @@ class NoteEtudiantLMD extends Controller
         $etudiantselect = Etudiant::find($etudiantId);
         $formation = Formation::find($fm->formation_id);
         $module = Module::find($fm->module_id);
-        $bulletins = Bulletins::where('isdelete', false)->get();
+        $bulletins = Bulletins::where('formations_id', $fm->formation_id)->where('isdelete', 0)->get();
 
         return view('dashboard.noteEtudiantLmd.noteEtudiant',
             compact('formation','module','typeNotes','etudiantselect','bulletins'));
