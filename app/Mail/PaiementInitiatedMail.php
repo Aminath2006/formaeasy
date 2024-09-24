@@ -38,7 +38,7 @@ class PaiementInitiatedMail extends Mailable
      */
     public function build()
     {
-        return $this->subject('Confirmation de Paiement')
+        return $this->subject('Initiation de Paiement')
                     ->view('emails.paiement_initiated',['customize' => $this->customize()]);
     }
 }
