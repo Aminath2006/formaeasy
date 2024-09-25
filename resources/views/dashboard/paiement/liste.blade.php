@@ -119,7 +119,7 @@
                                         <th>N°</th>
                                         <th>Personnel</th>
                                         <th>Nom</th>
-                                        <th>date de paiement</th>
+                                        <th>Date de paiement</th>
                                         <th>Status</th>
                                         <th>Total d'heure</th>
                                         <th>Montant</th>

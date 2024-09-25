@@ -2,16 +2,19 @@
 
 namespace App\Http\Controllers\dashboard;
 
-use App\Models\Customize;
-use App\Models\Emargement;
-use App\Models\Formation;
-use App\Models\FormationModuleCoursPersonnel;
 use App\Models\Paiement;
+use App\Models\Customize;
+use App\Models\Formation;
 use App\Models\Personnel;
-use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\Emargement;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
+use App\Mail\PaiementConfirmedMail;
+use App\Mail\PaiementInitiatedMail;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Response;
+use App\Models\FormationModuleCoursPersonnel;
 
 class PaiementController extends Controller
 {
@@ -35,7 +38,7 @@ class PaiementController extends Controller
             return redirect()->route('paiments.index');
         }
 
-        $personnels = $personnels->where('peut_donner_cours',true)->get();
+        $personnels = $personnels->where('peut_donner_cours', true)->get();
 
         $formations = Formation::where('cloture', 0)->get();
         foreach ($personnels as $personnel) {
@@ -52,7 +55,7 @@ class PaiementController extends Controller
             $totalHours = floor($totalMinutes / 60);
             $remainingMinutes = $totalMinutes % 60;
             $heures = sprintf('%02d:%02d', $totalHours, $remainingMinutes); // Formatage en HH:MM
-            $montant= $this->calculerSalaire($heures);
+            $montant = $this->calculerSalaire($heures);
 
             $data[] = [
                 'nom' => $personnel->nom . ' ' . $personnel->prenom,
@@ -80,7 +83,8 @@ class PaiementController extends Controller
         return ($hours * 60) + $minutes;
     }
 
-    function calculerSalaire($duree) {
+    function calculerSalaire($duree)
+    {
 
         $parametre = Customize::all();
         $tarifHoraire = $parametre[0]->prix_par_heure;
@@ -101,8 +105,7 @@ class PaiementController extends Controller
 
         $query = Emargement::where('personnels_id', $personnel->id)->where('paid', false);
 
-        if(isset($_GET['filtre']))
-        {
+        if (isset($_GET['filtre'])) {
 
             if ($_GET['cours'] != "") {
                 $query->where('formation_module_cours_id', $_GET['cours']);
@@ -125,13 +128,13 @@ class PaiementController extends Controller
         foreach ($formation_module_cours_personnels as $fmc_personnel) {
             if ($fmc_personnel->personnels_id === $personnel->id) {
                 $fmc = $fmc_personnel->formation_module_cours;
-            $coursName = $fmc->cours->nom;
-            $moduleName = $fmc->formation_module->module->nom;
-            $formationName = $fmc->formation_module->formation->nom;
-            $cours[] = [
-                'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
-                'id' => $fmc->id
-            ];
+                $coursName = $fmc->cours->nom;
+                $moduleName = $fmc->formation_module->module->nom;
+                $formationName = $fmc->formation_module->formation->nom;
+                $cours[] = [
+                    'nom' => $formationName . ' | ' . $moduleName . ' | ' . $coursName,
+                    'id' => $fmc->id
+                ];
             }
         }
         return view('dashboard.paiement.create', compact('personnel', 'emargements', 'cours'));
@@ -142,19 +145,19 @@ class PaiementController extends Controller
      */
     public function addPaiement(Request $request)
     {
-        $request->validate(['emargements' => 'required',
-            'montantinput'=>'required',
-            'duree-total-input'=>'required',
-            'personnels_id'=>'required',
+        $request->validate([
+            'emargements' => 'required',
+            'montantinput' => 'required',
+            'duree-total-input' => 'required',
+            'personnels_id' => 'required',
         ]);
 
         $emargementsIds = json_decode($request->input('emargements'), true);
         $totalAmount = intval($request->input('montantinput'));
-        $durerTotal =  $request->input('duree-total-input');
+        $durerTotal = $request->input('duree-total-input');
         $personnels_id = $request->input('personnels_id');
 
-        if (sizeof( $emargementsIds) == 0 ||  $emargementsIds == null)
-        {
+        if (sizeof($emargementsIds) == 0 || $emargementsIds == null) {
             notify()->error("La personne sélectionnée n'a pas d'émargement disponible", 'erreur');
             return redirect()->back();
         }
@@ -162,8 +165,8 @@ class PaiementController extends Controller
         // Processus de paiement ou autre traitement
         $paiement = new Paiement();
         $paiement->emargements_id = null;
-        $paiement->nom = 'paiement du '.date('Y-m-d H:i');
-        $paiement->montant = $totalAmount ;
+        $paiement->nom = 'paiement du ' . date('Y-m-d H:i');
+        $paiement->montant = $totalAmount;
         $paiement->heureTotal = $durerTotal;
         $paiement->personnel_id = $personnels_id;
         $paiement->rejeter = 0;
@@ -173,7 +176,7 @@ class PaiementController extends Controller
             if ($emargement) {
                 $emargement->update([
                     'paid' => true,
-                    'paiements_id'=>$paiement->id
+                    'paiements_id' => $paiement->id
                 ]);
             }
             $emargement->save();
@@ -184,24 +187,36 @@ class PaiementController extends Controller
 
     public function paiementEnAttente()
     {
-        $paiements = Paiement::where('rejeter', 0)->with('emargement')->where('personnel_id', auth()->user()->personnel_id)->orderBy('id', 'desc')->paginate(10);
+        $paiements = Paiement::where('rejeter', 0)
+            ->with('emargement')
+            ->where('personnel_id', auth()->user()->personnel_id)
+            ->orderBy('id', 'desc')
+            ->paginate(10);
 
-        if (isset($_POST['btn-confirme']))
-        {
+        if (isset($_POST['btn-confirme'])) {
             $paiement = Paiement::findOrFail($_POST['paiement_id']);
 
             $paiement->rejeter = 1;
             $paiement->save();
-            notify()->success('Paiement comfirmer avec succes', 'Succès');
+
+            $personnel = Personnel::find($paiement->personnel_id);
+            try {
+                // Envoi du mail à l'adresse configurée dans .env
+                Mail::to(config('mail.from.address'))->send(new PaiementConfirmedMail($paiement, $personnel));
+                notify()->success('Paiement confirmé avec succès', 'Succès');
+            } catch (\Exception $e) {
+                notify()->error('Échec de l\'envoi de l\'email. Détails : ' . $e->getMessage(), 'Erreur');
+            }
+
 
             return redirect()->back();
         }
 
-        if (isset($_POST['btn-rejeter']))
-        {
+        if (isset($_POST['btn-rejeter'])) {
             $paiement = Paiement::findOrFail($_POST['paiement_id']);
 
-            $emargements = Emargement::where('paiements_id',$paiement->id)->get();
+            // Suppression des emargements associés
+            $emargements = Emargement::where('paiements_id', $paiement->id)->get();
             foreach ($emargements as $emargement) {
                 $emargement->paiements_id = null;
                 $emargement->paid = false;
@@ -209,7 +224,15 @@ class PaiementController extends Controller
             }
             $paiement->rejeter = 2;
             $paiement->save();
-            notify()->success('Paiement rejeté avec succes', 'Succès');
+
+            $personnel = Personnel::find($paiement->personnel_id);
+            try {
+                // Envoi du mail à l'adresse configurée dans .env
+                Mail::to(config('mail.from.address'))->send(new PaiementConfirmedMail($paiement, $personnel));
+                notify()->success('Paiement rejeté avec succès', 'Succès');
+            } catch (\Exception $e) {
+                notify()->error('Échec de l\'envoi de l\'email. Détails : ' . $e->getMessage(), 'Erreur');
+            }
 
             return redirect()->back();
         }
@@ -217,20 +240,19 @@ class PaiementController extends Controller
         return view('dashboard.paiement.en-attente', compact('paiements'));
     }
 
+
     public function listePaiement()
     {
 
         $query = Paiement::with(['personnel']);
-        if(isset($_GET['filtre']))
-        {
+        if (isset($_GET['filtre'])) {
             $personnel = $_GET['personne'] ?? null;
 
             if (!empty($personnel)) {
                 $query->where('personnel_id', $_GET['personne']);
             }
 
-            if ($_GET['etat'] !== "")
-            {
+            if ($_GET['etat'] !== "") {
                 $query->where('rejeter', intval($_GET['etat']));
 
             }
@@ -239,8 +261,7 @@ class PaiementController extends Controller
                 $query->whereBetween('created_at', [$_GET['date-debut'], $_GET['date-fin']]);
             }
         }
-        if(isset($_GET['reset']))
-        {
+        if (isset($_GET['reset'])) {
             return redirect()->route('liste-paiements');
         }
 
@@ -249,27 +270,27 @@ class PaiementController extends Controller
             $query->where('personnel_id', auth()->user()->personnel_id);
         }
 
-        $query1= $query;
+        $query1 = $query;
         $totalpaiements = $query1->orderBy('id', 'desc')->get();
         $paiements = $query->orderBy('id', 'desc')->paginate(10);
 
         $personnels = Personnel::with('emargements')->where('isdelete', false)
-            ->where('peut_donner_cours',true)->get();
+            ->where('peut_donner_cours', true)->get();
 
         $totale = 0;
 
         foreach ($totalpaiements as $paiement) {
-           $totale = $paiement->montant + $totale;
+            $totale = $paiement->montant + $totale;
         }
 
-        return view('dashboard.paiement.liste', compact('personnels', 'paiements','totale'));
+        return view('dashboard.paiement.liste', compact('personnels', 'paiements', 'totale'));
 
     }
 
     public function liste_emargements_paiement($id)
     {
         $paiement = Paiement::find($id);
-        $emargements = Emargement::with('formation_module_cours')->where('paiements_id',$paiement->id)->get();
+        $emargements = Emargement::with('formation_module_cours')->where('paiements_id', $paiement->id)->get();
         foreach ($emargements as $emargement) {
             $emargement->cours = $emargement->formation_module_cours->formation_module->formation->nom . ' | ' . $emargement->formation_module_cours->formation_module->module->nom . ' | ' . $emargement->formation_module_cours->cours->nom;
         }
@@ -277,29 +298,28 @@ class PaiementController extends Controller
         return Response::json(['html' => $html, 'success' => true, 'paiement' => $paiement]);
     }
 
-    public function toutPayer( Request $request )
+    public function toutPayer(Request $request)
     {
 
         $montant = $request->montantinput;
         $totaleHeur = $request->dureetotalinput;
         $personnels_id = $request->personnels_id;
 
-        $personnel = Personnel::with('emargements')->where('id',$personnels_id )->first();
+        $personnel = Personnel::with('emargements', 'user')->where('id', $personnels_id)->first();
         //dd($personnel->emargements);
         $emarguments = $personnel->emargements->filter(function ($emargement) {
             return $emargement->paid == false;
         });
 
-        if (sizeof($emarguments) == 0 || $emarguments == null)
-        {
+        if (sizeof($emarguments) == 0 || $emarguments == null) {
             notify()->error("La personne sélectionnée n'a pas d'émargement disponible", 'erreur');
             return redirect()->back();
         }
 
         $paiement = new Paiement();
         $paiement->emargements_id = null;
-        $paiement->nom = 'paiement du '.date('Y-m-d H:i');
-        $paiement->montant = $montant ;
+        $paiement->nom = 'paiement du ' . date('Y-m-d H:i');
+        $paiement->montant = $montant;
         $paiement->heureTotal = $totaleHeur;
         $paiement->personnel_id = $personnels_id;
         $paiement->rejeter = 0;
@@ -310,15 +330,23 @@ class PaiementController extends Controller
             if ($emargement) {
                 $emargement->update([
                     'paid' => true,
-                    'paiements_id'=>$paiement->id
+                    'paiements_id' => $paiement->id
                 ]);
             }
             $emargement->save();
         }
 
 
-        notify()->success('Paiement Éffectué avec success. En Attente De comfirmation du Personnel', 'Succès');
+        // Envoi de l'email au personnel
+        try {
+            Mail::to($personnel->user->email)->send(new PaiementInitiatedMail($paiement, $personnel));
+            notify()->success('Paiement initié avec succès. En attente de confirmation du personnel.', 'Succès');
+        } catch (\Exception $e) {
+            notify()->error('Échec de l\'envoi de l\'email. Veuillez réessayer. Détails : ' . $e->getMessage(), 'Erreur');
+        }
+
         return redirect()->back();
+
 
     }
 

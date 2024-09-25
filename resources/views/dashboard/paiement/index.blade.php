@@ -103,9 +103,8 @@
                                             <tr>
                                                 <td>{{ $loop->iteration }}</td>
                                                 <td>{{ $personnel['nom'] }} </td>
-                                                <td>{{ $personnel['tel'] }}</td>
                                                 <td>{{ $personnel['adresse'] }}</td>
-
+                                                <td>{{ $personnel['tel'] }}</td>
                                                 <td>{{ $personnel['heures'] }}</td>
                                                 <td>{{ number_format( $personnel['montant'], 0, ',', ' ') }}</td>
                                                 <td class="d-flex justify-content-around">

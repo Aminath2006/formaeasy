@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Bienvenue chez hougnilab</title>
+    <title>Bienvenue chez {{ $customer->appName }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -90,13 +90,13 @@
         <div class="email-content">
             <!-- Header -->
             <div class="email-header">
-                <h1>hougniLab</h1>
+                <h1>{{ $customize->appName }}</h1>
             </div>
 
             <!-- Body -->
             <div class="email-body">
-                <h2>Mot de passe de votre Compte <i>hougniLab</i></h2>
-                <p>Cher M/Mme {{ $account['name'] }}, Félicitations pour la création de votre compte chez hougniLab.</p>
+                <h2>Mot de passe de votre Compte <i>{{ $customize->appName }}</i></h2>
+                <p>Cher M/Mme {{ $account['name'] }}, Félicitations pour la création de votre compte chez {{ $customize->appName }}.</p>
 
                 <ul>
                     <li><strong>Email</strong> : {{ $account['email'] }}</li>
@@ -104,13 +104,12 @@
                 </ul>
 
                 <p>Si vous n'avez pas demandé la création de ce compte, veuillez ignorer cet email.</p>
-                <p>Cordialement,<br>L'équipe de hougniLab</p>
+                <p>Cordialement,<br>L'équipe de {{ $customize->appName }}</p>
             </div>
 
             <!-- Footer -->
             <div class="email-footer">
-                <p>© {{ date('Y') }} hougniLab. Tous droits réservés.</p>
-                <p><a href="{{ url('/') }}">Visitez notre site</a></p>
+                <p>© {{ date('Y') }} {{ $customize->appName }}. Tous droits réservés.</p>
             </div>
         </div>
     </div>
