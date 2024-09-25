@@ -40,7 +40,7 @@
                     <div class="card-header">
                         <h4 class="card-title">Ajouter un cours</h4>
                     </div>
-                    <form id="coursForm" class="needs-validation" novalidate action="/cours" method="post">
+                    <form id="coursForm" class="needs-validation" novalidate action="{{route('cours.store')}}" method="post">
                         @csrf
                         <div class="card-body">
                             <div class="container">
