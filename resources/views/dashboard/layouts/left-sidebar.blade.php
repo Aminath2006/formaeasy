@@ -9,13 +9,7 @@
                 @canany(['ajouter-presence', 'admin', 'ajouter-plannification', 'ajouter-utilisateur',
                 'ajouter-depense',])
                 <li>
-                    <a href="
-{{--                     @if (Auth::user()->roles()->where('role_id', 4)->exists())--}}
-{{--                    {{ route('dashboard.indexEnseignant') }}--}}
-{{--                    @else--}}
-{{--                    {{ route('dashboard') }}--}}
-{{--                    @endif--}}
-                    ">
+                    <a href="{{ route('dashboard') }}">
                         <i data-feather="home"></i>
                         <span data-key="t-dashboard">Dashboard</span>
                     </a>
