@@ -15,8 +15,8 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         DB::table('users')->insert([
-            'email'         => "admin@gmail.com",
-            'name'          => "admin",
+            'email'         => "superadmin@gmail.com",
+            'name'          => "superAdmin",
             'personnel_id'  => 1,
             'etudiant_id'   => null,
             'is_active'      => 1,
@@ -25,14 +25,14 @@ class UserSeeder extends Seeder
             'updated_at'    => Carbon::now(),
         ]);
         DB::table('customizes')->insert([
-            'login_background'         => "admin@gmail.com",
+            'login_background'         => "superadmin@gmail.com",
             'appName'          => "HougniLab",
             'logo'  => "HougniLab",
 
         ]);
         DB::table('personnels')->insert([
-            'nom' => 'John',
-            'prenom' => 'Doe',
+            'nom' => 'admin',
+            'prenom' => 'admin',
             'sexe' => 'M',
             'phone' => '56565656',
             'adresse' => 'Joe',
