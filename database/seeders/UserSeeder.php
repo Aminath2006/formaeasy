@@ -23,27 +23,6 @@ class UserSeeder extends Seeder
             'password'      => Hash::make("admin"),
             'created_at'    => Carbon::now(),
             'updated_at'    => Carbon::now(),
-        ]);
-        DB::table('customizes')->insert([
-            'login_background'         => "admin@gmail.com",
-            'appName'          => "HougniLab",
-            'logo'  => "HougniLab",
-
-        ]);
-        DB::table('personnels')->insert([
-            'nom' => 'John',
-            'prenom' => 'Doe',
-            'sexe' => 'M',
-            'phone' => '56565656',
-            'adresse' => 'Joe',
-            'photo' => 'avatar-user.png',
-            'created_at'    => Carbon::now(),
-            'updated_at'    => Carbon::now(),
-        ]);
-
-        DB::table('role_user')->insert([
-            'user_id' => 1,
-            'role_id' => 1,
-        ]);
+        ]); 
     }
 }
