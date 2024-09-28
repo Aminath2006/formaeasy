@@ -143,7 +143,7 @@ $appName = Customize::all()->last()->appName;
         font-family:var(--bs-font-sans-serif);
     }
     .select2-container--default .select2-selection--single, .select2-selection .select2-selection--single{
-        border: none;
+        /*border: none;*/
         height: 40px;
         font-family:var(--bs-font-sans-serif);
     }
@@ -152,7 +152,7 @@ $appName = Customize::all()->last()->appName;
     .select2-container--default .select2-results__option {
         /*background-color: #373c39; !* Couleur de fond des options *!*/
         /*color: #ffffff; !* Couleur du texte des options *!*/
-        border: none;
+        /*border: none;*/
         font-family:var(--bs-font-sans-serif);
     }
 
