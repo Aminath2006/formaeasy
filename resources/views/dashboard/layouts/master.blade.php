@@ -135,9 +135,9 @@ $appName = Customize::all()->last()->appName;
 
     /* Style pour l'élément sélectionné */
     .select2-container--default .select2-selection--single .select2-selection__rendered {
-        color: #ffffff !important; /* Couleur du texte de l'élément sélectionné */
-        background-color: #373c39 !important; /* Couleur de fond de l'élément sélectionné */
-        ; /* Ajuste la hauteur du sélecteur */
+        /*color: #ffffff !important; !* Couleur du texte de l'élément sélectionné *!*/
+        /*background-color: #373c39 !important; !* Couleur de fond de l'élément sélectionné *!*/
+        /*;  Ajuste la hauteur du sélecteur */
         height: 100%;
         align-items: center;
         font-family:var(--bs-font-sans-serif);
@@ -150,21 +150,21 @@ $appName = Customize::all()->last()->appName;
 
     /* Style pour la liste déroulante (éléments non sélectionnés) */
     .select2-container--default .select2-results__option {
-        background-color: #373c39; /* Couleur de fond des options */
-        color: #ffffff; /* Couleur du texte des options */
+        /*background-color: #373c39; !* Couleur de fond des options *!*/
+        /*color: #ffffff; !* Couleur du texte des options *!*/
         border: none;
         font-family:var(--bs-font-sans-serif);
     }
 
     /* Style pour le champ de recherche dans la liste déroulante */
     .select2-container--default .select2-search--dropdown .select2-search__field {
-        background-color: #373c39; /* Couleur de fond du champ de recherche */
-        color: #ffffff; /* Couleur du texte du champ de recherche */
+        /*background-color: #373c39; !* Couleur de fond du champ de recherche *!*/
+        /*color: #ffffff; !* Couleur du texte du champ de recherche *!*/
         font-family:var(--bs-font-sans-serif);
 
     }
 
-    .select2-search { background-color: #373c39; color: #fff;  }
+    /*.select2-search { background-color: #373c39; color: #fff;  }*/
 
     /* Appliquer ce style uniquement sur les écrans de petite taille */
     @media (max-width: 768px) {
