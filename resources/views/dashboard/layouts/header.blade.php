@@ -36,17 +36,17 @@ $appName = Customize::all()->last();
                 </a>
             </div>
 
-            <button type="button" class="btn btn-sm px-3 font-size-16 header-item" id="vertical-menu-btn">
-                <i class="fa fa-fw fa-bars"></i>
-            </button>
+{{--            <button type="button" class="btn btn-sm px-3 font-size-16 header-item" id="vertical-menu-btn">--}}
+{{--                <i class="fa fa-fw fa-bars"></i>--}}
+{{--            </button>--}}
 
-            <!-- App Search-->
-            <form class="app-search d-none d-lg-block">
-                <div class="position-relative">
-                    <input type="text" class="form-control" placeholder="Search...">
-                    <button class="btn btn-primary" type="button"><i class="bx bx-search-alt align-middle"></i></button>
-                </div>
-            </form>
+{{--            <!-- App Search-->--}}
+{{--            <form class="app-search d-none d-lg-block">--}}
+{{--                <div class="position-relative">--}}
+{{--                    <input type="text" class="form-control" placeholder="Search...">--}}
+{{--                    <button class="btn btn-primary" type="button"><i class="bx bx-search-alt align-middle"></i></button>--}}
+{{--                </div>--}}
+{{--            </form>--}}
         </div>
 
         <div class="d-flex">
@@ -109,12 +109,12 @@ $appName = Customize::all()->last();
                 </div>
             </div> --}}
 
-            <div class="dropdown d-none d-sm-inline-block">
-                <button type="button" class="btn header-item" id="mode-setting-btn">
-                    <i data-feather="moon" class="icon-lg layout-mode-dark"></i>
-                    <i data-feather="sun" class="icon-lg layout-mode-light"></i>
-                </button>
-            </div>
+{{--            <div class="dropdown d-none d-sm-inline-block">--}}
+{{--                <button type="button" class="btn header-item" id="mode-setting-btn">--}}
+{{--                    <i data-feather="moon" class="icon-lg layout-mode-dark"></i>--}}
+{{--                    <i data-feather="sun" class="icon-lg layout-mode-light"></i>--}}
+{{--                </button>--}}
+{{--            </div>--}}
 
             {{-- <div class="dropdown d-inline-block">
                 <button type="button" class="btn header-item noti-icon position-relative"
@@ -214,11 +214,11 @@ $appName = Customize::all()->last();
                 </div>
             </div> --}}
 
-            <div class="dropdown d-inline-block">
-                <button type="button" class="btn header-item right-bar-toggle me-2">
-                    <i data-feather="settings" class="icon-lg"></i>
-                </button>
-            </div>
+{{--            <div class="dropdown d-inline-block">--}}
+{{--                <button type="button" class="btn header-item right-bar-toggle me-2">--}}
+{{--                    <i data-feather="settings" class="icon-lg"></i>--}}
+{{--                </button>--}}
+{{--            </div>--}}
 
             <div class="dropdown d-inline-block">
                 <button type="button" class="btn header-item bg-soft-light border-start border-end" id="page-header-user-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
