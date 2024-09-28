@@ -16,7 +16,7 @@ class UserSeeder extends Seeder
     {
         DB::table('users')->insert([
             'email'         => "superadmin@gmail.com",
-            'name'          => "superAdmin",
+            'name'          => "superadmin",
             'personnel_id'  => 1,
             'etudiant_id'   => null,
             'is_active'      => 1,
@@ -31,8 +31,8 @@ class UserSeeder extends Seeder
 
         ]);
         DB::table('personnels')->insert([
-            'nom' => 'admin',
-            'prenom' => 'admin',
+            'nom' => 'John',
+            'prenom' => 'Doe',
             'sexe' => 'M',
             'phone' => '56565656',
             'adresse' => 'Joe',

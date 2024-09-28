@@ -24,7 +24,7 @@
             @canany([ 'admin', 'ajouter-plannification', 'ajouter-utilisateur',
                 'ajouter-depense',])
              <div class="row">
-                <div class="col-3 ">
+                <div class="col-md-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->
@@ -43,7 +43,7 @@
                     </div><!-- end card -->
                 </div><!-- end col -->
 
-                <div class="col-3 ">
+                <div class="col-md-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->
@@ -62,7 +62,7 @@
                     </div><!-- end card -->
                 </div><!-- end col-->
 
-                <div class="col-3 ">
+                <div class="col-md-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->
@@ -80,7 +80,7 @@
                     </div><!-- end card -->
                 </div><!-- end col -->
 
-                <div class="col-3 ">
+                <div class="col-md-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->
@@ -102,7 +102,7 @@
 
             @can('ajouter-presence')
 <div class="row">
-                <div class="col-3 ">
+                <div class="col-md-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->
@@ -119,7 +119,7 @@
                     </div><!-- end card -->
                 </div><!-- end col -->
 
-                <div class="col-3 ">
+                <div class="col-md-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->
@@ -138,7 +138,7 @@
                     </div><!-- end card -->
                 </div><!-- end col-->
 
-                <div class="col-3 ">
+                <div class="col-md-3 ">
                     <!-- card -->
                     <div class="card card-h-100">
                         <!-- card body -->

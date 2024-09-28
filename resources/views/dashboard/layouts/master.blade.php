@@ -173,11 +173,21 @@ $appName = Customize::all()->last()->appName;
         }
     }
 
+    .card {
+        background: #fff !important;
+
+    }
+
+    table thead  {
+        background:#5156be ;
+        color: #fff !important;
+    }
+
 
 </style>
 
 
-<body data-layout-mode="dark">
+<body style="background-color: #F7F8FA"  data-sidebar="brand"   data-sidebar-size="xl"   >
 
     <!-- <body data-layout="horizontal"> -->
 
