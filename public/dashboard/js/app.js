@@ -32,11 +32,12 @@
         document.webkitIsFullScreen || document.mozFullScreen || document.msFullscreenElement || a("body").removeClass("fullscreen-enable")
     }
 
-    a("#side-menu").metisMenu(), d(), e = document.body.getAttribute("data-sidebar-size"), a(window).on("load", function () {
-        a(".switch").on("switch-change", function () {
-            toggleWeather()
-        }), 1024 <= window.innerWidth && window.innerWidth <= 1366 && (document.body.setAttribute("data-sidebar-size", "sm"), s("sidebar-size-small"))
-    }),
+    a("#side-menu").metisMenu(), d(), e = document.body.getAttribute("data-sidebar-size"),
+    //     a(window).on("load", function () {
+    //     a(".switch").on("switch-change", function () {
+    //         toggleWeather()
+    //     }), 1024 <= window.innerWidth && window.innerWidth <= 1366 && (document.body.setAttribute("data-sidebar-size", "sm"), s("sidebar-size-small"))
+    // }),
         a("#vertical-menu-btn").on("click", function (t) {
             t.preventDefault(), a("body").toggleClass("sidebar-enable"),
             992 <= a(window).width() && (null == e ? null == document.body.getAttribute("data-sidebar-size") || "lg" == document.body.getAttribute("data-sidebar-size") ? document.body.setAttribute("data-sidebar-size", "sm") : document.body.setAttribute("data-sidebar-size", "lg") : "md" == e ? ("md" == document.body.getAttribute("data-sidebar-size") ? document.body.setAttribute("data-sidebar-size", "sm") : document.body.setAttribute("data-sidebar-size", "md") ) : null);
