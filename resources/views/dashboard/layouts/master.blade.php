@@ -187,7 +187,7 @@ $appName = Customize::all()->last()->appName;
 </style>
 
 
-<body style="background-color: #F7F8FA"  data-sidebar="brand"   data-sidebar-size="xl"   >
+<body style="background-color: #F7F8FA"  data-sidebar="brand"   data-sidebar-size="xl"    >
 
     <!-- <body data-layout="horizontal"> -->
 
@@ -202,7 +202,7 @@ $appName = Customize::all()->last()->appName;
         <!-- ============================================================== -->
         <!-- Start right Content here -->
         <!-- ============================================================== -->
-        <div class="main-content">
+        <div class="main-content ">
 
             @yield('content')
             @include('notify::components.notify')

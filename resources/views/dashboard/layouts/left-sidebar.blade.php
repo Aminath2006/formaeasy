@@ -1,10 +1,10 @@
 <!-- ========== Left Sidebar Start ========== -->
-<div class="vertical-menu">
+<div class="vertical-menu h-100 "  >
     <div data-simplebar class="h-100">
         <!--- Sidemenu -->
-        <div id="sidebar-menu">
+        <div id="sidebar-menu" >
             <!-- Left Menu Start -->
-            <ul class="metismenu list-unstyled" id="side-menu">
+            <ul class="metismenu list-unstyled" id="side-menu" >
                 <li class="menu-title" data-key="t-menu">Menu</li>
                 @canany(['ajouter-presence', 'admin', 'ajouter-plannification', 'ajouter-utilisateur',
                 'ajouter-depense',])
