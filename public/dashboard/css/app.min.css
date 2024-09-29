@@ -912,7 +912,8 @@ body[data-layout=horizontal] .footer {
 }
 
 body[data-sidebar-size=sm] {
-    min-height: 1000px
+    min-height: 1200px;
+
 }
 
 body[data-sidebar-size=sm] .main-content {
@@ -942,9 +943,7 @@ body[data-sidebar-size=sm] .vertical-menu .simplebar-content-wrapper, body[data-
 }
 
 body[data-sidebar-size=sm] .vertical-menu .simplebar-scrollbar {
-    /*display: none !important*/
-
-
+    display: none !important
 }
 
 body[data-sidebar-size=sm] .vertical-menu .simplebar-offset {
