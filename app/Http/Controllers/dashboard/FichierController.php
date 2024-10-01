@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\dashboard;
 
 use App\Models\Fichier;
-use App\Models\FormationModuleCoursPersonnel;
+use Barryvdh\DomPDF\PDF;
+use App\Models\Personnel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\FormationModuleCoursPersonnel;
 
 class FichierController extends Controller
 {
@@ -15,10 +17,26 @@ class FichierController extends Controller
      */
     public function index()
     {
-        $fichiers = Fichier::where('isdelete', false)->where('insert_by', auth()->user()->personnel_id )->with('formation_module_cours_personnels')->get();
 
-        return view('dashboard.fichier.index', compact('fichiers' ));
+
+        // Vérifier si l'utilisateur connecté a un rôle parmi 'SuperAdmin', 'Admin', 'Sécretaire', ou 'Comptable'
+        if (Auth::user()->roles->whereIn('name', ['SuperAdmin', 'Admin', 'Sécretaire', 'Comptable'])->isNotEmpty()) {
+            $fichiers = Fichier::where('isdelete', false)->get();
+        }
+
+        // Si l'utilisateur a le rôle 'Personnel', effectuer un traitement spécifique
+        if (Auth::user()->roles->contains('name', 'Enseignant')) {
+            // Récupérer les fichiers créés par l'utilisateur connecté
+            $fichiers = Fichier::where('isdelete', false)
+                ->where('insert_by', auth()->user()->personnel_id)
+                ->with('formation_module_cours_personnels')
+                ->get();
+        }
+
+        // Retourner la vue avec les fichiers récupérés
+        return view('dashboard.fichier.index', compact('fichiers'));
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -30,14 +48,15 @@ class FichierController extends Controller
 
     /**
      * Store a newly created resource in storage.
-     */ public function store(Request $request)
+     */
+    public function store(Request $request)
     {
 
         // Validation des données
         $request->validate([
             'nom' => 'required|string|max:255',
             'file' => 'required|mimes:pdf|max:2048',
-           // Vérifie que le cours existe dans la table formation_module_cours
+            // Vérifie que le cours existe dans la table formation_module_cours
         ], [
             'nom.required' => 'Le nom est obligatoire.',
             'file.required' => 'Le fichier PDF est obligatoire.',
@@ -61,10 +80,39 @@ class FichierController extends Controller
             return redirect()->route('fichiers.index');
         }
 
-                notify()->error('Il y a eu un problème lors du téléchargement du fichier.', 'Erreur');
+        notify()->error('Il y a eu un problème lors du téléchargement du fichier.', 'Erreur');
 
         return back();
     }
+
+    public function fichier_pdfs($id)
+    {
+        // Récupérer les données du fichier avec l'ID spécifié
+        $pdfdata = Fichier::findOrFail($id);
+
+        // Chemin du fichier PDF
+        $filePath = storage_path('app/public/' . $pdfdata->file); // Assurez-vous que le chemin correspond à l'endroit où les fichiers PDF sont stockés
+
+        // Vérification de l'existence du fichier
+        if (!file_exists($filePath)) {
+            notify('error', 'Le fichier n\'existe pas.');
+            return redirect()->back();
+        }
+
+        // Vérifier si le bouton 'ViewBtn' a été cliqué pour visualiser le fichier
+        if (isset($_GET["ViewBtn"])) {
+            return response()->file($filePath);
+        }
+
+        // Vérifier si le bouton 'downloadBtn' a été cliqué pour télécharger le fichier
+        if (isset($_GET["downloadBtn"])) {
+            return response()->download($filePath);
+        }
+
+        // Redirection par défaut en cas d'absence de bouton
+        return redirect()->back()->with('error', 'Aucune action sélectionnée.');
+    }
+
     /**
      * Display the specified resource.
      */

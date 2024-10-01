@@ -325,7 +325,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/epreuves/exporter', [EpreuveController::class, 'export'])->name('epreuves.pdf');
 
     Route::resource('/fichiers', FichierController::class)->middleware(['permission:fichier']);
-    Route::get('/epreuves', [EpreuveController::class, 'index'])->name('epreuves.index')->middleware(['permission:create-epreuve']);
+    Route::get('/fichiers-pdf/{id}', [FichierController::class, 'fichier_pdfs'])->name('fichier.pdfs')->middleware(['permission:fichier']);
+    Route::get('/epreuves-pdf/{id}', [EpreuveController::class, 'epreuve_pdfs'])->name('epreuve.pdfs')->middleware(['permission:fichier']);
+    Route::get('/epreuves', [EpreuveController::class, 'index'])->name('epreuves.index');
     Route::post('/epreuves', [EpreuveController::class, 'store'])->name('epreuves.store')->middleware(['permission:create-epreuve']);
     Route::get('/epreuves/personnel', [EpreuveController::class, 'personnel_view'])->name('epreuves.personnel')->middleware(['permission:upload-epreuve']);
     Route::patch('/epreuves/personnel', [EpreuveController::class, 'personnel_store'])->name('epreuves.personnel.store')->middleware(['permission:upload-epreuve']);

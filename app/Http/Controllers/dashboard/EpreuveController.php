@@ -333,6 +333,33 @@ class EpreuveController extends Controller
         return $pdf->download('ListeEpreuve.pdf');
     }
 
+    public function epreuve_pdfs($id)
+    { 
+        // Récupérer les données du epreuve avec l'ID spécifié
+        $pdfdata = Epreuve::findOrFail($id);
+
+        // Chemin du epreuve PDF
+        $filePath = storage_path('app/public/' . $pdfdata->file); // Assurez-vous que le chemin correspond à l'endroit où les epreuves PDF sont stockés
+
+        // Vérification de l'existence du epreuve
+        if (!file_exists($filePath)) {
+            notify('error', 'Le epreuve n\'existe pas.');
+            return redirect()->back();
+        }
+
+        // Vérifier si le bouton 'ViewBtn' a été cliqué pour visualiser le epreuve
+        if (isset($_GET["ViewBtn"])) {
+            return response()->file($filePath);
+        }
+
+        // Vérifier si le bouton 'downloadBtn' a été cliqué pour télécharger le epreuve
+        if (isset($_GET["downloadBtn"])) {
+            return response()->download($filePath);
+        }
+
+        // Redirection par défaut en cas d'absence de bouton
+        return redirect()->back()->with('error', 'Aucune action sélectionnée.');
+    }
 
 
 }

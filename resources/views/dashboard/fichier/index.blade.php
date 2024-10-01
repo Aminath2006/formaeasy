@@ -43,7 +43,8 @@
                                 <div class="container">
                                     <div class="row mb-1">
                                         <div class="col-md-12">
-                                            <label for="nom" class="form-label">Nom <span class="text-danger" >*</span></label>
+                                            <label for="nom" class="form-label">Nom <span
+                                                    class="text-danger">*</span></label>
                                             <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                                 value="{{ old('nom') }}" name="nom" id="nom"
                                                 placeholder="Nom du fichier">
@@ -57,9 +58,10 @@
 
                                     <div class="row mb-1">
                                         <div class="col-md-12">
-                                            <label for="file" class="form-label">Fichier <span class="text-danger" >*</span></label>
-                                            <input type="file" accept=".pdf" name="file" @error('file')is-invalid @enderror required
-                                                class="form-control">
+                                            <label for="file" class="form-label">Fichier <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="file" accept=".pdf" name="file"
+                                                @error('file')is-invalid @enderror required class="form-control">
                                             @error('file')
                                                 <div class=" my-4 ">
                                                     <span class="alert alert-danger">{{ $message }}</span>
@@ -67,23 +69,23 @@
                                             @enderror
                                         </div>
                                     </div>
-{{--                                    <div class="row mb-1">--}}
-{{--                                        <div class="col-md-12">--}}
-{{--                                            <label for="cours" class="form-label">Cours <span class="text-danger" >*</span> </label>--}}
-{{--                                            <select required class="form-select @error('cours') is-invalid @enderror" name="cours"--}}
-{{--                                                id="cours">--}}
-{{--                                                <option value="">Selectionner un cours</option>--}}
-{{--                                                @foreach ($cours as $cour)--}}
-{{--                                                    <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option>--}}
-{{--                                                @endforeach--}}
-{{--                                            </select>--}}
-{{--                                            @error('cours')--}}
-{{--                                                <div class="my-4">--}}
-{{--                                                    <span class="alert alert-danger">{{ $message }}</span>--}}
-{{--                                                </div>--}}
-{{--                                            @enderror--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
+                                    {{--                                    <div class="row mb-1"> --}}
+                                    {{--                                        <div class="col-md-12"> --}}
+                                    {{--                                            <label for="cours" class="form-label">Cours <span class="text-danger" >*</span> </label> --}}
+                                    {{--                                            <select required class="form-select @error('cours') is-invalid @enderror" name="cours" --}}
+                                    {{--                                                id="cours"> --}}
+                                    {{--                                                <option value="">Selectionner un cours</option> --}}
+                                    {{--                                                @foreach ($cours as $cour) --}}
+                                    {{--                                                    <option value="{{ $cour['id'] }}">{{ $cour['nom'] }}</option> --}}
+                                    {{--                                                @endforeach --}}
+                                    {{--                                            </select> --}}
+                                    {{--                                            @error('cours') --}}
+                                    {{--                                                <div class="my-4"> --}}
+                                    {{--                                                    <span class="alert alert-danger">{{ $message }}</span> --}}
+                                    {{--                                                </div> --}}
+                                    {{--                                            @enderror --}}
+                                    {{--                                        </div> --}}
+                                    {{--                                    </div> --}}
 
                                     <div id="apercu">
 
@@ -129,32 +131,28 @@
                                                 <tr>
                                                     <td>{{ $loop->iteration }}</td>
                                                     <td>{{ $fichier->nom }}</td>
-
                                                     <td>{{ $fichier->created_at->format('D, M Y') }}</td>
                                                     <td class="d-flex ">
-                                                        <span class="d-flex ms-2">
-                                                            <a target="blank" href="{{ '/storage/'.$fichier->file }}"
-                                                                class="btn btn-info btn-sm" title="Voir plus">
+                                                        <form action="{{ route('fichier.pdfs', $fichier->id) }}" method="GET">
+                                                            <button type="submit" name="ViewBtn" class="btn btn-info btn-sm"
+                                                                title="Voir plus">
                                                                 <i class="fa fa-eye"></i>
-                                                            </a>
-                                                        </span>
-                                                        <span class="d-flex ms-2">
-                                                            <a download="" href="{{ '/storage/'.$fichier->file }}"
-                                                                class="btn btn-light btn-sm" title="Télécharger le fichier">
+                                                            </button>
+                                                            <button type="submit" name="downloadBtn" class="btn btn-light btn-sm" title="Télécharger le fichier">
                                                                 <i class="fa fa-download"></i>
-                                                            </a>
-                                                        </span>
+                                                            </button>
+                                                        </form>
                                                         <form class="ms-2"
-                                                              onsubmit="return confirm('Voulez-vous Vraiment Supprimer Cette Formation');"
-                                                              action="{{route('fichiers.destroy', $fichier->id)}}"
-                                                              method="post">
+                                                            onsubmit="return confirm('Voulez-vous Vraiment Supprimer Cette Formation');"
+                                                            action="{{ route('fichiers.destroy', $fichier->id) }}"
+                                                            method="post">
                                                             @method('DELETE')
                                                             @csrf
                                                             <span class="d-flex justify-content-between">
-                                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                                <button type="submit" class="btn btn-danger btn-sm"
                                                                     title="Supprimer l'épreuve">
-                                                                <i class="fa fa-trash"></i>
-                                                            </button>
+                                                                    <i class="fa fa-trash"></i>
+                                                                </button>
                                                             </span>
                                                         </form>
                                                     </td>
@@ -177,7 +175,7 @@
 
 @section('scripts')
     <script>
-       $('#fichier-table').DataTable({
+        $('#fichier-table').DataTable({
 
         });
     </script>
