@@ -43,9 +43,9 @@
                         <div class="card-body">
                             <div class="d-flex flex-column">
                                 @canany(['ajouter-presence', 'admin', 'ajouter-plannification', 'ajouter-utilisateur', 'ajouter-depense'])
-                                <a class="btn btn-light text-primary mb-2 d-flex align-items-center" href="{{ route('profile.view') }}">
-                                    <i class="fa fa-camera mx-2"></i> Modifier la photo de profil
-                                </a>
+{{--                                <a class="btn btn-light text-primary mb-2 d-flex align-items-center" href="{{ route('profile.view') }}">--}}
+{{--                                    <i class="fa fa-camera mx-2"></i> Modifier la photo de profil--}}
+{{--                                </a>--}}
                                 @endcanany
 
                                 <!-- Formulaire pour modifier le mot de passe -->
