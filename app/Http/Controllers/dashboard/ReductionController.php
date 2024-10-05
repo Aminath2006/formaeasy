@@ -67,11 +67,11 @@ class ReductionController extends Controller
         if($reduction->is_deleted)
         {
             $reduction->update(['is_deleted' => false]);
-            notify()->success('réduction désactivée avec succès.', 'Succès');
+            notify()->success('réduction activée avec succès.', 'Succès');
         }
         else{
             $reduction->update(['is_deleted' => true]);
-            notify()->success('réduction activée avec succès.', 'Succès');
+            notify()->success('réduction désactivée avec succès.', 'Succès');
         }
 
 

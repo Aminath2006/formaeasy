@@ -45,11 +45,7 @@ class DashboardController extends Controller
             ->count();
 
         // Compter les cours pour l'utilisateur connecté
-        $coursCountEnseignant = Cours::whereHas('formationModules.formationModuleCours', function ($query) {
-            $query->whereHas('formation_module_cours_personnel', function ($query) {
-                $query->where('personnels_id', Auth::user()->personnel_id);
-            });
-        })
+        $coursCountEnseignant = FormationModuleCoursPersonnel::where('personnels_id', Auth::user()->personnel_id)
             ->where('isdelete', false)
             ->count();
         return view('dashboard.index', compact('formationCount', 'moduleCount', 'inscritCount', 'coursCount', 'formationCountEnseignant', 'moduleCountEnseignant', 'coursCountEnseignant'));
