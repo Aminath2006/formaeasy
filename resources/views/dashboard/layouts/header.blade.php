@@ -28,10 +28,10 @@ $appName = Customize::all()->last();
                     @endif
                         " class="logo logo-light">
                     <span class="logo-sm">
-                        <img src="images/logo-sm.svg" alt="" height="24">
+                        <img src="{{asset('storage/customize/logo/logo.png') }}" alt="" height="24">
                     </span>
                     <span class="logo-lg">
-                        <img src="images/logo-sm.svg" alt="" height="24"> <span class="logo-txt">hougnilab</span>
+                        <img src="{{asset('storage/customize/logo/logo.png') }}" alt="" height="24"> <span class="logo-txt">{{ $appName->appName  }}</span>
                     </span>
                 </a>
             </div>
