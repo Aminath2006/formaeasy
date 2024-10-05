@@ -11,7 +11,9 @@
                         <div class="auth-content my-auto">
                             <div class="mb-4 mb-md-4 text-center">
                                 <a href="" class="d-block auth-logo">
-                                    <img src="{{asset('storage/customize/logo/logo.png') }}" alt="" height="28"><span class="logo-txt">{{ $appName  }}</span>
+{{--                                    <img src="{{asset('storage/customize/logo/logo.png') }}" alt="" height="28">--}}
+{{--                                    <span class="logo-txt">{{ $appName  }}</span>--}}
+                                    <span class="logo-txt">{{ $appName->appName  }}</span>
                                 </a>
                             </div>
                             <div class="text-center">
