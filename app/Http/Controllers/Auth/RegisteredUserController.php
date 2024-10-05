@@ -23,7 +23,7 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        $personnels = Personnel::doesntHave('user')->get();
+        $personnels = Personnel::doesntHave('user')->where('isdelete', false)->get();
         // dd($personnels);
         return view('dashboard.user.personnel.addAccount', compact('personnels'));
     }
@@ -57,7 +57,7 @@ class RegisteredUserController extends Controller
 
     public function sendPersonnelData(Request $request)
     {
-        $personnels = Personnel::withoutUser()->get();
+        $personnels = Personnel::withoutUser()->where('isdelete', false)->get();
         return response()->json(['personnels' => $personnels]);
     }
 
@@ -263,7 +263,7 @@ class RegisteredUserController extends Controller
 
     public function etudiant_create(): View
     {
-        $etudiants = Etudiant::doesntHave('user')->get();
+        $etudiants = Etudiant::doesntHave('user')->where('isdelete', false)->get();
         return view('dashboard.user.etudiant.addAccount', compact('etudiants'));
     }
 
@@ -318,14 +318,14 @@ class RegisteredUserController extends Controller
 
     public function listUserPersonnel()
     {
-        $personnels = Personnel::whereHas('user')->with('user.roles')->get();
+        $personnels = Personnel::whereHas('user')->where('isdelete', false)->with('user.roles')->get();
         $search = '';
         return view('dashboard.user.personnel.list_user', compact('personnels', 'search'));
     }
 
     public function listUserEtudiant()
     {
-        $etudiants = Etudiant::whereHas('user')->get();
+        $etudiants = Etudiant::whereHas('user')->where('isdelete', false)->get();
         $search = '';
         return view('dashboard.user.etudiant.list_user', compact('etudiants', 'search'));
     }
@@ -337,14 +337,14 @@ class RegisteredUserController extends Controller
             $personnels = Personnel::whereHas('user', function ($query) use ($request) {
                 $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
                     ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%');
-            })->get();
+            })->where('isdelete', false)->get();
             $search = $request->search;
             return view('dashboard.user.personnel.list_user', compact('personnels', 'search'));
         } elseif ($request->type === 'etudiant') {
             $etudiants = Etudiant::whereHas('user', function ($query) use ($request) {
                 $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $request->search . '%')
                     ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $request->search . '%');
-            })->get();
+            })->where('isdelete', false)->get();
             $search = $request->search;
             return view('dashboard.user.etudiant.list_user', compact('etudiants', 'search'));
         }
@@ -359,7 +359,7 @@ class RegisteredUserController extends Controller
                 $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $q . '%')
                     ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $q . '%');
             }
-        })->get();
+        })->where('isdelete', false)->get();
 
         $pdf = PDF::loadView('pdf.listUserEtudiant', compact('etudiants'))
             ->setPaper('A4');
@@ -377,7 +377,7 @@ class RegisteredUserController extends Controller
                 $query->where(DB::raw("CONCAT(nom, ' ', prenom)"), 'LIKE', '%' . $q . '%')
                     ->orWhere(DB::raw("CONCAT(prenom, ' ', nom)"), 'LIKE', '%' . $q . '%');
             }
-        })->get();
+        })->where('isdelete', false)->get();
 
         $pdf = PDF::loadView('pdf.listUserPersonnel', compact('personnels'))
             ->setPaper('A4');

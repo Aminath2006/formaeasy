@@ -186,7 +186,7 @@
                                         <th>N°</th>
                                         <th>Nom</th>
                                         <th>Prix</th>
-                                        <th>Cours</th>
+                                        <th>Description</th>
                                         <th>Actions</th>
                                     </tr>
                                     </thead>
@@ -201,26 +201,9 @@
                                                 <td>{{ ++$key }}</td>
                                                 <td>{{ $module->nom }}</td>
                                                 <td>{{ $module->prix }}</td>
-                                                <td>
-
-                                                    @if ($module->formation_module->isEmpty())
-                                                        <span
-                                                            class="badge bg-secondary">Aucun Cours associé au module</span>
-                                                    @else
-                                                        @foreach ($module->formation_module as $fmc)
-                                                            @if($fmc->formationModuleCours->isEmpty())
-                                                                <span class="badge bg-secondary">Aucun Cours associé au module</span>
-                                                            @else
-                                                                @foreach ($fmc->formationModuleCours as $fmcc)
-                                                                    <span
-                                                                        class="badge bg-info">{{ $fmcc->cours->nom }}
-                                                                    </span>
-                                                                @endforeach
-                                                            @endif
-                                                        @endforeach
-                                                    @endif
-
-                                                </td>
+                                                <td class="scrollable-{{ $module->id }}"
+                                                    data-full-text="{{ $module->description }}">
+                                                    {{ mb_substr($module->description, 0, 30) . '...' }}</td>
                                                 <td>
                                                     <span class="d-flex ">
                                                         <a href="{{ route('modules.show', $module->id) }}"

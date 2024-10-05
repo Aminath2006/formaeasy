@@ -83,7 +83,7 @@
                                     <tbody id="list-etudiant">
                                         @if ($etudiants->count() == 0)
                                             <tr>
-                                                <td colspan="5" class="text-center">Aucune donnée dans le tableau</td>
+                                                <td colspan="6" class="text-center">Aucune donnée dans le tableau</td>
                                             </tr>
                                         @else
                                             @foreach ($etudiants as $etudiant)
