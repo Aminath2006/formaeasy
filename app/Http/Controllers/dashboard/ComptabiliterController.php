@@ -265,6 +265,7 @@ class ComptabiliterController extends Controller
                             // Trouver la dernière comptabilité pour chaque souscription
                             $lastComptabilite = $etudiant->comptabilite
                                 ->where('souscriptions_id', $souscription->id)
+                                ->where('isdelete', false)
                                 ->sortByDesc('created_at')
                                 ->last();
 
@@ -281,6 +282,7 @@ class ComptabiliterController extends Controller
                         // Trouver la dernière comptabilité pour chaque souscription
                         $lastComptabilite = $etudiant->comptabilite
                             ->where('souscriptions_id', $souscription->id)
+                            ->where('isdelete', false)
                             ->sortByDesc('created_at')
                             ->last();
 
@@ -330,10 +332,11 @@ class ComptabiliterController extends Controller
                 $lastComptabilite = $etudiant->comptabilite
                     ->where('souscriptions_id', $souscription->id)
                     ->sortByDesc('created_at')
+                    ->where('isdelete', false)
                     ->first();
 
                 if ($lastComptabilite) {
-                    $detailComptabilite = $lastComptabilite->detailComptabilite->first();
+                    $detailComptabilite = $lastComptabilite->detailComptabilite->where('isdelete', false)->first();
 
                     $totalScolarite += $lastComptabilite->montant ?? 0;
                     $totalPayer += $lastComptabilite->payer ?? 0;
@@ -448,7 +451,7 @@ class ComptabiliterController extends Controller
             $query->where('insert_by', auth()->user()->id);
         }
 
-        $comptabilite = $query->get();
+        $comptabilite = $query ->where('isdelete', false)->get();
 
         // Parcours des résultats pour construire le tableau $details
         $sommeTotale = 0;
@@ -491,6 +494,7 @@ class ComptabiliterController extends Controller
         $solders = Comptabilite::with(['reduction', 'souscription'])
             ->where('etudiants_id', Auth::user()->etudiant_id)
             ->where('solder', true)
+            ->where('isdelete', false)
             ->get();
         $etudiant = Etudiant::find(Auth::user()->etudiant_id); // Récupération de l'étudiant
 

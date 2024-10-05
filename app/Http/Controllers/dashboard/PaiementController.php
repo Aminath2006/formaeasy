@@ -162,6 +162,12 @@ class PaiementController extends Controller
             return redirect()->back();
         }
 
+        $customize = Customize::all()->last();
+        if ( intval($customize->prix_par_heure) == 0 ) {
+            notify()->error("Vous devez définir un prix pour l'heure", 'erreur');
+            return redirect()->back();
+        }
+
         // Processus de paiement ou autre traitement
         $paiement = new Paiement();
         $paiement->emargements_id = null;
@@ -313,6 +319,12 @@ class PaiementController extends Controller
 
         if (sizeof($emarguments) == 0 || $emarguments == null) {
             notify()->error("La personne sélectionnée n'a pas d'émargement disponible", 'erreur');
+            return redirect()->back();
+        }
+
+        $customize = Customize::all()->last();
+        if ( intval($customize->prix_par_heure) == 0 ) {
+            notify()->error("Vous devez définir un prix pour l'heure", 'erreur');
             return redirect()->back();
         }
 
