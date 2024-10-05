@@ -21,9 +21,10 @@ class ComptabiliterController extends Controller
         $comptabiliters = Comptabilite::with(['reduction', 'souscription'])
             ->where('etudiants_id', $id)
             ->where('solder', 0)
+            ->where('isdelete', false)
             ->get();
         $etudiant = Etudiant::find($id);
-        $formations = Formation::all();
+        $formations = Formation::where('isdelete', false) ->get();
         $html = view('dashboard.comptabiliter.comptabiliterList', compact('comptabiliters'))->render();
         return view('dashboard.comptabiliter.index', compact('comptabiliters', 'id', 'formations', 'html', 'etudiant'));
     }
@@ -39,7 +40,8 @@ class ComptabiliterController extends Controller
         if ($request->solder == 0) {
             $query = Comptabilite::with('souscription')
                 ->where('etudiants_id', $request->get('etudiants_id'))
-                ->where('solder', false);
+                ->where('solder', false)
+                ->where('isdelete', false);
             if ($request->formation_id === 'tout') {
                 $comptabiliters = $query->get();
             } else {
@@ -48,7 +50,8 @@ class ComptabiliterController extends Controller
         } elseif ($request->solder == 1) {
             $query = Comptabilite::with('souscription')
                 ->where('etudiants_id', $request->get('etudiants_id'))
-                ->where('solder', true);
+                ->where('solder', true)
+                ->where('isdelete', false);
             if ($request->formation_id === 'tout') {
                 $comptabiliters = $query->get();
             } else {
@@ -121,11 +124,12 @@ class ComptabiliterController extends Controller
         $solders = Comptabilite::with(['reduction', 'souscription'])
             ->where('etudiants_id', $id)
             ->where('solder', true)
+            ->where('isdelete', false)
             ->get();
 
         $etudiant = Etudiant::find($id); // Récupération de l'étudiant
 
-        $formations = Formation::all();
+        $formations = Formation::where('isdelete', false)->get();
 
         return view('dashboard.comptabiliter.solder', compact('solders', 'id', 'formations', 'etudiant'));
     }
@@ -230,7 +234,7 @@ class ComptabiliterController extends Controller
             return $pdf->download('listeDesscolarite.pdf');
         }
 
-        $formations = Formation::all();
+        $formations = Formation::where('isdelete', false) ->get();
 
         return view('dashboard.comptabiliter.show', compact('details', 'q', 'formations'));
     }
@@ -247,7 +251,7 @@ class ComptabiliterController extends Controller
             'souscription.formation_module.formation',
             'souscription.formation_module.module',
             'comptabilite.detailComptabilite'
-        ])->get();
+        ]) ->where('isdelete', false)->get();
 
         $details = [];
         foreach ($etudiants as $etudiant) {
@@ -311,7 +315,7 @@ class ComptabiliterController extends Controller
             'souscription.formation_module.formation',
             'souscription.formation_module.module',
             'comptabilite.detailComptabilite'
-        ])->get();
+        ])->where('isdelete', false)->get();
 
         $details = [];
         foreach ($etudiants as $etudiant) {
@@ -473,10 +477,11 @@ class ComptabiliterController extends Controller
         $comptabiliters = Comptabilite::with(['reduction', 'souscription'])
             ->where('etudiants_id', Auth::user()->etudiant_id)
             ->where('solder', 0)
+            ->where('isdelete', false)
             ->get();
 
         $etudiant = Etudiant::find(Auth::user()->etudiant_id);
-        $formations = Formation::all();
+        $formations = Formation::where('isdelete', false) ->get();
         $html = view('dashboard.etudiant.comptabiliterListEtudiant', compact('comptabiliters'))->render();
         return view('dashboard.etudiant.MesComptabilites', compact('comptabiliters', 'id', 'formations', 'html', 'etudiant'));
     }
@@ -489,7 +494,7 @@ class ComptabiliterController extends Controller
             ->get();
         $etudiant = Etudiant::find(Auth::user()->etudiant_id); // Récupération de l'étudiant
 
-        $formations = Formation::all();
+        $formations = Formation::where('isdelete', false) ->get();
         return view('dashboard.etudiant.MesComptabilitesSolder', compact('solders', 'formations', 'etudiant'));
     }
 
