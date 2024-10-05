@@ -26,8 +26,8 @@
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">Gestion scolarité</li>
+                                <li class="breadcrumb-item"><a href="javascript: void(0);">Gestion scolarité</a></li>
+                                <li class="breadcrumb-item active">Liste des étudiants</li>
                             </ol>
                         </div>
 

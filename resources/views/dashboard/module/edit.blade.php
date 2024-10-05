@@ -14,8 +14,8 @@
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
-                                <li class="breadcrumb-item active">Modules</li>
+                                <li class="breadcrumb-item"><a href="javascript: void(0);">Modules</a></li>
+                                <li class="breadcrumb-item active">Modifier un module</li>
                             </ol>
                         </div>
 
@@ -34,8 +34,8 @@
                             @csrf
                             @method('PUT')
                             <div class="card-body">
-                                <div class="container">
-                                    <div class="row mb-2">
+                                <div class="row">
+                                    <div class="">
                                         <label for="nom" class="form-label">Nom <span class="text-danger" >*</span> </label>
                                         <input type="text" class="form-control @error('nom') is-invalid @enderror"
                                             value="{{ old('nom', $module->nom) }}" name="nom" id="nom"
@@ -46,7 +46,7 @@
                                             </div>
                                         @enderror
                                     </div>
-                                    <div class="row mb-2">
+                                    <div class="">
                                         <label for="description" class="form-label">Description  </label>
                                         <textarea class="form-control @error('description') is-invalid @enderror" name="description" id="description"
                                             placeholder="description du module">{{ old('description', $module->description) }}</textarea>
@@ -56,8 +56,8 @@
                                             </div>
                                         @enderror
                                     </div>
-                                    <div class="row mb-1">
-                                        <div class="col-md-12">
+                                    <div class="">
+
                                             <label for="prix" class="form-label">Prix <span class="text-danger" >*</span> </label>
                                             <input type="number"
                                                    class="form-control @error('prix') is-invalid @enderror"
@@ -69,7 +69,7 @@
                                                     <span class="alert alert-danger">{{ $message }}</span>
                                                 </div>
                                             @enderror
-                                        </div>
+
                                     </div>
 
                                     {{--                                    <div class="row mb-1">--}}
@@ -124,17 +124,15 @@
 
                                     </div>
 
-
+                                   <div class="mt-2" >
+                                       <button class="btn btn-primary waves-effect waves-light me-2" type="submit">
+                                           <i class="fa fa-save"></i>
+                                           Mettre à jour
+                                       </button>
+                                   </div>
                                 </div> <!-- end container -->
                             </div>
 
-                            <div class="card-footer d-flex flex-row ">
-
-                                <button class="btn btn-primary waves-effect waves-light me-2" type="submit">
-                                    <i class="fa fa-save"></i>
-                                    Mettre à jour
-                                </button>
-                            </div>
                         </form> <!-- end form -->
                     </div>
                 </div>

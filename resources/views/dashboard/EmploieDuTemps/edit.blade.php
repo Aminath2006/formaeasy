@@ -24,7 +24,7 @@
 
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
+                                <li class="breadcrumb-item"><a href="javascript: void(0);">Emploi du temps</a></li>
                                 <li class="breadcrumb-item active">Modifier emploi du temps</li>
                             </ol>
                         </div>

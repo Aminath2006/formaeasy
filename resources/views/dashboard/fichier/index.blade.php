@@ -20,7 +20,7 @@
                         <h4 class="mb-sm-0 font-size-18">Fichiers</h4>
                         <div class="page-title-right">
                             <ol class="breadcrumb m-0">
-                                <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
+                                <li class="breadcrumb-item"><a href="javascript: void(0);">Documents</a></li>
                                 <li class="breadcrumb-item active">Fichiers</li>
                             </ol>
                         </div>
