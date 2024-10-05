@@ -13,7 +13,7 @@
                                 <a href="" class="d-block auth-logo">
 {{--                                    <img src="{{asset('storage/customize/logo/logo.png') }}" alt="" height="28">--}}
 {{--                                    <span class="logo-txt">{{ $appName  }}</span>--}}
-                                    <span class="logo-txt">{{ $appName->appName  }}</span>
+                                    <span class="logo-txt">{{ $appName  }}</span>
                                 </a>
                             </div>
                             <div class="text-center">
