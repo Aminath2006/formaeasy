@@ -196,7 +196,7 @@ class ComptabiliterController extends Controller
             ]);
 
             // Suppression de l'enregistrement de DetailsComptabiliter
-            $detailcomptabilite->isdelete();
+            //$detailcomptabilite->isdelete();
             $detailcomptabilite->isdelete = true;
             $detailcomptabilite->save();
 
