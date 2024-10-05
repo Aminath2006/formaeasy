@@ -270,6 +270,7 @@
         let onAddBtn = false;
         let listeReduction = [];
         let thisSouscription;
+        let montantModuleSelect = 0;
 
         function getModules(formationId, etudiants_id) {
             $.ajax({
@@ -480,16 +481,18 @@
             let module = $(this).attr('data-id');
             let formation = $('#select-formation').val();
             chargerReducionsActives();
-
             let index = modulesSelectionnes.find(item => item.formation_module.module.id === parseInt(module) &&
                 item
                     .formation_module.formation.id === parseInt(formation));
             if (index !== -1) {
                 thisSouscription = index;
-                $('#montant-a-payer').val(parseFloat(index.formation_module.module.prix));
-                $('#montant-formation').val(parseFloat(index.formation_module.module.prix));
+                montantModuleSelect = parseFloat(index.formation_module.module.prix)
+                $('#montant-a-payer').val(montantModuleSelect);
+                $('#montant-formation').val(montantModuleSelect);
                 $('.titre-modale-reduction').text('Appliquer une reduction:' + index.formation_module.formation
                     .nom + '-' + index.formation_module.module.nom)
+
+
 
             }
 
@@ -522,7 +525,8 @@
 
             let selectedReductionId = $(this).val();
             let selectedReductionPourcentage = $(this).find('option:selected').data('pourcentage');
-            let modulePrice = parseFloat($('#montant-a-payer').val()) || 0;
+            let modulePrice = montantModuleSelect ;
+
             $('#pourcentage-reduction').val(selectedReductionPourcentage + '%')
 
             if (!selectedReductionId) {
