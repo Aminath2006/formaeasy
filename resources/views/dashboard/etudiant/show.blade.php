@@ -238,7 +238,7 @@
                     </div>
                     <div>
                         <label for="reduction">Pourcentage reductions</label>
-                        <input type="text" class="form-control" id="pourcentage-reduction">
+                        <input type="text" class="form-control" id="pourcentage-reduction" readonly >
                     </div>
                     <div>
                         <label for="montant-a-payer">Montant de la formation</label>
