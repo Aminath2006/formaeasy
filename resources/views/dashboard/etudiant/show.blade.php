@@ -128,7 +128,7 @@
                     </select>
                 </div>
                 <div class="">
-                    <label> Scolarité <input type="text" id="cout-total" class="form-control"> </label>
+                    <label> Scolarité <input type="text" id="cout-total" class="form-control" disabled > </label>
                 </div>
             </div>
             {{-- <div class="">

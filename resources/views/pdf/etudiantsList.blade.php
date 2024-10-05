@@ -60,7 +60,7 @@
 </head>
 <body>
 <div class="container">
-    <h2>Liste des modules</h2>
+    <h2>Liste des etudiants</h2>
 
     <div class="card">
 
