@@ -137,7 +137,9 @@ class PaiementController extends Controller
                 ];
             }
         }
-        return view('dashboard.paiement.create', compact('personnel', 'emargements', 'cours'));
+        $parametre = Customize::all();
+        $tarifHoraire = $parametre[0]->prix_par_heure;
+        return view('dashboard.paiement.create', compact('personnel', 'emargements', 'cours','tarifHoraire'));
     }
 
     /**
