@@ -175,7 +175,9 @@
 @endsection
 @section('scripts')
     <script>
+
         $(document).ready(function () {
+
             const hourlyRate = parseInt({{$tarifHoraire}}); // Taux horaire en FCFA
             let inputTabEmargement = [];
             let inputDurer = 0;

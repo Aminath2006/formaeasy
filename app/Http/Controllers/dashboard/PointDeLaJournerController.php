@@ -71,10 +71,12 @@ class PointDeLaJournerController extends Controller
             }
         }
 
+        $userName = User::find(auth()->user()->id);
+
         if (isset($_POST['print'])) {
-            $pdf = PDF::loadView('pdf.fermerCaissePdf', compact('montantRestant', 'ComptabilitersommeTotale', 'depense', 'fond'))
+            $pdf = PDF::loadView('pdf.fermerCaissePdf', compact('montantRestant', 'ComptabilitersommeTotale', 'depense', 'fond','userName'))
                 ->setPaper('A4', 'landscape');
-            return $pdf->download('listeDesscolarite.pdf');
+            return $pdf->download('EtatCaisse.pdf');
         }
 
 
@@ -119,7 +121,8 @@ class PointDeLaJournerController extends Controller
 
         if (isset($_POST['activer-caisse'])) {
             $idUser = $_POST['userID'];
-            $userName = User::where('id', $idUser)->get();
+            $userName = User::find($idUser);
+           
             $verification = FondDeCaisse::whereDate('created_at', Carbon::today())->where('insert_by', $idUser)->first();
             if (!$verification) {
                 notify()->error('Vous devez ajouter un fond de caisse pour cette journée', 'error');
@@ -159,7 +162,7 @@ class PointDeLaJournerController extends Controller
             if ($fond) {
                 $montantRestant = $fond->fond_de_caisses + $ComptabilitersommeTotale - $depense;
             }
-            $userName = User::find( $idUser);
+            $userName = User::find($idUser);
             $pdf = PDF::loadView('pdf.fermerCaissePdf', compact('montantRestant', 'ComptabilitersommeTotale', 'depense', 'fond','userName'))
                 ->setPaper('A4', 'landscape');
             return $pdf->download('fondDeCaisse.pdf');

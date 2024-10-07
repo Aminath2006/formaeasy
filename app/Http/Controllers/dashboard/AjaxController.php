@@ -208,7 +208,7 @@ class AjaxController extends Controller
             ->with(['formation_module.formation', 'cours', 'formation_module.module']) // Charger les relations formation et module
             ->get();
 
-        $periode = Plannification::where('formation_id', $data[0]->formation_module->formation->id)->get();
+        $periode = Plannification::where('formation_id', $data[0]->formation_module->formation->id)->where('isdelete', false)->get();
         return Response::json(['cours' => $data, 'periode' => $periode, 'success' => true]);
     }
 

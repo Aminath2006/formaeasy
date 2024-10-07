@@ -159,7 +159,8 @@ class ComptabiliterController extends Controller
                 'somme_restante' => $comp->restante ?? 0,
                 'formation' => $comp->comptabilite->souscription->formation_module->formation->nom,
                 'module' => $comp->comptabilite->souscription->formation_module->module->nom,
-                'id_comptabilite' => $comp->comptabilite->id
+                'id_comptabilite' => $comp->comptabilite->id,
+                'created_at'=>$comp->comptabilite->created_at
             ];
 
             $sommeTotale = $comp->payer + $sommeTotale;

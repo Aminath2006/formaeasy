@@ -54,6 +54,7 @@
                                         <th>Etudiants</th>
                                         <th>Formation</th>
                                         <th>Module</th>
+                                        <th>Date paiement</th>
                                         <th>Scolarité</th>
                                         <th>Somme Payé</th>
                                         <th>Restante</th>
@@ -67,9 +68,11 @@
                                             <td>{{ $detail['etudiant'] }}</td>
                                             <td>{{ $detail['formation'] }}</td>
                                             <td>{{ $detail['module'] }}</td>
+                                            <td>{{$detail['created_at'] }}</td>
 
                                             <td>{{ number_format($detail['scolarite'], 0, ',', ' ') }}</td>
                                             <td>{{number_format( $detail['somme_paye'], 0, ',', ' ') }}</td>
+
                                             <td>{{number_format( $detail['somme_restante'], 0, ',', ' ') }}</td>
                                             <td class="d-flex flex-row">
                                                 {{--                                                <span class=" ">--}}
