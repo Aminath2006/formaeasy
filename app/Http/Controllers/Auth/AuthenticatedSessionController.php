@@ -26,16 +26,19 @@ class AuthenticatedSessionController extends Controller
             $description[$item->id] = $item->description;
         }
         if ($description == []) {
-            $description = null ;
+            $description = null;
         }
+
         $app_name = Customize::all()->last();
-        if ($app_name->appName) {
+        if ($app_name && $app_name->appName) {
             $appName = $app_name->appName;
         } else {
             $appName = 'App';
         }
+
         return view('auth.login', compact('description', 'appName'));
     }
+
 
     public function statusCompte()
     {
@@ -52,8 +55,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         $user = Auth::user();
-        if (Auth::user()->etudiant_id  != null || Auth::user()->etudiant_id != 0)
-        {
+        if (Auth::user()->etudiant_id != null || Auth::user()->etudiant_id != 0) {
             return redirect()->route('profile.index');
         }
 
